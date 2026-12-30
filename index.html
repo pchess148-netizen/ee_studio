@@ -7,12 +7,21 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="ee-build" content="v5.8.1-20261230-c6ca377b" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
+        window.EE_STUDIO_BUILD = "v5.8.1-20261230-c6ca377b";
+        if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
+          try {
+            var _cleanU = new URL(window.location.href);
+            _cleanU.searchParams.delete("_v");
+            window.history.replaceState(null, "", _cleanU.pathname + _cleanU.search + _cleanU.hash);
+          } catch (_e) {}
+        }
         var root = document.documentElement;
         var themeColors = {
           obsidian: "#0A0E17",
@@ -443,7 +452,6 @@ transition: background-color 150ms ease-out, color 150ms ease-out;
 
 body.modal-scroll-lock {
 overflow: hidden !important;
-touch-action: none;
 }
 
 .hidden { display: none !important; }
@@ -3389,6 +3397,114 @@ border-color: var(--border);
 /* ==========================================================================
 16. PUBLICATION-GRADE A4 PRINT SHEET (Valid CSS @media print)
 ========================================================================== */
+
+/* ==========================================================================
+   v5.8.1 PATCH: MOBILE ADMIN OVERLAP, NON-UPPERCASE HINTS & MODAL SCROLLING
+   ========================================================================== */
+.modal-dialog,
+.drawer-panel,
+.ui-popover-list {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.field-label {
+  line-height: 1.4;
+}
+
+.field-hint {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+.adm-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.adm-sec-head > .field-label,
+.adm-sec-head > strong {
+  flex: 1 1 155px;
+  min-width: 0;
+  margin: 0 !important;
+  line-height: 1.38;
+}
+.adm-sec-head > .btn,
+.adm-sec-head > .select-input,
+.adm-sec-head > .badge,
+.adm-sec-head-actions {
+  flex-shrink: 0;
+}
+.adm-sec-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.adm-sol-default-lbl {
+  margin-top: 16px;
+}
+.adm-editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.adm-editor-footer-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-dialog {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .modal-head {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modal-head h3 {
+    font-size: 15.5px;
+    line-height: 1.3;
+    flex: 1 1 170px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .adm-editor-section {
+    padding: 11px 12px;
+  }
+  .adm-step-box {
+    padding: 10px 11px;
+  }
+  .adm-sol-default-lbl {
+    margin-top: 4px;
+  }
+  .adm-editor-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .adm-editor-footer-btns {
+    width: 100%;
+  }
+  .adm-editor-footer-btns .btn {
+    flex: 1 1 120px;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -4243,6 +4359,17 @@ overflow: hidden !important;
             <button type="button" id="settingsResetProgressBtn" class="btn btn-subtle btn-danger">Reset Local Cache</button>
           </div>
         </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">App Version &amp; Auto-Update</div>
+          <div class="setting-row" style="border-top:none; padding-top:4px;">
+            <div>
+              <div class="setting-title">Current Build</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20261230-c6ca377b</code> · Auto-syncs new GitHub deploys</div>
+            </div>
+            <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -4345,7 +4472,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2026-12-30 13:06:21 */
+/* EE Studio Compiled Bundle — Built 2026-12-30 18:50:53 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -6160,9 +6287,21 @@ function initCoreEvents() {
     }, { passive: false });
   }
 
-  // Sync Button
+  // Sync Button (also checks live GitHub index.html for newer deployments)
   const syncBtn = document.getElementById("syncBtn");
-  if (syncBtn) syncBtn.onclick = () => syncSupabase(true);
+  if (syncBtn) syncBtn.onclick = () => {
+    syncSupabase(true);
+    if (typeof window.checkForAppUpdate === "function") window.checkForAppUpdate(false);
+  };
+
+  // App Version & Manual Update Check in Settings Modal
+  const buildLbl = document.getElementById("settingsBuildIdLabel");
+  if (buildLbl) {
+    const curB = String(window.EE_STUDIO_BUILD || "").trim();
+    buildLbl.textContent = (curB && !curB.includes("{{")) ? curB : "local-dev";
+  }
+  const chkUpdBtn = document.getElementById("settingsCheckUpdateBtn");
+  if (chkUpdBtn) chkUpdBtn.onclick = () => window.checkForAppUpdate?.(true);
 
   // Global Keyboard Shortcuts
   document.addEventListener("keydown", (e) => {
@@ -6203,6 +6342,176 @@ function initCoreEvents() {
     }
   });
 }
+
+// ============================================================================
+// 15. SELF-CONTAINED GITHUB index.html AUTO-UPDATER (EE_AUTO_UPDATE_V581)
+//     Detects BOTH build_studio.py compiles AND direct manual GitHub edits to
+//     index.html with zero extra files, zero login loss, and exam protection.
+// ============================================================================
+(function initSelfContainedAppUpdater() {
+  const LS_SIG_KEY = "ee_studio_loaded_html_sig_v1";
+  const SS_RELOAD_KEY = "ee_studio_reloaded_sig_v1";
+  const CHECK_COOLDOWN_MS = 45000;
+  let lastCheckAt = 0;
+  let checkingNow = false;
+
+  function isHostedHttp() {
+    return location.protocol === "http:" || location.protocol === "https:";
+  }
+
+  function dualFnv1aHex(str) {
+    let h1 = 2166136261 >>> 0;
+    let h2 = 3735928559 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      const c = str.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 16777619) >>> 0;
+      h2 ^= (c + i) & 0xffff;
+      h2 = Math.imul(h2, 2246822519) >>> 0;
+    }
+    return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+  }
+
+  function extractBuildMeta(htmlText) {
+    const m = String(htmlText || "").match(/<meta\s+name=["']ee-build["']\s+content=["']([^"']+)["']/i);
+    const val = m ? m[1].trim() : "";
+    return val && !val.includes("{{") ? val : "";
+  }
+
+  function isUnsafeToAutoReload() {
+    if (state.activeExam) return true;
+    if (state.blitz && state.blitz.active) return true;
+    if (window.__eeAdminEditorDirty) return true;
+    return false;
+  }
+
+  async function performFreshAppReload(remoteSig) {
+    try { sessionStorage.setItem(SS_RELOAD_KEY, remoteSig); } catch { /* ignore */ }
+    try { localStorage.setItem(LS_SIG_KEY, remoteSig); } catch { /* ignore */ }
+    state.pendingAppUpdate = null;
+
+    showToast("New EE Studio version detected — loading latest update…");
+
+    // Overwrite browser HTTP disk cache for current URL & index.html before reloading
+    try {
+      await fetch(location.pathname, { cache: "reload" });
+      if (location.pathname.endsWith("/")) {
+        await fetch(location.pathname + "index.html", { cache: "reload" }).catch(() => {});
+      }
+    } catch { /* fallback to query-busted navigation below */ }
+
+    // Clear any legacy CacheStorage or stale Service Workers if present
+    try {
+      if ("caches" in window && typeof caches.keys === "function") {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+    } catch { /* ignore */ }
+    try {
+      if ("serviceWorker" in navigator && typeof navigator.serviceWorker.getRegistrations === "function") {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+    } catch { /* ignore */ }
+
+    const u = new URL(location.href);
+    u.searchParams.set("_v", remoteSig.slice(0, 12));
+    setTimeout(() => {
+      location.replace(u.pathname + u.search + u.hash);
+    }, 350);
+  }
+
+  async function checkForAppUpdate(manual = false) {
+    if (!isHostedHttp()) {
+      if (manual) showToast("Local file:// mode — auto-update activates automatically on GitHub / HTTPS.");
+      return false;
+    }
+    if (!navigator.onLine) {
+      if (manual) showToast("You are offline — connect to check for updates.");
+      return false;
+    }
+    const now = Date.now();
+    if (!manual && (checkingNow || now - lastCheckAt < CHECK_COOLDOWN_MS)) return false;
+
+    checkingNow = true;
+    lastCheckAt = now;
+    try {
+      const checkUrl = `${location.pathname}?_ee_chk=${now}`;
+      const res = await fetch(checkUrl, {
+        method: "GET",
+        cache: "no-store",
+        headers: { "Cache-Control": "no-cache", Pragma: "no-cache" }
+      });
+      if (!res.ok) {
+        if (manual) showToast(`Update check failed (HTTP ${res.status}).`);
+        return false;
+      }
+
+      const htmlText = await res.text();
+      if (!htmlText || htmlText.length < 1000) return false;
+
+      const remoteSig = dualFnv1aHex(htmlText);
+      const remoteBuild = extractBuildMeta(htmlText);
+      const localBuildRaw = String(window.EE_STUDIO_BUILD || "").trim();
+      const localBuild = localBuildRaw && !localBuildRaw.includes("{{") ? localBuildRaw : "";
+      const storedSig = localStorage.getItem(LS_SIG_KEY) || "";
+
+      const buildChanged = Boolean(remoteBuild && localBuild && remoteBuild !== localBuild);
+      const sigChanged = Boolean(storedSig && remoteSig !== storedSig);
+
+      if (!storedSig && !buildChanged) {
+        try { localStorage.setItem(LS_SIG_KEY, remoteSig); } catch { /* ignore */ }
+        if (manual) showToast("EE Studio is up to date.");
+        return false;
+      }
+
+      if (!buildChanged && !sigChanged) {
+        if (manual) showToast("EE Studio is already on the latest version.");
+        return false;
+      }
+
+      // Anti-loop guard: never reload twice for the exact same remote signature
+      if (sessionStorage.getItem(SS_RELOAD_KEY) === remoteSig) {
+        try { localStorage.setItem(LS_SIG_KEY, remoteSig); } catch { /* ignore */ }
+        if (manual) showToast("New version is propagating on CDN — try again in a moment.");
+        return false;
+      }
+
+      if (isUnsafeToAutoReload()) {
+        state.pendingAppUpdate = { sig: remoteSig, build: remoteBuild };
+        showToast("New EE Studio update ready — will apply automatically after your session.");
+        return true;
+      }
+
+      await performFreshAppReload(remoteSig);
+      return true;
+    } catch {
+      if (manual) showToast("Could not reach server to check for updates.");
+      return false;
+    } finally {
+      checkingNow = false;
+    }
+  }
+
+  function applyPendingAppUpdateIfSafe() {
+    if (!state.pendingAppUpdate || isUnsafeToAutoReload()) return;
+    const sig = state.pendingAppUpdate.sig;
+    if (sig) performFreshAppReload(sig);
+  }
+
+  window.checkForAppUpdate = checkForAppUpdate;
+  window.applyPendingAppUpdateIfSafe = applyPendingAppUpdateIfSafe;
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => checkForAppUpdate(false), 1500);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkForAppUpdate(false);
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) checkForAppUpdate(false);
+  });
+})();
 
 
 /* ========================================================================
@@ -6323,7 +6632,9 @@ function patchDOM(container, nextInnerHtml, options = {}) {
         ) {
           const fromQid = fromEl.getAttribute("data-nat-qid");
           const toQid = toEl.getAttribute("data-nat-qid");
-          if (!fromQid || !toQid || fromQid === toQid) {
+          if (fromEl.dataset.natForceClear === "1") {
+            delete fromEl.dataset.natForceClear;
+          } else if (!fromQid || !toQid || fromQid === toQid) {
             toEl.value = fromEl.value;
           }
         }
@@ -10755,6 +11066,12 @@ function clearExamCurrentAnswer() {
   if (!ex) return;
   delete ex.answers[ex.questions[ex.currentIdx].id];
   if (typeof gateNatCaretMap !== "undefined") gateNatCaretMap.examNatInput = 0;
+  const natEl = document.getElementById("examNatInput");
+  if (natEl) {
+    natEl.dataset.natForceClear = "1";
+    natEl.value = "";
+    try { natEl.blur(); } catch { /* ignore */ }
+  }
   persistActiveExamSnapshot();
   renderExamWorkspace();
   if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
@@ -10990,7 +11307,12 @@ function initPyqAndExamEvents() {
     if (typeof patchUiPrefs === "function") patchUiPrefs({ pStatus: state.pStatus });
     renderPyqArena(true);
   };
-  document.getElementById("pSearchInput").oninput = (e) => { state.pSearch = e.target.value; renderPyqArena(true); };
+  let pSearchDebounce = null;
+  document.getElementById("pSearchInput").oninput = (e) => {
+    state.pSearch = e.target.value;
+    clearTimeout(pSearchDebounce);
+    pSearchDebounce = setTimeout(() => renderPyqArena(true), 160);
+  };
   const incPendingEl = document.getElementById("pIncludePendingDiag");
   if (incPendingEl) incPendingEl.onchange = (e) => { state.pIncludePendingDiag = e.target.checked; renderPyqArena(true); };
 
@@ -16695,6 +17017,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const origPopulateDynamicSelects = populateDynamicSelects;
   populateDynamicSelects = function populateDynamicSelectsV58() {
+    const savedYearKey = String(state.pYear || "all");
     enrichAllPyqsWithMeta(state.pyqs, state.pyqMetaMap);
     origPopulateDynamicSelects();
 
@@ -16707,7 +17030,7 @@ window.addEventListener("DOMContentLoaded", () => {
           return `<option value="${escapeHtml(p.key)}">${escapeHtml(compactLbl)} (${p.count})</option>`;
         }).join("");
       const validKeys = new Set(["all", ...papers.map(p => p.key)]);
-      if (!validKeys.has(String(state.pYear))) state.pYear = "all";
+      state.pYear = validKeys.has(savedYearKey) ? savedYearKey : "all";
       ySel.value = state.pYear;
     }
 
@@ -17732,6 +18055,7 @@ window.addEventListener("DOMContentLoaded", () => {
     state.blitz.finished = true;
     state.blitz.locked = false;
     renderPyqBlitzView();
+    if (typeof window.applyPendingAppUpdateIfSafe === "function") window.applyPendingAppUpdateIfSafe();
   }
 
   function submitBlitzAnswer(val) {
@@ -19047,6 +19371,7 @@ window.addEventListener("DOMContentLoaded", () => {
       saveJSON(V5_LS.SAVED_DRAFTS, state.savedTestDrafts);
       renderActiveView(false);
     }
+    if (typeof window.applyPendingAppUpdateIfSafe === "function") window.applyPendingAppUpdateIfSafe();
   };
 
   // Zero-Blink Exam Workspace Patching (No diagram flash when selecting options)
@@ -20857,63 +21182,71 @@ window.addEventListener("DOMContentLoaded", () => {
 
         <div class="table-card fade-in">
           <div class="table-card-head">
-            <span class="table-card-title">Registered Accounts (${filtered.length})</span>
+            <span id="admUsersCountTitle" class="table-card-title">Registered Accounts (${filtered.length})</span>
             <span class="table-card-sub">Inspect student activity or manage access</span>
           </div>
           <div class="ref-scroll">
             <table class="admin-table">
               <thead><tr><th>User</th><th>Tests &amp; Avg Acc</th><th>PYQs / Active Days</th><th>Formulas Mastered</th><th>Last Active</th><th style="text-align:right;">Actions</th></tr></thead>
-              <tbody>
-                ${filtered.map(u => {
-                  const uTests = tests.filter(t => t.user_id === u.id);
-                  const avgA = uTests.length ? (uTests.reduce((a, t) => a + Number(t.accuracy_pct || 0), 0) / uTests.length).toFixed(1) : "—";
-                  const init = String(u.display_name || u.username || "U").slice(0, 2).toUpperCase();
-                  return `
-                    <tr>
-                      <td>
-                        <div style="display:flex; align-items:center; gap:9px;">
-                          <span class="admin-avatar ${u.role === "admin" ? "is-admin" : ""}">${escapeHtml(init)}</span>
-                          <div>
-                            <div><strong>${escapeHtml(u.display_name)}</strong> <span class="badge ${u.role === "admin" ? "badge-local" : ""}" style="padding:1px 6px; font-size:10.5px;">${u.role}</span></div>
-                            <div style="font-size:11.5px; color:var(--text-muted);">@${escapeHtml(u.username)}</div>
-                          </div>
-                        </div>
-                      </td>
-                      <td>${uTests.length} tests · ${avgA}${avgA !== "—" ? "%" : ""}</td>
-                      <td>${u.pyqs_solved || 0} solved · ${u.active_days_count || 0}d active</td>
-                      <td><strong>${u.formulas_mastered || 0}</strong> / ${u.formulas_reviewed || 0} rev</td>
-                      <td style="font-size:12px; color:var(--text-muted);">${formatShortDate(u.last_seen_at)}</td>
-                      <td style="text-align:right; white-space:nowrap;">
-                        <button type="button" class="btn btn-outline-accent" style="min-height:30px; padding:0 9px; font-size:12px;" data-adm-inspect="${escapeHtml(u.id)}">Activity</button>
-                        <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 9px; font-size:12px;" data-adm-manage-uid="${escapeHtml(u.id)}">Manage</button>
-                      </td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
+              <tbody id="admUsersTbody"></tbody>
             </table>
           </div>
         </div>
       `;
 
+      const paintAdminUsersRows = () => {
+        const qNow = String(state.adminSearchQuery || "").trim().toLowerCase();
+        const rowsList = users.filter(u => !qNow || `${u.username} ${u.display_name} ${u.role}`.toLowerCase().includes(qNow));
+        const ttl = document.getElementById("admUsersCountTitle");
+        if (ttl) ttl.textContent = `Registered Accounts (${rowsList.length})`;
+        const tbody = document.getElementById("admUsersTbody");
+        if (!tbody) return;
+        tbody.innerHTML = rowsList.length ? rowsList.map(u => {
+          const uTests = tests.filter(t => t.user_id === u.id);
+          const avgA = uTests.length ? (uTests.reduce((a, t) => a + Number(t.accuracy_pct || 0), 0) / uTests.length).toFixed(1) : "—";
+          const init = String(u.display_name || u.username || "U").slice(0, 2).toUpperCase();
+          return `
+            <tr>
+              <td>
+                <div style="display:flex; align-items:center; gap:9px;">
+                  <span class="admin-avatar ${u.role === "admin" ? "is-admin" : ""}">${escapeHtml(init)}</span>
+                  <div>
+                    <div><strong>${escapeHtml(u.display_name)}</strong> <span class="badge ${u.role === "admin" ? "badge-local" : ""}" style="padding:1px 6px; font-size:10.5px;">${u.role}</span></div>
+                    <div style="font-size:11.5px; color:var(--text-muted);">@${escapeHtml(u.username)}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${uTests.length} tests · ${avgA}${avgA !== "—" ? "%" : ""}</td>
+              <td>${u.pyqs_solved || 0} solved · ${u.active_days_count || 0}d active</td>
+              <td><strong>${u.formulas_mastered || 0}</strong> / ${u.formulas_reviewed || 0} rev</td>
+              <td style="font-size:12px; color:var(--text-muted);">${formatShortDate(u.last_seen_at)}</td>
+              <td style="text-align:right; white-space:nowrap;">
+                <button type="button" class="btn btn-outline-accent" style="min-height:30px; padding:0 9px; font-size:12px;" data-adm-inspect="${escapeHtml(u.id)}">Activity</button>
+                <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 9px; font-size:12px;" data-adm-manage-uid="${escapeHtml(u.id)}">Manage</button>
+              </td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">No matching accounts found.</td></tr>`;
+
+        tbody.querySelectorAll("[data-adm-inspect]").forEach(btn => {
+          btn.onclick = () => openAdminStudentActivity(btn.dataset.admInspect);
+        });
+        tbody.querySelectorAll("[data-adm-manage-uid]").forEach(btn => {
+          btn.onclick = () => {
+            const row = users.find(x => x.id === btn.dataset.admManageUid);
+            if (row) openAdminManageUserModal(row);
+          };
+        });
+      };
+
+      paintAdminUsersRows();
       const srch = document.getElementById("admUserSearch");
       if (srch) {
         srch.oninput = (e) => {
           state.adminSearchQuery = e.target.value;
-          renderAdminView();
-          const ni = document.getElementById("admUserSearch");
-          if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
+          paintAdminUsersRows();
         };
       }
-      container.querySelectorAll("[data-adm-inspect]").forEach(btn => {
-        btn.onclick = () => openAdminStudentActivity(btn.dataset.admInspect);
-      });
-      container.querySelectorAll("[data-adm-manage-uid]").forEach(btn => {
-        btn.onclick = () => {
-          const row = users.find(x => x.id === btn.dataset.admManageUid);
-          if (row) openAdminManageUserModal(row);
-        };
-      });
       return;
     }
 
@@ -21192,6 +21525,17 @@ window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("fDocSelect")?.addEventListener("change", (e) => {
       if (typeof patchUiPrefs === "function") patchUiPrefs({ fSelectedDocId: e.target.value });
     });
+    const fSearchEl = document.getElementById("fSearchInput");
+    if (fSearchEl) {
+      let fSearchDebounce = null;
+      fSearchEl.oninput = (e) => {
+        state.fSearch = e.target.value;
+        clearTimeout(fSearchDebounce);
+        fSearchDebounce = setTimeout(() => {
+          if (typeof renderFormulasReference === "function") renderFormulasReference();
+        }, 160);
+      };
+    }
     document.querySelectorAll("[data-f-source]").forEach(btn => {
       btn.addEventListener("click", () => {
         if (typeof patchUiPrefs === "function") patchUiPrefs({ fSource: btn.dataset.fSource });
@@ -21720,7 +22064,7 @@ window.addEventListener("DOMContentLoaded", () => {
         </p>
 
         <div class="adm-editor-section" style="margin-bottom:0;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div class="adm-sec-head" style="margin-bottom:8px;">
             <strong>1. Single Solution / Alternative Approach Object</strong>
             <button type="button" class="btn btn-subtle" style="min-height:30px; font-size:12px;" data-copy-sample="single">${UI_ICONS.copy}<span>Copy JSON</span></button>
           </div>
@@ -21728,7 +22072,7 @@ window.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="adm-editor-section" style="margin-bottom:0;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div class="adm-sec-head" style="margin-bottom:8px;">
             <strong>2. Batch Array (Multiple Approaches &amp;/or Multiple Questions)</strong>
             <button type="button" class="btn btn-subtle" style="min-height:30px; font-size:12px;" data-copy-sample="batch">${UI_ICONS.copy}<span>Copy JSON</span></button>
           </div>
@@ -21736,7 +22080,7 @@ window.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="adm-editor-section" style="margin-bottom:0;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div class="adm-sec-head" style="margin-bottom:8px;">
             <strong>3. PYQ Question Upsert Schema (Single or Array)</strong>
             <button type="button" class="btn btn-subtle" style="min-height:30px; font-size:12px;" data-copy-sample="pyq">${UI_ICONS.copy}<span>Copy JSON</span></button>
           </div>
@@ -21910,7 +22254,58 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     adm.editorOpen = false;
     adm.editorDirty = false;
+    window.__eeAdminEditorDirty = false;
     document.getElementById("adminEditorModal")?.classList.remove("open");
+    if (typeof window.applyPendingAppUpdateIfSafe === "function") window.applyPendingAppUpdateIfSafe();
+  }
+
+  let admPreviewTimer = null;
+  function buildLivePreviewInnerHtml(q) {
+    if (adm.editorTab === "solutions" && !adm.editorIsNewPyq && q && adm.editorSolDraft) {
+      const sd = adm.editorSolDraft;
+      const isPrimary = adm.editorApproachKey === "primary";
+      return `
+        <div class="field-label" style="margin-bottom:8px;">Live KaTeX &amp; Diagram Preview</div>
+        ${typeof window.buildRichSolutionHtml === "function"
+          ? window.buildRichSolutionHtml(q, {
+              primary: isPrimary ? sd : null,
+              variants: isPrimary ? [] : [{ ...sd, id: sd.id || "preview-var", approach_title: sd.approach_title || "Alternative Approach" }]
+            }, false, { progressive: false, approachKey: isPrimary ? "primary" : (sd.id || "preview-var") })
+          : ""
+        }
+      `;
+    }
+    if (adm.editorPyqDraft) {
+      const pd = adm.editorPyqDraft;
+      const letters = ["A", "B", "C", "D"];
+      return `
+        <div class="field-label" style="margin-bottom:6px;">Live Question KaTeX Preview</div>
+        <div class="pyq-prompt">${renderRichText(pd.prompt)}</div>
+        ${pd.image_url ? `<div class="diagram-box" data-zoom-src="${escapeHtml(pd.image_url)}"><img src="${escapeHtml(pd.image_url)}" alt="Main Diagram" /></div>` : ""}
+        ${pd.q_type !== "NAT" ? `<div class="options-list">${pd.options.slice(0, 4).map((o, i) => `<div class="option-card"><span class="opt-key">${letters[i]}</span><div class="opt-body">${renderRichText(o)}</div></div>`).join("")}</div>` : ""}
+      `;
+    }
+    return "";
+  }
+
+  function bindPreviewZoom(rootEl) {
+    (rootEl || document).querySelectorAll("#admLivePreviewPane [data-zoom-src]").forEach(el => {
+      el.onclick = (e) => {
+        e.stopPropagation();
+        openLightbox(el.dataset.zoomSrc);
+      };
+    });
+  }
+
+  function scheduleAdminPreviewRefresh(q) {
+    if (!adm.editorShowPreview) return;
+    clearTimeout(admPreviewTimer);
+    admPreviewTimer = setTimeout(() => {
+      const pane = document.getElementById("admLivePreviewPane");
+      if (!pane || !adm.editorShowPreview) return;
+      pane.innerHTML = buildLivePreviewInnerHtml(q);
+      bindPreviewZoom(pane.parentElement);
+    }, 180);
   }
 
   async function openAdminQuestionEditor(qid, initialTab = "solutions", startNewApproach = false) {
@@ -22042,7 +22437,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
 
       const previewHtml = adm.editorShowPreview ? `
-        <div class="adm-preview-pane">
+        <div id="admLivePreviewPane" class="adm-preview-pane">
           <div class="field-label" style="margin-bottom:8px;">Live KaTeX &amp; Diagram Preview</div>
           ${typeof window.buildRichSolutionHtml === "function"
             ? window.buildRichSolutionHtml(q, {
@@ -22072,14 +22467,14 @@ window.addEventListener("DOMContentLoaded", () => {
                 <input id="edSolTitle" class="text-input" type="text" value="${escapeHtml(sd.approach_title)}" />
               </div>
               <div class="field-group" style="justify-content:flex-end;">
-                <label class="check-toggle" style="margin-top:16px;">
+                <label class="check-toggle adm-sol-default-lbl">
                   <input type="checkbox" id="edSolDefault" ${sd.is_default ? "checked" : ""} />
                   Set as Default Solution shown first
                 </label>
               </div>
             </div>
           ` : `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div class="adm-sec-head">
               <span class="badge badge-accent">Primary Standard Solution (gate_ee_pyq_solutions)</span>
               ${variants.some(v => v.is_default) ? `<button type="button" id="edMakePrimDefBtn" class="btn btn-subtle" style="min-height:30px; font-size:12px;">Make Primary Default</button>` : `<span class="badge badge-cloud">Default Active</span>`}
             </div>
@@ -22087,27 +22482,27 @@ window.addEventListener("DOMContentLoaded", () => {
 
           <div class="builder-grid">
             <div class="field-group">
-              <label class="field-label" for="edSolGiven">Given Data (One item per line, supports $LaTeX$)</label>
+              <label class="field-label" for="edSolGiven">Given Data <span class="field-hint">(one item per line · LaTeX $...$)</span></label>
               <textarea id="edSolGiven" class="textarea-input" style="min-height:74px;">${escapeHtml((sd.given_data || []).join("\n"))}</textarea>
             </div>
             <div class="field-group">
-              <label class="field-label" for="edSolKeyFormula">Core Governing Equation ($LaTeX$)</label>
+              <label class="field-label" for="edSolKeyFormula">Core Governing Equation <span class="field-hint">(LaTeX $...$)</span></label>
               <textarea id="edSolKeyFormula" class="textarea-input" style="min-height:74px;">${escapeHtml(sd.key_formula || "")}</textarea>
             </div>
           </div>
         </div>
 
         <div class="adm-editor-section">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span class="field-label" style="margin:0;">Step-by-Step Derivation (${sd.detailed_steps.length} Step${sd.detailed_steps.length === 1 ? "" : "s"})</span>
+          <div class="adm-sec-head">
+            <span class="field-label">Step-by-Step Derivation (${sd.detailed_steps.length} Step${sd.detailed_steps.length === 1 ? "" : "s"})</span>
             <button type="button" id="edAddStepBtn" class="btn btn-outline-accent" style="min-height:32px; font-size:12px;">${UI_ICONS.plus}<span>Add Step</span></button>
           </div>
 
           ${sd.detailed_steps.map((st, sIdx) => `
             <div class="adm-step-box">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <div class="adm-sec-head" style="margin-bottom:8px;">
                 <span class="badge badge-accent">STEP ${String(sIdx + 1).padStart(2, "0")}</span>
-                <div style="display:flex; gap:5px;">
+                <div class="adm-sec-head-actions">
                   <button type="button" class="btn btn-subtle" style="min-height:28px; padding:0 8px; font-size:11.5px;" data-step-up="${sIdx}" ${sIdx === 0 ? "disabled" : ""}>↑</button>
                   <button type="button" class="btn btn-subtle" style="min-height:28px; padding:0 8px; font-size:11.5px;" data-step-dn="${sIdx}" ${sIdx === sd.detailed_steps.length - 1 ? "disabled" : ""}>↓</button>
                   <button type="button" class="btn btn-subtle btn-danger" style="min-height:28px; padding:0 8px; font-size:11.5px;" data-step-del="${sIdx}" ${sd.detailed_steps.length <= 1 ? "disabled" : ""}>Remove</button>
@@ -22115,7 +22510,7 @@ window.addEventListener("DOMContentLoaded", () => {
               </div>
 
               <div class="field-group" style="margin-bottom:8px;">
-                <label class="field-label">Step Heading (supports $LaTeX$)</label>
+                <label class="field-label">Step Heading <span class="field-hint">(LaTeX $...$)</span></label>
                 <input class="text-input" type="text" data-st-field="${sIdx}:title" value="${escapeHtml(st.title || "")}" placeholder="e.g. Apply KCL at Node $x$" />
               </div>
               <div class="field-group" style="margin-bottom:8px;">
@@ -22123,7 +22518,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 <textarea class="textarea-input" style="min-height:76px;" data-st-field="${sIdx}:explanation">${escapeHtml(st.explanation || "")}</textarea>
               </div>
               <div class="field-group" style="margin-bottom:10px;">
-                <label class="field-label">Highlight Equation ($LaTeX$, optional)</label>
+                <label class="field-label">Highlight Equation <span class="field-hint">(optional · LaTeX $...$)</span></label>
                 <input class="text-input" type="text" data-st-field="${sIdx}:formula_highlight" value="${escapeHtml(st.formula_highlight || "")}" placeholder="e.g. $R_{\\text{th}} = 4\\,\\Omega$" />
               </div>
 
@@ -22145,7 +22540,7 @@ window.addEventListener("DOMContentLoaded", () => {
                     </div>
                     ${im.url ? `<div style="background:#FFFFFF; border-radius:8px; padding:6px; text-align:center;"><img src="${escapeHtml(im.url)}" alt="Diagram Preview" style="max-height:140px; max-width:100%; object-fit:contain;" /></div>` : ""}
                     <div class="builder-grid" style="gap:8px;">
-                      <input class="text-input" type="text" data-im-field="${sIdx}:${imIdx}:title" value="${escapeHtml(im.title || "")}" placeholder="Diagram title (supports $LaTeX$)" />
+                      <input class="text-input" type="text" data-im-field="${sIdx}:${imIdx}:title" value="${escapeHtml(im.title || "")}" placeholder="Diagram title (supports LaTeX $...$)" />
                       <input class="text-input" type="text" data-im-field="${sIdx}:${imIdx}:url" value="${escapeHtml(im.url || "")}" placeholder="Image URL or compressed data:image/webp…" />
                       <input class="text-input" type="text" data-im-field="${sIdx}:${imIdx}:caption" value="${escapeHtml(im.caption || "")}" placeholder="Short caption" />
                       <input class="text-input" type="text" data-im-field="${sIdx}:${imIdx}:description" value="${escapeHtml(im.description || "")}" placeholder="Detailed description" />
@@ -22170,12 +22565,12 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <div class="adm-editor-footer">
           <div>
             ${(isPrimary && hasPrimaryRow) ? `<button type="button" id="edDelSolBtn" class="btn btn-danger">Delete Primary Solution</button>` : ""}
             ${(!isPrimary && !isNew && sd.id) ? `<button type="button" id="edDelSolBtn" class="btn btn-danger">Delete This Solution</button>` : ""}
           </div>
-          <div style="display:flex; gap:8px;">
+          <div class="adm-editor-footer-btns">
             <button type="button" id="edCloseBtn" class="btn">Close</button>
             <button type="button" id="edSaveSolBtn" class="btn btn-primary">
               ${isPrimary ? (hasPrimaryRow ? "Update Primary Solution" : "Save Primary Solution") : (isNew ? "Add Solution to DB" : "Update This Solution")}
@@ -22193,10 +22588,10 @@ window.addEventListener("DOMContentLoaded", () => {
       const letters = ["A", "B", "C", "D"];
 
       const previewHtml = adm.editorShowPreview ? `
-        <div class="adm-preview-pane" style="margin-bottom:12px;">
+        <div id="admLivePreviewPane" class="adm-preview-pane" style="margin-bottom:12px;">
           <div class="field-label" style="margin-bottom:6px;">Live Question KaTeX Preview</div>
           <div class="pyq-prompt">${renderRichText(pd.prompt)}</div>
-          ${pd.image_url ? `<div class="diagram-box"><img src="${escapeHtml(pd.image_url)}" alt="Main Diagram" /></div>` : ""}
+          ${pd.image_url ? `<div class="diagram-box" data-zoom-src="${escapeHtml(pd.image_url)}"><img src="${escapeHtml(pd.image_url)}" alt="Main Diagram" /></div>` : ""}
           ${pd.q_type !== "NAT" ? `<div class="options-list">${pd.options.slice(0, 4).map((o, i) => `<div class="option-card"><span class="opt-key">${letters[i]}</span><div class="opt-body">${renderRichText(o)}</div></div>`).join("")}</div>` : ""}
         </div>
       ` : "";
@@ -22261,7 +22656,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
         <div class="adm-editor-section">
           <div class="field-group" style="margin-bottom:10px;">
-            <label class="field-label" for="edPyqPrompt">Question Prompt (supports $LaTeX$)</label>
+            <label class="field-label" for="edPyqPrompt">Question Prompt <span class="field-hint">(LaTeX $...$)</span></label>
             <textarea id="edPyqPrompt" class="textarea-input" style="min-height:92px;">${escapeHtml(pd.prompt)}</textarea>
           </div>
 
@@ -22320,11 +22715,11 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <div class="adm-editor-footer">
           <div>
             ${!adm.editorIsNewPyq ? `<button type="button" id="edDelPyqBtn" class="btn btn-danger">Delete PYQ Permanently</button>` : ""}
           </div>
-          <div style="display:flex; gap:8px;">
+          <div class="adm-editor-footer-btns">
             <button type="button" id="edCloseBtn" class="btn">Close</button>
             <button type="button" id="edSavePyqBtn" class="btn btn-primary">${adm.editorIsNewPyq ? "Add PYQ to Database" : "Save PYQ Changes"}</button>
           </div>
@@ -22356,6 +22751,7 @@ window.addEventListener("DOMContentLoaded", () => {
           adm.editorApproachKey = nextKey;
           adm.editorSolDraft = buildSolDraftFromApproach(adm.editorBundle, nextKey, q);
           adm.editorDirty = false;
+          window.__eeAdminEditorDirty = false;
           renderAdminEditorModal();
         };
         if (adm.editorDirty) {
@@ -22618,7 +23014,12 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function bindPyqEditorEvents(bodyEl) {
     const pd = adm.editorPyqDraft;
-    const markDirty = () => { adm.editorDirty = true; };
+    bindPreviewZoom(bodyEl);
+    const markDirty = () => {
+      adm.editorDirty = true;
+      window.__eeAdminEditorDirty = true;
+      scheduleAdminPreviewRefresh(null);
+    };
 
     document.getElementById("edPyqId")?.addEventListener("input", (e) => { pd.id = e.target.value.trim().toLowerCase(); markDirty(); });
     document.getElementById("edPyqSubj")?.addEventListener("change", (e) => {
@@ -22912,8 +23313,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
         <div class="table-card fade-in">
           <div class="table-card-head">
-            <span class="table-card-title">GATE EE PYQs &amp; Multi-Solution Bank (${filtered.length} matching)</span>
-            <span class="table-card-sub">Page ${adm.listPage + 1} / ${totalPages}</span>
+            <span id="csListTitle" class="table-card-title">GATE EE PYQs &amp; Multi-Solution Bank (${filtered.length} matching)</span>
+            <span id="csListPageMeta" class="table-card-sub">Page ${adm.listPage + 1} / ${totalPages}</span>
           </div>
           <div class="ref-scroll">
             <table class="admin-table">
@@ -22926,69 +23327,106 @@ window.addEventListener("DOMContentLoaded", () => {
                   <th style="text-align:right;">Actions</th>
                 </tr>
               </thead>
-              <tbody>
-                ${slice.length ? slice.map(item => {
-                  const sm = state.solIndexMap?.[item.id];
-                  const totalSol = getAdminRowSolCount(item);
-                  const hasRich = Boolean(sm && (sm.approach_count || 0) > 0);
-                  const diagCnt = sm ? (sm.diagram_count || 0) : 0;
-                  return `
-                    <tr>
-                      <td>
-                        <code>${escapeHtml(item.id)}</code>
-                        <div style="font-size:11.5px; color:var(--text-muted); max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:3px;">${escapeHtml(String(item.prompt || "").slice(0, 80))}</div>
-                      </td>
-                      <td>
-                        <strong>${item.subject.toUpperCase()}</strong> · ${renderRichText(item.standard_topic || item.topic)}
-                      </td>
-                      <td><span class="badge">${escapeHtml(item.paper_label || `GATE ${item.year}`)}</span> <span class="badge">${item.q_type} · ${item.marks}M</span></td>
-                      <td>
-                        ${totalSol >= 2
-                          ? `<span class="badge badge-accent">${totalSol} Solutions</span>`
-                          : hasRich
-                          ? `<span class="badge badge-cloud">1 Solution</span>`
-                          : `<span class="badge">${totalSol === 1 ? "1 Base Solution" : "No Solution"}</span>`
-                        }
-                        ${diagCnt > 0 ? `<span class="badge badge-illustrated">${diagCnt} Fig</span>` : ""}
-                      </td>
-                      <td style="text-align:right; white-space:nowrap;">
-                        <button type="button" class="btn btn-outline-accent" style="min-height:30px; padding:0 9px; font-size:12px;" data-cs-add-appr="${escapeHtml(item.id)}">+ Solution</button>
-                        <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 9px; font-size:12px;" data-cs-edit-sol="${escapeHtml(item.id)}">Manage (${totalSol})</button>
-                        <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 9px; font-size:12px;" data-cs-edit-pyq="${escapeHtml(item.id)}">Edit PYQ</button>
-                      </td>
-                    </tr>
-                  `;
-                }).join("") : `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">No matching PYQs found.</td></tr>`}
-              </tbody>
+              <tbody id="csListTbody"></tbody>
             </table>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-top:1px solid var(--border);">
-            <button type="button" id="csPrevPageBtn" class="btn btn-subtle" ${adm.listPage <= 0 ? "disabled" : ""}>← Prev</button>
-            <span style="font-size:12.5px; color:var(--text-muted);">Showing ${slice.length} of ${filtered.length}</span>
-            <button type="button" id="csNextPageBtn" class="btn btn-subtle" ${adm.listPage >= totalPages - 1 ? "disabled" : ""}>Next →</button>
+            <button type="button" id="csPrevPageBtn" class="btn btn-subtle">← Prev</button>
+            <span id="csListShowing" style="font-size:12.5px; color:var(--text-muted);">Showing ${slice.length} of ${filtered.length}</span>
+            <button type="button" id="csNextPageBtn" class="btn btn-subtle">Next →</button>
           </div>
         </div>
       `;
 
+      let curTotalPages = totalPages;
+      const paintCsListRows = () => {
+        const qNow = String(adm.listSearch || "").trim().toLowerCase();
+        const listNow = (state.pyqs || []).filter(item => {
+          if (adm.listSubject !== "all" && item.subject !== adm.listSubject) return false;
+          if (adm.listYear !== "all" && String(item.year) !== String(adm.listYear)) return false;
+          const sm = state.solIndexMap?.[item.id];
+          const totalSol = getAdminRowSolCount(item);
+          if (adm.listFilter === "multi" && totalSol < 2) return false;
+          if (adm.listFilter === "illustrated" && (!sm || !sm.has_diagrams)) return false;
+          if (adm.listFilter === "no_rich" && sm && (sm.approach_count || 0) > 0) return false;
+          if (qNow) {
+            const hay = `${item.id} ${item.standard_topic || item.topic} ${item.subject_label} ${item.prompt}`.toLowerCase();
+            if (!hay.includes(qNow)) return false;
+          }
+          return true;
+        });
+
+        curTotalPages = Math.max(1, Math.ceil(listNow.length / pageSize));
+        adm.listPage = Math.max(0, Math.min(curTotalPages - 1, adm.listPage));
+        const curSlice = listNow.slice(adm.listPage * pageSize, (adm.listPage + 1) * pageSize);
+
+        const tEl = document.getElementById("csListTitle");
+        if (tEl) tEl.textContent = `GATE EE PYQs & Multi-Solution Bank (${listNow.length} matching)`;
+        const pmEl = document.getElementById("csListPageMeta");
+        if (pmEl) pmEl.textContent = `Page ${adm.listPage + 1} / ${curTotalPages}`;
+        const shEl = document.getElementById("csListShowing");
+        if (shEl) shEl.textContent = `Showing ${curSlice.length} of ${listNow.length}`;
+        const prevBtn = document.getElementById("csPrevPageBtn");
+        if (prevBtn) prevBtn.disabled = adm.listPage <= 0;
+        const nextBtn = document.getElementById("csNextPageBtn");
+        if (nextBtn) nextBtn.disabled = adm.listPage >= curTotalPages - 1;
+
+        const tbody = document.getElementById("csListTbody");
+        if (!tbody) return;
+        tbody.innerHTML = curSlice.length ? curSlice.map(item => {
+          const sm = state.solIndexMap?.[item.id];
+          const totalSol = getAdminRowSolCount(item);
+          const hasRich = Boolean(sm && (sm.approach_count || 0) > 0);
+          const diagCnt = sm ? (sm.diagram_count || 0) : 0;
+          return `
+            <tr>
+              <td>
+                <code>${escapeHtml(item.id)}</code>
+                <div style="font-size:11.5px; color:var(--text-muted); max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:3px;">${escapeHtml(String(item.prompt || "").slice(0, 80))}</div>
+              </td>
+              <td>
+                <strong>${item.subject.toUpperCase()}</strong> · ${renderRichText(item.standard_topic || item.topic)}
+              </td>
+              <td><span class="badge">${escapeHtml(item.paper_label || `GATE ${item.year}`)}</span> <span class="badge">${item.q_type} · ${item.marks}M</span></td>
+              <td>
+                ${totalSol >= 2
+                  ? `<span class="badge badge-accent">${totalSol} Solutions</span>`
+                  : hasRich
+                  ? `<span class="badge badge-cloud">1 Solution</span>`
+                  : `<span class="badge">${totalSol === 1 ? "1 Base Solution" : "No Solution"}</span>`
+                }
+                ${diagCnt > 0 ? `<span class="badge badge-illustrated">${diagCnt} Fig</span>` : ""}
+              </td>
+              <td style="text-align:right; white-space:nowrap;">
+                <button type="button" class="btn btn-outline-accent" style="min-height:30px; padding:0 9px; font-size:12px;" data-cs-add-appr="${escapeHtml(item.id)}">+ Solution</button>
+                <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 9px; font-size:12px;" data-cs-edit-sol="${escapeHtml(item.id)}">Manage (${totalSol})</button>
+                <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 9px; font-size:12px;" data-cs-edit-pyq="${escapeHtml(item.id)}">Edit PYQ</button>
+              </td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">No matching PYQs found.</td></tr>`;
+
+        tbody.querySelectorAll("[data-cs-add-appr]").forEach(b => b.onclick = () => openAdminQuestionEditor(b.dataset.csAddAppr, "solutions", true));
+        tbody.querySelectorAll("[data-cs-edit-sol]").forEach(b => b.onclick = () => openAdminQuestionEditor(b.dataset.csEditSol, "solutions", false));
+        tbody.querySelectorAll("[data-cs-edit-pyq]").forEach(b => b.onclick = () => openAdminQuestionEditor(b.dataset.csEditPyq, "pyq", false));
+      };
+
+      paintCsListRows();
       const srch = document.getElementById("csSearchInp");
       if (srch) {
+        let csSrchTimer = null;
         srch.oninput = (e) => {
           adm.listSearch = e.target.value;
           adm.listPage = 0;
-          renderAdminContentStudioTab(container);
-          const ni = document.getElementById("csSearchInp");
-          if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
+          clearTimeout(csSrchTimer);
+          csSrchTimer = setTimeout(paintCsListRows, 140);
         };
       }
-      document.getElementById("csSubjSel").onchange = (e) => { adm.listSubject = e.target.value; adm.listPage = 0; renderAdminContentStudioTab(container); };
-      document.getElementById("csYearSel").onchange = (e) => { adm.listYear = e.target.value; adm.listPage = 0; renderAdminContentStudioTab(container); };
-      document.getElementById("csFilterSel").onchange = (e) => { adm.listFilter = e.target.value; adm.listPage = 0; renderAdminContentStudioTab(container); };
-      document.getElementById("csPrevPageBtn").onclick = () => { adm.listPage = Math.max(0, adm.listPage - 1); renderAdminContentStudioTab(container); };
-      document.getElementById("csNextPageBtn").onclick = () => { adm.listPage = Math.min(totalPages - 1, adm.listPage + 1); renderAdminContentStudioTab(container); };
-
-      container.querySelectorAll("[data-cs-add-appr]").forEach(b => b.onclick = () => openAdminQuestionEditor(b.dataset.csAddAppr, "solutions", true));
-      container.querySelectorAll("[data-cs-edit-sol]").forEach(b => b.onclick = () => openAdminQuestionEditor(b.dataset.csEditSol, "solutions", false));
-      container.querySelectorAll("[data-cs-edit-pyq]").forEach(b => b.onclick = () => openAdminQuestionEditor(b.dataset.csEditPyq, "pyq", false));
+      document.getElementById("csSubjSel").onchange = (e) => { adm.listSubject = e.target.value; adm.listPage = 0; paintCsListRows(); };
+      document.getElementById("csYearSel").onchange = (e) => { adm.listYear = e.target.value; adm.listPage = 0; paintCsListRows(); };
+      document.getElementById("csFilterSel").onchange = (e) => { adm.listFilter = e.target.value; adm.listPage = 0; paintCsListRows(); };
+      document.getElementById("csPrevPageBtn").onclick = () => { adm.listPage = Math.max(0, adm.listPage - 1); paintCsListRows(); };
+      document.getElementById("csNextPageBtn").onclick = () => { adm.listPage = Math.min(curTotalPages - 1, adm.listPage + 1); paintCsListRows(); };
     }
 
     // SUB-TAB 2: BATCH JSON & AUTO-MATCHED MULTI-IMAGE UPLOADER
@@ -23024,7 +23462,7 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
 
           <div class="field-group" style="margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="adm-sec-head" style="margin-bottom:4px;">
               <label class="field-label" for="csBatchJsonInput">Paste JSON Object or Array</label>
               <select id="csBatchModeHint" class="select-input" style="min-height:30px; font-size:12px;">
                 <option value="auto" ${adm.batchModeHint === "auto" ? "selected" : ""}>Auto-Detect (Solutions vs PYQs)</option>
@@ -23035,26 +23473,7 @@ window.addEventListener("DOMContentLoaded", () => {
             <textarea id="csBatchJsonInput" class="textarea-input" style="min-height:190px; font-family:monospace; font-size:12.5px;" placeholder='Paste JSON array or single object here… (Click "View JSON Format" above for exact schema)'>${escapeHtml(adm.batchRawJson)}</textarea>
           </div>
 
-          ${adm.batchErrors.length ? `
-            <div class="auth-error" style="margin-bottom:12px;">
-              <strong>Validation Issues (${adm.batchErrors.length}):</strong>
-              <ul style="margin:4px 0 0 18px; padding:0;">${adm.batchErrors.slice(0, 12).map(e => `<li>${escapeHtml(e)}</li>`).join("")}</ul>
-            </div>
-          ` : ""}
-
-          ${bp ? `
-            <div style="padding:12px 14px; border-radius:11px; background:var(--bg-elevated); border:1px solid var(--border); margin-bottom:12px;">
-              <div class="badge-row">
-                <span class="badge badge-accent">Detected: ${bp.type === "solutions" ? "Solutions / Approaches" : "PYQ Rows"}</span>
-                <span class="badge">${bp.items.length} Item(s)</span>
-                ${bp.type === "solutions"
-                  ? `<span class="badge badge-cloud">${bp.addApproachCnt} Add/Update Approach</span><span class="badge badge-local">${bp.replacePrimaryCnt} Replace Primary</span>`
-                  : `<span class="badge badge-cloud">${bp.newPyqCnt} New PYQ(s)</span><span class="badge badge-local">${bp.updPyqCnt} Overwrite PYQ(s)</span>`
-                }
-                <span class="badge badge-illustrated">${bp.matchedImgs} Image(s) Linked</span>
-              </div>
-            </div>
-          ` : ""}
+          <div id="csBatchStatusArea"></div>
 
           <button type="button" id="csBatchCommitBtn" class="btn btn-primary btn-full" ${(!bp || adm.batchErrors.length > 0) ? "disabled" : ""}>
             Review Database Warning &amp; Upload Batch
@@ -23099,9 +23518,46 @@ window.addEventListener("DOMContentLoaded", () => {
         adm.batchErrors = [];
         renderAdminContentStudioTab(container);
       };
-      document.getElementById("csBatchModeHint").onchange = (e) => { adm.batchModeHint = e.target.value; renderAdminContentStudioTab(container); };
-      document.getElementById("csBatchJsonInput").onchange = (e) => { adm.batchRawJson = e.target.value; renderAdminContentStudioTab(container); };
-      document.getElementById("csBatchJsonInput").oninput = (e) => { adm.batchRawJson = e.target.value; };
+      const refreshBatchStatusInPlace = () => {
+        parseAndValidateBatchJson();
+        const curBp = adm.batchParsed;
+        const area = document.getElementById("csBatchStatusArea");
+        if (area) {
+          area.innerHTML = `
+            ${adm.batchErrors.length ? `
+              <div class="auth-error" style="margin-bottom:12px;">
+                <strong>Validation Issues (${adm.batchErrors.length}):</strong>
+                <ul style="margin:4px 0 0 18px; padding:0;">${adm.batchErrors.slice(0, 12).map(e => `<li>${escapeHtml(e)}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+            ${curBp ? `
+              <div style="padding:12px 14px; border-radius:11px; background:var(--bg-elevated); border:1px solid var(--border); margin-bottom:12px;">
+                <div class="badge-row">
+                  <span class="badge badge-accent">Detected: ${curBp.type === "solutions" ? "Solutions / Approaches" : "PYQ Rows"}</span>
+                  <span class="badge">${curBp.items.length} Item(s)</span>
+                  ${curBp.type === "solutions"
+                    ? `<span class="badge badge-cloud">${curBp.addApproachCnt} Add/Update Approach</span><span class="badge badge-local">${curBp.replacePrimaryCnt} Replace Primary</span>`
+                    : `<span class="badge badge-cloud">${curBp.newPyqCnt} New PYQ(s)</span><span class="badge badge-local">${curBp.updPyqCnt} Overwrite PYQ(s)</span>`
+                  }
+                  <span class="badge badge-illustrated">${curBp.matchedImgs} Image(s) Linked</span>
+                </div>
+              </div>
+            ` : ""}
+          `;
+        }
+        const cBtn = document.getElementById("csBatchCommitBtn");
+        if (cBtn) cBtn.disabled = !curBp || adm.batchErrors.length > 0;
+      };
+      refreshBatchStatusInPlace();
+
+      let batchValTimer = null;
+      document.getElementById("csBatchModeHint").onchange = (e) => { adm.batchModeHint = e.target.value; refreshBatchStatusInPlace(); };
+      document.getElementById("csBatchJsonInput").onchange = (e) => { adm.batchRawJson = e.target.value; refreshBatchStatusInPlace(); };
+      document.getElementById("csBatchJsonInput").oninput = (e) => {
+        adm.batchRawJson = e.target.value;
+        clearTimeout(batchValTimer);
+        batchValTimer = setTimeout(refreshBatchStatusInPlace, 220);
+      };
 
       document.getElementById("csBatchCommitBtn").onclick = () => {
         parseAndValidateBatchJson();
