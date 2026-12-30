@@ -1515,7 +1515,7 @@ margin-bottom: 10px;
 .srs-easy  { border-bottom: 3px solid var(--blue); }
 
 /* ==========================================================================
-7. PYQ ARENA, PROGRESSIVE STEP-BY-STEP & MULTI-SOLUTION SWITCHER
+7. PYQ ARENA, GATE NAT KEYPAD, STEP-BY-STEP & MULTI-SOLUTION SWITCHER
 ========================================================================== */
 .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .card-breadcrumb { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
@@ -1585,8 +1585,168 @@ transition: border-color 120ms ease-out, background-color 120ms ease-out;
 [data-device="phone"] .opt-body { font-size: calc(clamp(12.5px, 3.3vw, 14px) * var(--exam-scale)); }
 [data-device="phone"] .opt-img-wrap img { max-height: min(12dvh, 84px); }
 
-.nat-input { width: 100%; max-width: 300px; min-height: 46px; padding: 0 14px; font-size: 17px; font-weight: 600; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary); outline: none; }
+.nat-input { width: 100%; max-width: 300px; min-height: 46px; padding: 0 14px; font-size: 17px; font-weight: 600; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary); outline: none; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .nat-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+
+/* Official TCS iON GATE Virtual NAT Keypad */
+.gate-nat-shell {
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin: 10px 0;
+width: 100%;
+max-width: 308px;
+}
+.exam-side-pane .gate-nat-shell {
+max-width: 100%;
+margin: 4px 0;
+}
+.gate-nat-input-row {
+display: flex;
+align-items: center;
+gap: 8px;
+width: 100%;
+}
+.gate-nat-input-row .nat-input {
+flex: 1;
+min-width: 0;
+max-width: none;
+background: var(--calc-lcd-bg);
+color: var(--calc-lcd-ink);
+caret-color: var(--accent);
+}
+.gate-nat-input-row .nat-input.nat-strict-mouse {
+cursor: default;
+}
+.gate-nat-pad {
+background: var(--calc-shell);
+border: 1px solid var(--border-strong);
+border-radius: 12px;
+padding: 9px;
+box-shadow: var(--card-specular), var(--shadow-sm);
+user-select: none;
+width: 100%;
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
+.gate-nat-pad.is-disabled {
+opacity: 0.52;
+pointer-events: none;
+}
+.gate-nat-head {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding: 0 2px;
+font-size: 10.5px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.055em;
+color: var(--text-muted);
+}
+.gate-nat-mode-pill {
+padding: 1px 7px;
+border-radius: 999px;
+background: var(--accent-soft);
+color: var(--accent-text);
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.03em;
+}
+.gate-nat-grid {
+display: grid;
+grid-template-columns: repeat(6, minmax(0, 1fr));
+gap: 6px;
+}
+.gate-nat-key {
+grid-column: span 2;
+min-height: 36px;
+border-radius: 8px;
+border: 1px solid var(--border);
+background: var(--calc-key-num);
+color: var(--text-primary);
+font-size: 15px;
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 5px;
+transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out;
+}
+.gate-nat-key:hover:not(:disabled) {
+border-color: var(--accent);
+background: var(--bg-hover);
+}
+.gate-nat-key:active:not(:disabled) {
+transform: scale(0.95);
+}
+.gate-nat-key:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+}
+.gate-nat-key.span-6 { grid-column: span 6; }
+.gate-nat-key.span-3 { grid-column: span 3; }
+.gate-nat-key.span-2 { grid-column: span 2; }
+.gate-nat-key.fn {
+background: var(--calc-key-op);
+color: var(--accent-text);
+font-size: 14.5px;
+font-weight: 800;
+}
+.gate-nat-key.bksp {
+background: var(--amber-soft);
+border-color: transparent;
+color: var(--amber-ink);
+font-size: 12.5px;
+font-weight: 700;
+min-height: 34px;
+}
+.gate-nat-key.bksp:hover:not(:disabled) {
+border-color: var(--amber);
+background: var(--amber-soft);
+}
+.gate-nat-key.clr {
+background: var(--rose-soft);
+border-color: transparent;
+color: var(--rose-ink);
+font-size: 12.5px;
+font-weight: 700;
+min-height: 34px;
+}
+.gate-nat-key.clr:hover:not(:disabled) {
+border-color: var(--rose);
+background: var(--rose-soft);
+}
+
+[data-device="phone"] .gate-nat-shell {
+max-width: 276px;
+margin: 6px auto;
+gap: 6px;
+}
+[data-device="phone"] .gate-nat-input-row .nat-input {
+min-height: 40px;
+font-size: 15.5px;
+padding: 0 11px;
+}
+[data-device="phone"] .gate-nat-pad {
+padding: 7px;
+gap: 5px;
+}
+[data-device="phone"] .gate-nat-grid {
+gap: 5px;
+}
+[data-device="phone"] .gate-nat-key {
+min-height: 33px;
+font-size: 14px;
+}
+[data-device="phone"] .gate-nat-key.bksp,
+[data-device="phone"] .gate-nat-key.clr {
+min-height: 31px;
+font-size: 12px;
+}
 
 .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
 .pager-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
@@ -3243,7 +3403,7 @@ line-height: 1.48 !important;
 overflow: visible !important;
 height: auto !important;
 }
-#authGate, #appShell, #examOverlay, .modal-backdrop, .toast, #gateCalcRoot, #uiPopoverRoot, #actionMenuRoot {
+#authGate, #appShell, #examOverlay, .modal-backdrop, .toast, #gateCalcRoot, #uiPopoverRoot, #actionMenuRoot, .gate-nat-pad {
 display: none !important;
 }
 #printSheetRoot {
@@ -4008,6 +4168,28 @@ overflow: hidden !important;
 
           <div class="setting-row">
             <div>
+              <div class="setting-title">GATE Virtual NAT Keypad</div>
+              <div class="setting-desc">Show the official GATE on-screen numeric keypad for NAT questions.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleNatKeypad" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" id="settingRowNatStrict">
+            <div>
+              <div class="setting-title">Strict Mouse-Only NAT Input (Laptop)</div>
+              <div class="setting-desc">ON: exam-center mouse-only keypad · OFF: allow physical keyboard typing too.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleNatStrictMouse" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
               <div class="setting-title">Extra Phone Bottom Clearance</div>
               <div class="setting-desc">Raises phone exam buttons above browser bars &amp; hosted badges.</div>
             </div>
@@ -4163,7 +4345,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2026-12-30 11:19:58 */
+/* EE Studio Compiled Bundle — Built 2026-12-30 13:06:21 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -4357,7 +4539,9 @@ const state = {
     clutterFree: Boolean(savedSettings.clutterFree),
     safeBottomPad: savedSettings.safeBottomPad !== false,
     pdfShowHeaderFooter: Boolean(savedSettings.pdfShowHeaderFooter),
-    solStepMode: savedSettings.solStepMode === "all" ? "all" : "step"
+    solStepMode: savedSettings.solStepMode === "all" ? "all" : "step",
+    natKeypad: savedSettings.natKeypad !== false,
+    natStrictMouse: savedSettings.natStrictMouse !== false
   },
 
   // Synced Data Banks
@@ -5628,11 +5812,28 @@ function renderThemeMenu() {
   });
 }
 
+function syncNatSettingsUI() {
+  const natOn = state.settings.natKeypad !== false;
+  const strictOn = state.settings.natStrictMouse !== false;
+  const padChk = document.getElementById("toggleNatKeypad");
+  const strictChk = document.getElementById("toggleNatStrictMouse");
+  const strictRow = document.getElementById("settingRowNatStrict");
+  if (padChk) padChk.checked = natOn;
+  if (strictChk) {
+    strictChk.checked = strictOn;
+    strictChk.disabled = !natOn;
+  }
+  if (strictRow) {
+    strictRow.style.opacity = natOn ? "1" : "0.48";
+  }
+}
+
 function openSettingsModal() {
   const qidEl = document.getElementById("toggleShowQid");
   if (qidEl) qidEl.checked = state.settings.showQuestionId;
   const notEl = document.getElementById("toggleOpenNotation");
   if (notEl) notEl.checked = state.settings.openNotation;
+  syncNatSettingsUI();
   applyExamScale(state.settings.examScale);
   document.getElementById("settingsModal")?.classList.add("open");
 }
@@ -5799,6 +6000,42 @@ function initCoreEvents() {
       saveJSON(LS_KEYS.SETTINGS, state.settings);
       state.notationOpenMap = {};
       if (state.activeView === "formulas" && typeof renderFormulasReference === "function") renderFormulasReference();
+    };
+  }
+
+  const refreshActiveNatUi = () => {
+    if (state.activeExam && typeof renderExamWorkspace === "function") {
+      renderExamWorkspace();
+    } else if (state.activeView === "pyq") {
+      if (state.pyqMode === "solve" && typeof renderPyqPracticeStage === "function") {
+        renderPyqPracticeStage();
+      } else if (state.pyqMode === "blitz" && typeof window.refreshPyqBlitzView === "function") {
+        window.refreshPyqBlitzView();
+      }
+    }
+  };
+
+  syncNatSettingsUI();
+  const natPadChk = document.getElementById("toggleNatKeypad");
+  if (natPadChk) {
+    natPadChk.onchange = (e) => {
+      state.settings.natKeypad = e.target.checked;
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      syncNatSettingsUI();
+      refreshActiveNatUi();
+      showToast(state.settings.natKeypad ? "GATE Virtual NAT Keypad ON" : "GATE Virtual NAT Keypad OFF");
+    };
+  }
+  const natStrictChk = document.getElementById("toggleNatStrictMouse");
+  if (natStrictChk) {
+    natStrictChk.onchange = (e) => {
+      state.settings.natStrictMouse = e.target.checked;
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      syncNatSettingsUI();
+      refreshActiveNatUi();
+      showToast(state.settings.natStrictMouse
+        ? "Strict Mouse-Only NAT Mode ON (Laptop)"
+        : "Hybrid NAT Mode ON (Mouse Keypad + Keyboard)");
     };
   }
 
@@ -6084,7 +6321,11 @@ function patchDOM(container, nextInnerHtml, options = {}) {
           fromEl.type !== "checkbox" &&
           fromEl.type !== "radio"
         ) {
-          toEl.value = fromEl.value;
+          const fromQid = fromEl.getAttribute("data-nat-qid");
+          const toQid = toEl.getAttribute("data-nat-qid");
+          if (!fromQid || !toQid || fromQid === toQid) {
+            toEl.value = fromEl.value;
+          }
         }
 
         // 3. Preserve <details open> state if user expanded a solution drawer
@@ -6542,6 +6783,326 @@ document.addEventListener("keydown", (e) => {
     closeIconMenu();
   }
 }, true);
+
+// ============================================================================
+// 4. OFFICIAL TCS iON GATE VIRTUAL NAT KEYPAD (SHARED ACROSS ALL 4 NAT MODES)
+// ============================================================================
+const gateNatCaretMap = {}; // Tracks exact caret index per inputId across clicks & patches
+
+/**
+ * Returns whether the GATE Virtual NAT Keypad is enabled and whether
+ * Strict Mouse-Only input is currently active for the current device.
+ */
+function getGateNatModeFlags() {
+  const showKeypad = state?.settings?.natKeypad !== false;
+  const isPhone = state?.deviceProfile === "phone";
+  const strictLaptop = state?.settings?.natStrictMouse !== false;
+  // On phone, always keep native keyboard suppressed when virtual keypad is ON;
+  // on laptop, respect the Strict Mouse-Only toggle (ON by default).
+  const isReadOnly = showKeypad && (isPhone || strictLaptop);
+  return { showKeypad, isPhone, strictLaptop, isReadOnly };
+}
+
+/**
+ * Builds the HTML markup for a NAT input box + official TCS iON GATE Virtual
+ * Numeric Keypad (or a clean plain numerical box if disabled in Settings).
+ *
+ * @param {{
+ *   inputId: string,
+ *   value?: string,
+ *   label?: string,
+ *   placeholder?: string,
+ *   disabled?: boolean,
+ *   qid?: string,
+ *   actionBtnHtml?: string
+ * }} opts
+ */
+function buildGateNatKeypadHtml(opts) {
+  const inputId = String(opts?.inputId || "natAnswerInput");
+  const val = String(opts?.value ?? "");
+  const disabled = Boolean(opts?.disabled);
+  const label = opts?.label !== undefined ? String(opts.label) : "Numerical Answer (NAT)";
+  const qidAttr = opts?.qid ? `data-nat-qid="${escapeHtml(String(opts.qid))}"` : "";
+  const actionBtnHtml = opts?.actionBtnHtml || "";
+
+  const { showKeypad, isPhone, isReadOnly } = getGateNatModeFlags();
+  const placeholder = opts?.placeholder || (
+    isReadOnly ? "Use GATE keypad below…" : "Enter numerical value…"
+  );
+
+  const inputAttrs = [
+    `id="${escapeHtml(inputId)}"`,
+    `class="nat-input${isReadOnly ? " nat-strict-mouse" : ""}"`,
+    `type="text"`,
+    `autocomplete="off"`,
+    `spellcheck="false"`,
+    `inputmode="${showKeypad ? "none" : "decimal"}"`,
+    isReadOnly ? "readonly" : "",
+    disabled ? "disabled" : "",
+    qidAttr,
+    `placeholder="${escapeHtml(placeholder)}"`,
+    `value="${escapeHtml(val)}"`
+  ].filter(Boolean).join(" ");
+
+  if (!showKeypad) {
+    return `
+      <div class="gate-nat-shell" data-nat-shell="${escapeHtml(inputId)}">
+        ${label ? `<label class="field-label" for="${escapeHtml(inputId)}">${escapeHtml(label)}</label>` : ""}
+        <div class="gate-nat-input-row">
+          <input ${inputAttrs} />
+          ${actionBtnHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  const modePill = isPhone
+    ? "Touch Keypad"
+    : (isReadOnly ? "Mouse Only" : "Keypad + Keys");
+  const disAttr = disabled ? "disabled" : "";
+
+  return `
+    <div class="gate-nat-shell" data-nat-shell="${escapeHtml(inputId)}">
+      ${label ? `<label class="field-label" for="${escapeHtml(inputId)}">${escapeHtml(label)}</label>` : ""}
+      <div class="gate-nat-input-row">
+        <input ${inputAttrs} />
+        ${actionBtnHtml}
+      </div>
+      <div class="gate-nat-pad${disabled ? " is-disabled" : ""}" data-nat-pad-for="${escapeHtml(inputId)}" role="group" aria-label="GATE Virtual Numeric Keypad">
+        <div class="gate-nat-head">
+          <span>GATE Virtual Keypad</span>
+          <span class="gate-nat-mode-pill">${escapeHtml(modePill)}</span>
+        </div>
+        <div class="gate-nat-grid">
+          <button type="button" class="gate-nat-key bksp span-6" data-nat-key="bksp" ${disAttr}>Backspace</button>
+
+          <button type="button" class="gate-nat-key span-2" data-nat-key="7" ${disAttr}>7</button>
+          <button type="button" class="gate-nat-key span-2" data-nat-key="8" ${disAttr}>8</button>
+          <button type="button" class="gate-nat-key span-2" data-nat-key="9" ${disAttr}>9</button>
+
+          <button type="button" class="gate-nat-key span-2" data-nat-key="4" ${disAttr}>4</button>
+          <button type="button" class="gate-nat-key span-2" data-nat-key="5" ${disAttr}>5</button>
+          <button type="button" class="gate-nat-key span-2" data-nat-key="6" ${disAttr}>6</button>
+
+          <button type="button" class="gate-nat-key span-2" data-nat-key="1" ${disAttr}>1</button>
+          <button type="button" class="gate-nat-key span-2" data-nat-key="2" ${disAttr}>2</button>
+          <button type="button" class="gate-nat-key span-2" data-nat-key="3" ${disAttr}>3</button>
+
+          <button type="button" class="gate-nat-key span-2" data-nat-key="0" ${disAttr}>0</button>
+          <button type="button" class="gate-nat-key fn span-2" data-nat-key="." ${disAttr}>.</button>
+          <button type="button" class="gate-nat-key fn span-2" data-nat-key="-" ${disAttr}>&#8722;</button>
+
+          <button type="button" class="gate-nat-key fn span-3" data-nat-key="left" aria-label="Move cursor left" ${disAttr}>&#8592;</button>
+          <button type="button" class="gate-nat-key fn span-3" data-nat-key="right" aria-label="Move cursor right" ${disAttr}>&#8594;</button>
+
+          <button type="button" class="gate-nat-key clr span-6" data-nat-key="clear" ${disAttr}>Clear All</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * Applies a single TCS iON GATE virtual keypad action at the active caret
+ * position with strict numerical guards (single decimal, leading-only minus,
+ * 16-char cap) and returns { value, caret }.
+ */
+function applyGateNatKeyAction(curVal, selStart, selEnd, key) {
+  const str = String(curVal ?? "");
+  const len = str.length;
+  const start = Math.max(0, Math.min(len, Number.isFinite(selStart) ? selStart : len));
+  const end = Math.max(start, Math.min(len, Number.isFinite(selEnd) ? selEnd : start));
+  const MAX_LEN = 16;
+
+  if (key === "clear") {
+    return { value: "", caret: 0 };
+  }
+
+  if (key === "left") {
+    const nextPos = start === end ? Math.max(0, start - 1) : start;
+    return { value: str, caret: nextPos };
+  }
+
+  if (key === "right") {
+    const nextPos = start === end ? Math.min(len, end + 1) : end;
+    return { value: str, caret: nextPos };
+  }
+
+  if (key === "bksp") {
+    if (start !== end) {
+      return { value: str.slice(0, start) + str.slice(end), caret: start };
+    }
+    if (start === 0) return { value: str, caret: 0 };
+    return { value: str.slice(0, start - 1) + str.slice(start), caret: start - 1 };
+  }
+
+  if (key === "-") {
+    // Official TCS iON rule: '-' strictly toggles leading negative sign at index 0
+    if (str.startsWith("-")) {
+      return { value: str.slice(1), caret: Math.max(0, start - 1) };
+    }
+    if (len >= MAX_LEN) return { value: str, caret: end };
+    return { value: "-" + str, caret: start + 1 };
+  }
+
+  if (key === ".") {
+    const remaining = str.slice(0, start) + str.slice(end);
+    if (remaining.includes(".")) {
+      return { value: str, caret: end };
+    }
+    if (remaining.length >= MAX_LEN) return { value: str, caret: end };
+
+    // Prevent placing decimal point before a leading '-'
+    let insPos = start;
+    if (str.startsWith("-") && insPos === 0) insPos = 1;
+
+    const before = str.slice(0, insPos);
+    const after = str.slice(Math.max(insPos, end));
+    // Auto-prefix 0 when inserting '.' at empty start or directly after '-'
+    const needsZero = (before === "" || before === "-") && remaining.length + 2 <= MAX_LEN;
+    const insertTxt = needsZero ? "0." : ".";
+    return { value: before + insertTxt + after, caret: insPos + insertTxt.length };
+  }
+
+  // Digits 0–9
+  if (/^[0-9]$/.test(key)) {
+    const baseLen = str.length - (end - start);
+    if (baseLen >= MAX_LEN) return { value: str, caret: end };
+
+    // Prevent inserting a digit before a leading '-'
+    let insPos = start;
+    if (str.startsWith("-") && insPos === 0 && end === 0) insPos = 1;
+
+    const nextVal = str.slice(0, insPos) + key + str.slice(Math.max(insPos, end));
+    return { value: nextVal, caret: insPos + 1 };
+  }
+
+  return { value: str, caret: end };
+}
+
+/**
+ * Wires a rendered GATE Virtual NAT Keypad and its paired <input> element.
+ * Handles both Strict Mouse-Only and Hybrid laptop modes, keeps phone native
+ * keyboard closed, and stays 100% compatible with Calculator "Insert -> NAT".
+ *
+ * @param {HTMLElement|null} rootEl
+ * @param {string} inputId
+ * @param {{
+ *   onChange?: (val: string) => void,
+ *   onEnter?: () => void
+ * }} [handlers]
+ */
+function bindGateNatKeypadEvents(rootEl, inputId, handlers = {}) {
+  const scope = rootEl || document;
+  const inp = scope.querySelector(`#${inputId}`) || document.getElementById(inputId);
+  if (!inp) return;
+
+  const { isReadOnly, isPhone } = getGateNatModeFlags();
+  const onChange = typeof handlers.onChange === "function" ? handlers.onChange : null;
+  const onEnter = typeof handlers.onEnter === "function" ? handlers.onEnter : null;
+
+  const readCaret = () => {
+    const len = inp.value.length;
+    try {
+      if (typeof inp.selectionStart === "number" && typeof inp.selectionEnd === "number") {
+        // When unfocused on desktop, fallback to last tracked caret if valid
+        if (document.activeElement === inp) {
+          return { start: inp.selectionStart, end: inp.selectionEnd };
+        }
+      }
+    } catch { /* ignore */ }
+    const saved = gateNatCaretMap[inputId];
+    const pos = typeof saved === "number" ? Math.max(0, Math.min(len, saved)) : len;
+    return { start: pos, end: pos };
+  };
+
+  const applyCaret = (pos) => {
+    const clamped = Math.max(0, Math.min(inp.value.length, pos));
+    gateNatCaretMap[inputId] = clamped;
+    if (inp.disabled) return;
+    try {
+      // Focus input so the live caret cursor stays visible (inputmode="none" keeps phone keyboard hidden)
+      inp.focus({ preventScroll: true });
+      if (typeof inp.setSelectionRange === "function") {
+        inp.setSelectionRange(clamped, clamped);
+      }
+    } catch { /* ignore */ }
+  };
+
+  const syncCaretFromDom = () => {
+    try {
+      if (typeof inp.selectionStart === "number") {
+        gateNatCaretMap[inputId] = inp.selectionStart;
+      }
+    } catch { /* ignore */ }
+  };
+
+  inp.onclick = syncCaretFromDom;
+  inp.onkeyup = syncCaretFromDom;
+  inp.onselect = syncCaretFromDom;
+
+  // Fires both on Hybrid keyboard typing AND Calculator "Insert -> NAT"
+  inp.oninput = () => {
+    const raw = String(inp.value ?? "");
+    // Clean any invalid stray characters if typed/pasted in Hybrid mode
+    let cleaned = raw.replace(/[^0-9.\-]/g, "");
+    const hasNeg = cleaned.startsWith("-");
+    cleaned = cleaned.replace(/-/g, "");
+    const dotIdx = cleaned.indexOf(".");
+    if (dotIdx !== -1) {
+      cleaned = cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, "");
+    }
+    cleaned = (hasNeg ? "-" : "") + cleaned.slice(0, 16);
+    if (cleaned !== raw) {
+      inp.value = cleaned;
+    }
+    gateNatCaretMap[inputId] = typeof inp.selectionStart === "number" ? inp.selectionStart : cleaned.length;
+    if (onChange) onChange(cleaned);
+  };
+
+  inp.onkeydown = (e) => {
+    if (e.key === "Enter") {
+      if (onEnter) {
+        e.preventDefault();
+        onEnter();
+      }
+      return;
+    }
+    // In Strict Mouse-Only mode, block physical keyboard editing keys cleanly
+    if (isReadOnly) {
+      if (e.key === "Tab" || e.key === "Escape") return;
+      e.preventDefault();
+      return;
+    }
+    // In Hybrid mode, prevent ArrowLeft/ArrowRight from bubbling to exam question switcher
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.stopPropagation();
+    }
+  };
+
+  const pad = scope.querySelector(`[data-nat-pad-for="${inputId}"]`);
+  if (!pad) return;
+
+  pad.querySelectorAll("[data-nat-key]").forEach(btn => {
+    // Prevent mousedown from stealing focus before we read selectionStart/End
+    btn.onmousedown = (e) => {
+      if (!isPhone) e.preventDefault();
+    };
+    btn.onclick = () => {
+      if (inp.disabled) return;
+      const key = btn.dataset.natKey;
+      const { start, end } = readCaret();
+      const prevVal = inp.value;
+      const res = applyGateNatKeyAction(prevVal, start, end, key);
+
+      if (res.value !== prevVal) {
+        inp.value = res.value;
+        if (onChange) onChange(res.value);
+      }
+      applyCaret(res.caret);
+    };
+  });
+}
 
 
 /* ========================================================================
@@ -9163,12 +9724,20 @@ function renderSolveCard(stage, q, prog, diagramHtml, statusBadge, footerCenter)
         `;
       }).join("")}
     </div>
-  ` : `
-    <div style="margin:12px 0;">
-      <label class="field-label" for="natAnswerInput" style="display:block; margin-bottom:6px;">Numerical Answer (${escapeHtml(q.q_type)})</label>
-      <input id="natAnswerInput" class="nat-input" type="text" inputmode="decimal" placeholder="Enter value…" value="${escapeHtml(state.solveNatInput)}" ${state.solveSubmitted ? "disabled" : ""} />
-    </div>
-  `;
+  ` : (typeof buildGateNatKeypadHtml === "function"
+    ? buildGateNatKeypadHtml({
+        inputId: "natAnswerInput",
+        value: state.solveNatInput,
+        label: `Numerical Answer (${q.q_type})`,
+        disabled: state.solveSubmitted,
+        qid: q.id
+      })
+    : `
+      <div style="margin:12px 0;">
+        <label class="field-label" for="natAnswerInput" style="display:block; margin-bottom:6px;">Numerical Answer (${escapeHtml(q.q_type)})</label>
+        <input id="natAnswerInput" class="nat-input" type="text" inputmode="decimal" placeholder="Enter value…" value="${escapeHtml(state.solveNatInput)}" ${state.solveSubmitted ? "disabled" : ""} />
+      </div>
+    `);
 
   stage.innerHTML = `
     <article class="surface-card fade-in">
@@ -9241,10 +9810,17 @@ function renderSolveCard(stage, q, prog, diagramHtml, statusBadge, footerCenter)
     };
   });
 
-  const nat = document.getElementById("natAnswerInput");
-  if (nat) {
-    nat.oninput = (e) => { state.solveNatInput = e.target.value; };
-    nat.onkeydown = (e) => { if (e.key === "Enter") document.getElementById("checkSolveBtn")?.click(); };
+  if (typeof bindGateNatKeypadEvents === "function") {
+    bindGateNatKeypadEvents(stage, "natAnswerInput", {
+      onChange: (val) => { state.solveNatInput = val; },
+      onEnter: () => document.getElementById("checkSolveBtn")?.click()
+    });
+  } else {
+    const nat = document.getElementById("natAnswerInput");
+    if (nat) {
+      nat.oninput = (e) => { state.solveNatInput = e.target.value; };
+      nat.onkeydown = (e) => { if (e.key === "Enter") document.getElementById("checkSolveBtn")?.click(); };
+    }
   }
 
   const chk = document.getElementById("checkSolveBtn");
@@ -9983,6 +10559,15 @@ function buildExamOptionsMarkup(q, currentVal) {
   const selArr = Array.isArray(currentVal) ? currentVal : (currentVal ? [String(currentVal)] : []);
 
   if (!hasOptions) {
+    if (typeof buildGateNatKeypadHtml === "function") {
+      return buildGateNatKeypadHtml({
+        inputId: "examNatInput",
+        value: String(currentVal ?? ""),
+        label: `Enter Numerical Answer (${q.q_type})`,
+        disabled: false,
+        qid: q.id
+      });
+    }
     return `
       <div style="margin:8px 0;">
         <label class="field-label" for="examNatInput" style="display:block; margin-bottom:5px;">Enter Numerical Answer (${escapeHtml(q.q_type)})</label>
@@ -10047,7 +10632,7 @@ function renderExamWorkspace() {
   const optionsMarkup = buildExamOptionsMarkup(q, curVal);
 
   if (isPhone) {
-    // Phone Single-Screen Mode: Prompt + Diagram + 2x2 Options stacked tightly in 100dvh
+    // Phone Single-Screen Mode: Prompt + Diagram + Options/NAT Keypad stacked tightly in 100dvh
     qPane.innerHTML = `
       ${headerHtml}
       <div class="pyq-prompt">${renderRichText(q.prompt)}</div>
@@ -10062,7 +10647,7 @@ function renderExamWorkspace() {
     const mobNext = document.getElementById("examMobNextBtn");
     if (mobNext) mobNext.textContent = ex.currentIdx === ex.questions.length - 1 ? "Finish" : "Next";
   } else {
-    // Laptop 2-Column Split: Question + Diagram on Left | Options + Controls + Palette on Right
+    // Laptop 2-Column Split: Question + Diagram on Left | Options/NAT Keypad + Controls + Palette on Right
     qPane.innerHTML = `
       ${headerHtml}
       <div class="pyq-prompt">${renderRichText(q.prompt)}</div>
@@ -10093,7 +10678,7 @@ function renderExamWorkspace() {
     };
   }
 
-  // Bind Option Clicks, NAT Input & Diagram Zoom
+  // Bind Option Clicks, NAT Virtual Keypad & Diagram Zoom
   const ws = document.getElementById("examWorkspace");
   ws.querySelectorAll("[data-zoom-src]").forEach(el => {
     el.onclick = (e) => {
@@ -10119,15 +10704,29 @@ function renderExamWorkspace() {
     };
   });
 
-  const nat = document.getElementById("examNatInput");
-  if (nat) {
-    nat.oninput = (e) => {
-      ex.answers[q.id] = e.target.value;
-      persistActiveExamSnapshot();
-      if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
-        broadcastBattleProgress();
+  if (typeof bindGateNatKeypadEvents === "function") {
+    bindGateNatKeypadEvents(ws, "examNatInput", {
+      onChange: (val) => {
+        ex.answers[q.id] = val;
+        persistActiveExamSnapshot();
+        if (!isPhone) renderExamPaletteInto(document.getElementById("examDeskPaletteHost"));
+        if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
+          broadcastBattleProgress();
+        }
       }
-    };
+    });
+  } else {
+    const nat = document.getElementById("examNatInput");
+    if (nat) {
+      nat.oninput = (e) => {
+        ex.answers[q.id] = e.target.value;
+        persistActiveExamSnapshot();
+        if (!isPhone) renderExamPaletteInto(document.getElementById("examDeskPaletteHost"));
+        if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
+          broadcastBattleProgress();
+        }
+      };
+    }
   }
 }
 
@@ -10155,6 +10754,7 @@ function clearExamCurrentAnswer() {
   const ex = state.activeExam;
   if (!ex) return;
   delete ex.answers[ex.questions[ex.currentIdx].id];
+  if (typeof gateNatCaretMap !== "undefined") gateNatCaretMap.examNatInput = 0;
   persistActiveExamSnapshot();
   renderExamWorkspace();
   if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
@@ -15438,6 +16038,8 @@ window.addEventListener("DOMContentLoaded", () => {
   state.settings.safeBottomPad = rawSaved.safeBottomPad !== false;
   state.settings.pdfShowHeaderFooter = Boolean(rawSaved.pdfShowHeaderFooter);
   state.settings.solStepMode = rawSaved.solStepMode === "all" ? "all" : "step";
+  state.settings.natKeypad = rawSaved.natKeypad !== false;
+  state.settings.natStrictMouse = rawSaved.natStrictMouse !== false;
 
   // Shared catalog caches + per-user saved drafts (loaded post-login)
   state.pyqMetaMap = loadJSON(V5_LS.PYQ_META, {});
@@ -16672,6 +17274,9 @@ window.addEventListener("DOMContentLoaded", () => {
     if (state.solLastQuestionId !== q.id) {
       state.solLastQuestionId = q.id;
       state.solRevealCount = 1;
+      if (typeof gateNatCaretMap !== "undefined") {
+        gateNatCaretMap.natAnswerInput = String(state.solveNatInput || "").length;
+      }
     }
 
     const letters = ["A", "B", "C", "D"];
@@ -16717,12 +17322,20 @@ window.addEventListener("DOMContentLoaded", () => {
           `;
         }).join("")}
       </div>
-    ` : `
-      <div style="margin:12px 0;">
-        <label class="field-label" for="natAnswerInput" style="display:block; margin-bottom:6px;">Numerical Answer (${escapeHtml(q.q_type)})</label>
-        <input id="natAnswerInput" class="nat-input" type="text" inputmode="decimal" placeholder="Enter value…" value="${escapeHtml(state.solveNatInput)}" ${state.solveSubmitted ? "disabled" : ""} />
-      </div>
-    `;
+    ` : (typeof buildGateNatKeypadHtml === "function"
+      ? buildGateNatKeypadHtml({
+          inputId: "natAnswerInput",
+          value: state.solveNatInput,
+          label: `Numerical Answer (${q.q_type})`,
+          disabled: state.solveSubmitted,
+          qid: q.id
+        })
+      : `
+        <div style="margin:12px 0;">
+          <label class="field-label" for="natAnswerInput" style="display:block; margin-bottom:6px;">Numerical Answer (${escapeHtml(q.q_type)})</label>
+          <input id="natAnswerInput" class="nat-input" type="text" inputmode="decimal" placeholder="Enter value…" value="${escapeHtml(state.solveNatInput)}" ${state.solveSubmitted ? "disabled" : ""} />
+        </div>
+      `);
 
     const subTopicNote = (q.original_topic && q.original_topic.toLowerCase() !== String(q.standard_topic || "").toLowerCase())
       ? ` <span class="cf-hide" style="color:var(--text-muted);">(${escapeHtml(q.original_topic)})</span>`
@@ -16850,10 +17463,17 @@ window.addEventListener("DOMContentLoaded", () => {
       };
     });
 
-    const nat = document.getElementById("natAnswerInput");
-    if (nat) {
-      nat.oninput = (e) => { state.solveNatInput = e.target.value; };
-      nat.onkeydown = (e) => { if (e.key === "Enter") document.getElementById("checkSolveBtn")?.click(); };
+    if (typeof bindGateNatKeypadEvents === "function") {
+      bindGateNatKeypadEvents(stage, "natAnswerInput", {
+        onChange: (val) => { state.solveNatInput = val; },
+        onEnter: () => document.getElementById("checkSolveBtn")?.click()
+      });
+    } else {
+      const nat = document.getElementById("natAnswerInput");
+      if (nat) {
+        nat.oninput = (e) => { state.solveNatInput = e.target.value; };
+        nat.onkeydown = (e) => { if (e.key === "Enter") document.getElementById("checkSolveBtn")?.click(); };
+      }
     }
 
     const triggerLazySolution = async () => {
@@ -16945,6 +17565,7 @@ window.addEventListener("DOMContentLoaded", () => {
       ret.onclick = () => {
         resetPyqInteraction();
         state.solRevealCount = 1;
+        if (typeof gateNatCaretMap !== "undefined") gateNatCaretMap.natAnswerInput = 0;
         renderPyqPracticeStage();
       };
     }
@@ -16982,6 +17603,30 @@ window.addEventListener("DOMContentLoaded", () => {
     blitzAdvanceTimeout = null;
   }
   window.stopBlitzTimers = stopBlitzTimers;
+
+  window.requestPyqModeChange = (nextMode) => {
+    const applyMode = () => {
+      state.pyqMode = nextMode;
+      if (typeof patchUiPrefs === "function") patchUiPrefs({ pyqMode: nextMode });
+      document.querySelectorAll("[data-pyq-mode]").forEach(x => x.classList.toggle("active", x.dataset.pyqMode === nextMode));
+      renderPyqArena(true);
+    };
+    if (state.pyqMode === "blitz" && nextMode !== "blitz" && state.blitz.active) {
+      openConfirmModal(
+        "Leave Active PYQ Blitz?",
+        "Switching modes will end your current PYQ Blitz round. Continue?",
+        () => {
+          stopBlitzTimers();
+          state.blitz.active = false;
+          applyMode();
+        },
+        "Leave Blitz",
+        true
+      );
+      return;
+    }
+    applyMode();
+  };
 
   function getBlitzDurationSeconds() {
     const p = state.blitz.durationPreset || "5m";
@@ -17026,6 +17671,7 @@ window.addEventListener("DOMContentLoaded", () => {
     b.locked = false;
     b.feedback = null;
     b.qEnteredAtMs = Date.now();
+    if (typeof gateNatCaretMap !== "undefined") gateNatCaretMap.blitzNatInput = 0;
     renderPyqBlitzView();
   }
 
@@ -17285,12 +17931,21 @@ window.addEventListener("DOMContentLoaded", () => {
             <button type="button" id="blitzSubmitMsqBtn" class="btn btn-primary btn-full">Check MSQ Answer</button>
           </div>
         ` : ""}
-      ` : `
-        <div style="margin:12px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <input id="blitzNatInput" class="nat-input" type="text" inputmode="decimal" placeholder="Enter numerical answer…" value="${escapeHtml(b.natInput)}" ${b.locked ? "disabled" : ""} />
-          ${!b.locked ? `<button type="button" id="blitzSubmitNatBtn" class="btn btn-primary" style="min-height:46px;">Check</button>` : ""}
-        </div>
-      `;
+      ` : (typeof buildGateNatKeypadHtml === "function"
+        ? buildGateNatKeypadHtml({
+            inputId: "blitzNatInput",
+            value: b.natInput,
+            label: `Numerical Answer (${q.q_type})`,
+            disabled: b.locked,
+            qid: q.id,
+            actionBtnHtml: !b.locked ? `<button type="button" id="blitzSubmitNatBtn" class="btn btn-primary" style="min-height:46px;">Check</button>` : ""
+          })
+        : `
+          <div style="margin:12px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input id="blitzNatInput" class="nat-input" type="text" inputmode="decimal" placeholder="Enter numerical answer…" value="${escapeHtml(b.natInput)}" ${b.locked ? "disabled" : ""} />
+            ${!b.locked ? `<button type="button" id="blitzSubmitNatBtn" class="btn btn-primary" style="min-height:46px;">Check</button>` : ""}
+          </div>
+        `);
 
       const fbHtml = b.feedback ? `
         <div class="callout ${b.feedback.correct ? "callout-concept" : "callout-trap"}" style="margin-top:10px; padding:10px 14px;">
@@ -17379,10 +18034,17 @@ window.addEventListener("DOMContentLoaded", () => {
         submitBlitzAnswer(b.selected);
       });
 
-      const natInp = document.getElementById("blitzNatInput");
-      if (natInp) {
-        natInp.oninput = (e) => { b.natInput = e.target.value; };
-        natInp.onkeydown = (e) => { if (e.key === "Enter" && b.natInput.trim()) submitBlitzAnswer(b.natInput); };
+      if (typeof bindGateNatKeypadEvents === "function") {
+        bindGateNatKeypadEvents(stage, "blitzNatInput", {
+          onChange: (val) => { b.natInput = val; },
+          onEnter: () => { if (b.natInput.trim()) submitBlitzAnswer(b.natInput); }
+        });
+      } else {
+        const natInp = document.getElementById("blitzNatInput");
+        if (natInp) {
+          natInp.oninput = (e) => { b.natInput = e.target.value; };
+          natInp.onkeydown = (e) => { if (e.key === "Enter" && b.natInput.trim()) submitBlitzAnswer(b.natInput); };
+        }
       }
 
       document.getElementById("blitzSubmitNatBtn")?.addEventListener("click", () => {
@@ -17511,6 +18173,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("startPyqBlitzBtn").onclick = startBlitzSession;
   }
+  window.refreshPyqBlitzView = () => {
+    if (state.pyqMode === "blitz") renderPyqBlitzView();
+  };
 
   // --------------------------------------------------------------------------
   // 8. ZERO-BLINK STUDY GAMES (FLASHCARDS, CLOZE, MATCH PAIRS + STICKY BAR, TRAP)
@@ -18426,6 +19091,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const examKey = `${ex.currentIdx}::${q.id}::${isPhone ? "p" : "d"}`;
     const changed = lastRenderedExamKey !== examKey;
     lastRenderedExamKey = examKey;
+    if (changed && typeof gateNatCaretMap !== "undefined") {
+      gateNatCaretMap.examNatInput = String(curVal ?? "").length;
+    }
 
     if (isPhone) {
       patchDOM(qPane, `${headerHtml}<div class="pyq-prompt">${renderRichText(q.prompt)}</div>${diagramHtml}${optionsMarkup}`, { animate: false, preserveScroll: !changed });
@@ -18490,16 +19158,29 @@ window.addEventListener("DOMContentLoaded", () => {
       };
     });
 
-    const nat = document.getElementById("examNatInput");
-    if (nat) {
-      nat.oninput = (e) => {
-        ex.answers[q.id] = e.target.value;
-        persistActiveExamSnapshot();
-        if (!isPhone) renderExamPaletteInto(document.getElementById("examDeskPaletteHost"));
-        if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
-          broadcastBattleProgress();
+    if (typeof bindGateNatKeypadEvents === "function") {
+      bindGateNatKeypadEvents(ws, "examNatInput", {
+        onChange: (val) => {
+          ex.answers[q.id] = val;
+          persistActiveExamSnapshot();
+          if (!isPhone) renderExamPaletteInto(document.getElementById("examDeskPaletteHost"));
+          if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
+            broadcastBattleProgress();
+          }
         }
-      };
+      });
+    } else {
+      const nat = document.getElementById("examNatInput");
+      if (nat) {
+        nat.oninput = (e) => {
+          ex.answers[q.id] = e.target.value;
+          persistActiveExamSnapshot();
+          if (!isPhone) renderExamPaletteInto(document.getElementById("examDeskPaletteHost"));
+          if (ex.kind === "battle" && typeof broadcastBattleProgress === "function") {
+            broadcastBattleProgress();
+          }
+        };
+      }
     }
 
     window.refreshGateCalculator?.();
