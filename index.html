@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20261231-e6e921a4" />
+  <meta name="ee-build" content="v5.8.1-20261231-f09d8e54" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20261231-e6e921a4";
+        window.EE_STUDIO_BUILD = "v5.8.1-20261231-f09d8e54";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -70,6 +70,10 @@
 
   <!-- Inline SVG App Icon (Favicon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%234338CA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M35 12L17 36h13l-2 16 19-24H34l1-16z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- True Android & iOS Installable PWA Manifest & App Icons -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 
   <!-- Editorial Sans Typography: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -4996,6 +5000,7 @@ html.app-fullscreen .main-container {
   color: var(--text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -5030,6 +5035,7 @@ html.app-fullscreen .main-container {
   color: var(--text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -5326,6 +5332,362 @@ html.app-fullscreen .main-container {
   font-variant-numeric: tabular-nums;
 }
 
+
+/* ==========================================================================
+   v6.3 MASTER STYLES:
+   - Unified Non-Overlapping Floating Dock (Focus Widget + Background AI Pill)
+   - Rich Concept Completion Banner (Desktop + Android Phone)
+   - Account Under Review Card + Admin Approval Queue & Permissions Grid
+   - Resizable & Up/Down Scrollable Scribble Pad (PYQ Arena + Active Tests + Phone)
+   - Phone Exam Scribble Access + Adaptive Mobile Bottom Nav & PWA Fullscreen
+   ========================================================================== */
+
+/* 1. Unified Non-Overlapping Floating Dock (Focus + Background Concept AI) */
+.v63-floating-dock {
+  position: fixed;
+  left: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 76;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+.v63-floating-dock > * {
+  pointer-events: auto;
+  position: static !important;
+  left: auto !important;
+  bottom: auto !important;
+}
+@media (max-width: 959px) {
+  .v63-floating-dock {
+    left: 10px;
+    right: 10px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+}
+
+.v63-concept-bg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--emerald);
+  color: var(--text-primary);
+  font-size: 12.2px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  max-width: 100%;
+}
+.v63-bg-pill-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-primary);
+  min-width: 0;
+}
+.v63-bg-pill-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 210px;
+}
+@media (max-width: 540px) {
+  .v63-bg-pill-label { max-width: 155px; }
+}
+
+/* 2. Concept Ready Completion Notification Banner (Desktop + Phone) */
+.v63-ready-banner {
+  position: fixed;
+  top: 64px;
+  right: 14px;
+  z-index: 95;
+  width: min(390px, calc(100vw - 20px));
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--emerald);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: subtleFade 180ms ease-out;
+}
+@media (max-width: 640px) {
+  .v63-ready-banner {
+    top: 56px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+}
+
+/* 3. Account Under Review Card (Auth Gate) */
+.v63-pending-card {
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber);
+  color: var(--text-primary);
+}
+.v63-pending-head {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber-ink);
+  margin-bottom: 4px;
+}
+.v63-pending-body {
+  font-size: 13.2px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* 4. Admin Pending Approvals Banner & Granular Tab/AI Permissions Grid */
+.v63-pending-banner {
+  margin-bottom: 14px;
+  border-color: var(--amber);
+  background: linear-gradient(135deg, var(--amber-soft), var(--bg-surface) 75%);
+}
+.v63-pending-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+.v63-perm-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+.v63-perm-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12.2px;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.v63-perm-tab-btn.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.v63-perm-tab-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.v63-perm-tab-btn.is-on .v63-perm-tab-box {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* 5. Resizable & Smooth Up/Down Scrollable Scribble Pad (PYQ Arena + Active Tests + Phone) */
+#examQuestionPane {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+#examQuestionPane .v61-scrib-docked,
+#pyqStageContainer .v61-scrib-docked {
+  flex: 0 0 auto !important;
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* Size Presets for Both PYQ Arena AND Active Timed Tests / 1v1 Battles */
+#pyqStageContainer .v61-scrib-docked.scrib-sz-default { height: 440px; min-height: 360px; }
+#pyqStageContainer .v61-scrib-docked.scrib-sz-large   { height: 600px; min-height: 520px; }
+#pyqStageContainer .v61-scrib-docked.scrib-sz-xl      { height: 780px; min-height: 660px; }
+#pyqStageContainer .v61-scrib-docked.scrib-sz-full    { height: 84dvh; min-height: 68dvh; }
+
+#examQuestionPane .v61-scrib-docked.scrib-sz-default  { height: 380px; min-height: 340px; }
+#examQuestionPane .v61-scrib-docked.scrib-sz-large    { height: 520px; min-height: 460px; }
+#examQuestionPane .v61-scrib-docked.scrib-sz-xl       { height: 680px; min-height: 580px; }
+#examQuestionPane .v61-scrib-docked.scrib-sz-full     { height: 82dvh; min-height: 68dvh; }
+
+@media (max-width: 640px) {
+  #pyqStageContainer .v61-scrib-docked.scrib-sz-default,
+  #examQuestionPane .v61-scrib-docked.scrib-sz-default  { height: 380px; min-height: 340px; }
+  #pyqStageContainer .v61-scrib-docked.scrib-sz-large,
+  #examQuestionPane .v61-scrib-docked.scrib-sz-large    { height: 500px; min-height: 440px; }
+  #pyqStageContainer .v61-scrib-docked.scrib-sz-xl,
+  #examQuestionPane .v61-scrib-docked.scrib-sz-xl       { height: 640px; min-height: 560px; }
+  #pyqStageContainer .v61-scrib-docked.scrib-sz-full,
+  #examQuestionPane .v61-scrib-docked.scrib-sz-full     { height: 78dvh; min-height: 66dvh; }
+}
+
+/* Floating Mode Respects Size Presets Too */
+.v60-scrib-panel.is-floating.scrib-sz-default { width: min(500px, calc(100vw - 20px)); height: min(540px, calc(100dvh - 88px)); }
+.v60-scrib-panel.is-floating.scrib-sz-large   { width: min(620px, calc(100vw - 20px)); height: min(660px, calc(100dvh - 80px)); }
+.v60-scrib-panel.is-floating.scrib-sz-xl      { width: min(760px, calc(100vw - 16px)); height: min(780px, calc(100dvh - 76px)); }
+.v60-scrib-panel.is-floating.scrib-sz-full    { width: calc(100vw - 16px); height: calc(100dvh - 72px); top: 58px !important; left: 8px !important; right: 8px !important; }
+
+/* Keep Phone Exam Topbar Scribble Button Visible When Enabled in Settings */
+[data-device="phone"] #examScribbleBtn {
+  display: inline-flex !important;
+  min-height: 32px;
+  width: 34px;
+  padding: 0;
+}
+[data-device="phone"] #examScribbleBtn.hidden {
+  display: none !important;
+}
+[data-device="phone"] #examPaperBtn {
+  min-height: 32px;
+  padding: 0 7px;
+  font-size: 11.5px;
+}
+
+/* Phone Scroll-Mode Visual Hint Inside Scribble Pad */
+.v60-scrib-canvas.v63-scroll-mode {
+  touch-action: pan-y !important;
+  cursor: grab !important;
+}
+
+/* 6. Phone Standalone PWA & Zero-Overlap Mobile Refinements */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .main-container {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+}
+.v63-install-drawer-btn {
+  width: 100%;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   v6.4 FIXES:
+   - Auto-Sized Split-Screen Calc Speed Drill + TCS iON Calculator on Phone
+   - Full-Viewport Writable Scribble Canvas Sizing
+   ========================================================================== */
+
+/* Ensure Scribble Pad viewport lets canvas fill 100% of resized panel height */
+.v60-scrib-viewport {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.v60-scrib-canvas {
+  flex: 0 0 auto;
+  display: block;
+}
+
+/* Auto-Sized Split-Screen Calc Speed Drill on Phones & Narrow Viewports */
+@media (max-width: 980px) {
+  body.v64-calc-drill-open .v61-calc-drill-backdrop.open {
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 6px 8px !important;
+  }
+  body.v64-calc-drill-open .v61-calc-drill-backdrop.open .modal-dialog {
+    width: 100%;
+    max-width: 540px;
+    max-height: 36dvh !important;
+    padding: 10px 12px !important;
+    border-radius: 13px !important;
+  }
+  body.v64-calc-drill-open .v61-calc-drill-backdrop .modal-head {
+    margin-bottom: 6px !important;
+  }
+  body.v64-calc-drill-open .v61-calc-drill-backdrop .modal-head h3 {
+    font-size: 14px !important;
+  }
+  body.v64-calc-drill-open #calcDrillBody .surface-card {
+    padding: 9px 11px !important;
+    margin-bottom: 7px !important;
+  }
+  body.v64-calc-drill-open #calcDrillBody #cdAnswerInp,
+  body.v64-calc-drill-open #calcDrillBody #cdCheckBtn,
+  body.v64-calc-drill-open #calcDrillBody #cdSkipBtn {
+    min-height: 36px !important;
+    font-size: 13px !important;
+  }
+
+  /* Dock Calculator strictly at bottom during Calc Speed Drill (zero question overlap) */
+  body.v64-calc-drill-open .gate-calc-root {
+    left: 6px !important;
+    right: 6px !important;
+    top: auto !important;
+    bottom: calc(6px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+    max-height: var(--gc-max-h, 60dvh) !important;
+    overflow-y: auto;
+  }
+}
+
+/* Viewport-Responsive Phone Calculator Scaling (Auto-Resizes to Any Android Screen) */
+[data-device="phone"] .gate-calc-root {
+  max-height: var(--gc-max-h, 64dvh);
+  overflow-y: auto;
+}
+[data-device="phone"] .gate-calc-head {
+  padding: 6px 10px;
+}
+[data-device="phone"] .gate-calc-lcd {
+  margin: 5px 8px;
+  padding: 6px 10px;
+}
+[data-device="phone"] .gate-calc-val {
+  font-size: var(--gc-lcd-fs, clamp(17px, 2.6dvh, 21px));
+}
+[data-device="phone"] .gc-top-controls {
+  padding: 0 8px 5px;
+  gap: 4px;
+}
+[data-device="phone"] .gc-mem-btn {
+  height: 24px;
+  min-width: 30px;
+  font-size: 11px;
+}
+[data-device="phone"] .gc-mob-tabs {
+  padding: 0 8px 5px;
+}
+[data-device="phone"] .gc-mob-grid {
+  padding: 0 8px 6px;
+  gap: 4px;
+}
+[data-device="phone"] .gc-mob-grid .gc-key {
+  min-height: var(--gc-key-h, clamp(28px, 4.4dvh, 38px)) !important;
+  font-size: var(--gc-key-fs, 13px);
+}
+[data-device="phone"] .gc-util-bar {
+  padding: 5px 8px 6px;
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -5387,6 +5749,7 @@ overflow: hidden !important;
 .ps-table th, .ps-table td { border: 1px solid #CBD5E1; padding: 5px 7px; text-align: left; }
 .ps-table th { background: #F1F5F9; font-weight: 700; }
 }
+
   </style>
 </head>
 <body>
@@ -5439,6 +5802,10 @@ overflow: hidden !important;
           </div>
 
           <div id="authError" class="auth-error hidden" role="alert"></div>
+          <div id="authPendingBox" class="v63-pending-card hidden" role="status">
+            <div class="v63-pending-head">Account Under Review</div>
+            <div id="authPendingText" class="v63-pending-body"></div>
+          </div>
 
           <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Sign In to EE Studio</button>
         </form>
@@ -5612,6 +5979,11 @@ overflow: hidden !important;
             <span class="drawer-item-left"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Admin Control Center</span></span>
           </button>
         </div>
+
+        <button type="button" id="drawerInstallAppBtn" class="btn btn-primary v63-install-drawer-btn hidden" style="min-height:34px; font-size:12.5px;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>Install EE Studio App</span>
+        </button>
 
         <div class="drawer-footer-grid">
           <button type="button" id="drawerManageBtn" class="btn btn-subtle" title="Manage Formula Sources">
@@ -6244,6 +6616,19 @@ overflow: hidden !important;
             </label>
           </div>
 
+          <div class="setting-row" id="settingRowScribbleSize">
+            <div>
+              <div class="setting-title">Scribble Pad Height Size</div>
+              <div class="setting-desc">Applies to both PYQ Arena &amp; Active Tests (scroll smoothly up/down on phone too).</div>
+            </div>
+            <select id="selectScribbleSize" class="select-input" style="min-height:34px; min-width:138px;">
+              <option value="default">Default</option>
+              <option value="large">Large</option>
+              <option value="xl">Extra Large</option>
+              <option value="full">Full Screen</option>
+            </select>
+          </div>
+
           <div class="setting-row" id="settingRowScribblePalm">
             <div>
               <div class="setting-title">Stylus Palm Rejection</div>
@@ -6283,9 +6668,16 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20261231-e6e921a4</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20261231-f09d8e54</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
+          </div>
+          <div class="setting-row" id="settingsInstallAppRow">
+            <div>
+              <div class="setting-title">Install EE Studio (Android / Desktop App)</div>
+              <div class="setting-desc" id="settingsInstallAppDesc">Launches fullscreen with the EE Studio icon on your home screen.</div>
+            </div>
+            <button type="button" id="settingsInstallAppBtn" class="btn btn-primary" style="min-height:34px; font-size:12.5px;">Install App</button>
           </div>
         </div>
       </div>
@@ -6439,7 +6831,11 @@ overflow: hidden !important;
   </div>
 
   <!-- Floating Deep Focus Pill & Multi-Page Digital Scribble Pad -->
-  <div id="focusFloatPill" class="v60-focus-pill hidden" role="region" aria-label="Active Focus Timer"></div>
+  <div id="v63FloatingDock" class="v63-floating-dock" aria-live="polite">
+    <div id="focusFloatPill" class="v60-focus-pill hidden" role="region" aria-label="Active Focus Timer"></div>
+    <div id="conceptBgPill" class="v63-concept-bg-pill hidden" role="region" aria-label="Background Concept Generator"></div>
+  </div>
+  <div id="v63ConceptReadyBanner" class="v63-ready-banner hidden" role="status" aria-live="polite"></div>
   <div id="scribblePanel" class="v60-scrib-panel hidden" role="dialog" aria-label="Digital Rough-Work Scribble Pad"></div>
 
   <!-- Standard Confirmation Modal -->
@@ -6486,7 +6882,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2026-12-31 13:59:25 */
+/* EE Studio Compiled Bundle — Built 2026-12-31 15:29:11 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -6685,7 +7081,8 @@ const state = {
     natStrictMouse: savedSettings.natStrictMouse !== false,
     solFontScale: Number(savedSettings.solFontScale) || 1,
     darkInkDiagrams: Boolean(savedSettings.darkInkDiagrams),
-    autoFullscreen: savedSettings.autoFullscreen !== false
+    autoFullscreen: savedSettings.autoFullscreen !== false,
+    scribbleSize: ["default", "large", "xl", "full"].includes(savedSettings.scribbleSize) ? savedSettings.scribbleSize : "default"
   },
 
   // Synced Data Banks
@@ -7418,6 +7815,111 @@ function loadScopedLocalCachesForActiveUser() {
   state.savedTestDrafts = loadJSON("ee_studio_saved_drafts_v56", []);
 }
 
+// 10A. ROLE & PER-USER ACCESS CONTROL ENGINE (v6.3)
+const ALL_WORKSPACE_TABS = [
+  "dashboard", "analytics", "formulas", "study", "pyq",
+  "battle", "notes", "concepts", "focus", "calc_drill"
+];
+
+function isAdminUser() {
+  return String(state.currentUser?.role || "").toLowerCase() === "admin";
+}
+
+function getAllowedTabs() {
+  if (isAdminUser()) return [...ALL_WORKSPACE_TABS];
+  const raw = state.currentUser?.allowed_tabs;
+  if (Array.isArray(raw) && raw.length) {
+    const valid = raw.filter(t => ALL_WORKSPACE_TABS.includes(String(t)));
+    if (valid.length) return valid;
+  }
+  return [...ALL_WORKSPACE_TABS];
+}
+
+function isTabAllowed(tabKey) {
+  const k = String(tabKey || "").trim();
+  if (k === "admin") return isAdminUser();
+  if (isAdminUser()) return true;
+  return getAllowedTabs().includes(k);
+}
+
+function canUseLearnConcept() {
+  if (isAdminUser()) return true;
+  return state.currentUser?.allow_learn_concept !== false;
+}
+
+function getDefaultAllowedView() {
+  const allowed = getAllowedTabs();
+  const viewPriority = ["dashboard", "pyq", "formulas", "study", "analytics", "battle", "notes", "concepts"];
+  for (const v of viewPriority) {
+    if (allowed.includes(v)) return v;
+  }
+  return "pyq";
+}
+
+function applyUserPermissionsUI() {
+  const allowAi = canUseLearnConcept();
+  document.documentElement.setAttribute("data-allow-ai", allowAi ? "true" : "false");
+
+  // Desktop Topbar Nav + Mobile Bottom Nav
+  document.querySelectorAll(".desktop-nav [data-view], .bottom-nav [data-view]").forEach(btn => {
+    const v = btn.dataset.view;
+    if (!v || v === "admin") return;
+    btn.classList.toggle("hidden", !isTabAllowed(v));
+  });
+
+  // Dynamically adapt Mobile Bottom Nav column count so restricted users see zero empty gaps
+  const mobNav = document.querySelector(".bottom-nav");
+  if (mobNav) {
+    const visCount = [...mobNav.querySelectorAll(".bottom-nav-btn")].filter(b => !b.classList.contains("hidden")).length;
+    mobNav.classList.toggle("hidden", visCount <= 1);
+    if (visCount >= 2) {
+      mobNav.style.gridTemplateColumns = `repeat(${visCount}, minmax(0, 1fr))`;
+    }
+  }
+
+  // Hamburger Drawer workspace items
+  document.querySelectorAll("[data-drawer-view]").forEach(btn => {
+    const v = btn.dataset.drawerView;
+    if (!v || v === "admin") return;
+    btn.classList.toggle("hidden", !isTabAllowed(v));
+  });
+  document.getElementById("drawerFocusBtn")?.classList.toggle("hidden", !isTabAllowed("focus"));
+  document.getElementById("drawerCalcDrillBtn")?.classList.toggle("hidden", !isTabAllowed("calc_drill"));
+  document.getElementById("drawerManageBtn")?.classList.toggle("hidden", !isTabAllowed("formulas"));
+
+  // Redirect away immediately if current view was revoked by Admin
+  if (state.isAuthenticated && !isTabAllowed(state.activeView)) {
+    const fallback = getDefaultAllowedView();
+    if (fallback && fallback !== state.activeView) {
+      setView(fallback);
+    }
+  }
+}
+
+window.isAdminUser = isAdminUser;
+window.getAllowedTabs = getAllowedTabs;
+window.isTabAllowed = isTabAllowed;
+window.canUseLearnConcept = canUseLearnConcept;
+window.applyUserPermissionsUI = applyUserPermissionsUI;
+
+function setAuthPendingMessage(msg) {
+  const box = document.getElementById("authPendingBox");
+  const txt = document.getElementById("authPendingText");
+  if (!box || !txt) return;
+  if (!msg) {
+    txt.textContent = "";
+    box.classList.add("hidden");
+  } else {
+    txt.textContent = msg;
+    box.classList.remove("hidden");
+  }
+}
+
+function cleanAuthErrorText(rawMsg) {
+  const s = String(rawMsg || "").trim();
+  return s.replace(/^ACCOUNT_(?:PENDING|BLOCKED):\s*/i, "");
+}
+
 // 10. USERNAME + PASSWORD AUTHENTICATION FLOW
 function setAuthError(msg) {
   const box = document.getElementById("authError");
@@ -7449,9 +7951,12 @@ function setAuthTab(tab) {
     passInput?.setAttribute("autocomplete", "current-password");
   }
   setAuthError("");
+  setAuthPendingMessage("");
 }
 
 function showAuthGate(checking = false) {
+  setAuthError("");
+  setAuthPendingMessage("");
   document.getElementById("authGate")?.classList.remove("hidden");
   document.getElementById("appShell")?.classList.add("hidden");
   document.getElementById("authCheckingMsg")?.classList.toggle("hidden", !checking);
@@ -7497,14 +8002,17 @@ async function enterAuthenticatedApp(user, formulaRecord = null) {
     hydrateUserFormulaRecord(formulaRecord, true);
   }
 
+  setAuthError("");
+  setAuthPendingMessage("");
   document.getElementById("authGate")?.classList.add("hidden");
   document.getElementById("appShell")?.classList.remove("hidden");
   updateAccountBadgesUI();
+  applyUserPermissionsUI();
   startLiveClockTicker();
 
   if (typeof rebuildAllFormulaDocs === "function") rebuildAllFormulaDocs();
   populateDynamicSelects();
-  setView("dashboard");
+  setView(getDefaultAllowedView());
 
   await syncSupabase(false);
 
@@ -7520,6 +8028,7 @@ async function enterAuthenticatedApp(user, formulaRecord = null) {
 async function handleAuthSubmit(e) {
   e.preventDefault();
   setAuthError("");
+  setAuthPendingMessage("");
   const username = document.getElementById("authUsername").value.trim().toLowerCase();
   const password = document.getElementById("authPassword").value;
   const displayName = document.getElementById("authDisplayName").value.trim();
@@ -7553,6 +8062,17 @@ async function handleAuthSubmit(e) {
       });
     }
 
+    // New account created -> awaits Admin approval before login is enabled
+    if (result && result.pending) {
+      document.getElementById("authPassword").value = "";
+      setAuthTab("login");
+      setAuthPendingMessage(
+        result.message || `Account @${username} has been created and is under review by Admin. Once approved, you can sign in here.`
+      );
+      showToast("Account created — waiting for Admin approval");
+      return;
+    }
+
     if (!result || !result.token || !result.user) {
       throw new Error("Unexpected login response from Supabase.");
     }
@@ -7561,21 +8081,23 @@ async function handleAuthSubmit(e) {
     localStorage.setItem(LS_KEYS.SESSION_TOKEN, result.token);
     document.getElementById("authPassword").value = "";
 
-    let formulaRec = null;
-    if (state.authTab === "login") {
-      try {
-        const val = await supabaseRpc("rpc_validate_session", { p_token: state.sessionToken });
-        if (val && val.formula_record) formulaRec = val.formula_record;
-      } catch { /* ignore */ }
-    }
-
-    showToast(`Welcome, ${result.user.display_name}!`);
+    const formulaRec = result.formula_record || null;
+    const isFirstLogin = Number(result.user.login_count) === 1;
+    showToast(isFirstLogin
+      ? `Welcome to EE Studio, ${result.user.display_name}!`
+      : `Welcome back, ${result.user.display_name}!`
+    );
     await enterAuthenticatedApp(result.user, formulaRec);
   } catch (err) {
-    setAuthError(err.message || "Authentication failed. Please check your username and password.");
+    const rawMsg = String(err?.message || "Authentication failed. Please check your username and password.");
+    if (/ACCOUNT_PENDING:/i.test(rawMsg)) {
+      setAuthPendingMessage(cleanAuthErrorText(rawMsg));
+    } else {
+      setAuthError(cleanAuthErrorText(rawMsg));
+    }
   } finally {
     btn.disabled = false;
-    btn.textContent = origTxt;
+    btn.textContent = state.authTab === "register" ? "Create Account & Enter" : "Sign In to EE Studio";
   }
 }
 
@@ -7596,8 +8118,17 @@ async function restoreSessionOnBoot() {
     localStorage.removeItem(LS_KEYS.SESSION_TOKEN);
     localStorage.removeItem(LS_KEYS.CACHED_USER);
     showAuthGate(false);
-  } catch {
-    if (state.currentUser && !navigator.onLine) {
+  } catch (err) {
+    const rawMsg = String(err?.message || "");
+    if (/ACCOUNT_BLOCKED:|ACCOUNT_PENDING:/i.test(rawMsg)) {
+      state.sessionToken = "";
+      state.currentUser = null;
+      localStorage.removeItem(LS_KEYS.SESSION_TOKEN);
+      localStorage.removeItem(LS_KEYS.CACHED_USER);
+      showAuthGate(false);
+      if (/ACCOUNT_PENDING:/i.test(rawMsg)) setAuthPendingMessage(cleanAuthErrorText(rawMsg));
+      else setAuthError(cleanAuthErrorText(rawMsg));
+    } else if (state.currentUser && !navigator.onLine) {
       showToast("Offline mode — signed in with cached session");
       await enterAuthenticatedApp(state.currentUser, null);
     } else {
@@ -7715,6 +8246,23 @@ async function syncSupabase(manual = false) {
   } catch (e) { formErr = e; }
 
   if (state.sessionToken && state.isAuthenticated) {
+    try {
+      const freshSession = await supabaseRpc("rpc_validate_session", { p_token: state.sessionToken });
+      if (freshSession && freshSession.user) {
+        state.currentUser = freshSession.user;
+        saveJSON(LS_KEYS.CACHED_USER, freshSession.user);
+        updateAccountBadgesUI();
+        applyUserPermissionsUI();
+      }
+    } catch (sessErr) {
+      const smsg = String(sessErr?.message || "");
+      if (/ACCOUNT_BLOCKED:|ACCOUNT_PENDING:/i.test(smsg)) {
+        await handleLogout();
+        if (/ACCOUNT_PENDING:/i.test(smsg)) setAuthPendingMessage(cleanAuthErrorText(smsg));
+        else setAuthError(cleanAuthErrorText(smsg));
+        return;
+      }
+    }
     await flushPendingOfflineTests();
 
     // Check server formula record FIRST so Admin clears (reset_at) override stale local writes
@@ -7826,18 +8374,46 @@ function katexToHtml(mathExpr, displayMode = false) {
   return escapeHtml(clean);
 }
 
+// 1-level nested brace group helper (matches {in}, {\text{in}}, {8\,k\Omega}, etc.)
+const BRACE_GRP = String.raw`\{(?:[^{}]|\{[^{}]*\})*\}`;
+
 const BARE_MATH_RE = new RegExp([
+  // 1. Absolute-value & \left...\right delimiters
   String.raw`\\lvert\s*[^|]+?\s*\\rvert`,
   String.raw`\\left[\(\[\|][^]+?\\right[\)\]\|]`,
+
+  // 2. Vector hat/vec/bar sums (e.g. a\hat{x} + b\hat{y})
   String.raw`[a-zA-Z]\\(?:hat|vec|bar)\{[a-zA-Z0-9]\}(?:\s*[+\-]\s*[a-zA-Z]\\(?:hat|vec|bar)\{[a-zA-Z0-9]\})+`,
   String.raw`\\(?:mathrm|text)\{d\}\s*\/\s*\\(?:mathrm|text)\{d\}[a-zA-Z]`,
   String.raw`\(\\[a-zA-Z]+(?:\{[^{}]*\})?\)(?:\^(?:\{[^{}]+\}|[a-zA-Z0-9]))?`,
-  String.raw`\\(?:sum|prod|int|lim)(?:_\{[^{}]+\}|_[a-zA-Z0-9])?(?:\^\{[^{}]+\}|\^[a-zA-Z0-9])?\s+[a-zA-Z0-9]+(?:_\{[^{}]+\}|_[a-zA-Z0-9])?`,
-  String.raw`\\[a-zA-Z]+(?:\{[^{}]*\})*(?:_\{[^{}]+\}|_[a-zA-Z0-9])?(?:\^\{[^{}]+\}|\^[a-zA-Z0-9])?(?:\([^()]+\))?`,
+
+  // 3. Large operators with limits (\sum, \prod, \int, \lim)
+  String.raw`\\(?:sum|prod|int|lim)(?:_${BRACE_GRP}|_[a-zA-Z0-9])?(?:\^${BRACE_GRP}|\^[a-zA-Z0-9])?\s+[a-zA-Z0-9]+(?:_${BRACE_GRP}|_[a-zA-Z0-9])?`,
+
+  // 4. Bare numeric value + LaTeX spacing (\, \; \: \! or \ ) + units (e.g. 10\,k\Omega, -40\,k\Omega, 10\ ohms, 5\,\mu\text{F})
+  String.raw`(?:-?\d+(?:\.\d+)?\s*)\\[,;:!]\s*(?:(?:\\(?:text|mathrm|mathbf|operatorname)${BRACE_GRP}|\\[a-zA-Z]+|[a-zA-Zµμ°%]+)+)`,
+  String.raw`(?:-?\d+(?:\.\d+)?)\s*\\\s+(?:[a-zA-Z]{1,10}\b(?:\\[a-zA-Z]+)?)`,
+
+  // 5. General LaTeX commands supporting 1-level nested braces (\frac{8\,k\Omega}{2\,k\Omega}, \sqrt{...}, \Omega, \times, \text{...})
+  String.raw`\\[a-zA-Z]+(?:\[[^\]]*\])?(?:${BRACE_GRP})*(?:_${BRACE_GRP}|_[a-zA-Z0-9])?(?:\^${BRACE_GRP}|\^[a-zA-Z0-9])?(?:\([^()]+\))?`,
+
+  // 6. Bare variable with nested-brace subscripts / superscripts (e.g. Z_{\text{in}}, V_{\mathrm{out}}, R_1, I_L^2)
   String.raw`\{\}\^[a-zA-Z0-9]+\s*[A-Za-z]_[a-zA-Z0-9]+`,
   String.raw`\b[A-Za-z]\^[0-9]\s*[+\-]\s*[0-9]*[A-Za-z]+\b`,
-  String.raw`\b[A-Za-z]{1,2}(?:_\{[^{}]+\}|_[a-zA-Z0-9]{1,4}|\^\{[^{}]+\}|\^[a-zA-Z0-9]{1,3})+`
+  String.raw`\b[A-Za-z]{1,3}(?:_${BRACE_GRP}|_[a-zA-Z0-9]{1,4}|\^${BRACE_GRP}|\^[a-zA-Z0-9]{1,3})+`
 ].join("|"), "g");
+
+function normalizeBareMathToken(tok) {
+  let s = String(tok || "");
+  // Convert "10\ ohms" -> "10\,\mathrm{ohms}"
+  const spUnit = s.match(/^(-?\d+(?:\.\d+)?)\s*\\\s+([a-zA-Z]+)(.*)$/);
+  if (spUnit) {
+    return `${spUnit[1]}\\,\\mathrm{${spUnit[2]}}${spUnit[3] || ""}`;
+  }
+  // Convert bare ASCII unit prefix after thin-space (e.g. "10\,k\Omega" -> "10\,\mathrm{k}\Omega", "50\,Hz" -> "50\,\mathrm{Hz}")
+  s = s.replace(/(\\(?:\,|;|:|!)\s*)([a-zA-Z]+)(?=\\|$|\s)/g, (_m, sp, unit) => `${sp}\\mathrm{${unit}}`);
+  return s;
+}
 
 function renderBareMathOnly(segment) {
   let out = "";
@@ -7845,11 +8421,21 @@ function renderBareMathOnly(segment) {
   BARE_MATH_RE.lastIndex = 0;
   let m;
   while ((m = BARE_MATH_RE.exec(segment)) !== null) {
-    if (m.index > last) out += escapeHtml(segment.slice(last, m.index));
-    out += katexToHtml(m[0], false);
+    if (m.index > last) {
+      const plain = segment.slice(last, m.index)
+        .replace(/\\[,;:!]/g, "\u2009")
+        .replace(/\\ /g, " ");
+      out += escapeHtml(plain);
+    }
+    out += katexToHtml(normalizeBareMathToken(m[0]), false);
     last = BARE_MATH_RE.lastIndex;
   }
-  if (last < segment.length) out += escapeHtml(segment.slice(last));
+  if (last < segment.length) {
+    const tail = segment.slice(last)
+      .replace(/\\[,;:!]/g, "\u2009")
+      .replace(/\\ /g, " ");
+    out += escapeHtml(tail);
+  }
   return out.replace(/\n/g, "<br>");
 }
 
@@ -8043,6 +8629,10 @@ function setView(viewName) {
     showToast("Admin access required.");
     return;
   }
+  if (!isTabAllowed(viewName)) {
+    showToast("This section is not enabled for your account.");
+    return;
+  }
   state.activeView = viewName;
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
   document.querySelectorAll("[data-drawer-view]").forEach(b => b.classList.toggle("active", b.dataset.drawerView === viewName));
@@ -8164,10 +8754,26 @@ function initCoreEvents() {
   }
 
   let autoFsAttempted = false;
+  // Register update-safe Android PWA Service Worker on HTTP/HTTPS
+  if ((location.protocol === "http:" || location.protocol === "https:") && "serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    });
+    navigator.serviceWorker.addEventListener("message", (ev) => {
+      if (ev.data?.type === "EE_OPEN_CONCEPT" && ev.data.questionId) {
+        window.openLearnConceptModal?.(ev.data.questionId, false);
+      }
+    });
+  }
+
+  const isInstalledPwa = () =>
+    Boolean(window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches)) ||
+    Boolean(window.navigator.standalone);
+
   const tryEnterAutoFullscreen = () => {
     if (autoFsAttempted || userExitedFsManually || !state.isAuthenticated) return;
     if (state.settings.autoFullscreen === false) return;
-    if (state.activeExam || isAnyFullscreen()) { autoFsAttempted = true; return; }
+    if (state.activeExam || isAnyFullscreen() || isInstalledPwa()) { autoFsAttempted = true; return; }
     autoFsAttempted = true;
     requestBrowserFullscreen().then((ok) => {
       if (ok) {
@@ -8650,7 +9256,7 @@ function initCoreEvents() {
     try {
       if ("serviceWorker" in navigator && typeof navigator.serviceWorker.getRegistrations === "function") {
         const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(r => r.unregister()));
+        await Promise.all(regs.map(r => r.update().catch(() => {})));
       }
     } catch { /* ignore */ }
 
@@ -15882,7 +16488,7 @@ function renderDashboard() {
           ${rankBadge}
           <span class="badge">${totalPyqs} PYQs · ${totalFormulas} Formulas</span>
         </div>
-        <h1>Welcome back, ${escapeHtml(u.display_name)}</h1>
+        <h1>${Number(u.login_count) === 1 ? `Welcome to EE Studio, ${escapeHtml(u.display_name)}!` : `Welcome back, ${escapeHtml(u.display_name)}`}</h1>
         <div class="dash-live-datetime">
           ${UI_ICONS.clock}
           <span id="dashLiveDateTime">Loading date &amp; time…</span>
@@ -15890,22 +16496,28 @@ function renderDashboard() {
       </div>
 
       <div class="dash-hero-actions">
-        <button type="button" id="dashStartTestBtn" class="btn btn-primary">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
-          Timed Test
-        </button>
-        <button type="button" id="dashBlitzBtn" class="btn btn-outline-accent">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          PYQ Blitz
-        </button>
-        <button type="button" id="dashLiveBattleBtn" class="btn">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          1v1 Battle
-        </button>
-        <button type="button" id="dashOpenAnalyticsBtn" class="btn btn-subtle">
-          ${UI_ICONS.chart}
-          <span>Analytics →</span>
-        </button>
+        ${typeof isTabAllowed !== "function" || isTabAllowed("pyq") ? `
+          <button type="button" id="dashStartTestBtn" class="btn btn-primary">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
+            Timed Test
+          </button>
+          <button type="button" id="dashBlitzBtn" class="btn btn-outline-accent">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            PYQ Blitz
+          </button>
+        ` : ""}
+        ${typeof isTabAllowed !== "function" || isTabAllowed("battle") ? `
+          <button type="button" id="dashLiveBattleBtn" class="btn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            1v1 Battle
+          </button>
+        ` : ""}
+        ${typeof isTabAllowed !== "function" || isTabAllowed("analytics") ? `
+          <button type="button" id="dashOpenAnalyticsBtn" class="btn btn-subtle">
+            ${UI_ICONS.chart}
+            <span>Analytics →</span>
+          </button>
+        ` : ""}
       </div>
     </div>
 
@@ -15979,25 +16591,29 @@ function renderDashboard() {
 
   if (typeof updateLiveClocks === "function") updateLiveClocks();
 
-  // Wire Quick Launch Buttons
-  document.getElementById("dashStartTestBtn").onclick = () => {
+  // Wire Quick Launch Buttons (null-safe when Admin restricts specific tabs)
+  const dTestBtn = document.getElementById("dashStartTestBtn");
+  if (dTestBtn) dTestBtn.onclick = () => {
     state.pyqMode = "timed";
     document.querySelectorAll("[data-pyq-mode]").forEach(b => b.classList.toggle("active", b.dataset.pyqMode === "timed"));
     if (typeof patchUiPrefs === "function") patchUiPrefs({ pyqMode: "timed" });
     setView("pyq");
   };
-  document.getElementById("dashBlitzBtn").onclick = () => {
+  const dBlitzBtn = document.getElementById("dashBlitzBtn");
+  if (dBlitzBtn) dBlitzBtn.onclick = () => {
     state.pyqMode = "blitz";
     document.querySelectorAll("[data-pyq-mode]").forEach(b => b.classList.toggle("active", b.dataset.pyqMode === "blitz"));
     if (typeof patchUiPrefs === "function") patchUiPrefs({ pyqMode: "blitz" });
     setView("pyq");
   };
-  document.getElementById("dashLiveBattleBtn").onclick = () => {
+  const dBatBtn = document.getElementById("dashLiveBattleBtn");
+  if (dBatBtn) dBatBtn.onclick = () => {
     state.battleTab = "lobby";
     document.querySelectorAll("[data-battle-tab]").forEach(b => b.classList.toggle("active", b.dataset.battleTab === "lobby"));
     setView("battle");
   };
-  document.getElementById("dashOpenAnalyticsBtn").onclick = () => setView("analytics");
+  const dAnlBtn = document.getElementById("dashOpenAnalyticsBtn");
+  if (dAnlBtn) dAnlBtn.onclick = () => setView("analytics");
 
   // Wire Interactive Streak Calendar Month & Day Clicks
   container.querySelectorAll('[data-streak-nav][data-streak-prefix="dash"]').forEach(btn => {
@@ -17033,6 +17649,54 @@ function openAdminManageUserModal(userRow) {
         </button>
       </div>
 
+      <!-- Account Approval, Blocking, Learn Concept AI & Allowed Tabs (v6.3) -->
+      ${!isRootAdmin && userRow.id !== state.currentUser?.id ? `
+        <div class="settings-group" id="admAccessControlGroup">
+          <div class="settings-group-title">Approval, Login Access, AI &amp; Allowed Tabs</div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-size:13.5px; font-weight:700;">Account Status</div>
+              <div style="font-size:12px; color:var(--text-muted);">
+                Current: <strong id="admAccStatusLbl">${escapeHtml(String(userRow.account_status || "active").toUpperCase())}</strong>
+                · Logins: <strong>${Number(userRow.login_count) || 0}</strong>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${userRow.account_status !== "active" ? `<button type="button" id="admApproveUserBtn" class="btn btn-emerald" style="min-height:32px; font-size:12px;">Approve / Unblock</button>` : ""}
+              ${userRow.account_status !== "blocked" ? `<button type="button" id="admBlockUserBtn" class="btn btn-danger" style="min-height:32px; font-size:12px;">Block Login</button>` : ""}
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-size:13.5px; font-weight:700;">Allow "Learn Concept" AI Tutor</div>
+              <div style="font-size:12px; color:var(--text-muted);">OFF hides Learn Concept completely &amp; blocks AI token usage for this user.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="admAllowConceptChk" ${userRow.allow_learn_concept !== false ? "checked" : ""} />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;">
+              <span class="field-label" style="margin:0;">Allowed Workspace Tabs &amp; Tools</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="v5-chip-btn" data-perm-preset="full">Full Access</button>
+                <button type="button" class="v5-chip-btn" data-perm-preset="pyq_only">PYQ Only</button>
+                <button type="button" class="v5-chip-btn" data-perm-preset="pyq_formulas">PYQ + Formulas</button>
+              </div>
+            </div>
+            <div id="admPermTabsGrid" class="v63-perm-tabs-grid"></div>
+          </div>
+
+          <button type="button" id="admSaveAccessBtn" class="btn btn-primary btn-full" style="margin-top:12px; min-height:38px;">
+            Save Access &amp; Tab Permissions
+          </button>
+        </div>
+      ` : ""}
+
       <!-- Security & Access Controls -->
       <div class="settings-group">
         <div class="settings-group-title">Security &amp; Access</div>
@@ -17078,6 +17742,99 @@ function openAdminManageUserModal(userRow) {
       ` : ""}
     </div>
   `;
+
+  // Wire v6.3 Account Approval, Login Block, Learn Concept AI & Allowed Tabs
+  if (!isRootAdmin && userRow.id !== state.currentUser?.id) {
+    const TAB_META = [
+      { key: "dashboard",  label: "Dashboard & Streak" },
+      { key: "analytics",  label: "Analytics & Reports" },
+      { key: "formulas",   label: "Formula Reference" },
+      { key: "study",      label: "SRS Study Games" },
+      { key: "pyq",        label: "PYQ Arena & Tests" },
+      { key: "battle",     label: "1v1 Battle & Ranks" },
+      { key: "notes",      label: "My Notes" },
+      { key: "concepts",   label: "Concept Library" },
+      { key: "focus",      label: "Deep Focus Timer" },
+      { key: "calc_drill", label: "Calc Speed Drill" }
+    ];
+    let draftTabs = Array.isArray(userRow.allowed_tabs) && userRow.allowed_tabs.length
+      ? [...userRow.allowed_tabs]
+      : TAB_META.map(t => t.key);
+
+    const renderPermTabButtons = () => {
+      const grid = document.getElementById("admPermTabsGrid");
+      if (!grid) return;
+      grid.innerHTML = TAB_META.map(t => {
+        const on = draftTabs.includes(t.key);
+        return `
+          <button type="button" class="v63-perm-tab-btn ${on ? "is-on" : ""}" data-perm-tab="${t.key}">
+            <span class="v63-perm-tab-box">${on ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>` : ""}</span>
+            <span>${escapeHtml(t.label)}</span>
+          </button>
+        `;
+      }).join("");
+      grid.querySelectorAll("[data-perm-tab]").forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.permTab;
+          if (draftTabs.includes(k)) {
+            if (draftTabs.length <= 1) { showToast("Keep at least 1 workspace tab enabled."); return; }
+            draftTabs = draftTabs.filter(x => x !== k);
+          } else {
+            draftTabs = [...draftTabs, k];
+          }
+          renderPermTabButtons();
+        };
+      });
+    };
+    renderPermTabButtons();
+
+    body.querySelectorAll("[data-perm-preset]").forEach(btn => {
+      btn.onclick = () => {
+        const p = btn.dataset.permPreset;
+        if (p === "full") draftTabs = TAB_META.map(t => t.key);
+        else if (p === "pyq_only") draftTabs = ["pyq"];
+        else if (p === "pyq_formulas") draftTabs = ["pyq", "formulas"];
+        renderPermTabButtons();
+      };
+    });
+
+    const commitAccessUpdate = (nextStatus, summaryTxt, sev = "update") => {
+      const allowAi = Boolean(document.getElementById("admAllowConceptChk")?.checked);
+      runDbGuarded({
+        severity: sev,
+        title: `Update Access for @${userRow.username}?`,
+        table: "public.app_users, public.app_sessions",
+        summary: summaryTxt,
+        warningText: nextStatus === "blocked"
+          ? "Blocking immediately signs out all active sessions for this user and prevents future sign-ins."
+          : "Changes apply immediately on the user's next sync or reload.",
+        confirmLabel: "Apply Access Changes"
+      }, async () => {
+        await supabaseRpc("rpc_admin_update_user_access", {
+          p_token: state.sessionToken,
+          p_target_user_id: userRow.id,
+          p_account_status: nextStatus,
+          p_allow_learn_concept: allowAi,
+          p_allowed_tabs: draftTabs
+        });
+        document.getElementById("adminUserModal").classList.remove("open");
+        await refreshAdminOverview(true);
+        showToast(`Database confirmed: Updated access for @${userRow.username}`);
+      });
+    };
+
+    document.getElementById("admApproveUserBtn")?.addEventListener("click", () => {
+      commitAccessUpdate("active", `Approves & activates @${userRow.username} with ${draftTabs.length} enabled tab(s).`, "add");
+    });
+    document.getElementById("admBlockUserBtn")?.addEventListener("click", () => {
+      commitAccessUpdate("blocked", `Blocks @${userRow.username} from signing in and revokes active sessions.`, "danger");
+    });
+    document.getElementById("admSaveAccessBtn")?.addEventListener("click", () => {
+      const curSt = userRow.account_status || "active";
+      const aiTxt = document.getElementById("admAllowConceptChk")?.checked ? "AI Enabled" : "AI Disabled";
+      commitAccessUpdate(curSt, `Sets @${userRow.username} permissions: ${aiTxt} · ${draftTabs.length} allowed tab(s).`, "update");
+    });
+  }
 
   document.getElementById("admInspectUserActBtn").onclick = () => {
     document.getElementById("adminUserModal").classList.remove("open");
@@ -18497,6 +19254,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     bindCalculatorEvents(root);
+    requestAnimationFrame(autoSizeCalculatorForViewport);
   }
 
   function bindCalculatorEvents(root) {
@@ -18594,6 +19352,55 @@ window.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------------------------------
   // 6. PUBLIC API & AUTO-WIRING TO CALCULATOR TRIGGER BUTTONS
   // --------------------------------------------------------------------------
+  /**
+   * Dynamically auto-sizes the TCS iON Calculator on phones & compact screens
+   * so it fits cleanly below any open Calc Speed Drill card without hiding the
+   * question or clipping off the bottom edge.
+   */
+  function autoSizeCalculatorForViewport() {
+    const root = document.getElementById("gateCalcRoot");
+    if (!root || !calc.isOpen) return;
+
+    const vw = window.innerWidth || 1024;
+    const vh = window.innerHeight || 768;
+    const isCompact = state.deviceProfile === "phone" || vw <= 980;
+    const drillOpen = document.body.classList.contains("v64-calc-drill-open");
+
+    if (!isCompact) {
+      root.style.removeProperty("--gc-max-h");
+      root.style.removeProperty("--gc-key-h");
+      root.style.removeProperty("--gc-key-fs");
+      root.style.removeProperty("--gc-lcd-fs");
+      return;
+    }
+
+    // Clear any leftover desktop drag coordinates on compact/phone viewports
+    root.style.left = "";
+    root.style.top = "";
+    root.style.right = "";
+    root.style.bottom = "";
+
+    let availH = Math.floor(vh * 0.62);
+    if (drillOpen) {
+      const drillDlg = document.querySelector("#calcDrillModal .modal-dialog");
+      const drillRect = drillDlg ? drillDlg.getBoundingClientRect() : null;
+      const usedTop = drillRect && drillRect.bottom > 40 ? Math.ceil(drillRect.bottom) + 10 : Math.floor(vh * 0.37);
+      availH = Math.max(250, vh - usedTop - 8);
+    }
+
+    // Overhead inside calculator: header + LCD + deg/mem + tabs + util bar (~170px)
+    const overhead = calc.showHelp ? 235 : 168;
+    const rowsCount = calc.mobTab === "sci" ? 6 : 5;
+    const keyH = Math.max(24, Math.min(39, Math.floor((availH - overhead - (rowsCount * 4)) / rowsCount)));
+    const keyFs = keyH <= 28 ? 11.5 : keyH <= 32 ? 12.5 : 13.5;
+    const lcdFs = keyH <= 28 ? 16 : keyH <= 32 ? 18 : 20;
+
+    root.style.setProperty("--gc-max-h", `${availH}px`);
+    root.style.setProperty("--gc-key-h", `${keyH}px`);
+    root.style.setProperty("--gc-key-fs", `${keyFs}px`);
+    root.style.setProperty("--gc-lcd-fs", `${lcdFs}px`);
+  }
+
   function openGateCalculator() {
     injectCalculatorStyles();
     calc.isOpen = true;
@@ -18615,6 +19422,9 @@ window.addEventListener("DOMContentLoaded", () => {
   window.closeGateCalculator = closeGateCalculator;
   window.toggleGateCalculator = toggleGateCalculator;
   window.refreshGateCalculator = () => { if (calc.isOpen) renderCalculator(); };
+  window.autoSizeCalculatorForViewport = autoSizeCalculatorForViewport;
+  window.addEventListener("resize", () => { if (calc.isOpen) autoSizeCalculatorForViewport(); });
+  window.addEventListener("orientationchange", () => { if (calc.isOpen) setTimeout(autoSizeCalculatorForViewport, 120); });
 
   // Wire all calculator buttons & 'C' shortcut automatically
   window.addEventListener("DOMContentLoaded", () => {
@@ -23855,8 +24665,35 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     if (state.adminTab === "users") {
-      const q = String(state.adminSearchQuery || "").trim().toLowerCase();
-      const filtered = users.filter(u => !q || `${u.username} ${u.display_name} ${u.role}`.toLowerCase().includes(q));
+      if (!state.adminUserStatusFilter) state.adminUserStatusFilter = "all";
+      const pendingUsers = users.filter(u => String(u.account_status || "active") === "pending");
+      const activeUsers = users.filter(u => String(u.account_status || "active") === "active");
+      const blockedUsers = users.filter(u => String(u.account_status || "active") === "blocked");
+
+      const pendingBannerHtml = pendingUsers.length ? `
+        <div class="surface-card v63-pending-banner fade-in">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge badge-local">PENDING REVIEW</span>
+              <strong style="font-size:14.5px;">${pendingUsers.length} New Account${pendingUsers.length === 1 ? "" : "s"} Awaiting Approval</strong>
+            </div>
+            <span style="font-size:12px; color:var(--text-secondary);">Approve to allow login, or Configure specific tabs &amp; AI access first</span>
+          </div>
+          ${pendingUsers.map(pu => `
+            <div class="v63-pending-row">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:14px; font-weight:700;">${escapeHtml(pu.display_name)} <span style="font-weight:500; color:var(--text-muted);">(@${escapeHtml(pu.username)})</span></div>
+                <div style="font-size:11.8px; color:var(--text-muted);">Requested ${formatShortDate(pu.created_at)}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-emerald" style="min-height:31px; padding:0 11px; font-size:12px;" data-adm-quick-approve="${escapeHtml(pu.id)}">Approve ✓</button>
+                <button type="button" class="btn btn-outline-accent" style="min-height:31px; padding:0 10px; font-size:12px;" data-adm-manage-uid="${escapeHtml(pu.id)}">Configure</button>
+                <button type="button" class="btn btn-subtle btn-danger" style="min-height:31px; padding:0 10px; font-size:12px;" data-adm-quick-block="${escapeHtml(pu.id)}">Block</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
 
       container.innerHTML = `
         <div class="stats-grid fade-in">
@@ -23865,12 +24702,12 @@ window.addEventListener("DOMContentLoaded", () => {
             <div class="stat-val">${users.length}</div>
           </div>
           <div class="kpi-tile">
-            <div class="kpi-tile-head"><span class="stat-lbl">Timed Tests</span><span class="kpi-icon-badge kpi-emerald">${UI_ICONS.target}</span></div>
-            <div class="stat-val">${tests.length}</div>
+            <div class="kpi-tile-head"><span class="stat-lbl">Pending Approval</span><span class="kpi-icon-badge kpi-amber">${UI_ICONS.alert}</span></div>
+            <div class="stat-val" style="color:${pendingUsers.length ? "var(--amber-ink)" : "var(--text-primary)"};">${pendingUsers.length}</div>
           </div>
           <div class="kpi-tile">
-            <div class="kpi-tile-head"><span class="stat-lbl">1v1 Battles</span><span class="kpi-icon-badge kpi-amber">${UI_ICONS.trophy}</span></div>
-            <div class="stat-val">${battles.length}</div>
+            <div class="kpi-tile-head"><span class="stat-lbl">Timed Tests</span><span class="kpi-icon-badge kpi-emerald">${UI_ICONS.target}</span></div>
+            <div class="stat-val">${tests.length}</div>
           </div>
           <div class="kpi-tile">
             <div class="kpi-tile-head"><span class="stat-lbl">Synced PYQs</span><span class="kpi-icon-badge kpi-blue">${UI_ICONS.database}</span></div>
@@ -23878,21 +24715,28 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
         </div>
 
+        ${pendingBannerHtml}
+
         <div class="filter-panel fade-in">
           <div class="filter-bar" style="justify-content:space-between;">
-            <input id="admUserSearch" class="text-input" type="search" value="${escapeHtml(state.adminSearchQuery)}" placeholder="Search users by name or @username…" style="flex:1; max-width:360px;" />
-            <span class="badge">Admin accounts excluded from Student Leaderboard</span>
+            <input id="admUserSearch" class="text-input" type="search" value="${escapeHtml(state.adminSearchQuery)}" placeholder="Search users by name or @username…" style="flex:1 1 210px; max-width:340px;" />
+            <div class="chip-row" style="margin-top:0;">
+              <button type="button" class="chip-btn ${state.adminUserStatusFilter === "all" ? "active" : ""}" data-adm-ufilter="all">All (${users.length})</button>
+              <button type="button" class="chip-btn ${state.adminUserStatusFilter === "pending" ? "active" : ""}" data-adm-ufilter="pending">Pending (${pendingUsers.length})</button>
+              <button type="button" class="chip-btn ${state.adminUserStatusFilter === "active" ? "active" : ""}" data-adm-ufilter="active">Active (${activeUsers.length})</button>
+              <button type="button" class="chip-btn ${state.adminUserStatusFilter === "blocked" ? "active" : ""}" data-adm-ufilter="blocked">Blocked (${blockedUsers.length})</button>
+            </div>
           </div>
         </div>
 
         <div class="table-card fade-in">
           <div class="table-card-head">
-            <span id="admUsersCountTitle" class="table-card-title">Registered Accounts (${filtered.length})</span>
-            <span class="table-card-sub">Inspect student activity or manage access</span>
+            <span id="admUsersCountTitle" class="table-card-title">Registered Accounts (${users.length})</span>
+            <span class="table-card-sub">Tap Manage to approve, block, or toggle Learn Concept &amp; allowed tabs</span>
           </div>
           <div class="ref-scroll">
             <table class="admin-table">
-              <thead><tr><th>User</th><th>Tests &amp; Avg Acc</th><th>PYQs / Active Days</th><th>Formulas Mastered</th><th>Last Active</th><th style="text-align:right;">Actions</th></tr></thead>
+              <thead><tr><th>User</th><th>Status &amp; Access</th><th>Tests &amp; Avg Acc</th><th>PYQs / Logins</th><th>Last Active</th><th style="text-align:right;">Actions</th></tr></thead>
               <tbody id="admUsersTbody"></tbody>
             </table>
           </div>
@@ -23901,29 +24745,54 @@ window.addEventListener("DOMContentLoaded", () => {
 
       const paintAdminUsersRows = () => {
         const qNow = String(state.adminSearchQuery || "").trim().toLowerCase();
-        const rowsList = users.filter(u => !qNow || `${u.username} ${u.display_name} ${u.role}`.toLowerCase().includes(qNow));
+        const stF = state.adminUserStatusFilter || "all";
+        const rowsList = users.filter(u => {
+          const st = String(u.account_status || "active");
+          if (stF !== "all" && st !== stF) return false;
+          if (!qNow) return true;
+          return `${u.username} ${u.display_name} ${u.role} ${st}`.toLowerCase().includes(qNow);
+        });
         const ttl = document.getElementById("admUsersCountTitle");
         if (ttl) ttl.textContent = `Registered Accounts (${rowsList.length})`;
         const tbody = document.getElementById("admUsersTbody");
         if (!tbody) return;
+
         tbody.innerHTML = rowsList.length ? rowsList.map(u => {
           const uTests = tests.filter(t => t.user_id === u.id);
           const avgA = uTests.length ? (uTests.reduce((a, t) => a + Number(t.accuracy_pct || 0), 0) / uTests.length).toFixed(1) : "—";
           const init = String(u.display_name || u.username || "U").slice(0, 2).toUpperCase();
+          const st = String(u.account_status || "active");
+          const stBadge = st === "pending"
+            ? `<span class="badge badge-local" style="padding:1px 6px; font-size:10.5px;">Pending</span>`
+            : st === "blocked"
+            ? `<span class="badge badge-rose" style="padding:1px 6px; font-size:10.5px;">Blocked</span>`
+            : `<span class="badge badge-cloud" style="padding:1px 6px; font-size:10.5px;">Active</span>`;
+          const aiBadge = u.role === "admin" || u.allow_learn_concept !== false
+            ? `<span class="badge badge-accent" style="padding:1px 6px; font-size:10px;">AI ON</span>`
+            : `<span class="badge badge-rose" style="padding:1px 6px; font-size:10px;">AI OFF</span>`;
+          const tabCnt = u.role === "admin"
+            ? 10
+            : (Array.isArray(u.allowed_tabs) && u.allowed_tabs.length ? u.allowed_tabs.length : 10);
           return `
             <tr>
               <td>
                 <div style="display:flex; align-items:center; gap:9px;">
                   <span class="admin-avatar ${u.role === "admin" ? "is-admin" : ""}">${escapeHtml(init)}</span>
                   <div>
-                    <div><strong>${escapeHtml(u.display_name)}</strong> <span class="badge ${u.role === "admin" ? "badge-local" : ""}" style="padding:1px 6px; font-size:10.5px;">${u.role}</span></div>
+                    <div><strong>${escapeHtml(u.display_name)}</strong> <span class="badge ${u.role === "admin" ? "badge-local" : ""}" style="padding:1px 6px; font-size:10px;">${u.role}</span></div>
                     <div style="font-size:11.5px; color:var(--text-muted);">@${escapeHtml(u.username)}</div>
                   </div>
                 </div>
               </td>
+              <td>
+                <div class="badge-row" style="gap:4px;">
+                  ${stBadge}
+                  ${aiBadge}
+                  <span class="badge" style="padding:1px 6px; font-size:10px;">${tabCnt === 10 ? "All Tabs" : `${tabCnt} Tab${tabCnt === 1 ? "" : "s"}`}</span>
+                </div>
+              </td>
               <td>${uTests.length} tests · ${avgA}${avgA !== "—" ? "%" : ""}</td>
-              <td>${u.pyqs_solved || 0} solved · ${u.active_days_count || 0}d active</td>
-              <td><strong>${u.formulas_mastered || 0}</strong> / ${u.formulas_reviewed || 0} rev</td>
+              <td>${u.pyqs_solved || 0} solved · ${Number(u.login_count) || 0} login${Number(u.login_count) === 1 ? "" : "s"}</td>
               <td style="font-size:12px; color:var(--text-muted);">${formatShortDate(u.last_seen_at)}</td>
               <td style="text-align:right; white-space:nowrap;">
                 <button type="button" class="btn btn-outline-accent" style="min-height:30px; padding:0 9px; font-size:12px;" data-adm-inspect="${escapeHtml(u.id)}">Activity</button>
@@ -23945,6 +24814,66 @@ window.addEventListener("DOMContentLoaded", () => {
       };
 
       paintAdminUsersRows();
+
+      container.querySelectorAll("[data-adm-ufilter]").forEach(btn => {
+        btn.onclick = () => {
+          state.adminUserStatusFilter = btn.dataset.admUfilter;
+          container.querySelectorAll("[data-adm-ufilter]").forEach(b => b.classList.toggle("active", b === btn));
+          paintAdminUsersRows();
+        };
+      });
+
+      container.querySelectorAll("[data-adm-quick-approve]").forEach(btn => {
+        btn.onclick = () => {
+          const row = users.find(x => x.id === btn.dataset.admQuickApprove);
+          if (!row) return;
+          runWithDbGuard({
+            severity: "add",
+            title: `Approve Account @${row.username}?`,
+            table: "public.app_users",
+            summary: `Activates @${row.username} (${row.display_name}) so they can sign in immediately.`,
+            confirmLabel: "Approve Account"
+          }, async () => {
+            await supabaseRpc("rpc_admin_update_user_access", {
+              p_token: state.sessionToken,
+              p_target_user_id: row.id,
+              p_account_status: "active"
+            });
+            await refreshAdminOverview(true);
+            showToast(`Approved @${row.username} — they can now sign in!`);
+          });
+        };
+      });
+
+      container.querySelectorAll("[data-adm-quick-block]").forEach(btn => {
+        btn.onclick = () => {
+          const row = users.find(x => x.id === btn.dataset.admQuickBlock);
+          if (!row) return;
+          runWithDbGuard({
+            severity: "danger",
+            title: `Block Account @${row.username}?`,
+            table: "public.app_users, public.app_sessions",
+            summary: `Blocks @${row.username} from signing in and revokes active sessions.`,
+            confirmLabel: "Block Login"
+          }, async () => {
+            await supabaseRpc("rpc_admin_update_user_access", {
+              p_token: state.sessionToken,
+              p_target_user_id: row.id,
+              p_account_status: "blocked"
+            });
+            await refreshAdminOverview(true);
+            showToast(`Blocked @${row.username}`);
+          });
+        };
+      });
+
+      container.querySelectorAll(".v63-pending-banner [data-adm-manage-uid]").forEach(btn => {
+        btn.onclick = () => {
+          const row = users.find(x => x.id === btn.dataset.admManageUid);
+          if (row) openAdminManageUserModal(row);
+        };
+      });
+
       const srch = document.getElementById("admUserSearch");
       if (srch) {
         srch.oninput = (e) => {
@@ -27546,7 +28475,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 <button type="button" class="btn btn-primary" style="min-height:32px; font-size:12px;" data-note-open-q="${escapeHtml(n.question_id)}">Open Q →</button>
                 <div style="display:flex; gap:5px; flex-wrap:wrap;">
                   ${hasRev ? `<button type="button" class="btn btn-subtle" style="min-height:32px; font-size:11.8px; color:var(--emerald-ink);" data-note-clear-rev="${escapeHtml(n.question_id)}" title="Mark revisit done">Revised ✓</button>` : ""}
-                  <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:11.8px;" data-note-concept="${escapeHtml(n.question_id)}">Concept</button>
+                  ${canAiConcept() ? `<button type="button" class="btn btn-subtle" style="min-height:32px; font-size:11.8px;" data-note-concept="${escapeHtml(n.question_id)}">Concept</button>` : ""}
                   <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:11.8px;" data-note-edit="${escapeHtml(n.question_id)}">Edit</button>
                   <button type="button" class="btn btn-subtle btn-danger" style="min-height:32px; font-size:11.8px;" data-note-del="${escapeHtml(n.question_id)}">Del</button>
                 </div>
@@ -28063,8 +28992,170 @@ window.addEventListener("DOMContentLoaded", () => {
     return groups;
   }
 
-  async function callLearnConceptEdge(payload) {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/learn-concept`, {
+  const canAiConcept = () => (typeof window.canUseLearnConcept !== "function" || window.canUseLearnConcept());
+
+  // Active in-flight Learn Concept jobs keyed by question_id (prevents duplicate calls!)
+  const activeConceptJobs = {};
+  let readyBannerTimer = null;
+
+  function playConceptReadyChime() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+      [659.25, 880].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const t0 = now + i * 0.14;
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.exponentialRampToValueAtTime(0.14, t0 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.34);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.36);
+      });
+      setTimeout(() => { try { ctx.close(); } catch { /* ignore */ } }, 900);
+    } catch { /* ignore */ }
+  }
+
+  async function notifyConceptCompleted(qid, titleText) {
+    playConceptReadyChime();
+
+    // 1. In-app rich completion banner (works on all phones & laptops)
+    const banner = document.getElementById("v63ConceptReadyBanner");
+    if (banner) {
+      clearTimeout(readyBannerTimer);
+      banner.innerHTML = `
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--emerald-ink);">Concept Ready</div>
+          <div style="font-size:13.5px; font-weight:700; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(titleText || "Concept Guide")}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button type="button" id="v63BannerOpenBtn" class="btn btn-primary" style="min-height:32px; padding:0 11px; font-size:12px;">Open →</button>
+          <button type="button" id="v63BannerCloseBtn" class="icon-btn icon-ghost" style="width:28px; height:28px;" aria-label="Dismiss">${UI_ICONS.close}</button>
+        </div>
+      `;
+      banner.classList.remove("hidden");
+      document.getElementById("v63BannerOpenBtn").onclick = () => {
+        banner.classList.add("hidden");
+        openLearnConceptModal(qid, false);
+      };
+      document.getElementById("v63BannerCloseBtn").onclick = () => banner.classList.add("hidden");
+      readyBannerTimer = setTimeout(() => banner.classList.add("hidden"), 14000);
+    }
+
+    // 2. Android / Desktop OS Notification (via ServiceWorker on Android Chrome or Notification API)
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        const bodyTxt = `${titleText || "Your concept guide"} is ready to read in EE Studio.`;
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === "function") {
+            await reg.showNotification("EE Studio — Concept Ready", {
+              body: bodyTxt,
+              icon: "./icons/icon-192.png",
+              badge: "./icons/icon-192.png",
+              tag: `ee-concept-${qid}`,
+              renotify: true,
+              data: { questionId: qid }
+            });
+            return;
+          }
+        }
+        const n = new Notification("EE Studio — Concept Ready", { body: bodyTxt, tag: `ee-concept-${qid}` });
+        n.onclick = () => { window.focus(); openLearnConceptModal(qid, false); n.close(); };
+      }
+    } catch { /* fallback banner already visible */ }
+  }
+
+  function updateConceptBgPill() {
+    const pill = document.getElementById("conceptBgPill");
+    if (!pill) return;
+    const jobs = Object.values(activeConceptJobs);
+    const modalOpen = Boolean(document.getElementById("conceptModal")?.classList.contains("open"));
+    const bgJob = jobs.find(j => !(modalOpen && v60.conceptQid === j.qid)) || null;
+
+    if (!bgJob || state.activeExam) {
+      pill.classList.add("hidden");
+      pill.innerHTML = "";
+      return;
+    }
+
+    const modeTxt = bgJob.mode === "derivation"
+      ? "Deriving"
+      : bgJob.mode === "explain_again"
+      ? "Explaining Again"
+      : "Learning Concept";
+
+    pill.innerHTML = `
+      <button type="button" class="v63-bg-pill-open" id="bgConceptOpenBtn" title="Open in-progress Concept Guide">
+        <svg class="icon icon-sm spinning" style="color:var(--emerald-ink);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+        <span class="v63-bg-pill-label">${modeTxt}: ${escapeHtml(bgJob.label)}</span>
+      </button>
+      <button type="button" class="v61-fw-btn is-stop" id="bgConceptCancelBtn" title="Cancel AI request" aria-label="Cancel request">✕</button>
+    `;
+    pill.classList.remove("hidden");
+
+    document.getElementById("bgConceptOpenBtn").onclick = () => openLearnConceptModal(bgJob.qid, false);
+    document.getElementById("bgConceptCancelBtn").onclick = (e) => {
+      e.stopPropagation();
+      cancelConceptJob(bgJob.qid);
+    };
+  }
+
+  function requestNotifPermissionQuietly() {
+    try {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+    } catch { /* ignore */ }
+  }
+
+  function cancelConceptJob(qid) {
+    const id = String(qid || v60.conceptQid || "");
+    const job = activeConceptJobs[id];
+    if (job) {
+      job.cancelled = true;
+      try { job.controller.abort(); } catch { /* ignore */ }
+      delete activeConceptJobs[id];
+    }
+    if (v60.conceptQid === id) {
+      v60.conceptLoading = false;
+      v60.explainAgainLoading = false;
+      v60.derivLoading = false;
+      v60.conceptError = "";
+      const hasCached = Array.isArray(v60.conceptEntriesCache[id]) && v60.conceptEntriesCache[id].length > 0;
+      if (hasCached) renderConceptModalBody();
+      else document.getElementById("conceptModal")?.classList.remove("open");
+    }
+    updateConceptBgPill();
+    showToast("Concept request cancelled");
+  }
+
+  function minimizeConceptModal() {
+    const curQid = v60.conceptQid;
+    document.getElementById("conceptModal")?.classList.remove("open");
+    if (curQid && activeConceptJobs[curQid]) {
+      requestNotifPermissionQuietly();
+      updateConceptBgPill();
+      showToast("Running in background — you'll be notified when ready!");
+    } else {
+      v60.conceptQid = "";
+      v60.conceptActiveKey = "";
+      v60.conceptActiveEntryId = "";
+      v60.explainAgainOpen = false;
+      v60.explainAgainDoubt = "";
+      v60.conceptError = "";
+      updateConceptBgPill();
+    }
+  }
+
+  async function callLearnConceptEdge(payload, signal = null) {
+    const fetchOpts = {
       method: "POST",
       headers: {
         apikey: SUPABASE_ANON_KEY,
@@ -28072,7 +29163,10 @@ window.addEventListener("DOMContentLoaded", () => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ token: state.sessionToken, ...payload })
-    });
+    };
+    if (signal) fetchOpts.signal = signal;
+
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/learn-concept`, fetchOpts);
     const text = await res.text();
     let parsed = null;
     try { parsed = JSON.parse(text); } catch { parsed = null; }
@@ -28086,16 +29180,91 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeConceptModal() {
-    document.getElementById("conceptModal")?.classList.remove("open");
-    v60.conceptQid = "";
-    v60.conceptActiveKey = "";
-    v60.conceptActiveEntryId = "";
-    v60.explainAgainOpen = false;
-    v60.explainAgainDoubt = "";
+    minimizeConceptModal();
+  }
+
+  function runBackgroundConceptJob(qid, mode, payload, onSuccess) {
+    // Strictly prevent duplicate concurrent calls for the same question
+    if (activeConceptJobs[qid]) {
+      v60.conceptQid = qid;
+      const j = activeConceptJobs[qid];
+      v60.conceptLoading = j.mode === "concept";
+      v60.explainAgainLoading = j.mode === "explain_again";
+      v60.derivLoading = j.mode === "derivation";
+      updateConceptBgPill();
+      renderConceptModalBody();
+      return;
+    }
+
+    const q = (state.pyqs || []).find(x => x.id === qid);
+    const label = q?.standard_topic || q?.subject_label || qid;
+    const controller = new AbortController();
+    const job = { qid, mode, label, startedAt: Date.now(), controller, cancelled: false };
+    activeConceptJobs[qid] = job;
+
+    if (mode === "concept") v60.conceptLoading = true;
+    else if (mode === "explain_again") v60.explainAgainLoading = true;
+    else if (mode === "derivation") v60.derivLoading = true;
     v60.conceptError = "";
+
+    updateConceptBgPill();
+    if (v60.conceptQid === qid) renderConceptModalBody();
+
+    callLearnConceptEdge(payload, controller.signal)
+      .then((res) => {
+        if (job.cancelled) return;
+        delete activeConceptJobs[qid];
+
+        if (typeof onSuccess === "function") onSuccess(res);
+        syncLiveConceptCountsUI(qid);
+        refreshConceptLibraryFromCloud(true);
+
+        const entriesNow = Array.isArray(res?.entries) ? res.entries : (v60.conceptEntriesCache[qid] || []);
+        const bestTitle = entriesNow[0]?.concept_title || label;
+        const modalOpenOnThis = Boolean(
+          document.getElementById("conceptModal")?.classList.contains("open") && v60.conceptQid === qid
+        );
+
+        if (v60.conceptQid === qid) {
+          v60.conceptLoading = false;
+          v60.explainAgainLoading = false;
+          v60.derivLoading = false;
+          renderConceptModalBody();
+        }
+        updateConceptBgPill();
+
+        if (!modalOpenOnThis) {
+          notifyConceptCompleted(qid, bestTitle);
+        } else if (mode === "explain_again") {
+          showToast("New explanation version saved permanently!");
+        }
+      })
+      .catch((err) => {
+        const wasAborted = job.cancelled || err?.name === "AbortError";
+        delete activeConceptJobs[qid];
+        if (wasAborted) {
+          updateConceptBgPill();
+          return;
+        }
+        const errMsg = err?.message || "Could not load concept guide.";
+        if (v60.conceptQid === qid) {
+          v60.conceptLoading = false;
+          v60.explainAgainLoading = false;
+          v60.derivLoading = false;
+          v60.conceptError = errMsg;
+          renderConceptModalBody();
+        } else {
+          showToast(`Concept generation failed: ${errMsg}`);
+        }
+        updateConceptBgPill();
+      });
   }
 
   async function openLearnConceptModal(qid, skipDbCheck = false, targetConceptKey = "") {
+    if (!canAiConcept()) {
+      showToast("Learn Concept AI access is disabled for your account by Admin.");
+      return;
+    }
     if (state.activeExam || state.blitz?.active) {
       showToast("Learn Concept is disabled during active timed exams.");
       return;
@@ -28104,12 +29273,28 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!modal || !qid) return;
 
     v60.conceptQid = qid;
+    v60.conceptError = "";
+    modal.classList.add("open");
+
+    // 0. If this question is ALREADY generating in background, re-attach cleanly without restarting!
+    const inFlight = activeConceptJobs[qid];
+    if (inFlight) {
+      v60.conceptLoading = inFlight.mode === "concept";
+      v60.explainAgainLoading = inFlight.mode === "explain_again";
+      v60.derivLoading = inFlight.mode === "derivation";
+      updateConceptBgPill();
+      renderConceptModalBody();
+      return;
+    }
+
     v60.conceptActiveKey = targetConceptKey || "";
     v60.conceptActiveEntryId = "";
-    v60.conceptError = "";
     v60.explainAgainOpen = false;
     v60.explainAgainDoubt = "";
-    modal.classList.add("open");
+    v60.conceptLoading = false;
+    v60.explainAgainLoading = false;
+    v60.derivLoading = false;
+    updateConceptBgPill();
 
     let entries = Array.isArray(v60.conceptEntriesCache[qid]) ? v60.conceptEntriesCache[qid] : [];
     if (!skipDbCheck) {
@@ -28137,71 +29322,56 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    v60.conceptLoading = true;
-    renderConceptModalBody();
-    try {
-      const res = await callLearnConceptEdge({ question_id: qid, mode: "concept", style: "standard" });
-      const groups = groupEntriesByConcept(res.entries || []);
-      if (groups.length) {
-        v60.conceptActiveKey = groups[0].concept_key;
-        v60.conceptActiveEntryId = String(res.active_entry_id || groups[0].versions[0].id || "");
+    // Start single-pass cancellable & minimizable background request
+    runBackgroundConceptJob(
+      qid,
+      "concept",
+      { question_id: qid, mode: "concept", style: "standard" },
+      (res) => {
+        const groups = groupEntriesByConcept(res.entries || []);
+        if (groups.length && v60.conceptQid === qid) {
+          v60.conceptActiveKey = groups[0].concept_key;
+          v60.conceptActiveEntryId = String(res.active_entry_id || groups[0].versions[0].id || "");
+        }
       }
-      syncLiveConceptCountsUI(qid);
-      refreshConceptLibraryFromCloud(true);
-    } catch (err) {
-      v60.conceptError = err?.message || "Could not load concept guides.";
-    } finally {
-      v60.conceptLoading = false;
-      if (v60.conceptQid === qid) renderConceptModalBody();
-    }
+    );
   }
 
-  async function requestExplainAgain(qid, conceptKey) {
-    if (!qid || !conceptKey || v60.explainAgainLoading) return;
-    v60.explainAgainLoading = true;
-    v60.conceptError = "";
-    renderConceptModalBody();
-    try {
-      const res = await callLearnConceptEdge({
+  function requestExplainAgain(qid, conceptKey) {
+    if (!canAiConcept() || !qid || !conceptKey) return;
+    runBackgroundConceptJob(
+      qid,
+      "explain_again",
+      {
         question_id: qid,
         mode: "explain_again",
         concept_key: conceptKey,
         style: v60.explainAgainStyle || "simpler_analogy",
         doubt: v60.explainAgainDoubt || ""
-      });
-      if (res.active_entry_id) v60.conceptActiveEntryId = String(res.active_entry_id);
-      v60.explainAgainOpen = false;
-      v60.explainAgainDoubt = "";
-      syncLiveConceptCountsUI(qid);
-      refreshConceptLibraryFromCloud(true);
-      showToast("New explanation version saved permanently!");
-    } catch (err) {
-      v60.conceptError = err?.message || "Could not generate new explanation.";
-    } finally {
-      v60.explainAgainLoading = false;
-      if (v60.conceptQid === qid) renderConceptModalBody();
-    }
+      },
+      (res) => {
+        if (v60.conceptQid === qid) {
+          if (res.active_entry_id) v60.conceptActiveEntryId = String(res.active_entry_id);
+          v60.explainAgainOpen = false;
+          v60.explainAgainDoubt = "";
+        }
+      }
+    );
   }
 
-  async function requestConceptDerivation(qid, conceptKey, entryId) {
-    if (!qid || !entryId || v60.derivLoading) return;
-    v60.derivLoading = true;
-    v60.conceptError = "";
-    renderConceptModalBody();
-    try {
-      await callLearnConceptEdge({
+  function requestConceptDerivation(qid, conceptKey, entryId) {
+    if (!canAiConcept() || !qid || !entryId) return;
+    runBackgroundConceptJob(
+      qid,
+      "derivation",
+      {
         question_id: qid,
         mode: "derivation",
         concept_key: conceptKey,
         entry_id: entryId
-      });
-      refreshConceptLibraryFromCloud(true);
-    } catch (err) {
-      v60.conceptError = err?.message || "Could not generate derivation.";
-    } finally {
-      v60.derivLoading = false;
-      if (v60.conceptQid === qid) renderConceptModalBody();
-    }
+      },
+      null
+    );
   }
 
   function adminDeleteConceptEntry(qid, entryRow) {
@@ -28340,12 +29510,18 @@ window.addEventListener("DOMContentLoaded", () => {
 
     if (v60.conceptLoading) {
       bodyEl.innerHTML = `
-        <div class="empty-state" style="padding:44px 16px;">
+        <div class="empty-state" style="padding:36px 16px;">
           <svg class="icon icon-lg spinning" style="width:32px; height:32px; color:var(--accent-text);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-          <h3>Detecting Applied Concepts &amp; Fetching Verified Diagrams…</h3>
-          <p>Identifying all underlying topics, gathering verified engineering diagrams &amp; website examples, and saving permanently under Official Syllabus chapters.</p>
+          <h3>Analyzing Question, Diagram &amp; Building Detailed Concept Guide…</h3>
+          <p>You can minimize this window to keep studying — we will notify you the moment it finishes (tapping Learn Concept again will resume this live view without restarting).</p>
+          <div style="display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" id="conceptMinimizeBtn" class="btn btn-outline-accent">Minimize &amp; Run in Background</button>
+            <button type="button" id="conceptCancelJobBtn" class="btn btn-danger">Cancel Request</button>
+          </div>
         </div>
       `;
+      document.getElementById("conceptMinimizeBtn").onclick = minimizeConceptModal;
+      document.getElementById("conceptCancelJobBtn").onclick = () => cancelConceptJob(qid);
       return;
     }
 
@@ -28412,10 +29588,13 @@ window.addEventListener("DOMContentLoaded", () => {
           <input id="conceptDoubtInput" class="text-input" type="text" maxlength="300" value="${escapeHtml(v60.explainAgainDoubt)}" placeholder="e.g. Explain geometrically with a simple numerical example" />
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="conceptCancelReBtn" class="btn btn-subtle">Cancel</button>
-          <button type="button" id="conceptSubmitReBtn" class="btn btn-primary" ${v60.explainAgainLoading ? "disabled" : ""}>
-            ${v60.explainAgainLoading ? "Generating…" : `Generate & Save Version ${versions.length + 1}`}
-          </button>
+          ${v60.explainAgainLoading ? `
+            <button type="button" id="conceptMinReBtn" class="btn btn-outline-accent">Minimize</button>
+            <button type="button" id="conceptAbortReBtn" class="btn btn-danger">Cancel Request</button>
+          ` : `
+            <button type="button" id="conceptCancelReBtn" class="btn btn-subtle">Cancel</button>
+            <button type="button" id="conceptSubmitReBtn" class="btn btn-primary">Generate &amp; Save Version ${versions.length + 1}</button>
+          `}
         </div>
       </div>
     ` : "";
@@ -28598,9 +29777,14 @@ window.addEventListener("DOMContentLoaded", () => {
           <div style="font-size:14px; font-weight:700; color:var(--text-primary);">Want the full mathematical derivation?</div>
           <div style="font-size:12.5px; color:var(--text-muted);">Derives these governing equations from first principles and caches it permanently.</div>
         </div>
-        <button type="button" id="conceptLoadDerivBtn" class="btn btn-outline-accent" ${v60.derivLoading ? "disabled" : ""}>
-          ${v60.derivLoading ? "Generating Derivation…" : "Show Step-by-Step Derivation"}
-        </button>
+        ${v60.derivLoading ? `
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="conceptMinDerivBtn" class="btn btn-outline-accent">Minimize</button>
+            <button type="button" id="conceptAbortDerivBtn" class="btn btn-danger">Cancel</button>
+          </div>
+        ` : `
+          <button type="button" id="conceptLoadDerivBtn" class="btn btn-outline-accent">Show Step-by-Step Derivation</button>
+        `}
       </div>
     `;
 
@@ -28677,12 +29861,16 @@ window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("conceptDoubtInput")?.addEventListener("input", (e) => { v60.explainAgainDoubt = e.target.value; });
     document.getElementById("conceptCancelReBtn")?.addEventListener("click", () => { v60.explainAgainOpen = false; renderConceptModalBody(); });
     document.getElementById("conceptSubmitReBtn")?.addEventListener("click", () => requestExplainAgain(qid, activeGroup.concept_key));
+    document.getElementById("conceptMinReBtn")?.addEventListener("click", minimizeConceptModal);
+    document.getElementById("conceptAbortReBtn")?.addEventListener("click", () => cancelConceptJob(qid));
     document.getElementById("conceptBottomExplainAgainBtn")?.addEventListener("click", () => {
       v60.explainAgainOpen = true;
       renderConceptModalBody();
       bodyEl.scrollTo({ top: 0, behavior: "smooth" });
     });
     document.getElementById("conceptLoadDerivBtn")?.addEventListener("click", () => requestConceptDerivation(qid, activeGroup.concept_key, activeRow.id));
+    document.getElementById("conceptMinDerivBtn")?.addEventListener("click", minimizeConceptModal);
+    document.getElementById("conceptAbortDerivBtn")?.addEventListener("click", () => cancelConceptJob(qid));
     bodyEl.querySelectorAll("[data-toggle-dark-ink]").forEach(btn => {
       btn.onclick = (e) => { e.stopPropagation(); window.toggleDarkInkDiagrams?.(); };
     });
@@ -28817,10 +30005,12 @@ window.addEventListener("DOMContentLoaded", () => {
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span>${noteObj ? "My Note ●" : "My Note"}</span>
         </button>
-        <button type="button" id="pLearnConceptBtn" class="btn btn-subtle" title="Learn all underlying concepts from basics with verified diagrams &amp; examples (L)">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          <span>Learn Concept${conceptCnt > 0 ? ` (${conceptCnt})` : ""}</span>
-        </button>
+        ${canAiConcept() ? `
+          <button type="button" id="pLearnConceptBtn" class="btn btn-subtle" title="Learn all underlying concepts from basics with verified diagrams &amp; examples (L)">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Learn Concept${conceptCnt > 0 ? ` (${conceptCnt})` : ""}</span>
+          </button>
+        ` : ""}
         <button type="button" id="pFormulaPeekQuickBtn" class="btn btn-subtle" title="Search all 11 formula sheets in place (Ctrl+K)">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span>Formula Peek</span>
@@ -28829,7 +30019,7 @@ window.addEventListener("DOMContentLoaded", () => {
       actionRow.insertAdjacentElement("afterend", bar);
 
       bar.querySelector("#pMyNoteBtn").onclick = () => openQuestionNoteModal(q.id);
-      bar.querySelector("#pLearnConceptBtn").onclick = () => openLearnConceptModal(q.id, false);
+      const lcBtn = bar.querySelector("#pLearnConceptBtn"); if (lcBtn) lcBtn.onclick = () => openLearnConceptModal(q.id, false);
       bar.querySelector("#pFormulaPeekQuickBtn").onclick = openFormulaPeekModal;
       const savedCnt = typeof window.getSolveSessionCount === "function" ? window.getSolveSessionCount() : 0;
       if (savedCnt > 0) {
@@ -28918,7 +30108,7 @@ window.addEventListener("DOMContentLoaded", () => {
       row.innerHTML = `
         ${!ownerName ? `<button type="button" class="v5-chip-btn ${isBm ? "active" : ""}" data-rev-bm="${escapeHtml(qid)}">${isBm ? "Bookmarked ★" : "Bookmark ☆"}</button>` : ""}
         ${!ownerName ? `<button type="button" class="v5-chip-btn ${hasNote ? "active" : ""}" data-rev-note="${escapeHtml(qid)}">${hasNote ? "My Note ●" : "+ My Note"}</button>` : ""}
-        <button type="button" class="v5-chip-btn" data-rev-concept="${escapeHtml(qid)}">Learn Concept</button>
+        ${canAiConcept() ? `<button type="button" class="v5-chip-btn" data-rev-concept="${escapeHtml(qid)}">Learn Concept</button>` : ""}
       `;
       if (beforeEl) beforeEl.insertAdjacentElement("beforebegin", row);
       else hostCard.appendChild(row);
@@ -29191,7 +30381,7 @@ window.addEventListener("DOMContentLoaded", () => {
       } else if (k === "M") {
         const curQ = state.pDeck[state.pIndex];
         if (curQ) { e.preventDefault(); openQuestionNoteModal(curQ.id); }
-      } else if (k === "L") {
+      } else if (k === "L" && canAiConcept()) {
         const curQ = state.pDeck[state.pIndex];
         if (curQ) { e.preventDefault(); openLearnConceptModal(curQ.id, false); }
       }
@@ -29714,6 +30904,10 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function openFocusModal() {
+    if (typeof isTabAllowed === "function" && !isTabAllowed("focus")) {
+      showToast("Deep Focus Timer is not enabled for your account.");
+      return;
+    }
     renderFocusModal();
     document.getElementById("focusModal")?.classList.add("open");
   }
@@ -29869,23 +31063,25 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     const actions = container.querySelector(".dash-hero-actions");
-    if (actions && !actions.querySelector("#dashDailyWarmupBtn")) {
-      const warmBtn = document.createElement("button");
-      warmBtn.type = "button";
-      warmBtn.id = "dashDailyWarmupBtn";
-      warmBtn.className = "btn btn-subtle";
-      warmBtn.innerHTML = `${UI_ICONS.flame}<span>Daily Warmup</span>`;
-      warmBtn.onclick = launchDailyRapidWarmup;
-
-      const focusBtn = document.createElement("button");
-      focusBtn.type = "button";
-      focusBtn.id = "dashFocusBtn";
-      focusBtn.className = "btn btn-subtle";
-      focusBtn.innerHTML = `${UI_ICONS.timer}<span>Focus Timer</span>`;
-      focusBtn.onclick = openFocusModal;
-
-      actions.appendChild(warmBtn);
-      actions.appendChild(focusBtn);
+    if (actions && !actions.querySelector("#dashDailyWarmupBtn") && !actions.querySelector("#dashFocusBtn")) {
+      if (typeof isTabAllowed !== "function" || isTabAllowed("pyq")) {
+        const warmBtn = document.createElement("button");
+        warmBtn.type = "button";
+        warmBtn.id = "dashDailyWarmupBtn";
+        warmBtn.className = "btn btn-subtle";
+        warmBtn.innerHTML = `${UI_ICONS.flame}<span>Daily Warmup</span>`;
+        warmBtn.onclick = launchDailyRapidWarmup;
+        actions.appendChild(warmBtn);
+      }
+      if (typeof isTabAllowed !== "function" || isTabAllowed("focus")) {
+        const focusBtn = document.createElement("button");
+        focusBtn.type = "button";
+        focusBtn.id = "dashFocusBtn";
+        focusBtn.className = "btn btn-subtle";
+        focusBtn.innerHTML = `${UI_ICONS.timer}<span>Focus Timer</span>`;
+        focusBtn.onclick = openFocusModal;
+        actions.appendChild(focusBtn);
+      }
     }
   };
 
@@ -30629,6 +31825,9 @@ window.addEventListener("DOMContentLoaded", () => {
   state.settings.scribbleEnabled = Boolean(rawSet.scribbleEnabled);
   state.settings.scribblePalmReject = rawSet.scribblePalmReject !== false;
   state.settings.scribbleFloating = Boolean(rawSet.scribbleFloating);
+  state.settings.scribbleSize = ["default", "large", "xl", "full"].includes(rawSet.scribbleSize) ? rawSet.scribbleSize : "default";
+  const SCRIB_SIZE_ORDER = ["default", "large", "xl", "full"];
+  const SCRIB_SIZE_LABELS = { default: "Default", large: "Large", xl: "XL", full: "Full" };
 
   const INK_COLORS = [
     { id: "auto",    label: "Auto Ink",  dark: "#F1F5FB", light: "#1E293B" },
@@ -30659,6 +31858,7 @@ window.addEventListener("DOMContentLoaded", () => {
     activeStroke: null,
     saveTimer: null,
     dbPromise: null,
+    scrollMode: false,
     posLeft: null,
     posTop: null
   };
@@ -30836,8 +32036,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const page = getActivePage();
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const cssW = Math.max(260, vp.clientWidth - 4);
-    const cssH = Math.max(DEFAULT_PAGE_H, Number(page.height) || DEFAULT_PAGE_H);
+    const cssW = Math.max(260, Math.floor(vp.clientWidth - 4));
+    const vpMinH = Math.max(DEFAULT_PAGE_H, Math.floor((vp.clientHeight || 0) - 4));
+    const cssH = Math.max(vpMinH, Number(page.height) || DEFAULT_PAGE_H);
 
     if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
       canvas.width = Math.round(cssW * dpr);
@@ -30885,11 +32086,14 @@ window.addEventListener("DOMContentLoaded", () => {
     const root = document.getElementById("scribblePanel");
     if (!root || !sc.isOpen) return;
 
+    const szKey = ["default", "large", "xl", "full"].includes(state.settings.scribbleSize)
+      ? state.settings.scribbleSize
+      : "default";
     const useFloating = Boolean(state.settings.scribbleFloating) || sc.readOnly;
     if (useFloating) {
       if (root.parentElement !== document.body) document.body.appendChild(root);
-      root.className = "v60-scrib-panel is-floating";
-      if (sc.posLeft !== null && sc.posTop !== null && state.deviceProfile !== "phone") {
+      root.className = `v60-scrib-panel is-floating scrib-sz-${szKey}`;
+      if (szKey !== "full" && sc.posLeft !== null && sc.posTop !== null && state.deviceProfile !== "phone") {
         root.style.left = `${sc.posLeft}px`;
         root.style.top = `${sc.posTop}px`;
         root.style.right = "auto";
@@ -30901,11 +32105,11 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Default Docked Mode: sits strictly BELOW the question (zero overlap!)
+    // Default Docked Mode: full resizable height strictly BELOW question (scrollable up/down in Tests & Phone)
     root.style.left = "";
     root.style.top = "";
     root.style.right = "";
-    root.className = "v61-scrib-docked";
+    root.className = `v61-scrib-docked scrib-sz-${szKey}`;
 
     if (state.activeExam) {
       const qPane = document.getElementById("examQuestionPane");
@@ -30977,9 +32181,24 @@ window.addEventListener("DOMContentLoaded", () => {
       extP.disabled = (Number(page.height) || DEFAULT_PAGE_H) >= MAX_PAGE_H;
     }
 
+    const szBtn = root.querySelector("#scSizeBtn");
+    if (szBtn) {
+      const szKey = state.settings.scribbleSize || "default";
+      szBtn.textContent = `Size: ${SCRIB_SIZE_LABELS[szKey] || "Default"}`;
+    }
+    const jBtn = root.querySelector("#scJumpQBtn");
+    if (jBtn) jBtn.classList.toggle("hidden", Boolean(state.settings.scribbleFloating) || sc.readOnly);
+
+    const smBtn = root.querySelector("#scScrollModeBtn");
+    if (smBtn) {
+      smBtn.classList.toggle("active", Boolean(sc.scrollMode));
+      smBtn.textContent = sc.scrollMode ? "✎ Draw" : "✋ Scroll";
+    }
+
     const canvas = root.querySelector("#scribbleCanvas");
     if (canvas) {
       canvas.classList.toggle("palm-scroll-mode", Boolean(state.settings.scribblePalmReject));
+      canvas.classList.toggle("v63-scroll-mode", Boolean(sc.scrollMode));
     }
   }
 
@@ -30996,7 +32215,9 @@ window.addEventListener("DOMContentLoaded", () => {
           <span id="scLabelText" style="font-size:12.5px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Rough Work</span>
           <span id="scReadOnlyBadge" class="badge badge-local hidden" style="font-size:10px;">Read-Only</span>
         </div>
-        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+          <button type="button" id="scJumpQBtn" class="v5-chip-btn" title="Scroll back up to Question">↑ Q</button>
+          <button type="button" id="scSizeBtn" class="v5-chip-btn" title="Cycle Scribble Pad Height (Default / Large / XL / Full)">Size</button>
           <button type="button" id="scExportPngBtn" class="v5-chip-btn" title="Download Page PNG">PNG</button>
           <button type="button" id="scCloseBtn" class="icon-btn icon-ghost" style="width:28px; height:28px;" aria-label="Close Scribble Pad">${UI_ICONS.close}</button>
         </div>
@@ -31022,7 +32243,8 @@ window.addEventListener("DOMContentLoaded", () => {
           <button type="button" class="v5-sol-seg-btn" data-sc-size="4.8">L</button>
         </div>
 
-        <div style="display:flex; align-items:center; gap:4px;">
+        <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+          <button type="button" id="scScrollModeBtn" class="v5-chip-btn" title="Toggle Finger Scroll vs Draw (great for scrolling up/down on phone)">✋ Scroll</button>
           <button type="button" id="scBgBtn" class="v5-chip-btn" title="Switch Paper (Grid / Ruled / Blank)">Grid</button>
           <button type="button" id="scUndoBtn" class="v5-chip-btn" title="Undo">↶</button>
           <button type="button" id="scRedoBtn" class="v5-chip-btn" title="Redo">↷</button>
@@ -31048,6 +32270,30 @@ window.addEventListener("DOMContentLoaded", () => {
 
     // Properly bind every single control ONCE (zero recursion, instant <2ms clicks)
     root.querySelector("#scCloseBtn").onclick = closeScribblePad;
+    root.querySelector("#scJumpQBtn").onclick = () => {
+      if (state.activeExam) {
+        document.getElementById("examQuestionPane")?.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById("pyqStageContainer")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    root.querySelector("#scSizeBtn").onclick = () => {
+      const curIdx = SCRIB_SIZE_ORDER.indexOf(state.settings.scribbleSize || "default");
+      const nextKey = SCRIB_SIZE_ORDER[(curIdx + 1) % SCRIB_SIZE_ORDER.length];
+      state.settings.scribbleSize = nextKey;
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      const sel = document.getElementById("selectScribbleSize");
+      if (sel) sel.value = nextKey;
+      placeScribbleHost();
+      syncScribbleToolbarState();
+      requestAnimationFrame(redrawScribbleCanvas);
+      showToast(`Scribble Pad Size: ${SCRIB_SIZE_LABELS[nextKey]}`);
+    };
+    root.querySelector("#scScrollModeBtn").onclick = () => {
+      sc.scrollMode = !sc.scrollMode;
+      syncScribbleToolbarState();
+      showToast(sc.scrollMode ? "Scroll Mode ON — swipe up/down freely" : "Draw Mode ON");
+    };
     root.querySelector("#scExportPngBtn").onclick = () => {
       const c = document.getElementById("scribbleCanvas");
       if (!c) return;
@@ -31141,11 +32387,12 @@ window.addEventListener("DOMContentLoaded", () => {
     };
     root.querySelector("#scExtendPageBtn").onclick = () => {
       const page = getActivePage();
-      page.height = Math.min(MAX_PAGE_H, (Number(page.height) || DEFAULT_PAGE_H) + 460);
+      const vp = document.getElementById("scribbleViewport");
+      const curVisH = Math.max(DEFAULT_PAGE_H, Math.floor((vp?.clientHeight || 0) - 4), Number(page.height) || DEFAULT_PAGE_H);
+      page.height = Math.min(MAX_PAGE_H, curVisH + 460);
       syncScribbleToolbarState();
       redrawScribbleCanvas();
       scheduleScribbleSave();
-      const vp = document.getElementById("scribbleViewport");
       if (vp) vp.scrollTop = vp.scrollHeight;
     };
 
@@ -31187,6 +32434,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     canvas.addEventListener("pointerdown", (e) => {
       if (sc.readOnly) return;
+      if (sc.scrollMode && e.pointerType !== "pen") return;
       if (state.settings.scribblePalmReject && e.pointerType === "touch") return;
       if (e.button === 2) return;
       e.preventDefault();
@@ -31262,6 +32510,15 @@ window.addEventListener("DOMContentLoaded", () => {
 
     canvas.addEventListener("pointerup", finishStroke);
     canvas.addEventListener("pointercancel", finishStroke);
+
+    // Live ResizeObserver keeps writable canvas 100% synced with Default/Large/XL/Full pad height
+    const vpEl = root.querySelector("#scribbleViewport");
+    if (vpEl && typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => {
+        if (sc.isOpen) requestAnimationFrame(redrawScribbleCanvas);
+      });
+      ro.observe(vpEl);
+    }
   }
 
   function getCurrentContextQuestion() {
@@ -31321,7 +32578,7 @@ window.addEventListener("DOMContentLoaded", () => {
     syncScribbleToolbarState();
     requestAnimationFrame(() => {
       redrawScribbleCanvas();
-      if (!state.settings.scribbleFloating && !readOnly && !state.activeExam) {
+      if (!state.settings.scribbleFloating && !readOnly) {
         root?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
@@ -31488,11 +32745,18 @@ window.addEventListener("DOMContentLoaded", () => {
   function positionCalcBesideDrill() {
     window.openGateCalculator?.();
     const calcEl = document.getElementById("gateCalcRoot");
-    if (calcEl && state.deviceProfile !== "phone" && window.innerWidth >= 980) {
+    if (!calcEl) return;
+    if (state.deviceProfile !== "phone" && window.innerWidth >= 980) {
       calcEl.style.left = "auto";
       calcEl.style.right = "22px";
       calcEl.style.top = "86px";
       calcEl.style.bottom = "auto";
+    } else {
+      calcEl.style.left = "";
+      calcEl.style.right = "";
+      calcEl.style.top = "";
+      calcEl.style.bottom = "";
+      requestAnimationFrame(() => window.autoSizeCalculatorForViewport?.());
     }
   }
 
@@ -31591,37 +32855,81 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function openCalcDrillModal() {
+    if (typeof isTabAllowed === "function" && !isTabAllowed("calc_drill")) {
+      showToast("Calculator Speed Drill is not enabled for your account.");
+      return;
+    }
+    document.body.classList.add("v64-calc-drill-open");
     renderCalcDrillModal();
     document.getElementById("calcDrillModal")?.classList.add("open");
+    requestAnimationFrame(() => window.autoSizeCalculatorForViewport?.());
   }
   window.openCalcDrillModal = openCalcDrillModal;
 
   // --------------------------------------------------------------------------
-  // 5. VALID ABSOLUTE-URL PWA MANIFEST (ZERO CONSOLE WARNING ON file:// OR HTTPS)
+  // 5. ANDROID & DESKTOP PWA INSTALL ENGINE (Uses Static ./manifest.webmanifest)
   // --------------------------------------------------------------------------
+  let deferredInstallPrompt = null;
+
+  function syncPwaInstallUI() {
+    const isStandalone = Boolean(
+      (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches)) ||
+      window.navigator.standalone
+    );
+    const drwBtn = document.getElementById("drawerInstallAppBtn");
+    const setBtn = document.getElementById("settingsInstallAppBtn");
+    const setDesc = document.getElementById("settingsInstallAppDesc");
+
+    if (isStandalone) {
+      drwBtn?.classList.add("hidden");
+      if (setBtn) { setBtn.textContent = "Installed ✓"; setBtn.disabled = true; }
+      if (setDesc) setDesc.textContent = "Running in fullscreen installed EE Studio app mode.";
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      drwBtn?.classList.remove("hidden");
+      if (setBtn) { setBtn.textContent = "Install App"; setBtn.disabled = false; }
+      if (setDesc) setDesc.textContent = "Tap Install App to add EE Studio with its icon to your home screen.";
+    } else {
+      drwBtn?.classList.add("hidden");
+      if (setBtn) { setBtn.textContent = "How to Install"; setBtn.disabled = false; }
+    }
+  }
+
+  async function triggerPwaInstall() {
+    if (deferredInstallPrompt) {
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice?.outcome === "accepted") {
+          showToast("Installing EE Studio to your Home Screen…");
+        }
+        deferredInstallPrompt = null;
+        syncPwaInstallUI();
+        return;
+      } catch { /* fallback message below */ }
+    }
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    if (isIos) {
+      showToast("In Safari, tap Share (↑) → 'Add to Home Screen' for fullscreen EE Studio.");
+    } else {
+      showToast("In Chrome, tap ⋮ Menu → 'Install app' / 'Add to Home screen' (requires HTTPS / GitHub Pages).");
+    }
+  }
+
   function injectPwaManifest() {
-    if (document.querySelector('link[rel="manifest"]')) return;
-    if (location.protocol !== "http:" && location.protocol !== "https:") return;
-    try {
-      const baseUrl = new URL("./", location.href).href;
-      const svgIcon = "data:image/svg+xml," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#4F46E5"/><path d="M105 32L50 108h40l-6 52 58-76h-40l3-52z" fill="#FFFFFF"/></svg>`
-      );
-      const manifest = {
-        name: "EE Studio — GATE Electrical Engineering",
-        short_name: "EE Studio",
-        start_url: baseUrl,
-        scope: baseUrl,
-        display: "standalone",
-        background_color: "#0A0E17",
-        theme_color: "#0A0E17",
-        icons: [{ src: svgIcon, sizes: "192x192", type: "image/svg+xml" }]
-      };
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
-      document.head.appendChild(link);
-    } catch { /* ignore */ }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncPwaInstallUI();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      syncPwaInstallUI();
+      showToast("EE Studio installed cleanly!");
+    });
+    syncPwaInstallUI();
   }
 
   // --------------------------------------------------------------------------
@@ -31651,6 +32959,19 @@ window.addEventListener("DOMContentLoaded", () => {
       applyScribbleSettingsUI();
       showToast(state.settings.scribbleFloating ? "Scribble Pad: Floating Window Mode" : "Scribble Pad: Docked Below Question");
     });
+    document.getElementById("selectScribbleSize")?.addEventListener("change", (e) => {
+      const val = e.target.value;
+      state.settings.scribbleSize = ["default", "large", "xl", "full"].includes(val) ? val : "default";
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      applyScribbleSettingsUI();
+      showToast(`Scribble Pad Size: ${SCRIB_SIZE_LABELS[state.settings.scribbleSize]}`);
+    });
+    document.getElementById("drawerInstallAppBtn")?.addEventListener("click", () => {
+      closeDrawer();
+      triggerPwaInstall();
+    });
+    document.getElementById("settingsInstallAppBtn")?.addEventListener("click", triggerPwaInstall);
+    syncPwaInstallUI();
 
     document.getElementById("drawerCalcDrillBtn")?.addEventListener("click", () => {
       closeDrawer();
@@ -31659,7 +32980,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const closeCd = () => {
       stopCalcDrill();
       cd.cur = null;
+      document.body.classList.remove("v64-calc-drill-open");
       document.getElementById("calcDrillModal")?.classList.remove("open");
+      requestAnimationFrame(() => window.autoSizeCalculatorForViewport?.());
     };
     document.getElementById("closeCalcDrillModal")?.addEventListener("click", closeCd);
     document.getElementById("calcDrillModal")?.addEventListener("click", (e) => {
