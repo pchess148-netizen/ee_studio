@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-b4622e22" />
+  <meta name="ee-build" content="v5.8.1-20270101-d4695fcb" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-b4622e22";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-d4695fcb";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -9440,6 +9440,159 @@ html[data-theme="daylight"],
   overflow-y: hidden;
 }
 
+
+/* ==========================================================================
+   v7.5 MOBILE PYQ ARENA & FORMULA TOOLBARS + ZERO-ORPHAN PDF PAGINATION
+   ========================================================================== */
+.v75-formula-row-ai {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+
+@media (max-width: 767px) {
+  /* PYQ Arena (Solve, Step Order, Timed Test, Blitz, Extra PYQ):
+     Clean edge-to-edge Calc / Shuffle / Filters row with zero scattered gaps */
+  .v75-pyq-action-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .v75-pyq-action-bar > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+  }
+  .v75-pyq-action-bar > button.v75-btn-wide {
+    flex: 1.55 1 0 !important;
+  }
+
+  /* PYQ Filter Card: eliminate dangling half-width All Marks & Reset controls */
+  .v75-pyq-filter-box .v75-filter-full {
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-column: 1 / -1 !important;
+    justify-content: center !important;
+  }
+
+  /* Formula Reference Header Buttons (Saved AI, Related Formulas, Recall Blur,
+     Export PDF, Export .txt): Symmetrical 6-column full-width grid */
+  .v75-formula-action-bar {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+  }
+  .v75-formula-action-bar > button {
+    grid-column: span 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 6px 6px !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    font-size: 0.77rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  /* 5 buttons -> Row 1: 2 buttons (50% / 50%), Row 2: 3 buttons (33.3% each) */
+  .v75-formula-action-bar > button:first-child:nth-last-child(5),
+  .v75-formula-action-bar > button:nth-child(2):nth-last-child(4) {
+    grid-column: span 3 !important;
+  }
+  /* 4 buttons -> 2x2 grid (50% each) */
+  .v75-formula-action-bar > button:first-child:nth-last-child(4),
+  .v75-formula-action-bar > button:first-child:nth-last-child(4) ~ button {
+    grid-column: span 3 !important;
+  }
+  /* 2 buttons -> 1 row (50% / 50%) */
+  .v75-formula-action-bar > button:first-child:nth-last-child(2),
+  .v75-formula-action-bar > button:first-child:nth-last-child(2) ~ button {
+    grid-column: span 3 !important;
+  }
+  /* 1 button -> full width */
+  .v75-formula-action-bar > button:only-child {
+    grid-column: 1 / -1 !important;
+  }
+  .v75-formula-row-ai {
+    padding: 4px 10px !important;
+    min-height: 32px !important;
+    font-size: 0.76rem !important;
+  }
+}
+
+/* Universal Zero-Orphan PDF Print Pagination (All Sections & Android/Desktop Chrome) */
+@media print {
+  .print-sheet-root,
+  #printSheetRoot,
+  .print-sheet-root > div,
+  #printSheetRoot > div {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .print-sheet-root .v75-pdf-after-break,
+  #printSheetRoot .v75-pdf-after-break {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  .print-sheet-root .v75-pdf-new-page,
+  #printSheetRoot .v75-pdf-new-page {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+  .print-sheet-root h1,
+  .print-sheet-root h2,
+  .print-sheet-root h3,
+  .print-sheet-root h4,
+  .print-sheet-root .v75-pdf-keep-with-next,
+  #printSheetRoot h1,
+  #printSheetRoot h2,
+  #printSheetRoot h3,
+  #printSheetRoot h4,
+  #printSheetRoot .v75-pdf-keep-with-next {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    orphans: 3;
+    widows: 3;
+  }
+  .print-sheet-root .v75-pdf-keep-group,
+  #printSheetRoot .v75-pdf-keep-group {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .print-sheet-root tr,
+  .print-sheet-root thead,
+  #printSheetRoot tr,
+  #printSheetRoot thead {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -10534,7 +10687,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-b4622e22</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-d4695fcb</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -10803,7 +10956,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 19:58:37 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 23:26:11 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -13922,6 +14075,191 @@ function initCoreEvents() {
   syncNotificationSettingsUI();
   applyHideScrollbarsUI();
   initEquationScrollGlowObserver();
+
+  // v7.5 Mobile PYQ/Formula Toolbar Organizer + Universal Zero-Orphan PDF Pagination
+  function syncMobileToolbarsV75() {
+    try {
+      // 1. PYQ Arena & Additional PYQ action rows (Calc / Shuffle / Filters)
+      ["view-pyq", "view-extra-pyq"].forEach((vid) => {
+        const view = document.getElementById(vid);
+        if (!view) return;
+        view.querySelectorAll("button").forEach((btn) => {
+          const txt = String(btn.textContent || "").trim();
+          const title = String(btn.getAttribute("title") || btn.getAttribute("aria-label") || "");
+          const isFilterOrShuffle =
+            /^filters\b/i.test(txt) ||
+            /shuffle|filter|calculator/i.test(title) ||
+            /shuffle|filter/i.test(btn.id || "");
+          if (!isFilterOrShuffle) return;
+          const bar = btn.parentElement;
+          if (!bar || bar.tagName !== "DIV") return;
+          if (bar.classList.contains("pyq-card") || bar.classList.contains("surface-card") || bar.classList.contains("seg-group")) return;
+          const directBtns = Array.from(bar.children).filter((el) => el.tagName === "BUTTON");
+          if (directBtns.length >= 2 && directBtns.length <= 4) {
+            bar.classList.add("v75-pyq-action-bar");
+            directBtns.forEach((b) => {
+              const t = String(b.textContent || "").trim();
+              b.classList.toggle("v75-btn-wide", t.length >= 4);
+            });
+          }
+        });
+
+        // Clean up dangling half-width All Marks select & Reset button inside PYQ filter card
+        view.querySelectorAll("button").forEach((btn) => {
+          if (/^diagram\s+qs\s+only$/i.test(String(btn.textContent || "").trim())) {
+            const box = btn.closest(".surface-card, .filter-panel, .pyq-filters, div");
+            if (box) {
+              box.classList.add("v75-pyq-filter-box");
+              box.querySelectorAll("select").forEach((sel) => {
+                if (sel.options && sel.options[0] && /all\s+marks/i.test(sel.options[0].textContent || "")) {
+                  sel.classList.add("v75-filter-full");
+                  if (sel.parentElement && sel.parentElement !== box && sel.parentElement.children.length === 1) {
+                    sel.parentElement.classList.add("v75-filter-full");
+                  }
+                }
+              });
+              box.querySelectorAll("button").forEach((b) => {
+                if (/^reset$/i.test(String(b.textContent || "").trim())) {
+                  b.classList.add("v75-filter-full");
+                }
+              });
+            }
+          }
+        });
+      });
+
+      // 2. Formula Reference header action bar (Saved AI, Related Formulas, Recall Blur, Export PDF, Export .txt)
+      const fView = document.getElementById("view-formulas");
+      if (fView) {
+        fView.querySelectorAll("button").forEach((btn) => {
+          const txt = String(btn.textContent || "").trim();
+          if (/^(?:export\s+pdf|recall\s+blur|export\s+\.txt)$/i.test(txt)) {
+            const bar = btn.parentElement;
+            if (bar && bar.tagName === "DIV" && !bar.classList.contains("surface-card") && !bar.classList.contains("formula-card")) {
+              const directBtns = Array.from(bar.children).filter((el) => el.tagName === "BUTTON");
+              if (directBtns.length >= 2 && directBtns.length <= 6) {
+                bar.classList.add("v75-formula-action-bar");
+              }
+            }
+          } else if (/^✦\s*ai$/i.test(txt) || btn.hasAttribute("data-v68-formula-ai")) {
+            btn.classList.add("v75-formula-row-ai");
+          }
+        });
+      }
+    } catch { /* non-fatal UI layout pass */ }
+  }
+
+  function preparePrintSheetPaginationV75() {
+    try {
+      const root = document.getElementById("printSheetRoot") || document.querySelector(".print-sheet-root");
+      if (!root) return;
+
+      // Idempotent reset before tagging
+      root.querySelectorAll(".v75-pdf-after-break, .v75-pdf-new-page, .v75-pdf-keep-with-next").forEach((el) => {
+        el.classList.remove("v75-pdf-after-break", "v75-pdf-new-page", "v75-pdf-keep-with-next");
+      });
+
+      // 1. Detect Table of Contents / Index tables and force a clean page break right after TOC
+      let hasToc = false;
+      root.querySelectorAll("table, section, div").forEach((el) => {
+        if (el.tagName === "TABLE") {
+          const hdrTxt = String(el.querySelector("thead, tr")?.textContent || "").toLowerCase();
+          if (
+            (hdrTxt.includes("concept") && (hdrTxt.includes("subject") || hdrTxt.includes("creator"))) ||
+            (hdrTxt.includes("section") && hdrTxt.includes("formulas"))
+          ) {
+            el.classList.add("v75-pdf-after-break");
+            hasToc = true;
+          }
+        } else if (/\b(?:toc|table-of-contents)\b/i.test(el.className || "")) {
+          el.classList.add("v75-pdf-after-break");
+          hasToc = true;
+        }
+      });
+
+      // 2. Start every major section / concept heading cleanly on a new page (except first block when no TOC)
+      const majorSections = Array.from(
+        root.querySelectorAll(
+          ".print-concept-section, .ps-concept-section, .pdf-concept-block, .print-section, section, article"
+        )
+      ).filter((el) => !el.parentElement?.closest(".print-concept-section, .ps-concept-section, .pdf-concept-block, .print-section, section, article"));
+
+      if (majorSections.length > 0) {
+        majorSections.forEach((sec, idx) => {
+          if (idx > 0 || hasToc) sec.classList.add("v75-pdf-new-page");
+        });
+      } else {
+        // Fallback when PDF uses flat headings (e.g. "1. Rating of...", "1.1 Linear Algebra")
+        const topHeadings = Array.from(root.querySelectorAll("h1, h2, h3")).filter((hd) => {
+          const t = String(hd.textContent || "").trim();
+          return /^\d+(?:\.\d+)?[.)]?\s+\S/.test(t);
+        });
+        topHeadings.forEach((hd, idx) => {
+          if (idx > 0 || hasToc) {
+            const target =
+              hd.previousElementSibling && /^(?:HR)$/.test(hd.previousElementSibling.tagName)
+                ? hd.previousElementSibling
+                : hd;
+            target.classList.add("v75-pdf-new-page");
+          }
+        });
+      }
+
+      // 3. Keep EVERY heading glued to its immediate content / metadata (zero orphaned headings)
+      root.querySelectorAll("h1, h2, h3, h4, h5").forEach((hd) => {
+        hd.classList.add("v75-pdf-keep-with-next");
+        const next = hd.nextElementSibling;
+        if (
+          next &&
+          !hd.closest(".v75-pdf-keep-group") &&
+          !/^(?:TABLE|SECTION|ARTICLE)$/i.test(next.tagName) &&
+          String(next.textContent || "").trim().length > 0 &&
+          String(next.textContent || "").trim().length <= 320 &&
+          !next.querySelector("table")
+        ) {
+          const grp = document.createElement("div");
+          grp.className = "v75-pdf-keep-group";
+          if (hd.classList.contains("v75-pdf-new-page")) {
+            grp.classList.add("v75-pdf-new-page");
+            hd.classList.remove("v75-pdf-new-page");
+          }
+          hd.parentNode?.insertBefore(grp, hd);
+          grp.appendChild(hd);
+          grp.appendChild(next);
+        }
+      });
+    } catch { /* non-fatal print pagination pass */ }
+  }
+  window.preparePrintSheetPaginationV75 = preparePrintSheetPaginationV75;
+
+  if (!window.__eeV75HooksBound) {
+    window.__eeV75HooksBound = true;
+    // Wrap window.print so Android/Desktop Print Spooler receives paginated DOM synchronously
+    if (typeof window.print === "function") {
+      const origPrintV75 = window.print.bind(window);
+      window.print = function () {
+        preparePrintSheetPaginationV75();
+        return origPrintV75();
+      };
+    }
+    window.addEventListener("beforeprint", preparePrintSheetPaginationV75);
+
+    let v75MobTimer = 0;
+    const scheduleMobSync = () => {
+      if (v75MobTimer) return;
+      v75MobTimer = requestAnimationFrame(() => {
+        v75MobTimer = 0;
+        syncMobileToolbarsV75();
+      });
+    };
+    const obs = new MutationObserver(scheduleMobSync);
+    ["view-pyq", "view-extra-pyq", "view-formulas"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el, { childList: true, subtree: true });
+    });
+    setTimeout(syncMobileToolbarsV75, 120);
+  }
+
   upgradeSettingsModalToTabsV71();
   const closeSetBtn = document.getElementById("closeSettingsModal");
   if (closeSetBtn) closeSetBtn.onclick = () => document.getElementById("settingsModal")?.classList.remove("open");
@@ -36299,6 +36637,16 @@ window.addEventListener("DOMContentLoaded", () => {
       triggerVisualExplainPass(qid, activeRow, true);
     });
     const hasAnyV68Vis = Boolean(hasVisualSpec || (Array.isArray(c.circuitikz_board?.panels) && c.circuitikz_board.panels.length) || (c.kroki_diagram && (c.kroki_diagram.svg_markup || c.kroki_diagram.svg_url)) || (Array.isArray(c.vector_board?.panels) && c.vector_board.panels.length) || (Array.isArray(c.uploaded_diagrams) && c.uploaded_diagrams.length) || c.ai_illustration?.url);
+    // v7.5 Remove dormant TikZ scripts whenever #conceptModal hides (X, Esc, or backdrop)
+    const _cmV75 = document.getElementById("conceptModal");
+    if (_cmV75 && !_cmV75.dataset.v75TikzCleanBound) {
+      _cmV75.dataset.v75TikzCleanBound = "1";
+      new MutationObserver(() => {
+        if (_cmV75.classList.contains("hidden")) {
+          _cmV75.querySelectorAll('script[type="text/tikz"]').forEach((n) => n.remove());
+        }
+      }).observe(_cmV75, { attributes: true, attributeFilter: ["class"] });
+    }
     if (!hasAnyV68Vis && !c.visual_checked && !isVisLoading && !visualExplainAttempted[String(activeRow.id)]) {
       setTimeout(() => triggerVisualExplainPass(qid, activeRow, false), 120);
     }
@@ -41420,109 +41768,26 @@ window.addEventListener("DOMContentLoaded", () => {
   // Lazy-load browser TikZJax WASM ONLY when a CircuiTikZ panel needs client-side fallback rendering
   let tikzJaxLoaded = false;
   function ensureTikzJaxLoaded() {
-    if (tikzJaxLoaded || document.querySelector('script[data-ee-tikzjax="1"]')) return;
+    if (tikzJaxLoaded || document.getElementById("eeTikzJaxScript")) return;
     tikzJaxLoaded = true;
-    try {
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/fonts.css";
-      document.head.appendChild(css);
-      const sc = document.createElement("script");
-      sc.src = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/tikzjax.js";
-      sc.async = true;
-      sc.dataset.eeTikzjax = "1";
-      document.head.appendChild(sc);
-    } catch { /* ignore */ }
-  }
-
-  // Standardized IEEE/IEC <defs> Vector Symbol Library for legacy vector_board panels (uniquely scoped for v7.3)
-  const V73_IEEE_VECTOR_DEFS_SVG = `
-    <defs>
-      <g id="sym-nmos">
-        <line x1="-18" y1="0" x2="-6" y2="0" stroke="var(--vb-wire)" stroke-width="2"/>
-        <line x1="-6" y1="-14" x2="-6" y2="14" stroke="var(--vb-emerald)" stroke-width="2.4"/>
-        <line x1="-1" y1="-14" x2="-1" y2="14" stroke="var(--vb-emerald)" stroke-width="2" stroke-dasharray="6,4"/>
-        <polyline points="12,-22 12,-10 -1,-10" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
-        <polyline points="-1,10 12,10 12,22" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
-        <polygon points="1,0 8,-3.5 8,3.5" fill="var(--vb-emerald)"/>
-      </g>
-      <g id="sym-pmos">
-        <line x1="-18" y1="0" x2="-10" y2="0" stroke="var(--vb-wire)" stroke-width="2"/>
-        <circle cx="-8" cy="0" r="2.6" fill="var(--vb-panel-bg)" stroke="var(--vb-accent)" stroke-width="1.8"/>
-        <line x1="-5" y1="-14" x2="-5" y2="14" stroke="var(--vb-accent)" stroke-width="2.4"/>
-        <line x1="0" y1="-14" x2="0" y2="14" stroke="var(--vb-accent)" stroke-width="2" stroke-dasharray="6,4"/>
-        <polyline points="12,-22 12,-10 0,-10" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
-        <polyline points="0,10 12,10 12,22" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
-        <polygon points="9,0 2,-3.5 2,3.5" fill="var(--vb-accent)"/>
-      </g>
-      <g id="sym-res"><path d="M-22,0 L-16,0 L-13,-7 L-7,7 L-1,-7 L5,7 L11,-7 L16,0 L22,0" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linejoin="round"/></g>
-      <g id="sym-res-v"><path d="M0,-22 L0,-16 L-7,-13 L7,-7 L-7,-1 L7,5 L-7,11 L0,16 L0,22" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linejoin="round"/></g>
-      <g id="sym-ind"><path d="M-24,0 L-18,0 Q-13,-12 -8,0 Q-3,-12 2,0 Q7,-12 12,0 Q17,-12 18,0 L24,0" fill="none" stroke="var(--vb-wire)" stroke-width="2"/></g>
-      <g id="sym-cap"><line x1="-18" y1="0" x2="-4" y2="0" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-4" y1="-12" x2="-4" y2="12" stroke="var(--vb-wire)" stroke-width="2.4"/><line x1="4" y1="-12" x2="4" y2="12" stroke="var(--vb-wire)" stroke-width="2.4"/><line x1="4" y1="0" x2="18" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
-      <g id="sym-diode"><line x1="-18" y1="0" x2="-8" y2="0" stroke="var(--vb-wire)" stroke-width="2"/><polygon points="-8,-10 -8,10 8,0" fill="none" stroke="var(--vb-emerald)" stroke-width="2"/><line x1="8" y1="-10" x2="8" y2="10" stroke="var(--vb-emerald)" stroke-width="2.4"/><line x1="8" y1="0" x2="18" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
-      <g id="sym-opamp"><polygon points="-22,-22 -22,22 24,0" fill="none" stroke="var(--vb-accent)" stroke-width="2.2"/><text x="-16" y="-8" fill="var(--vb-ink)" font-size="11" font-weight="800">−</text><text x="-16" y="14" fill="var(--vb-ink)" font-size="11" font-weight="800">+</text><line x1="-26" y1="-12" x2="-22" y2="-12" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-26" y1="12" x2="-22" y2="12" stroke="var(--vb-wire)" stroke-width="2"/><line x1="24" y1="0" x2="28" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
-      <g id="sym-gnd"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-11" y1="7" x2="11" y2="7" stroke="var(--vb-wire)" stroke-width="2.2"/><line x1="-7" y1="11.5" x2="7" y2="11.5" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-3" y1="16" x2="3" y2="16" stroke="var(--vb-wire)" stroke-width="1.8"/></g>
-      <g id="sym-vdd"><line x1="0" y1="0" x2="0" y2="-11" stroke="var(--vb-rose)" stroke-width="2.2"/><line x1="-14" y1="-11" x2="14" y2="-11" stroke="var(--vb-rose)" stroke-width="2.6"/></g>
-      <g id="sym-dc"><line x1="0" y1="-20" x2="0" y2="-14" stroke="var(--vb-wire)" stroke-width="2"/><circle cx="0" cy="0" r="14" fill="none" stroke="var(--vb-accent)" stroke-width="2"/><text x="0" y="-3" text-anchor="middle" fill="var(--vb-rose)" font-size="11" font-weight="800">+</text><text x="0" y="10" text-anchor="middle" fill="var(--vb-ink)" font-size="11" font-weight="800">−</text><line x1="0" y1="14" x2="0" y2="20" stroke="var(--vb-wire)" stroke-width="2"/></g>
-      <g id="sym-ac"><line x1="0" y1="-20" x2="0" y2="-14" stroke="var(--vb-wire)" stroke-width="2"/><circle cx="0" cy="0" r="14" fill="none" stroke="var(--vb-accent)" stroke-width="2"/><text x="0" y="5" text-anchor="middle" fill="var(--vb-accent)" font-size="15" font-weight="700">~</text><line x1="0" y1="14" x2="0" y2="20" stroke="var(--vb-wire)" stroke-width="2"/></g>
-    </defs>
-  `;
-
-  function sanitizeClientSvgBody(raw) {
-    return String(raw || "")
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-      .replace(/<foreignObject\b[^>]*>[\s\S]*?<\/foreignObject>/gi, "")
-      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-      .replace(/javascript\s*:/gi, "");
-  }
-
-  function buildCustomVisualPanelHtml(eid, st, isCustomBusy, hasAnyVisual) {
-    if (typeof window.canUseLearnConcept === "function" && !window.canUseLearnConcept()) return "";
-    const isOpen = Boolean(st.customOpen);
-    const mode = st.customMode || "auto";
-    return `
-      <div class="v71-custom-vis-box" data-vis-custom-eid="${escapeHtml(eid)}">
-        <div class="v71-custom-vis-head">
-          <div style="font-size:12.5px; color:var(--text-secondary);">
-            <strong style="color:var(--text-primary);">${hasAnyVisual ? "Need a clearer or custom engineering diagram?" : "Visual Reference"}</strong>
-            <span> Compile real LaTeX CircuiTikZ schematics, Kroki diagrams, textbook web figures, or free AI visuals.</span>
-          </div>
-          <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 11px; font-size:11.8px;" data-v71-toggle-custom="${escapeHtml(eid)}">
-            ${isOpen ? "Hide Options ▴" : "✦ Customize / Regenerate Visual"}
-          </button>
-        </div>
-        ${isOpen ? `
-          <div class="v71-custom-vis-form fade-in">
-            <div class="v71-custom-vis-modes" role="radiogroup" aria-label="Visual Engine">
-              ${[
-                ["auto", "Auto Best"],
-                ["circuitikz", "CircuiTikZ Schematic"],
-                ["web", "Web Diagrams"],
-                ["ai_img", "AI Visual (Free Cascade)"],
-                ["kroki", "Kroki (Timing / Block)"],
-                ["plot", "Math Plot"]
-              ].map(([mk, ml]) => `
-                <button type="button" class="chip-btn ${mode === mk ? "active" : ""}" style="font-size:11.4px; padding:4px 10px;" data-v71-cvis-mode="${mk}">${escapeHtml(ml)}</button>
-              `).join("")}
-            </div>
-            <div class="v71-custom-vis-row">
-              <input type="text"
-                     class="text-input"
-                     data-v71-cvis-desc="${escapeHtml(eid)}"
-                     maxlength="360"
-                     value="${escapeHtml(st.customDesc || "")}"
-                     placeholder="Describe exact schematic or visual (e.g. All CMOS logic gates NOT, NAND, NOR, OR, AND, XOR, XNOR)"
-                     ${isCustomBusy ? "disabled" : ""} />
-              <button type="button" class="btn btn-primary" style="min-height:36px; font-size:12.2px;" data-v71-cvis-go="${escapeHtml(eid)}" ${isCustomBusy ? "disabled" : ""}>
-                ${isCustomBusy
-                  ? `<svg class="icon icon-sm spinning" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Compiling &amp; Verifying…</span>`
-                  : `<span>Generate Visual</span>`}
-              </button>
-            </div>
-          </div>
-        ` : ""}
-      </div>
-    `;
+    // v7.5 Configure @rod2ik/tikzjax@1.6.0 BEFORE script load so circuitikz is loaded as a LaTeX PACKAGE (not a tikz library)
+    window.TikzJaxOptions = Object.assign({}, window.TikzJaxOptions || {}, {
+      tex: {
+        texPackages: { circuitikz: "" },
+        tikzLibraries: ["positioning", "arrows.meta", "calc"]
+      },
+      renderTimeout: 20000,
+      maxRetries: 1
+    });
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/fonts.css";
+    document.head.appendChild(link);
+    const s = document.createElement("script");
+    s.id = "eeTikzJaxScript";
+    s.src = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/tikzjax.min.js";
+    s.async = true;
+    document.head.appendChild(s);
   }
 
   function buildInteractiveVisualCardHtml(entryRow, isGenerating = false) {
@@ -41611,10 +41876,10 @@ window.addEventListener("DOMContentLoaded", () => {
         if (cleanSvg) {
           visualInner = cleanSvg;
         } else if (p.svg_url) {
-          visualInner = `<img src="${escapeHtml(p.svg_url)}" alt="${escapeHtml(p.title || "CircuiTikZ Schematic")}" loading="lazy" />`;
+          visualInner = `<img src="${escapeHtml(p.svg_url)}" alt="${escapeHtml(p.title || "CircuiTikZ Schematic")}" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" /><div class="v73-ckt-fallback-msg" style="display:none; padding:18px; text-align:center; color:var(--text-secondary); font-size:0.86rem;">Schematic image could not load. Tap <strong>Customize Visual &rarr; AI Visual</strong> or <strong>Web Diagram</strong> above.</div>`;
         } else if (p.tikz_code) {
           needsWasm = true;
-          visualInner = `<scr` + `ipt type="text/tikz" data-tikz-libraries="circuitikz">${p.tikz_code}</scr` + `ipt>`;
+          visualInner = `<scr` + `ipt type="text/tikz" data-tex-packages="circuitikz" data-tikz-libraries="positioning,arrows.meta,calc">${p.tikz_code}</scr` + `ipt>`;
         }
         return `
           <div class="v73-panel-card">
