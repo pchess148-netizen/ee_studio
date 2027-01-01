@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-8508003d" />
+  <meta name="ee-build" content="v5.8.1-20270101-770cf15f" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-8508003d";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-770cf15f";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -9593,6 +9593,42 @@ html[data-theme="daylight"],
   }
 }
 
+
+/* ==========================================================================
+   v7.6 MOBILE FILTER PROTECTION & GLOSSARY UNIT PILL POLISH
+   ========================================================================== */
+.v76-gloss-unit {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  /* Guarantee PYQ filter card controls NEVER crush horizontally onto one line */
+  .v75-pyq-filter-box .v76-filter-controls-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .v75-pyq-filter-box .v76-filter-controls-row > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -10687,7 +10723,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-8508003d</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-770cf15f</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -10956,7 +10992,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 23:34:11 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 23:48:34 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -14076,38 +14112,102 @@ function initCoreEvents() {
   applyHideScrollbarsUI();
   initEquationScrollGlowObserver();
 
-  // v7.5 Mobile PYQ/Formula Toolbar Organizer + Universal Zero-Orphan PDF Pagination
-  function syncMobileToolbarsV75() {
+  // v7.6 Hardened Mobile PYQ/Formula Toolbar Organizer + Glossary `| -` Cleaner
+  function cleanGlossaryDefinitionHtmlV76(html) {
+    let s = String(html || "");
+    if (!s || !s.includes("|")) return s;
+    // Strip trailing placeholder dash/empty unit markers: "| -", "| —", "| N/A", "| none", or bare "|"
+    const cleanedPlaceholder = s.replace(
+      /\s*\|\s*(?:[-–—]+|n\/a|na|none|dimensionless|unitless)?\s*(?:<br\s*\/?>\s*)*$/i,
+      ""
+    );
+    if (cleanedPlaceholder !== s) return cleanedPlaceholder.trim();
+
+    // Format genuine physical SI units (e.g. "Magnetic flux | Wb" -> clean subtle unit badge)
+    return s.replace(
+      /\s*\|\s*([^<>|]{1,28})\s*$/,
+      (_m, unitTxt) => {
+        const u = String(unitTxt || "").trim();
+        if (!u || /^[-–—]+$/.test(u)) return "";
+        return ` <span class="v76-gloss-unit">${escapeHtml(u)}</span>`;
+      }
+    );
+  }
+  window.cleanGlossaryDefinitionHtmlV76 = cleanGlossaryDefinitionHtmlV76;
+
+  function cleanGlossaryTablesV76(scopeRoot) {
     try {
-      // 1. PYQ Arena & Additional PYQ action rows (Calc / Shuffle / Filters)
+      const root = scopeRoot || document.getElementById("view-formulas");
+      if (!root) return;
+      root.querySelectorAll("table").forEach((tbl) => {
+        const hdr = String(tbl.querySelector("thead, tr")?.textContent || "").toLowerCase();
+        if (!hdr.includes("symbol") || (!hdr.includes("meaning") && !hdr.includes("definition"))) return;
+        tbl.querySelectorAll("tbody tr td:last-child, tr td:last-child").forEach((td) => {
+          if (td.dataset.v76GlossClean === "1" && !String(td.textContent || "").includes("|")) return;
+          const orig = td.innerHTML;
+          if (!orig.includes("|")) {
+            td.dataset.v76GlossClean = "1";
+            return;
+          }
+          const next = cleanGlossaryDefinitionHtmlV76(orig);
+          if (next !== orig) td.innerHTML = next;
+          td.dataset.v76GlossClean = "1";
+        });
+      });
+    } catch { /* non-fatal glossary cleaner */ }
+  }
+  window.cleanGlossaryTablesV76 = cleanGlossaryTablesV76;
+
+  function syncMobileToolbarsV75() {
+    // v7.6 strict pure-button guard: never tag filter rows containing inputs/selects/labels
+    try {
       ["view-pyq", "view-extra-pyq"].forEach((vid) => {
         const view = document.getElementById(vid);
         if (!view) return;
-        view.querySelectorAll("button").forEach((btn) => {
-          const txt = String(btn.textContent || "").trim();
-          const title = String(btn.getAttribute("title") || btn.getAttribute("aria-label") || "");
-          const isFilterOrShuffle =
-            /^filters\b/i.test(txt) ||
-            /shuffle|filter|calculator/i.test(title) ||
-            /shuffle|filter/i.test(btn.id || "");
-          if (!isFilterOrShuffle) return;
-          const bar = btn.parentElement;
-          if (!bar || bar.tagName !== "DIV") return;
-          if (bar.classList.contains("pyq-card") || bar.classList.contains("surface-card") || bar.classList.contains("seg-group")) return;
-          const directBtns = Array.from(bar.children).filter((el) => el.tagName === "BUTTON");
-          if (directBtns.length >= 2 && directBtns.length <= 4) {
-            bar.classList.add("v75-pyq-action-bar");
-            directBtns.forEach((b) => {
-              const t = String(b.textContent || "").trim();
-              b.classList.toggle("v75-btn-wide", t.length >= 4);
-            });
+
+        // First heal any container that mistakenly got .v75-pyq-action-bar while holding non-button controls
+        view.querySelectorAll(".v75-pyq-action-bar").forEach((el) => {
+          const kids = Array.from(el.children);
+          const hasFormCtrl = Boolean(el.querySelector("input, select, textarea, label"));
+          const allBtns = kids.length >= 2 && kids.length <= 4 && kids.every((c) => c.tagName === "BUTTON");
+          if (hasFormCtrl || !allBtns) {
+            el.classList.remove("v75-pyq-action-bar");
           }
         });
 
-        // Clean up dangling half-width All Marks select & Reset button inside PYQ filter card
+        // 1. Tag ONLY the pure-button top action bar ([Calc] [Shuffle] [Filters])
+        view.querySelectorAll("button").forEach((btn) => {
+          const txt = String(btn.textContent || "").trim();
+          const title = String(btn.getAttribute("title") || btn.getAttribute("aria-label") || "");
+          if (!/^filters\b/i.test(txt) && !/\bfilters\b/i.test(title)) return;
+          const bar = btn.parentElement;
+          if (!bar || bar.tagName !== "DIV") return;
+          if (bar.classList.contains("pyq-card") || bar.classList.contains("surface-card") || bar.classList.contains("seg-group")) return;
+          if (bar.querySelector("input, select, textarea, label")) return;
+          const kids = Array.from(bar.children);
+          if (kids.length < 2 || kids.length > 4) return;
+          if (!kids.every((el) => el.tagName === "BUTTON")) return;
+          // Reject filter-panel interior button bars
+          if (kids.some((b) => /^(?:diagram\s+qs\s+only|reset|official\s+chapters)/i.test(String(b.textContent || "").trim()))) return;
+
+          bar.classList.add("v75-pyq-action-bar");
+          kids.forEach((b) => {
+            const t = String(b.textContent || "").trim();
+            b.classList.toggle("v75-btn-wide", t.length >= 4);
+          });
+        });
+
+        // 2. Cleanly stack the PYQ filter card interior controls on mobile (zero overlap!)
         view.querySelectorAll("button").forEach((btn) => {
           if (/^diagram\s+qs\s+only$/i.test(String(btn.textContent || "").trim())) {
-            const box = btn.closest(".surface-card, .filter-panel, .pyq-filters, div");
+            const row = btn.parentElement;
+            if (row && row.tagName === "DIV") {
+              row.classList.remove("v75-pyq-action-bar");
+              if (row.querySelector("input, select, label")) {
+                row.classList.add("v76-filter-controls-row");
+              }
+            }
+            const box = btn.closest(".surface-card, .filter-panel, .pyq-filters") || row;
             if (box) {
               box.classList.add("v75-pyq-filter-box");
               box.querySelectorAll("select").forEach((sel) => {
@@ -14128,16 +14228,22 @@ function initCoreEvents() {
         });
       });
 
-      // 2. Formula Reference header action bar (Saved AI, Related Formulas, Recall Blur, Export PDF, Export .txt)
+      // 3. Formula Reference pure-button header action bar + Glossary `| -` cleanup
       const fView = document.getElementById("view-formulas");
       if (fView) {
         fView.querySelectorAll("button").forEach((btn) => {
           const txt = String(btn.textContent || "").trim();
           if (/^(?:export\s+pdf|recall\s+blur|export\s+\.txt)$/i.test(txt)) {
             const bar = btn.parentElement;
-            if (bar && bar.tagName === "DIV" && !bar.classList.contains("surface-card") && !bar.classList.contains("formula-card")) {
-              const directBtns = Array.from(bar.children).filter((el) => el.tagName === "BUTTON");
-              if (directBtns.length >= 2 && directBtns.length <= 6) {
+            if (
+              bar &&
+              bar.tagName === "DIV" &&
+              !bar.classList.contains("surface-card") &&
+              !bar.classList.contains("formula-card") &&
+              !bar.querySelector("input, select, textarea, label")
+            ) {
+              const kids = Array.from(bar.children);
+              if (kids.length >= 2 && kids.length <= 6 && kids.every((el) => el.tagName === "BUTTON")) {
                 bar.classList.add("v75-formula-action-bar");
               }
             }
@@ -14145,6 +14251,7 @@ function initCoreEvents() {
             btn.classList.add("v75-formula-row-ai");
           }
         });
+        cleanGlossaryTablesV76(fView);
       }
     } catch { /* non-fatal UI layout pass */ }
   }
@@ -14153,6 +14260,7 @@ function initCoreEvents() {
     try {
       const root = document.getElementById("printSheetRoot") || document.querySelector(".print-sheet-root");
       if (!root) return;
+      cleanGlossaryTablesV76(root);
 
       // Idempotent reset before tagging
       root.querySelectorAll(".v75-pdf-after-break, .v75-pdf-new-page, .v75-pdf-keep-with-next").forEach((el) => {
