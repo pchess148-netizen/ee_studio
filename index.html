@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-dbdf8427" />
+  <meta name="ee-build" content="v5.8.1-20270101-4de34a82" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-dbdf8427";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-4de34a82";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -9506,7 +9506,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-dbdf8427</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-4de34a82</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -9775,7 +9775,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 09:52:07 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 10:06:55 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -11931,6 +11931,15 @@ const BARE_MATH_RE = new RegExp([
   String.raw`-?\d+(?:\.\d+)?(?:\s*[kKmM])?\s*Omega\b`,
   String.raw`-?\d+(?:\.\d+)?\s*mu[FHAVWs]\b`,
   String.raw`-?\d+(?:\.\d+)?\s*\^\s*(?:\{\s*\\?circ\s*\}|\\?circ)`,
+
+  // 3a3. v7.0.6 Universal bare math (dropped-backslash frac/sqrt, signed exponents z^-1/10^-6, 2pi, jomega, trig/log calls, 3+j4, -infty)
+  String.raw`(?<![\\a-zA-Z])(?:d|t)?frac\{[^{}]+\}\{[^{}]+\}`,
+  String.raw`(?<![\\a-zA-Z])sqrt(?:\[[^\]]+\])?\{[^{}]+\}`,
+  String.raw`\b[A-Za-z0-9]{1,4}\^[-+][A-Za-z0-9]{1,4}\b`,
+  String.raw`\b(?:\d+(?:\.\d+)?pi|jomega)\b`,
+  String.raw`\b(?:arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc|log|ln|exp)\([^()]{1,36}\)`,
+  String.raw`(?<![a-zA-Z0-9])-?\d+(?:\.\d+)?\s*[+\-]\s*j\d+(?:\.\d+)?\b`,
+  String.raw`(?<![\\a-zA-Z])-?infty\b`,
 
   // 3b. Bare ROC / modulus / Re-Im inequalities (e.g. 0.9<|z|<1/0.9, |z|<1/0.9, |z|>0.9, Re(s)>-2)
   String.raw`(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*(?:<=|>=|<|>)\s*\|[a-zA-Z]\|\s*(?:<=|>=|<|>)\s*(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)`,
@@ -42415,9 +42424,10 @@ window.addEventListener("DOMContentLoaded", () => {
    MODULE: 16_additional_pyq.js
    ======================================================================== */
 /* ==========================================================================
-   MODULE 16 (v7.0.4b): ISOLATED ADDITIONAL PYQ BANK, OFFICIAL 2001–2027
+   MODULE 16 (v7.0.6): ISOLATED ADDITIONAL PYQ BANK, OFFICIAL 2001–2027
               GATE EE SHIFT AUDIT (SEPARATES UPCOMING 2027 & SUBJECT GAPS),
               ZERO-FLICKER IN-PLACE PROGRESSIVE STEPS & patchDOM() RENDERING,
+              SAFE OPTION-PREFIX CLEANING, QUESTION/OPTION/SOLUTION DIAGRAMS,
               GAP-FIRST DISCOVERY (1-OR-2 RETURN) & ADMIN MODERATION
    ========================================================================== */
 
@@ -42506,7 +42516,7 @@ window.addEventListener("DOMContentLoaded", () => {
     dbChecked: false,
     checkingDb: false,
     dbAudit: null,
-    auditTab: "missing",        // "missing" | "incomplete" | "complete"
+    auditTab: "missing",        // "missing" | "shifts2010" | "incomplete" | "complete"
 
     // Zero-flicker progressive step tracker (shows ONLY reached steps!)
     discovering: false,
@@ -42568,6 +42578,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const optImgs = r.option_images && typeof r.option_images === "object" && !Array.isArray(r.option_images)
       ? r.option_images
       : {};
+    const solImgs = Array.isArray(optImgs._solution)
+      ? optImgs._solution.map(u => String(u || "").trim()).filter(Boolean)
+      : (Array.isArray(r.solution_images) ? r.solution_images.map(u => String(u || "").trim()).filter(Boolean) : []);
     const steps = Array.isArray(r.steps) ? r.steps : [];
     const subj = String(r.subject || "s02").toLowerCase();
 
@@ -42588,11 +42601,40 @@ window.addEventListener("DOMContentLoaded", () => {
       prompt: String(r.prompt || ""),
       options: opts,
       option_images: optImgs,
+      solution_images: solImgs,
       image_url: String(r.image_url || "").trim(),
       correct_answer: String(r.correct_answer || ""),
       final_answer: String(r.final_answer || r.correct_answer || ""),
       steps
     };
+  }
+
+  /**
+   * Smartly removes redundant leading option labels ("A 0 A" -> "0 A",
+   * "(A) 5 V" -> "5 V", "A0.5 A" -> "0.5 A") while strictly preserving genuine
+   * math or English sentences starting with variable A/B/C/D ("A = 5 V",
+   * "A is singular").
+   */
+  function cleanExtraOptionText(rawOpt, letter, allOptions) {
+    let s = String(rawOpt || "").trim();
+    if (!s) return "";
+    const L = String(letter || "A").toUpperCase();
+    // 1. Always strip explicit "(A)", "A)", "A.", "A:", "A-", "Option A:"
+    s = s.replace(new RegExp(`^\\s*(?:option\\s+${L}\\s*[:.\\-)]|\\(${L}\\)|${L}[).:\\-])\\s*`, "i"), "");
+    // 2. Guard against genuine math expressions or English sentences ("A = 5 V", "A is singular")
+    const notVarOrVerb = `(?!(?:is|are|was|were|will|can|may|has|have|had|and|or|to|of|in|for|with|equals|must|should|only)\\b|[=<>≤≥+\\-*/^_(\\[])`;
+    const letters = ["A", "B", "C", "D"];
+    const optsArr = Array.isArray(allOptions) ? allOptions.slice(0, 4) : [];
+    const allPrefixed = optsArr.length >= 2 && optsArr.every((ot, i) => {
+      const li = letters[i];
+      return new RegExp(`^\\s*(?:\\(?${li}\\)?[).:\\-]?\\s+${notVarOrVerb}|${li}(?=[-+]?\\d|\\$|\\\\))`).test(String(ot || ""));
+    });
+    if (allPrefixed) {
+      s = s.replace(new RegExp(`^\\s*${L}(?:\\s+${notVarOrVerb}|(?=[-+]?\\d|\\$|\\\\))`), "");
+    } else {
+      s = s.replace(new RegExp(`^\\s*${L}\\s+(?=[-+]?\\d|\\$|\\\\)`), "");
+    }
+    return s.trim();
   }
 
   async function fetchAdditionalPyqsFromCloud(silent = true) {
@@ -42741,6 +42783,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
       let newMainUrl = null;
       const newOptMap = {};
+      const newSolList = [];
       let hasOptUpdates = false;
 
       for (const task of tasks) {
@@ -42754,9 +42797,15 @@ window.addEventListener("DOMContentLoaded", () => {
             data_url: cleanedDataUrl
           });
           if (up?.public_url) {
-            if (task.slot === "main") newMainUrl = up.public_url;
-            else {
-              newOptMap[String(task.slot).toUpperCase()] = up.public_url;
+            const slotStr = String(task.slot || "main");
+            if (slotStr === "main") {
+              newMainUrl = up.public_url;
+            } else if (slotStr.startsWith("sol_")) {
+              const sIdx = Math.max(0, parseInt(slotStr.slice(4), 10) || 0);
+              newSolList[sIdx] = up.public_url;
+              hasOptUpdates = true;
+            } else {
+              newOptMap[slotStr.toUpperCase()] = up.public_url;
               hasOptUpdates = true;
             }
             cleanedCount++;
@@ -42768,6 +42817,11 @@ window.addEventListener("DOMContentLoaded", () => {
         try {
           const existingRow = (state.additionalPyqs || []).find(r => r.id === addId);
           const mergedOpts = { ...(existingRow?.option_images || {}), ...newOptMap };
+          if (newSolList.some(Boolean)) {
+            const prevSol = Array.isArray(existingRow?.option_images?._solution) ? [...existingRow.option_images._solution] : [];
+            newSolList.forEach((u, i) => { if (u) prevSol[i] = u; });
+            mergedOpts._solution = prevSol.filter(Boolean);
+          }
           await supabaseRpc("rpc_update_additional_pyq_images", {
             p_token: state.sessionToken,
             p_id: addId,
@@ -43694,10 +43748,11 @@ window.addEventListener("DOMContentLoaded", () => {
           ? renderGateNatInputHtml("extraNatInput", xp.natInput, q.id, xp.submitted)
           : `<input id="extraNatInput" class="text-input nat-input" type="text" inputmode="decimal" value="${escapeHtml(xp.natInput)}" placeholder="Enter numerical answer…" ${xp.submitted ? "disabled" : ""} />`;
       } else {
+        const optSlots = Math.max(q.options.length, ["A", "B", "C", "D"].filter(l => Boolean(q.option_images?.[l])).length);
         answerAreaHtml = `
           <div class="options-list">
-            ${q.options.slice(0, 4).map((optTxt, oi) => {
-              const L = letters[oi];
+            ${letters.slice(0, Math.min(4, Math.max(2, optSlots))).map((L, oi) => {
+              const optTxt = q.options[oi] || "";
               const isSel = xp.selected.includes(L);
               const isCorrOpt = expLetters.includes(L);
               let cls = isSel ? "selected" : "";
@@ -43706,12 +43761,13 @@ window.addEventListener("DOMContentLoaded", () => {
                 else if (isSel && !isCorrOpt) cls = "wrong";
               }
               const optImg = q.option_images?.[L] || q.option_images?.[L.toLowerCase()] || "";
-              const cleanOpt = String(optTxt || "").replace(/^\s*(?:\([A-Da-d]\)|[A-Da-d][\).:\-])\s+/, "");
+              let cleanOpt = cleanExtraOptionText(optTxt, L, q.options);
+              if (optImg && new RegExp(`^(?:option\\s+)?${L}$`, "i").test(cleanOpt)) cleanOpt = "";
               return `
                 <button type="button" class="option-card ${cls}" data-extra-opt="${L}" ${xp.submitted ? "disabled" : ""}>
                   <span class="opt-key">${L}</span>
                   <div class="opt-body">
-                    <div>${renderRichText(cleanOpt)}</div>
+                    ${cleanOpt ? `<div>${renderRichText(cleanOpt)}</div>` : ""}
                     ${optImg ? `<div class="v70-opt-img-wrap" data-extra-zoom="${escapeHtml(optImg)}" title="Tap diagram to zoom"><img src="${escapeHtml(optImg)}" alt="Option ${L} diagram" loading="lazy" /></div>` : ""}
                   </div>
                 </button>
@@ -43728,12 +43784,22 @@ window.addEventListener("DOMContentLoaded", () => {
         </div>
       ` : "";
 
+      const solImgs = Array.isArray(q.solution_images) ? q.solution_images.filter(Boolean) : [];
       const stepsHtml = xp.showSteps ? `
         <div class="v70-sol-steps-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
             <strong style="font-size:13.8px; color:var(--emerald-ink);">Verified Step-by-Step Solution</strong>
             <span class="badge badge-cloud">Answer: ${renderRichText(q.final_answer || q.correct_answer)}</span>
           </div>
+          ${solImgs.length ? `
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+              ${solImgs.map((u, si) => `
+                <div class="v70-clean-img-box" style="margin:0;" data-extra-zoom="${escapeHtml(u)}" title="Tap solution diagram to zoom &amp; pan">
+                  <img src="${escapeHtml(u)}" alt="Solution Diagram ${si + 1}" loading="lazy" />
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
           ${q.steps.length ? `
             <ol class="v60-concept-list" style="margin:0;">
               ${q.steps.map(st => `<li style="margin-bottom:6px;">${renderRichText(st)}</li>`).join("")}
