@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-f9a9b211" />
+  <meta name="ee-build" content="v5.8.1-20270101-de0b95f2" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-f9a9b211";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-de0b95f2";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -8748,6 +8748,331 @@ html[data-hide-scrollbars="true"] .has-h-overflow.is-h-scrolling::-webkit-scroll
   }
 }
 
+
+/* ==========================================================================
+   v7.2 MASTER DESIGN, VECTOR BOARD, CLEAN HEADER & PHONE CALCULATOR STYLES
+   ========================================================================== */
+
+/* 1. Zero-Typo Universal Multi-Panel Vector Diagram Board (Dark & Light Themes) */
+:root,
+html[data-theme="obsidian"],
+html[data-theme="espresso"],
+html[data-theme="forest"] {
+  --vb-bg: #0B111E;
+  --vb-card: #11192B;
+  --vb-wire: #CBD5E1;
+  --vb-ink: #F1F5FB;
+  --vb-sub: #94A3B8;
+  --vb-accent: #818CF8;
+  --vb-emerald: #34D399;
+  --vb-rose: #FB7185;
+  --vb-amber: #FBBF24;
+  --vb-grid: #25334F;
+}
+html[data-theme="paper"],
+html[data-theme="slate"],
+html[data-theme="sepia"],
+.v72-vb-wrap[data-vb-ink="light"] {
+  --vb-bg: #FFFFFF;
+  --vb-card: #F8FAFC;
+  --vb-wire: #1E293B;
+  --vb-ink: #0F172A;
+  --vb-sub: #475569;
+  --vb-accent: #4F46E5;
+  --vb-emerald: #059669;
+  --vb-rose: #E11D48;
+  --vb-amber: #D97706;
+  --vb-grid: #CBD5E1;
+}
+.v72-vb-wrap[data-vb-ink="dark"] {
+  --vb-bg: #0B111E;
+  --vb-card: #11192B;
+  --vb-wire: #CBD5E1;
+  --vb-ink: #F1F5FB;
+  --vb-sub: #94A3B8;
+  --vb-accent: #818CF8;
+  --vb-emerald: #34D399;
+  --vb-rose: #FB7185;
+  --vb-amber: #FBBF24;
+  --vb-grid: #25334F;
+}
+
+.v72-vb-wrap {
+  padding: 12px 13px 13px;
+  background: var(--vb-bg);
+}
+.v72-vb-header {
+  text-align: center;
+  margin-bottom: 11px;
+}
+.v72-vb-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--vb-ink);
+  line-height: 1.4;
+}
+.v72-vb-sub {
+  font-size: 12.2px;
+  color: var(--vb-sub);
+  margin-top: 3px;
+  line-height: 1.48;
+}
+.v72-vb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.v72-vb-grid.cols-1 {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 640px) {
+  .v72-vb-wrap {
+    padding: 9px 8px 10px;
+  }
+  .v72-vb-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}
+.v72-vb-panel {
+  border-radius: 11px;
+  background: var(--vb-card);
+  border: 1px solid var(--vb-grid);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.v72-vb-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--vb-grid);
+  background: rgba(99, 102, 241, 0.06);
+}
+.v72-vb-panel-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--vb-ink);
+  line-height: 1.35;
+}
+.v72-vb-svg-box {
+  padding: 8px 6px;
+  background: var(--vb-bg);
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v72-vb-svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  filter: none !important;
+}
+.v72-vb-panel-formula {
+  padding: 6px 10px;
+  border-top: 1px solid var(--vb-grid);
+  text-align: center;
+  background: var(--vb-card);
+  color: var(--vb-ink);
+  overflow-x: auto;
+}
+.v72-vb-panel-formula .katex-display {
+  margin: 2px 0 !important;
+}
+.v72-vb-panel-cap {
+  padding: 6px 11px 9px;
+  font-size: 11.8px;
+  line-height: 1.48;
+  color: var(--vb-sub);
+  border-top: 1px dashed var(--vb-grid);
+}
+
+/* 2. Clean 2-Row Studio Learn Concept Header Redesign */
+.v61-concept-title-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+#conceptModalTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.32;
+}
+.v72-concept-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.v72-concept-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.v72-head-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-strong);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+.v72-concept-top-actions .btn,
+.v72-concept-top-actions .v67-pdf-btn,
+.v72-concept-top-actions .v62-btn-del-soft,
+.v72-concept-top-actions .v62-btn-del-solid {
+  min-height: 30px !important;
+  padding: 0 9px !important;
+  border-radius: 8px !important;
+  font-size: 11.6px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+}
+.v72-concept-phone-actions {
+  display: none;
+}
+@media (max-width: 719px) {
+  .v72-concept-top-actions,
+  .v72-head-divider {
+    display: none !important;
+  }
+  .v72-concept-phone-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 6px;
+    width: 100%;
+    margin-top: 7px;
+  }
+  .v72-concept-phone-actions .btn,
+  .v72-concept-phone-actions .v67-pdf-btn,
+  .v72-concept-phone-actions .v62-btn-del-soft,
+  .v72-concept-phone-actions .v62-btn-del-solid {
+    width: 100% !important;
+    min-height: 32px !important;
+    justify-content: center !important;
+    padding: 0 6px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+/* 3. Centered & Everywhere-Floatable Phone/Desktop TCS iON GATE Calculator */
+#gateCalcDragHandle {
+  cursor: move !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.v72-calc-drag-hint {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: var(--accent-text);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.v72-calc-center-btn {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 10.8px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.v72-calc-center-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+/* Default centered geometry on phone / compact screens (kills left:8px + width:100% right-shift bug!) */
+[data-device="phone"] .gate-calc-root:not(.is-dragged) {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(416px, calc(100vw - 16px)) !important;
+  max-width: calc(100vw - 16px) !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+/* Smooth floating dragged geometry on phone & compact screens */
+[data-device="phone"] .gate-calc-root.is-dragged,
+.gate-calc-root.is-dragged {
+  transform: none !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+[data-device="phone"] .gate-calc-root.is-dragged {
+  width: min(416px, calc(100vw - 16px)) !important;
+  max-width: calc(100vw - 16px) !important;
+}
+/* Keep Calc Speed Drill split-screen centered cleanly on phones unless user explicitly drags it */
+@media (max-width: 980px) {
+  body.v64-calc-drill-open .gate-calc-root:not(.is-dragged) {
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: calc(6px + env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%) !important;
+    width: min(520px, calc(100vw - 14px)) !important;
+    max-width: calc(100vw - 14px) !important;
+    margin: 0 !important;
+  }
+}
+
+/* 4. Audit Fix #6: Symmetrical 2x2 Phone Audit Tabs for 4 Tabs */
+@media (max-width: 640px) {
+  .v703-audit-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+}
+
+/* 5. Audit Fix #7: Phone Landscape Short-Viewport Modal Comfort */
+@media (max-height: 520px) {
+  .modal-backdrop {
+    padding: 4px 8px !important;
+  }
+  #settingsModal .modal-dialog,
+  #conceptModal .modal-dialog,
+  #voltBotReviewModal .modal-dialog,
+  #voltBotFormulaModal .modal-dialog {
+    max-height: 96dvh !important;
+  }
+  #settingsModal .modal-head,
+  .v61-concept-sticky-head {
+    padding: 7px 12px !important;
+    gap: 5px !important;
+  }
+  .v71-settings-tabs {
+    padding: 5px 10px !important;
+  }
+  .v71-stab-btn {
+    min-height: 28px !important;
+  }
+  #settingsModal .settings-sections,
+  .v61-concept-scroll-body,
+  .v68-tutor-scroll-body {
+    padding: 10px 12px 14px !important;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -8811,6 +9136,18 @@ overflow: hidden !important;
 }
 
   </style>
+  <!-- v7.2 Zero-Flash Pre-Paint Hide-Scrollbars Guard -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("ee_studio_settings_v4");
+        var cfg = raw ? JSON.parse(raw) : {};
+        document.documentElement.setAttribute("data-hide-scrollbars", cfg.hideScrollbars !== false ? "true" : "false");
+      } catch (e) {
+        document.documentElement.setAttribute("data-hide-scrollbars", "true");
+      }
+    })();
+  </script>
 </head>
 <body>
 
@@ -9830,7 +10167,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-f9a9b211</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-de0b95f2</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -10099,7 +10436,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 14:07:30 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 14:55:44 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -11254,9 +11591,6 @@ async function handleNotificationActionBtnClick() {
       showToast("Could not request notification permission.");
     }
     syncNotificationSettingsUI();
-  applyHideScrollbarsUI();
-  initEquationScrollGlowObserver();
-  upgradeSettingsModalToTabsV71();
     return;
   }
 
@@ -11402,11 +11736,10 @@ function upgradeSettingsModalToTabsV71() {
   const modal = document.getElementById("settingsModal");
   if (!modal) return;
 
-  // Ensure crisp title
   const h3 = modal.querySelector(".modal-head h3");
   if (h3) h3.textContent = "Settings";
 
-  // Bind new v7.1 settings switches
+  // Bind v7.1/v7.2 Settings toggles & Audit Fix #4 Notification controls reliably
   const hsChk = document.getElementById("toggleHideScrollbars");
   if (hsChk) {
     hsChk.checked = state.settings?.hideScrollbars !== false;
@@ -11427,24 +11760,42 @@ function upgradeSettingsModalToTabsV71() {
       showToast(state.settings.voltBotFloating ? "VoltBot PYQ Tutor: Floating Draggable Window" : "VoltBot PYQ Tutor: Docked Below Question");
     };
   }
+  const osNotifChk = document.getElementById("toggleOsNotifications");
+  if (osNotifChk) {
+    osNotifChk.checked = state.settings?.osNotifications !== false;
+    osNotifChk.onchange = (e) => {
+      state.settings.osNotifications = e.target.checked;
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      syncNotificationSettingsUI();
+      showToast(state.settings.osNotifications
+        ? "Notifications enabled (in-app + browser when allowed)"
+        : "Browser/OS notifications muted (in-app banners remain)");
+    };
+  }
+  const osNotifBtn = document.getElementById("settingsNotifActionBtn");
+  if (osNotifBtn) osNotifBtn.onclick = handleNotificationActionBtnClick;
+  syncNotificationSettingsUI();
 
-  if (modal.dataset.v71Tabbed === "1") return;
+  if (modal.dataset.v72Tabbed === "1") return;
   const head = modal.querySelector(".modal-head");
   const sectionsHost = modal.querySelector(".settings-sections");
   if (!head || !sectionsHost) return;
+  modal.dataset.v72Tabbed = "1";
   modal.dataset.v71Tabbed = "1";
 
-  // Insert pinned 4-tab switcher directly below sticky Settings header
-  const tabBar = document.createElement("div");
-  tabBar.className = "v71-settings-tabs";
-  tabBar.setAttribute("role", "tablist");
-  tabBar.innerHTML = `
-    <button type="button" class="v71-stab-btn is-active" role="tab" data-v71-stab="appearance">Appearance</button>
-    <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="study">Study &amp; Exam</button>
-    <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="ai_tools">AI &amp; Tools</button>
-    <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="app_data">App &amp; Data</button>
-  `;
-  head.insertAdjacentElement("afterend", tabBar);
+  let tabBar = modal.querySelector(".v71-settings-tabs");
+  if (!tabBar) {
+    tabBar = document.createElement("div");
+    tabBar.className = "v71-settings-tabs";
+    tabBar.setAttribute("role", "tablist");
+    tabBar.innerHTML = `
+      <button type="button" class="v71-stab-btn is-active" role="tab" data-v71-stab="appearance">Appearance</button>
+      <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="study">Study &amp; Exam</button>
+      <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="ai_tools">AI &amp; Tools</button>
+      <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="app_data">App &amp; Data</button>
+    `;
+    head.insertAdjacentElement("afterend", tabBar);
+  }
 
   const panes = {
     appearance: document.createElement("div"),
@@ -11457,23 +11808,22 @@ function upgradeSettingsModalToTabsV71() {
     el.dataset.v71Spane = k;
   });
 
-  // Helper to create tidy sub-group containers inside each tab
   const mkGroup = (title) => {
     const g = document.createElement("div");
     g.className = "settings-group";
     g.innerHTML = `<div class="settings-group-title">${title}</div>`;
     return g;
   };
-  const gApp = mkGroup("Display & Visuals");
-  const gStudy = mkGroup("Exam, Countdown & Wellness");
+  const gApp = mkGroup("Display & Reading Experience");
+  const gStudy = mkGroup("Exam Input, Countdown & Wellness");
   const gTools = mkGroup("VoltBot AI & Rough-Work Pad");
 
-  // Classify every existing .settings-group cleanly without losing any event listeners
-  const existingGroups = [...sectionsHost.querySelectorAll(":scope > .settings-group")];
+  // Flatten any pre-existing v7.1 panes back to groups so re-classification is 100% deterministic
+  const existingGroups = [...sectionsHost.querySelectorAll(".settings-group")];
   const movedRows = new Set();
 
-  const pullRowByChildId = (id, destGroup) => {
-    const el = document.getElementById(id);
+  const pullRowBySelector = (sel, destGroup) => {
+    const el = modal.querySelector(sel);
     const row = el ? el.closest(".setting-row") : null;
     if (row && !movedRows.has(row)) {
       movedRows.add(row);
@@ -11481,22 +11831,54 @@ function upgradeSettingsModalToTabsV71() {
     }
   };
 
-  // Pull specific rows into their exact logical tabs
-  ["toggleHideScrollbars", "toggleAutoFullscreen", "toggleDarkInk", "toggleZenMode", "examScaleRange", "solFontRange"].forEach(id => pullRowByChildId(id, gApp));
-  ["settingsExamDateInput", "toggleNatMouseOnly", "toggleScreenBreak", "selectScreenBreakPreset", "toggleSoloLock"].forEach(id => pullRowByChildId(id, gStudy));
-  ["toggleVoltBotFloat", "toggleScribblePad", "selectScribbleSize", "toggleScribblePalm", "toggleScribbleFloat"].forEach(id => pullRowByChildId(id, gTools));
+  // Audit Fix #3: Map EVERY REAL DOM ID in 00_shell.html to its exact logical tab!
+  [
+    "[data-set-scale]",
+    "#toggleClutterFree",
+    "#toggleHideScrollbars",
+    "#toggleAutoFullscreen",
+    "#toggleSafeBottomPad",
+    "#toggleShowQid",
+    "#toggleOpenNotation",
+    "#toggleDarkInk",
+    "#togglePdfHeaderFooter",
+    "#solFontRange"
+  ].forEach(sel => pullRowBySelector(sel, gApp));
+
+  [
+    "#toggleNatKeypad",
+    "#toggleNatStrictMouse",
+    "#settingsExamDateInput",
+    "#toggleScreenBreak",
+    "#selectScreenBreakPreset",
+    "#toggleSoloLock"
+  ].forEach(sel => pullRowBySelector(sel, gStudy));
+
+  [
+    "#toggleVoltBotFloat",
+    "#toggleScribblePad",
+    "#selectScribbleSize",
+    "#toggleScribblePalm",
+    "#toggleScribbleFloat"
+  ].forEach(sel => pullRowBySelector(sel, gTools));
 
   for (const grp of existingGroups) {
     const txt = String(grp.querySelector(".settings-group-title")?.textContent || "").toLowerCase();
     const hasChild = (sel) => Boolean(grp.querySelector(sel));
-    if (hasChild("#themeGrid") || /theme|appearance|display|font|visual/.test(txt)) {
+    if (hasChild("#themeGrid")) {
       panes.appearance.appendChild(grp);
     } else if (grp.id === "settingsNotifGroup" || /notif|alert/.test(txt)) {
       panes.ai_tools.appendChild(grp);
-    } else if (hasChild("#settingsInstallAppBtn, #settingsExportBackupBtn, #settingsCheckUpdateBtn") || /backup|update|install|data|device/.test(txt)) {
+    } else if (hasChild("#settingsInstallAppBtn, #settingsExportBackupBtn, #settingsCheckUpdateBtn, #settingsResetProgressBtn") || /backup|update|install|data|device/.test(txt)) {
       panes.app_data.appendChild(grp);
-    } else if (/focus|exam|study|countdown|rough|scribble/.test(txt)) {
+    } else if (/reading|display|visual|theme|appearance/.test(txt)) {
+      if (grp.querySelector(".setting-row")) panes.appearance.appendChild(grp);
+      else grp.remove();
+    } else if (/focus|exam|study|countdown|wellness/.test(txt)) {
       if (grp.querySelector(".setting-row")) panes.study.appendChild(grp);
+      else grp.remove();
+    } else if (/voltbot|rough|scribble|ai/.test(txt)) {
+      if (grp.querySelector(".setting-row")) panes.ai_tools.appendChild(grp);
       else grp.remove();
     } else {
       if (grp.querySelector(".setting-row, .theme-grid, button, input, select")) panes.app_data.appendChild(grp);
@@ -11516,6 +11898,15 @@ function upgradeSettingsModalToTabsV71() {
   });
   switchSettingsTabV71(v71ActiveSettingsTab);
 }
+
+// Audit Fix #2 & #4: Guarantee Hide Scrollbars, Equation Glow, Notification wiring & 4-Tab Settings activate cleanly on boot!
+window.addEventListener("DOMContentLoaded", () => {
+  try {
+    applyHideScrollbarsUI();
+    initEquationScrollGlowObserver();
+    upgradeSettingsModalToTabsV71();
+  } catch { /* ignore */ }
+});
 
 window.applyHideScrollbarsUI = applyHideScrollbarsUI;
 window.eeScrollToTarget = eeScrollToTarget;
@@ -11977,8 +12368,97 @@ const REAL_LATEX_T_CMD_CLIENT_RE =
  *    n in Z, <=, >=, !=) while strictly preserving V_{ge} & Z_{in}
  *  - ALL arrows, Greek (lower/upper + 2pi/jomega), fonts & EE \operatorname
  */
-function repairBareLatexOperatorsClient(tex) {
+// Layer 2 Super LaTeX Engine (v7.2): Collapses accidental double/triple backslashes
+// before ALL 160+ standard KaTeX commands (e.g. \\sum -> \sum, \\infty -> \infty,
+// \\dfrac -> \dfrac) while preserving genuine matrix/aligned row breaks (a & b \\ c & d)!
+const OVER_ESCAPED_KATEX_CMD_CLIENT_RE = new RegExp(
+  String.raw`\\{2,}(?=(?:` + [
+    "sum", "prod", "coprod", "iiint", "iint", "oint", "int", "lim", "limsup", "liminf",
+    "bigcup", "bigcap", "bigoplus", "bigotimes", "bigvee", "bigwedge",
+    "infty", "partial", "nabla", "forall", "exists", "nexists", "emptyset", "varnothing",
+    "dfrac", "frac", "tfrac", "cfrac", "binom", "tbinom", "dbinom", "sqrt",
+    "left", "right", "bigl", "bigr", "Bigl", "Bigr", "biggl", "biggr", "Biggl", "Biggr",
+    "text", "textrm", "textbf", "textit", "mathrm", "mathbf", "mathit", "mathbb", "mathcal",
+    "mathfrak", "mathsf", "mathtt", "boldsymbol", "operatorname", "boxed", "color", "textcolor",
+    "vec", "bar", "hat", "widehat", "tilde", "widetilde", "dot", "ddot", "overline", "underline",
+    "overbrace", "underbrace", "overrightarrow", "overleftarrow", "stackrel", "overset", "underset",
+    "times", "cdot", "cdots", "ldots", "vdots", "ddots", "dots", "div", "pm", "mp", "ast", "star",
+    "oplus", "otimes", "odot", "circ", "bullet", "diamond", "triangle",
+    "le", "leq", "ge", "geq", "ne", "neq", "approx", "equiv", "cong", "simeq", "sim", "propto",
+    "ll", "gg", "subset", "supset", "subseteq", "supseteq", "in", "notin", "ni", "cup", "cap",
+    "vee", "wedge", "neg", "lnot", "mid", "parallel", "perp", "angle", "measuredangle", "therefore", "because",
+    "to", "gets", "mapsto", "longmapsto", "rightarrow", "leftarrow", "leftrightarrow",
+    "Rightarrow", "Leftarrow", "Leftrightarrow", "longrightarrow", "longleftarrow", "implies", "iff",
+    "uparrow", "downarrow", "updownarrow", "Uparrow", "Downarrow", "nearrow", "searrow",
+    "langle", "rangle", "lfloor", "rfloor", "lceil", "rceil", "lvert", "rvert", "lVert", "rVert",
+    "sin", "cos", "tan", "cot", "sec", "csc", "arcsin", "arccos", "arctan",
+    "sinh", "cosh", "tanh", "coth", "log", "ln", "lg", "exp", "det", "max", "min", "sup", "inf",
+    "arg", "gcd", "deg", "dim", "hom", "ker", "Pr", "mod", "bmod", "pmod",
+    "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "vartheta",
+    "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "varpi", "rho", "varrho", "sigma", "varsigma",
+    "tau", "upsilon", "phi", "varphi", "chi", "psi", "omega",
+    "Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega",
+    "hbar", "ell", "wp", "Re", "Im", "aleph", "imath", "jmath", "quad", "qquad",
+    "begin", "end", "hline", "phantom", "displaystyle", "textstyle", "scriptstyle", "limits", "nolimits"
+  ].join("|") + String.raw`)(?![a-zA-Z]))`,
+  "g"
+);
+const OVER_ESCAPED_KATEX_SYM_CLIENT_RE = /\\{2,}(?=[,;:!{}|%])/g;
+
+function collapseOverEscapedLatexCommandsClient(tex) {
   let s = String(tex || "");
+  if (!s || !s.includes("\\\\")) return s;
+  s = s.replace(OVER_ESCAPED_KATEX_CMD_CLIENT_RE, "\\");
+  s = s.replace(OVER_ESCAPED_KATEX_SYM_CLIENT_RE, "\\");
+  return s;
+}
+window.collapseOverEscapedLatexCommandsClient = collapseOverEscapedLatexCommandsClient;
+
+/**
+ * Layer 4 Token-Safe Atomic Math & Trailing Punctuation Gluer (v7.2):
+ * Operates on placeholder tokens (\u0000MT<n>\u0000) BEFORE HTML substitution so
+ * deeply nested KaTeX <span> trees are never mis-parsed, gluing parentheses,
+ * short labels (ROC, annulus...) AND trailing punctuation [.,;:!?] atomically
+ * so '.' can NEVER orphan onto the next line!
+ */
+function glueTokenizedAtomicMath(seg, mathTokens) {
+  let s = String(seg || "");
+  if (!s || !s.includes("\u0000MT") || !Array.isArray(mathTokens)) return s;
+  const isAtom = (idx) => {
+    const h = mathTokens[idx];
+    return typeof h === "string" && h.startsWith('<span class="ee-math-atomic">');
+  };
+  const pushAtom = (html) => {
+    const id = mathTokens.length;
+    mathTokens.push(`<span class="ee-math-atomic">${html}</span>`);
+    return `\u0000MT${id}\u0000`;
+  };
+
+  // 1. Glue optional label ("ROC ") + "(" + atomic token + ")" + optional trailing punctuation [.,;:!?]
+  s = s.replace(
+    /(\b(?:ROC|annulus|region|disk|pole|zero)\s+)?\(\u0000MT(\d+)\u0000\)([.,;:!?])?(?=\s|$|\n|<)/gi,
+    (m, lbl, idxStr, punct) => {
+      const idx = Number(idxStr);
+      if (!isAtom(idx)) return m;
+      return pushAtom(`${lbl ? escapeHtml(lbl) : ""}(${mathTokens[idx]})${punct ? escapeHtml(punct) : ""}`);
+    }
+  );
+
+  // 2. Glue bare atomic token + trailing punctuation [.,;:!?] (e.g. "$n \ge 0$.")
+  s = s.replace(
+    /\u0000MT(\d+)\u0000([.,;:!?])(?=\s|$|\n|<)/g,
+    (m, idxStr, punct) => {
+      const idx = Number(idxStr);
+      if (!isAtom(idx)) return m;
+      return pushAtom(`${mathTokens[idx]}${escapeHtml(punct)}`);
+    }
+  );
+  return s;
+}
+window.glueTokenizedAtomicMath = glueTokenizedAtomicMath;
+
+function repairBareLatexOperatorsClient(tex) {
+  let s = collapseOverEscapedLatexCommandsClient(String(tex || ""));
   if (!s) return "";
 
   // 0. Normalize KaTeX-unsupported package macros, display envs, accidental \n/\t & ',;' spacing BEFORE masking
@@ -12103,7 +12583,7 @@ function repairBareLatexOperatorsClient(tex) {
  * denominators, and runs the v7.0.2 Universal Operator Engine.
  */
 function repairLatexEnvironmentsClient(tex) {
-  let s = String(tex || "");
+  let s = collapseOverEscapedLatexCommandsClient(String(tex || ""));
   if (!s) return "";
 
   // 1. Restore missing backslash before end{bmatrix|pmatrix|...}
@@ -12221,7 +12701,7 @@ function upgradeInlineFractionsToDfrac(tex) {
 }
 
 function sanitizeKatexInput(mathExpr, displayMode = false) {
-  let s = String(mathExpr ?? "");
+  let s = collapseOverEscapedLatexCommandsClient(String(mathExpr ?? ""));
   if (!s) return "";
 
   // 1. Repair ALL JSON-eaten control bytes (\f, \b, \t, \r, and \n before eq/abla/otin/leq/geq/eg)
@@ -12558,11 +13038,20 @@ function renderBareMathOnly(segment) {
     }
     if (/^[A-Z]{2,}_[A-Z0-9_]{2,}$/.test(m[0])) {
       out += escapeHtml(m[0]);
+      last = BARE_MATH_RE.lastIndex;
     } else {
       const normTok = normalizeBareMathToken(m[0]);
-      out += wrapInlineAtomicMath(normTok, katexToHtml(normTok, false));
+      let endIdx = BARE_MATH_RE.lastIndex;
+      let trailP = "";
+      if (endIdx < cleanedSeg.length && /[.,;:!?]/.test(cleanedSeg[endIdx]) && (endIdx + 1 >= cleanedSeg.length || /[\s<)]/.test(cleanedSeg[endIdx + 1]))) {
+        trailP = cleanedSeg[endIdx];
+        endIdx += 1;
+      }
+      const renderedBare = katexToHtml(normTok, false);
+      const atomHtml = wrapInlineAtomicMath(normTok, renderedBare);
+      out += trailP ? `<span class="ee-math-atomic">${atomHtml}${escapeHtml(trailP)}</span>` : atomHtml;
+      last = endIdx;
     }
-    last = BARE_MATH_RE.lastIndex;
   }
   if (last < cleanedSeg.length) {
     const tail = cleanedSeg.slice(last)
@@ -12644,7 +13133,8 @@ function renderRichText(str) {
   }
 
   const renderSegmentWithTokens = (seg) => {
-    const chunks = seg.split(/(\u0000MT\d+\u0000)/g);
+    const gluedSeg = typeof glueTokenizedAtomicMath === "function" ? glueTokenizedAtomicMath(seg, mathTokens) : seg;
+    const chunks = gluedSeg.split(/(\u0000MT\d+\u0000)/g);
     const joined = chunks.map(ch => {
       const tm = ch.match(/^\u0000MT(\d+)\u0000$/);
       if (tm) return mathTokens[Number(tm[1])];
@@ -22334,10 +22824,7 @@ window.addEventListener("DOMContentLoaded", () => {
         width: 536px;
         max-width: calc(100vw - 16px);
       }
-      [data-device="phone"] .gate-calc-root {
-        width: 100%;
-        max-width: 100%;
-      }
+      [data-device="phone"] .gate-calc-root:not(.is-dragged) { left: 50%; right: auto; transform: translateX(-50%); width: min(416px, calc(100vw - 16px)); max-width: calc(100vw - 16px); }
       .gc-top-controls {
         display: flex;
         align-items: center;
@@ -23403,6 +23890,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     bindCalculatorEvents(root);
+    v72EnhanceCalcEverywhere(root);
     requestAnimationFrame(autoSizeCalculatorForViewport);
   }
 
@@ -23501,10 +23989,58 @@ window.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------------------------------
   // 6. PUBLIC API & AUTO-WIRING TO CALCULATOR TRIGGER BUTTONS
   // --------------------------------------------------------------------------
+  // v7.2 Universal Floating & Centered Phone/Desktop Calculator State
+  const v72CalcPos = { dragged: false, left: null, top: null };
+
+  function clampCalcIntoViewport(root) {
+    if (!root || !v72CalcPos.dragged) return;
+    const vw = window.innerWidth || 1024;
+    const vh = window.innerHeight || 768;
+    const rect = root.getBoundingClientRect();
+    const w = Math.max(240, rect.width || root.offsetWidth || 360);
+    const h = Math.max(200, Math.min(rect.height || root.offsetHeight || 380, vh - 20));
+    const maxL = Math.max(4, vw - w - 4);
+    const maxT = Math.max(4, vh - Math.min(h, 240) - 4);
+    v72CalcPos.left = Math.max(4, Math.min(maxL, Math.round(v72CalcPos.left ?? 8)));
+    v72CalcPos.top = Math.max(4, Math.min(maxT, Math.round(v72CalcPos.top ?? 56)));
+    root.style.left = `${v72CalcPos.left}px`;
+    root.style.top = `${v72CalcPos.top}px`;
+    root.style.right = "auto";
+    root.style.bottom = "auto";
+    root.style.transform = "none";
+  }
+
+  function resetCalcToDefaultCenter() {
+    v72CalcPos.dragged = false;
+    v72CalcPos.left = null;
+    v72CalcPos.top = null;
+    const root = document.getElementById("gateCalcRoot");
+    if (root) {
+      root.classList.remove("is-dragged");
+      root.style.left = "";
+      root.style.top = "";
+      root.style.right = "";
+      root.style.bottom = "";
+      root.style.transform = "";
+      autoSizeCalculatorForViewport();
+    }
+    const cBtn = document.getElementById("v72CalcCenterBtn");
+    if (cBtn) cBtn.classList.add("hidden");
+  }
+
+  function getActiveExtraOrStandardNatInput() {
+    const ids = ["examNatInput", "pNatInput", "extraNatInput", "cdAnswerInp"];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && !el.disabled && el.offsetParent !== null) return el;
+    }
+    return null;
+  }
+
   /**
-   * Dynamically auto-sizes the TCS iON Calculator on phones & compact screens
-   * so it fits cleanly below any open Calc Speed Drill card without hiding the
-   * question or clipping off the bottom edge.
+   * Dynamically auto-sizes the TCS iON Calculator on phones & compact screens,
+   * centering cleanly by default AND preserving dragged coordinates across all
+   * button taps, tab switches (123 <-> Sci), and Help toggles!
    */
   function autoSizeCalculatorForViewport() {
     const root = document.getElementById("gateCalcRoot");
@@ -23515,6 +24051,20 @@ window.addEventListener("DOMContentLoaded", () => {
     const isCompact = state.deviceProfile === "phone" || vw <= 980;
     const drillOpen = document.body.classList.contains("v64-calc-drill-open");
 
+    if (v72CalcPos.dragged) {
+      root.classList.add("is-dragged");
+      clampCalcIntoViewport(root);
+    } else {
+      root.classList.remove("is-dragged");
+      if (isCompact) {
+        root.style.left = "";
+        root.style.top = "";
+        root.style.right = "";
+        root.style.bottom = "";
+        root.style.transform = "";
+      }
+    }
+
     if (!isCompact) {
       root.style.removeProperty("--gc-max-h");
       root.style.removeProperty("--gc-key-h");
@@ -23523,24 +24073,17 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Clear any leftover desktop drag coordinates on compact/phone viewports
-    root.style.left = "";
-    root.style.top = "";
-    root.style.right = "";
-    root.style.bottom = "";
-
-    let availH = Math.floor(vh * 0.62);
-    if (drillOpen) {
+    let availH = Math.floor(vh * 0.64);
+    if (drillOpen && !v72CalcPos.dragged) {
       const drillDlg = document.querySelector("#calcDrillModal .modal-dialog");
       const drillRect = drillDlg ? drillDlg.getBoundingClientRect() : null;
       const usedTop = drillRect && drillRect.bottom > 40 ? Math.ceil(drillRect.bottom) + 10 : Math.floor(vh * 0.37);
       availH = Math.max(250, vh - usedTop - 8);
     }
 
-    // Overhead inside calculator: header + LCD + deg/mem + tabs + util bar (~170px)
     const overhead = calc.showHelp ? 235 : 168;
     const rowsCount = calc.mobTab === "sci" ? 6 : 5;
-    const keyH = Math.max(24, Math.min(39, Math.floor((availH - overhead - (rowsCount * 4)) / rowsCount)));
+    const keyH = Math.max(25, Math.min(39, Math.floor((availH - overhead - (rowsCount * 4)) / rowsCount)));
     const keyFs = keyH <= 28 ? 11.5 : keyH <= 32 ? 12.5 : 13.5;
     const lcdFs = keyH <= 28 ? 16 : keyH <= 32 ? 18 : 20;
 
@@ -23548,6 +24091,104 @@ window.addEventListener("DOMContentLoaded", () => {
     root.style.setProperty("--gc-key-h", `${keyH}px`);
     root.style.setProperty("--gc-key-fs", `${keyFs}px`);
     root.style.setProperty("--gc-lcd-fs", `${lcdFs}px`);
+  }
+
+  /**
+   * Wires smooth touch & mouse dragging EVERYWHERE (phone, tablet & desktop),
+   * injects the 1-tap `Center` reset button, and syncs `Insert -> NAT` for
+   * Additional PYQ (#extraNatInput) as well as PYQ Arena & Timed Tests!
+   */
+  function v72EnhanceCalcEverywhere(root) {
+    if (!root) return;
+
+    // 1. Inject subtle Drag hint & 1-tap Center reset button into calculator header
+    const head = root.querySelector("#gateCalcDragHandle") || root.querySelector(".gate-calc-head");
+    if (head) {
+      if (!head.querySelector(".v72-calc-drag-hint")) {
+        const titleEl = head.querySelector(".gate-calc-title") || head.firstElementChild;
+        if (titleEl) {
+          const hint = document.createElement("span");
+          hint.className = "v72-calc-drag-hint";
+          hint.textContent = "Drag ✥";
+          titleEl.insertAdjacentElement("afterend", hint);
+        }
+      }
+      let cBtn = head.querySelector("#v72CalcCenterBtn");
+      if (!cBtn) {
+        cBtn = document.createElement("button");
+        cBtn.type = "button";
+        cBtn.id = "v72CalcCenterBtn";
+        cBtn.className = "v72-calc-center-btn" + (v72CalcPos.dragged ? "" : " hidden");
+        cBtn.title = "Reset calculator back to centered default position";
+        cBtn.textContent = "Center";
+        const closeBtn = head.querySelector("[data-gc-close], #gcCloseBtn, button:last-child");
+        if (closeBtn) closeBtn.insertAdjacentElement("beforebegin", cBtn);
+        else head.appendChild(cBtn);
+      }
+      cBtn.classList.toggle("hidden", !v72CalcPos.dragged);
+      cBtn.onclick = (e) => {
+        e.stopPropagation();
+        resetCalcToDefaultCenter();
+      };
+
+      // 2. Unified smooth touch + mouse dragging via Pointer Events (works on Phone + Desktop!)
+      if (head.dataset.v72DragBound !== "1") {
+        head.dataset.v72DragBound = "1";
+        head.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const rect = root.getBoundingClientRect();
+          const offX = e.clientX - rect.left;
+          const offY = e.clientY - rect.top;
+          v72CalcPos.dragged = true;
+          v72CalcPos.left = Math.round(rect.left);
+          v72CalcPos.top = Math.round(rect.top);
+          root.classList.add("is-dragged");
+          clampCalcIntoViewport(root);
+          document.getElementById("v72CalcCenterBtn")?.classList.remove("hidden");
+          try { head.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+
+          const onMove = (ev) => {
+            v72CalcPos.left = Math.round(ev.clientX - offX);
+            v72CalcPos.top = Math.round(ev.clientY - offY);
+            clampCalcIntoViewport(root);
+          };
+          const onUp = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            window.removeEventListener("pointercancel", onUp);
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+          window.addEventListener("pointercancel", onUp);
+        }, true);
+      }
+    }
+
+    // 3. Ensure `Insert -> NAT` works seamlessly inside Additional PYQ (#extraNatInput) too!
+    const extraNat = document.getElementById("extraNatInput");
+    if (extraNat && !extraNat.disabled && extraNat.offsetParent !== null) {
+      const insBtn = root.querySelector('[data-gc-act="insert"], #gcInsertNatBtn, .gc-insert-btn');
+      if (insBtn) {
+        insBtn.disabled = false;
+        insBtn.removeAttribute("disabled");
+        insBtn.onclick = (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const valEl = root.querySelector(".gate-calc-val");
+          const rawVal = String(calc?.display ?? valEl?.textContent ?? "").trim();
+          if (!rawVal || /error|nan|infinity/i.test(rawVal)) {
+            showToast("Compute a valid number before inserting.");
+            return;
+          }
+          extraNat.value = rawVal;
+          extraNat.dispatchEvent(new Event("input", { bubbles: true }));
+          extraNat.focus();
+          showToast(`Inserted ${rawVal} into NAT answer`);
+        };
+      }
+    }
   }
 
   function openGateCalculator() {
@@ -23572,6 +24213,17 @@ window.addEventListener("DOMContentLoaded", () => {
   window.toggleGateCalculator = toggleGateCalculator;
   window.refreshGateCalculator = () => { if (calc.isOpen) renderCalculator(); };
   window.autoSizeCalculatorForViewport = autoSizeCalculatorForViewport;
+  window.resetGateCalculatorPosition = resetCalcToDefaultCenter;
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (String(e.key || "").toUpperCase() !== "C") return;
+    const tag = String(document.activeElement?.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) return;
+    if (state.activeView === "extra-pyq" && !state.activeExam) {
+      e.preventDefault();
+      window.toggleGateCalculator?.();
+    }
+  });
   window.addEventListener("resize", () => { if (calc.isOpen) autoSizeCalculatorForViewport(); });
   window.addEventListener("orientationchange", () => { if (calc.isOpen) setTimeout(autoSizeCalculatorForViewport, 120); });
 
@@ -23975,7 +24627,8 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     const renderSegmentWithTokens = (seg) => {
-      const joined = seg.split(/(\u0000MT\d+\u0000)/g).map(ch => {
+      const gluedSeg = typeof glueTokenizedAtomicMath === "function" ? glueTokenizedAtomicMath(seg, mathTokens) : seg;
+      const joined = gluedSeg.split(/(\u0000MT\d+\u0000)/g).map(ch => {
         const tm = ch.match(/^\u0000MT(\d+)\u0000$/);
         if (tm) return mathTokens[Number(tm[1])];
         let html = renderBareMathOnly(ch);
@@ -24044,8 +24697,11 @@ window.addEventListener("DOMContentLoaded", () => {
       return `<div style="font-size:1.03rem; line-height:1.65;">${renderRichText(clean)}</div>`;
     }
 
+    const unOverEsc = typeof collapseOverEscapedLatexCommandsClient === "function"
+      ? collapseOverEscapedLatexCommandsClient(stripped)
+      : stripped;
     let mathBody = protectPolarPhasors(
-      typeof repairLatexEnvironmentsClient === "function" ? repairLatexEnvironmentsClient(stripped) : stripped
+      typeof repairLatexEnvironmentsClient === "function" ? repairLatexEnvironmentsClient(unOverEsc) : unOverEsc
     );
     const startsWithAlignEnv = /^\s*\\begin\{(?:gathered|aligned|align\*?|cases|array|eqnarray\*?)\}/.test(mathBody);
     if (!startsWithAlignEnv) {
@@ -32961,7 +33617,10 @@ window.addEventListener("DOMContentLoaded", () => {
     const verList = Array.isArray(c.verification_checks) ? c.verification_checks.filter(v => v && v.detail) : [];
     const whatIfs = Array.isArray(c.what_if_variations) ? c.what_if_variations.filter(w => w && (w.change || w.effect)) : [];
 
-    // Crisp Light-Theme Vector Schematic SVG (forceLight = true for A4 paper ink)
+    // Crisp Light-Theme Vector Schematic SVG / Multi-Panel Vector Board (forceLight = true for A4 paper ink)
+    const vectorBoardPdfHtml = (c.vector_board && typeof window.renderVectorBoardForPdfHtml === "function")
+      ? window.renderVectorBoardForPdfHtml(c.vector_board)
+      : "";
     const specSvg = (c.visual_spec && typeof window.renderVisualSpecToSvg === "function")
       ? window.renderVisualSpecToSvg(c.visual_spec, -1, true)
       : "";
@@ -33059,6 +33718,7 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
         ` : ""}
 
+        ${vectorBoardPdfHtml}
         ${specSvg ? `
           <div class="ps-q-card">
             <div class="ps-q-head"><span>PART 2 · VISUAL SCHEMATIC</span><span>${renderRichText(c.visual_spec?.title || "")}</span></div>
@@ -34780,33 +35440,79 @@ window.addEventListener("DOMContentLoaded", () => {
       ? renderRichText(String(c.concept_title))
       : escapeHtml(`Concept Guide · ${q.subject_label || ""}`);
 
-    // Clean dedicated sub-bar directly inside the sticky header (Creator link + Print PDF + Ownership-safe Delete)
+    // v7.2 Clean 2-Row Studio Learn Concept Header:
+    //   Desktop (>= 720px): Actions sit cleanly top-right beside X; Row 2 is strictly calm metadata pills!
+    //   Phone   (< 720px) : Symmetrical full-width action strip directly beneath metadata pills!
     const canDelActiveVer = activeRow ? canDeleteConceptRow(activeRow) : false;
     const modalCreatorHtml = activeRow ? formatCreatorChipHtml(activeRow, true) : "";
 
+    const buildConceptActionBtnsHtml = (suffix = "") => `
+      <button type="button" id="conceptPrintPdfBtn${suffix}" class="v67-pdf-btn" data-cact="pdf" title="Print or Save this Concept as A4 PDF">${V67_ICONS.pdf}<span>PDF</span></button>
+      <button type="button" id="conceptToggleExplainAgainBtn${suffix}" class="btn btn-outline-accent" data-cact="explain" style="min-height:30px; padding:0 10px; font-size:12px;">${v60.explainAgainOpen ? "Hide Explain Again" : "✦ Explain Again"}</button>
+      ${canDelActiveVer && activeRow ? `<button type="button" id="conceptAdminDelVerBtn${suffix}" class="v62-btn-del-soft" data-cact="del_ver" title="Delete this explanation version">${V62_TRASH_ICON}<span>V${activeRow.version_no}</span></button>` : ""}
+      ${isAdmin && entries.length > 1 ? `<button type="button" id="conceptAdminDelAllBtn${suffix}" class="v62-btn-del-solid" data-cact="del_all" title="Delete all saved concepts &amp; versions for this question">${V62_TRASH_ICON}<span>All (${entries.length})</span></button>` : ""}
+    `;
+
+    // Mount desktop top-right toolbar directly beside the close (×) button
+    const titleRowEl = document.querySelector("#conceptModal .v61-concept-title-row");
+    const closeBtnEl = document.getElementById("closeConceptModal");
+    if (titleRowEl && closeBtnEl) {
+      let topRight = titleRowEl.querySelector(".v72-concept-top-right");
+      if (!topRight) {
+        topRight = document.createElement("div");
+        topRight.className = "v72-concept-top-right";
+        closeBtnEl.insertAdjacentElement("beforebegin", topRight);
+        topRight.appendChild(closeBtnEl);
+      }
+      let topActHost = topRight.querySelector(".v72-concept-top-actions");
+      let topDiv = topRight.querySelector(".v72-head-divider");
+      if (c && activeGroup) {
+        if (!topActHost) {
+          topActHost = document.createElement("div");
+          topActHost.className = "v72-concept-top-actions";
+          topRight.insertBefore(topActHost, closeBtnEl);
+        }
+        if (!topDiv) {
+          topDiv = document.createElement("span");
+          topDiv.className = "v72-head-divider";
+          topRight.insertBefore(topDiv, closeBtnEl);
+        }
+        topActHost.innerHTML = buildConceptActionBtnsHtml("");
+      } else {
+        if (topActHost) topActHost.innerHTML = "";
+        topDiv?.remove();
+      }
+    }
+
+    // Row 2: Calm metadata pills on desktop + symmetrical phone action strip below on mobile (< 720px)
     actEl.innerHTML = c && activeGroup ? `
       <div class="v62-concept-meta-pills">
         <span class="badge badge-accent" style="font-size:11px;">${escapeHtml(String(activeGroup.subject || "").toUpperCase())} · ${escapeHtml(SUBJECTS[activeGroup.subject] || "EE")}</span>
         <span class="badge" style="font-size:11px;">${renderRichText(activeGroup.syllabus_topic)}</span>
-        <span class="badge badge-cloud" style="font-size:11px;">${escapeHtml(CONCEPT_STYLES[activeRow.style_tag]?.short || "Standard")}</span>
+        <span class="badge badge-cloud" style="font-size:11px;">V${activeRow.version_no} · ${escapeHtml(CONCEPT_STYLES[activeRow.style_tag]?.short || "Standard")}</span>
         ${modalCreatorHtml}
       </div>
-      <div class="v62-concept-act-btns">
-        <button type="button" id="conceptPrintPdfBtn" class="v67-pdf-btn" title="Print or Save this Concept as A4 PDF">${V67_ICONS.pdf}<span>PDF</span></button>
-        <button type="button" id="conceptToggleExplainAgainBtn" class="btn btn-outline-accent" style="min-height:30px; padding:0 10px; font-size:12px;">${v60.explainAgainOpen ? "Hide Explain Again" : "Not Clear? Explain Again"}</button>
-        ${canDelActiveVer && activeRow ? `<button type="button" id="conceptAdminDelVerBtn" class="v62-btn-del-soft" title="Delete this explanation version">${V62_TRASH_ICON}<span>Delete V${activeRow.version_no}</span></button>` : ""}
-        ${isAdmin && entries.length > 1 ? `<button type="button" id="conceptAdminDelAllBtn" class="v62-btn-del-solid" title="Delete all saved concepts &amp; versions for this question">${V62_TRASH_ICON}<span>Delete All (${entries.length})</span></button>` : ""}
+      <div class="v72-concept-phone-actions">
+        ${buildConceptActionBtnsHtml("Mob")}
       </div>
     ` : "";
 
-    document.getElementById("conceptPrintPdfBtn")?.addEventListener("click", () => printSingleConceptPdf(activeRow));
-    document.getElementById("conceptToggleExplainAgainBtn")?.addEventListener("click", () => {
-      v60.explainAgainOpen = !v60.explainAgainOpen;
-      renderConceptModalBody();
-      if (v60.explainAgainOpen) bodyEl.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    document.getElementById("conceptAdminDelVerBtn")?.addEventListener("click", () => deleteConceptVersionSafe(qid, activeRow));
-    document.getElementById("conceptAdminDelAllBtn")?.addEventListener("click", () => adminDeleteAllConceptsForQuestion(qid));
+    const bindConceptHeaderActionScope = (rootScope) => {
+      if (!rootScope) return;
+      rootScope.querySelectorAll('[data-cact="pdf"]').forEach(b => { b.onclick = () => printSingleConceptPdf(activeRow); });
+      rootScope.querySelectorAll('[data-cact="explain"]').forEach(b => {
+        b.onclick = () => {
+          v60.explainAgainOpen = !v60.explainAgainOpen;
+          renderConceptModalBody();
+          if (v60.explainAgainOpen) bodyEl.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+      rootScope.querySelectorAll('[data-cact="del_ver"]').forEach(b => { b.onclick = () => deleteConceptVersionSafe(qid, activeRow); });
+      rootScope.querySelectorAll('[data-cact="del_all"]').forEach(b => { b.onclick = () => adminDeleteAllConceptsForQuestion(qid); });
+    };
+    bindConceptHeaderActionScope(titleRowEl);
+    bindConceptHeaderActionScope(actEl);
+
     actEl.querySelectorAll("[data-clib-creator]").forEach(btn => {
       btn.onclick = () => {
         const cr = btn.dataset.clibCreator || "";
@@ -35218,7 +35924,7 @@ window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("v65RegenVisualBtn")?.addEventListener("click", () => {
       triggerVisualExplainPass(qid, activeRow, true);
     });
-    const hasAnyV68Vis = Boolean(hasVisualSpec || (Array.isArray(c.uploaded_diagrams) && c.uploaded_diagrams.length) || c.ai_illustration?.url);
+    const hasAnyV68Vis = Boolean(hasVisualSpec || (Array.isArray(c.vector_board?.panels) && c.vector_board.panels.length) || (Array.isArray(c.uploaded_diagrams) && c.uploaded_diagrams.length) || c.ai_illustration?.url);
     if (!hasAnyV68Vis && !isVisLoading && !visualExplainAttempted[String(activeRow.id)]) {
       setTimeout(() => triggerVisualExplainPass(qid, activeRow, false), 120);
     }
@@ -40148,7 +40854,187 @@ window.addEventListener("DOMContentLoaded", () => {
     return svgStr ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr) : "";
   }
 
-  const cardViewState = {}; // { [entryId]: { tab: "uploaded"|"interactive"|"web"|"ai_img", stepIdx: 0..N|-1, upIdx: 0, webIdx: 0, customOpen: false, customMode: "auto", customDesc: "" } }
+  // --------------------------------------------------------------------------
+  // v7.2 ENGINE 1: ZERO-TYPO UNIVERSAL MULTI-PANEL VECTOR DIAGRAM COMPOSER
+  // Pre-Mounted IEEE/IEC <defs> Symbol Library + Strict Client XML Sanitizer
+  // --------------------------------------------------------------------------
+  const IEEE_VECTOR_DEFS_SVG = `
+    <defs>
+      <marker id="vbArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.8 L6.2,3.5 L0,6.2 z" fill="var(--vb-wire)"/>
+      </marker>
+      <marker id="vbArrAcc" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.8 L6.2,3.5 L0,6.2 z" fill="var(--vb-accent)"/>
+      </marker>
+      <marker id="vbArrEm" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0.8 L6.2,3.5 L0,6.2 z" fill="var(--vb-emerald)"/>
+      </marker>
+      <!-- NMOS Transistor: Gate (-18,0), Drain (12,-22), Source (12,+22) -->
+      <g id="sym-nmos" fill="none" stroke="var(--vb-emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="-18" y1="0" x2="-6" y2="0"/>
+        <line x1="-6" y1="-12" x2="-6" y2="12"/>
+        <line x1="-1" y1="-13" x2="-1" y2="-6"/>
+        <line x1="-1" y1="-3.5" x2="-1" y2="3.5"/>
+        <line x1="-1" y1="6" x2="-1" y2="13"/>
+        <polyline points="12,-22 12,-10 -1,-10"/>
+        <polyline points="-1,10 12,10 12,22"/>
+        <line x1="-1" y1="0" x2="12" y2="0"/>
+        <line x1="12" y1="0" x2="12" y2="10"/>
+        <polygon points="0,0 6,-3.2 6,3.2" fill="var(--vb-emerald)" stroke="none"/>
+      </g>
+      <!-- PMOS Transistor: Gate with bubble (-18,0), Source (12,-22), Drain (12,+22) -->
+      <g id="sym-pmos" fill="none" stroke="var(--vb-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="-18" y1="0" x2="-11" y2="0"/>
+        <circle cx="-8.5" cy="0" r="2.7" fill="var(--vb-bg)"/>
+        <line x1="-5.5" y1="-12" x2="-5.5" y2="12"/>
+        <line x1="-1" y1="-13" x2="-1" y2="-6"/>
+        <line x1="-1" y1="-3.5" x2="-1" y2="3.5"/>
+        <line x1="-1" y1="6" x2="-1" y2="13"/>
+        <polyline points="12,-22 12,-10 -1,-10"/>
+        <polyline points="-1,10 12,10 12,22"/>
+        <line x1="-1" y1="0" x2="12" y2="0"/>
+        <line x1="12" y1="0" x2="12" y2="-10"/>
+        <polygon points="10,0 4,-3.2 4,3.2" fill="var(--vb-accent)" stroke="none"/>
+      </g>
+      <!-- Horizontal Resistor: pins (-22,0) & (+22,0) -->
+      <g id="sym-res" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="-22,0 -15,0 -12,-6 -6,6 0,-6 6,6 12,-6 15,0 22,0"/>
+      </g>
+      <!-- Vertical Resistor: pins (0,-22) & (0,+22) -->
+      <g id="sym-res-v" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="0,-22 0,-15 6,-12 -6,-6 6,0 -6,6 6,12 0,15 0,22"/>
+      </g>
+      <!-- Horizontal Inductor: pins (-24,0) & (+24,0) -->
+      <g id="sym-ind" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linecap="round">
+        <path d="M-24,0 L-18,0 Q-13.5,-11 -9,0 Q-4.5,-11 0,0 Q4.5,-11 9,0 Q13.5,-11 18,0 L24,0"/>
+      </g>
+      <!-- Horizontal Capacitor: pins (-18,0) & (+18,0) -->
+      <g id="sym-cap" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linecap="round">
+        <line x1="-18" y1="0" x2="-3.5" y2="0"/>
+        <line x1="-3.5" y1="-11" x2="-3.5" y2="11" stroke-width="2.4"/>
+        <line x1="3.5" y1="-11" x2="3.5" y2="11" stroke-width="2.4"/>
+        <line x1="3.5" y1="0" x2="18" y2="0"/>
+      </g>
+      <!-- Horizontal Diode: anode (-18,0), cathode (+18,0) -->
+      <g id="sym-diode" fill="none" stroke="var(--vb-emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="-18" y1="0" x2="-8" y2="0"/>
+        <polygon points="-8,-9 -8,9 8,0" fill="none"/>
+        <line x1="8" y1="-9" x2="8" y2="9" stroke-width="2.4"/>
+        <line x1="8" y1="0" x2="18" y2="0"/>
+      </g>
+      <!-- Op-Amp: In- (-26,-12), In+ (-26,+12), Out (+28,0) -->
+      <g id="sym-opamp" fill="none" stroke="var(--vb-accent)" stroke-width="2" stroke-linejoin="round">
+        <polygon points="-20,-22 -20,22 22,0" fill="var(--vb-card)"/>
+        <line x1="-26" y1="-12" x2="-20" y2="-12" stroke="var(--vb-wire)"/>
+        <line x1="-26" y1="12" x2="-20" y2="12" stroke="var(--vb-wire)"/>
+        <line x1="22" y1="0" x2="28" y2="0" stroke="var(--vb-wire)"/>
+        <line x1="-15" y1="-12" x2="-9" y2="-12" stroke="var(--vb-rose)" stroke-width="1.8"/>
+        <line x1="-15" y1="12" x2="-9" y2="12" stroke="var(--vb-emerald)" stroke-width="1.8"/>
+        <line x1="-12" y1="9" x2="-12" y2="15" stroke="var(--vb-emerald)" stroke-width="1.8"/>
+      </g>
+      <!-- Ground: top pin (0,0) -->
+      <g id="sym-gnd" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linecap="round">
+        <line x1="0" y1="0" x2="0" y2="6"/>
+        <line x1="-11" y1="6" x2="11" y2="6"/>
+        <line x1="-7" y1="11" x2="7" y2="11"/>
+        <line x1="-3" y1="16" x2="3" y2="16"/>
+      </g>
+      <!-- VDD Rail: bottom pin (0,0) -->
+      <g id="sym-vdd" fill="none" stroke="var(--vb-rose)" stroke-width="2.2" stroke-linecap="round">
+        <line x1="0" y1="0" x2="0" y2="-11"/>
+        <line x1="-14" y1="-11" x2="14" y2="-11"/>
+      </g>
+      <!-- Vertical DC Voltage Source: pins (0,-20) & (0,+20) -->
+      <g id="sym-dc" fill="none" stroke="var(--vb-accent)" stroke-width="2">
+        <line x1="0" y1="-20" x2="0" y2="-13" stroke="var(--vb-wire)"/>
+        <line x1="0" y1="13" x2="0" y2="20" stroke="var(--vb-wire)"/>
+        <circle cx="0" cy="0" r="13" fill="var(--vb-card)"/>
+        <line x1="-4" y1="-5" x2="4" y2="-5" stroke="var(--vb-rose)" stroke-width="1.8"/>
+        <line x1="0" y1="-9" x2="0" y2="-1" stroke="var(--vb-rose)" stroke-width="1.8"/>
+        <line x1="-4" y1="6" x2="4" y2="6" stroke="var(--vb-wire)" stroke-width="1.8"/>
+      </g>
+      <!-- Vertical AC Sine Source: pins (0,-20) & (0,+20) -->
+      <g id="sym-ac" fill="none" stroke="var(--vb-accent)" stroke-width="2">
+        <line x1="0" y1="-20" x2="0" y2="-13" stroke="var(--vb-wire)"/>
+        <line x1="0" y1="13" x2="0" y2="20" stroke="var(--vb-wire)"/>
+        <circle cx="0" cy="0" r="13" fill="var(--vb-card)"/>
+        <path d="M-7,0 Q-3.5,-7 0,0 Q3.5,7 7,0" stroke="var(--vb-accent)" stroke-width="1.8"/>
+      </g>
+    </defs>`;
+
+  function sanitizeVectorSvgMarkupClient(rawSvg) {
+    let s = String(rawSvg || "").trim();
+    if (!s) return "";
+    const outer = s.match(/^<svg\b[^>]*>([\s\S]*?)<\/svg>$/i);
+    if (outer) s = outer[1].trim();
+    s = s
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<foreignObject\b[^>]*>[\s\S]*?<\/foreignObject>/gi, "")
+      .replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, "")
+      .replace(/<object\b[^>]*>[\s\S]*?<\/object>/gi, "")
+      .replace(/<embed\b[^>]*\/?>/gi, "")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+      .replace(/<link\b[^>]*\/?>/gi, "")
+      .replace(/<image\b[^>]*\/?>/gi, "")
+      .replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, "$1")
+      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/\s+(?:xlink:)?href\s*=\s*(?:"(?!#[a-zA-Z0-9_-]+")[^"]*"|'(?!#[a-zA-Z0-9_-]+')[^']*')/gi, "")
+      .replace(/javascript\s*:/gi, "");
+    return /<(?:path|line|rect|circle|ellipse|polygon|polyline|text|use|g)\b/i.test(s) ? s : "";
+  }
+
+  function resolveVectorVarsForStandaloneSvg(svgMarkup, useDarkPalette) {
+    const vars = useDarkPalette
+      ? {
+          "--vb-bg": "#0B111E", "--vb-card": "#11192B", "--vb-wire": "#CBD5E1",
+          "--vb-ink": "#F1F5FB", "--vb-sub": "#94A3B8", "--vb-accent": "#818CF8",
+          "--vb-emerald": "#34D399", "--vb-rose": "#FB7185", "--vb-amber": "#FBBF24", "--vb-grid": "#25334F"
+        }
+      : {
+          "--vb-bg": "#FFFFFF", "--vb-card": "#F8FAFC", "--vb-wire": "#1E293B",
+          "--vb-ink": "#0F172A", "--vb-sub": "#475569", "--vb-accent": "#4F46E5",
+          "--vb-emerald": "#059669", "--vb-rose": "#E11D48", "--vb-amber": "#D97706", "--vb-grid": "#CBD5E1"
+        };
+    return String(svgMarkup || "").replace(/var\((--vb-[a-z]+)\)/g, (_m, k) => vars[k] || "#1E293B");
+  }
+
+  function buildPanelSvgMarkup(panel, standalone = false, useDarkPalette = false) {
+    const vb = String(panel?.view_box || "0 0 280 220").trim();
+    const cleanInner = sanitizeVectorSvgMarkupClient(panel?.svg_body || "");
+    if (!cleanInner) return "";
+    const rawSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${svgEsc(vb)}" role="img" aria-label="${svgEsc(panel?.title || "Vector Schematic")}">${IEEE_VECTOR_DEFS_SVG}<rect x="0" y="0" width="100%" height="100%" fill="var(--vb-bg)" rx="8"/>${cleanInner}</svg>`;
+    return standalone ? resolveVectorVarsForStandaloneSvg(rawSvg, useDarkPalette) : rawSvg;
+  }
+
+  function renderVectorBoardForPdfHtml(vb) {
+    const panels = Array.isArray(vb?.panels) ? vb.panels.filter(p => p && p.svg_body) : [];
+    if (!panels.length) return "";
+    const cols = panels.length === 1 || Number(vb?.columns) === 1 ? 1 : 2;
+    return `
+      <div class="ps-q-card">
+        <div class="ps-q-head"><span>VECTOR SCHEMATIC BOARD</span><span>${escapeHtml(vb.board_title || "Zero-Typo Vector Diagram")}</span></div>
+        ${vb.board_subtitle ? `<div style="font-size:8.6pt; color:#475569; margin-bottom:6px;">${renderRichText(vb.board_subtitle)}</div>` : ""}
+        <div style="display:grid; grid-template-columns:repeat(${cols}, minmax(0,1fr)); gap:8px;">
+          ${panels.map(p => {
+            const svgLight = buildPanelSvgMarkup(p, true, false);
+            if (!svgLight) return "";
+            return `
+              <div style="border:1px solid #CBD5E1; border-radius:6px; padding:6px; break-inside:avoid;">
+                <div style="font-weight:700; font-size:9pt; margin-bottom:4px;">${renderRichText(p.title || "")}</div>
+                <div style="text-align:center;">${svgLight}</div>
+                ${p.formula ? `<div style="text-align:center; margin-top:4px;">${renderFormulaDisplay(p.formula)}</div>` : ""}
+                ${p.caption ? `<div style="font-size:8pt; color:#475569; margin-top:3px;">${renderRichText(p.caption)}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+  window.renderVectorBoardForPdfHtml = renderVectorBoardForPdfHtml;
+  window.sanitizeVectorSvgMarkupClient = sanitizeVectorSvgMarkupClient;
+
+  const cardViewState = {}; // { [entryId]: { tab: "uploaded"|"vector"|"interactive"|"web"|"ai_img", stepIdx: 0..N|-1, upIdx: 0, webIdx: 0, customOpen: false, customMode: "auto", customDesc: "" } }
 
   function setVisualCardActiveTab(eid, tabId) {
     const k = String(eid || "vis");
@@ -40165,8 +41051,8 @@ window.addEventListener("DOMContentLoaded", () => {
       <div class="v71-custom-vis-box" data-vis-custom-eid="${escapeHtml(eid)}">
         <div class="v71-custom-vis-head">
           <div style="font-size:12.5px; color:var(--text-secondary);">
-            <strong style="color:var(--text-primary);">${hasAnyVisual ? "Need a clearer or different diagram?" : "Visual Reference"}</strong>
-            <span> Pull authentic engineering diagrams from the web or generate a custom illustration.</span>
+            <strong style="color:var(--text-primary);">${hasAnyVisual ? "Need a custom or multi-circuit diagram?" : "Visual Reference"}</strong>
+            <span> Build a Zero-Typo Vector Diagram Board for ANY EE prompt, pull textbook diagrams, or generate a conceptual visual.</span>
           </div>
           <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 11px; font-size:11.8px;" data-v71-toggle-custom="${escapeHtml(eid)}">
             ${isOpen ? "Hide Options ▴" : "✦ Customize / Regenerate Visual"}
@@ -40176,9 +41062,10 @@ window.addEventListener("DOMContentLoaded", () => {
           <div class="v71-custom-vis-form fade-in">
             <div class="v71-custom-vis-modes" role="radiogroup" aria-label="Visual Source Mode">
               ${[
-                ["auto", "Auto Best (Web + FLUX)"],
-                ["web", "Web Diagrams"],
-                ["flux", "AI Visual (FLUX)"],
+                ["auto", "Auto Best (Vector + Web)"],
+                ["vector", "Vector Diagram (Zero Typos)"],
+                ["web", "Web Textbook Diagrams"],
+                ["flux", "AI Conceptual Visual"],
                 ["plot", "Math Plot"]
               ].map(([mk, ml]) => `
                 <button type="button" class="chip-btn ${mode === mk ? "active" : ""}" style="font-size:11.5px; padding:4px 10px;" data-v71-cvis-mode="${mk}">${escapeHtml(ml)}</button>
@@ -40188,9 +41075,9 @@ window.addEventListener("DOMContentLoaded", () => {
               <input type="text"
                      class="text-input"
                      data-v71-cvis-desc="${escapeHtml(eid)}"
-                     maxlength="300"
+                     maxlength="340"
                      value="${escapeHtml(st.customDesc || "")}"
-                     placeholder="Optional: describe exact circuit/plot to show (e.g. series-parallel NMOS gate for Y=(AB+C)')"
+                     placeholder="Describe any circuit/diagram (e.g. all CMOS MOSFET logic gates: NOT, NAND, NOR, OR, AND, XOR, XNOR)"
                      ${isCustomBusy ? "disabled" : ""} />
               <button type="button" class="btn btn-primary" style="min-height:36px; font-size:12.2px;" data-v71-cvis-go="${escapeHtml(eid)}" ${isCustomBusy ? "disabled" : ""}>
                 ${isCustomBusy
@@ -40209,19 +41096,19 @@ window.addEventListener("DOMContentLoaded", () => {
     const c = entryRow?.concept_json || {};
     const rawSpec = c.visual_spec && typeof c.visual_spec === "object" ? c.visual_spec : null;
     const rawSpecType = String(rawSpec?.type || "").toLowerCase();
-    // Strictly retire broken hardcoded fake-circuit SVG boxes (mosfet_logic & circuit_schematic)
     const spec = rawSpec && rawSpecType !== "mosfet_logic" && rawSpecType !== "circuit_schematic" ? rawSpec : null;
+    const vecBoard = c.vector_board && Array.isArray(c.vector_board.panels) && c.vector_board.panels.length ? c.vector_board : null;
     const uploaded = Array.isArray(c.uploaded_diagrams) ? c.uploaded_diagrams.filter(im => im && im.url) : [];
     const aiIllus = c.ai_illustration && typeof c.ai_illustration === "object" && c.ai_illustration.url ? c.ai_illustration : null;
     const webImgs = Array.isArray(c.visual_images) ? c.visual_images.filter(im => im && im.url) : [];
     const isCustomBusy = Boolean(window.__v71CustomVisualLoadingMap?.[eid]);
 
-    const hasAnyVisual = Boolean(uploaded.length || spec || webImgs.length || aiIllus);
+    const hasAnyVisual = Boolean(uploaded.length || vecBoard || spec || webImgs.length || aiIllus);
 
     if (!cardViewState[eid]) {
       const pref = String(c.preferred_visual_tab || "");
       cardViewState[eid] = {
-        tab: pref || (uploaded.length ? "uploaded" : spec ? "interactive" : webImgs.length ? "web" : "ai_img"),
+        tab: pref || (uploaded.length ? "uploaded" : vecBoard ? "vector" : spec ? "interactive" : webImgs.length ? "web" : "ai_img"),
         stepIdx: 0,
         upIdx: 0,
         webIdx: 0,
@@ -40238,8 +41125,8 @@ window.addEventListener("DOMContentLoaded", () => {
           <div style="display:flex; align-items:center; gap:9px;">
             <svg class="icon icon-sm spinning" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             <div>
-              <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Preparing Verified Visual Explanation…</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">Checking uploaded figures, authentic engineering diagrams &amp; exact math plotters</div>
+              <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Composing Zero-Typo Vector Diagram &amp; Verified Visuals…</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Building crisp IEEE vector schematics, checking uploaded figures &amp; exact math plotters</div>
             </div>
           </div>
         </div>
@@ -40250,12 +41137,13 @@ window.addEventListener("DOMContentLoaded", () => {
       return buildCustomVisualPanelHtml(eid, st, isCustomBusy, false);
     }
 
-    // Tab Priority: Verified Uploaded Figures FIRST -> Exact Math Plotter -> Web Reference -> AI FLUX
+    // Tab Priority: Uploaded Figures -> Zero-Typo Vector Board -> Interactive Math Plot -> Web Diagrams -> AI Visual
     const availableTabs = [];
     if (uploaded.length) availableTabs.push({ id: "uploaded", label: `Uploaded Figure${uploaded.length > 1 ? `s (${uploaded.length})` : ""}` });
+    if (vecBoard) availableTabs.push({ id: "vector", label: `Vector Diagram${vecBoard.panels.length > 1 ? ` (${vecBoard.panels.length})` : ""}` });
     if (spec) availableTabs.push({ id: "interactive", label: "Interactive Plot" });
     if (webImgs.length) availableTabs.push({ id: "web", label: `Web Diagram${webImgs.length > 1 ? `s (${webImgs.length})` : ""}` });
-    if (aiIllus) availableTabs.push({ id: "ai_img", label: "AI Visual (FLUX)" });
+    if (aiIllus) availableTabs.push({ id: "ai_img", label: "AI Conceptual Visual" });
 
     if (!availableTabs.some(t => t.id === st.tab)) {
       st.tab = availableTabs[0]?.id || "uploaded";
@@ -40271,6 +41159,60 @@ window.addEventListener("DOMContentLoaded", () => {
     ` : "";
 
     const customPanelHtml = buildCustomVisualPanelHtml(eid, st, isCustomBusy, true);
+
+    // ENGINE 1 (PRIMARY): ZERO-TYPO UNIVERSAL MULTI-PANEL VECTOR DIAGRAM BOARD
+    if (st.tab === "vector" && vecBoard) {
+      const appDark = isAppDarkTheme();
+      const useDarkCanvas = appDark ? !darkInkOn : darkInkOn;
+      const colsCls = vecBoard.panels.length === 1 || Number(vecBoard.columns) === 1 ? "cols-1" : "";
+
+      return `
+        <figure class="v5-fig-clean v65-visual-card v66-native-svg-card" data-vis-eid="${escapeHtml(eid)}">
+          ${tabsHtml}
+          <div class="v72-vb-wrap" data-vb-ink="${useDarkCanvas ? "dark" : "light"}">
+            ${(vecBoard.board_title || vecBoard.board_subtitle) ? `
+              <div class="v72-vb-header">
+                ${vecBoard.board_title ? `<div class="v72-vb-title">${renderRichText(vecBoard.board_title)}</div>` : ""}
+                ${vecBoard.board_subtitle ? `<div class="v72-vb-sub">${renderRichText(vecBoard.board_subtitle)}</div>` : ""}
+              </div>
+            ` : ""}
+            <div class="v72-vb-grid ${colsCls}">
+              ${vecBoard.panels.map((panel) => {
+                const inlineSvg = buildPanelSvgMarkup(panel, false, useDarkCanvas);
+                if (!inlineSvg) return "";
+                const zoomSvg = buildPanelSvgMarkup(panel, true, useDarkCanvas);
+                const zoomUri = svgToSafeDataUrl(zoomSvg);
+                return `
+                  <div class="v72-vb-panel">
+                    <div class="v72-vb-panel-head">
+                      <span class="v72-vb-panel-title">${renderRichText(panel.title || "Schematic")}</span>
+                      <button type="button" class="v5-chip-btn" style="min-height:22px; padding:0 7px; font-size:10.5px;" data-vis-zoom="${escapeHtml(zoomUri)}">Zoom</button>
+                    </div>
+                    <div class="v72-vb-svg-box" data-vis-zoom="${escapeHtml(zoomUri)}" title="Tap schematic to zoom &amp; pan (100%–400%)">
+                      ${inlineSvg}
+                    </div>
+                    ${panel.formula ? `<div class="v72-vb-panel-formula">${renderFormulaDisplay(panel.formula)}</div>` : ""}
+                    ${panel.caption ? `<div class="v72-vb-panel-cap">${renderRichText(panel.caption)}</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+          <div class="v5-fig-footer">
+            <div class="v5-fig-meta-row">
+              <span style="font-size:12px; font-weight:700; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-cloud" style="padding:1px 7px; font-size:10px;">Zero-Typo Vector Board</span>
+                <span>${vecBoard.panels.length} IEEE Vector Panel${vecBoard.panels.length === 1 ? "" : "s"} · Tap any panel to zoom</span>
+              </span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="v5-chip-btn ${darkInkOn ? "active" : ""}" data-toggle-dark-ink="1" title="Switch Light/Dark Schematic Canvas">Canvas Ink</button>
+              </div>
+            </div>
+          </div>
+        </figure>
+        ${customPanelHtml}
+      `;
+    }
 
     // TIER 1: Verified Uploaded Solution & Question Figures
     if (st.tab === "uploaded" && uploaded.length) {
@@ -40301,7 +41243,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // TIER 3: Cloudflare FLUX AI Conceptual Visual
+    // ENGINE 3: Gemini Native Image Gen / Cloudflare FLUX Conceptual Visual
     if (st.tab === "ai_img" && aiIllus) {
       return `
         <figure class="v5-fig-clean v65-visual-card" data-vis-eid="${escapeHtml(eid)}">
@@ -40325,7 +41267,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // TIER 4: Authentic Google / Wikimedia Engineering Diagrams (supports cycling multiple hits!)
+    // ENGINE 2: Authentic Textbook Web Diagrams
     if (st.tab === "web" && webImgs.length) {
       const wIdx = Math.max(0, Math.min(webImgs.length - 1, Number(st.webIdx) || 0));
       const im = webImgs[wIdx];
@@ -40355,7 +41297,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // TIER 2: Exact Mathematical Plotters Only (Power SLD, Z/S-Plane, Waveforms, Phasors, Bode, SFG, K-Map)
+    // ENGINE 4: Exact Mathematical Plotters Only (Power SLD, Z/S-Plane, Waveforms, Phasors, Bode, SFG, K-Map)
     if (!spec) return customPanelHtml;
     const steps = Array.isArray(spec.steps) ? spec.steps : [];
     if (st.stepIdx >= steps.length) st.stepIdx = -1;
@@ -44809,6 +45751,7 @@ window.addEventListener("DOMContentLoaded", () => {
               <button type="button" id="v70RetryBtn" class="btn btn-subtle">Retry</button>
             `}
             <button type="button" id="v70StepsBtn" class="btn btn-subtle">${xp.showSteps ? "Hide Solution" : "Solution Steps"}</button>
+            <button type="button" id="v72ExtraCalcBtn" class="btn btn-subtle" title="Open TCS iON GATE Scientific Calculator (C)">${typeof UI_ICONS !== "undefined" && UI_ICONS.calculator ? UI_ICONS.calculator : ""}<span>Calculator</span></button>
             ${canAi() ? `<button type="button" id="v70VoltBotBtn" class="btn btn-subtle v69-pyq-bot-btn">🤖 VoltBot</button>` : ""}
           </div>
 
@@ -45114,6 +46057,10 @@ window.addEventListener("DOMContentLoaded", () => {
       };
       const delOneBtn = document.getElementById("v70AdminDelOneBtn");
       if (delOneBtn) delOneBtn.onclick = () => adminDeleteSingleExtraPyq(activeQ);
+      const calcBtn = document.getElementById("v72ExtraCalcBtn");
+      if (calcBtn) calcBtn.onclick = () => window.toggleGateCalculator?.();
+      window.refreshGateCalculator?.();
+
       const vbBtn = document.getElementById("v70VoltBotBtn");
       if (vbBtn) vbBtn.onclick = () => {
         xp.botOpenMap[activeQ.id] = !xp.botOpenMap[activeQ.id];
