@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-c55a9c98" />
+  <meta name="ee-build" content="v5.8.1-20270101-ddf3d1e5" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-c55a9c98";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-ddf3d1e5";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -7572,6 +7572,431 @@ html.app-fullscreen .main-container {
   }
 }
 
+
+/* ==========================================================================
+   v7.0 STYLES: ISOLATED ADDITIONAL PYQ DISCOVERY, UNLIMITED SHIFTS,
+                ADMIN MODERATION & FULL PHONE (360px-430px) RESPONSIVENESS
+   ========================================================================== */
+
+/* Hamburger Drawer Tile Accent (Zero Extra Height) */
+.v68-drawer-tile.is-extra-pyq {
+  border-color: rgba(16, 185, 129, 0.38);
+  background: linear-gradient(135deg, var(--emerald-soft), var(--bg-elevated) 80%);
+  color: var(--emerald-ink);
+}
+.v68-drawer-tile.is-extra-pyq.active {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+  color: var(--emerald-ink);
+  font-weight: 800;
+}
+
+/* Missing PYQ Finder Panel */
+.v70-finder-card {
+  border: 1.5px solid var(--accent);
+  background: linear-gradient(160deg, var(--accent-soft), var(--bg-surface) 38%);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--card-specular), var(--shadow-sm);
+}
+.v70-finder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v70-finder-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.v70-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.v70-multi-subj-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+.v70-finder-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.v70-dedup-status {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--emerald);
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+.v70-dedup-status.is-busy {
+  border-left-color: var(--accent);
+}
+.v70-dedup-status.is-warn {
+  border-left-color: var(--amber);
+}
+
+/* Additional PYQ Filter Bar & Admin Moderation Bar */
+.v70-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.v70-filter-grid .select-input {
+  flex: 1 1 165px;
+  min-width: 0;
+}
+.v70-filter-grid .text-input {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.v70-admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--rose-soft);
+  border: 1px solid rgba(244, 63, 94, 0.42);
+}
+
+/* Admin Bulk List View */
+.v70-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.v70-admin-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+.v70-admin-row.is-selected {
+  border-color: var(--rose);
+  background: linear-gradient(135deg, var(--rose-soft), var(--bg-surface) 45%);
+}
+
+/* Additional PYQ Practice Card (PYQ Arena Identical + Explicit Year/Shift Tag) */
+.v70-paper-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.v70-clean-img-box {
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  text-align: center;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.v70-clean-img-box img {
+  display: block;
+  max-width: 100%;
+  max-height: 310px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.v70-opt-img-wrap {
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  display: inline-block;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+.v70-opt-img-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: 150px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.v70-sol-steps-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--emerald);
+}
+.v70-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Full 360px - 430px Phone Responsive Parity */
+@media (max-width: 640px) {
+  .v70-finder-card {
+    padding: 12px 12px;
+  }
+  .v70-finder-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .v70-finder-head > div:last-child {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+  .v70-finder-head .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .v70-finder-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .v70-finder-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .v70-finder-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .v70-filter-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .v70-filter-grid .select-input,
+  .v70-filter-grid .text-input,
+  .v70-filter-grid .btn {
+    width: 100%;
+    flex: none;
+  }
+  .v70-admin-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .v70-admin-bar > div {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .v70-admin-bar .btn {
+    flex: 1 1 110px;
+    justify-content: center;
+  }
+  .v70-admin-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .v70-card-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 6px;
+  }
+  .v70-card-footer .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .v70-sol-steps-box {
+    padding: 11px 12px;
+  }
+}
+
+
+/* ==========================================================================
+   v7.0.2 STYLES: 2-STEP DB COVERAGE REPORT & LIVE PROCESS STAGE TRACKER
+   ========================================================================== */
+.v702-db-report {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--emerald);
+  border-left: 3.5px solid var(--emerald);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.8px;
+  line-height: 1.58;
+}
+.v702-db-report-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.v702-year-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+.v702-yr-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.v702-yr-pill.is-missing {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber-ink);
+}
+.v702-yr-pill.is-present {
+  background: var(--emerald-soft);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--emerald-ink);
+}
+
+/* Live Process Stage Tracker (Shows Exact Active Step + Elapsed Clock + LaTeX) */
+.v702-live-tracker {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent);
+  border-left: 3.5px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v702-live-tracker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.v702-live-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.v702-live-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 12.4px;
+  line-height: 1.5;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.v702-live-step.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.v702-live-step.is-done {
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--text-secondary);
+}
+.v702-step-ic {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+.v702-live-step.is-active .v702-step-ic {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.v702-live-step.is-done .v702-step-ic {
+  background: var(--emerald);
+  color: #FFFFFF;
+}
+.v702-live-log-lines {
+  margin-top: 4px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.3px;
+  color: var(--text-secondary);
+}
+.v702-display-env-wrap {
+  display: block;
+  margin: 10px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .v702-db-report,
+  .v702-live-tracker {
+    padding: 10px 10px;
+  }
+  .v702-live-step {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -7865,9 +8290,14 @@ overflow: hidden !important;
               <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/></svg>
               <span>Focus</span>
             </button>
-            <button type="button" id="drawerCalcDrillBtn" class="v68-drawer-tile v68-tile-wide" title="2-Minute TCS iON Calculator Speed Drill">
+            <button type="button" id="drawerCalcDrillBtn" class="v68-drawer-tile" title="2-Minute TCS iON Calculator Speed Drill">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><line x1="16" x2="16" y1="14" y2="18"/></svg>
-              <span>Calc Speed Drill (2m)</span>
+              <span>Calc Drill</span>
+            </button>
+            <button type="button" id="drawerExtraPyqBtn" class="v68-drawer-tile is-extra-pyq" data-drawer-view="extra-pyq" title="Discover &amp; Practice Missing GATE EE PYQs">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              <span>Extra PYQ</span>
+              <span id="drawerExtraPyqBadge" class="v68-tile-badge hidden">0</span>
             </button>
           </div>
           <button type="button" id="drawerAdminBtn" class="drawer-item hidden" data-drawer-view="admin">
@@ -8143,6 +8573,11 @@ overflow: hidden !important;
       <!-- VIEW 10: DEDICATED AI TUTOR & STUDY PLANNER MODE -->
       <section id="view-ai" class="view">
         <div class="dash-stage" id="aiTutorContainer"></div>
+      </section>
+
+      <!-- VIEW 11: ADDITIONAL PYQ (ISOLATED MISSING PYQ DISCOVERY & PRACTICE) -->
+      <section id="view-extra-pyq" class="view">
+        <div class="dash-stage" id="extraPyqContainer"></div>
       </section>
 
       <!-- VIEW 7: ADMIN CONTROL CENTER (Strictly Visible Only for role === 'admin') -->
@@ -8622,7 +9057,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-c55a9c98</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-ddf3d1e5</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -8891,7 +9326,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 07:31:13 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 09:01:36 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -9117,6 +9552,7 @@ const state = {
   myBattles: [],
   savedTestDrafts: [],
   myNotes: [],
+  additionalPyqs: [],
   leaderboard: [],
   adminData: { users: [], tests: [], battles: [] },
   adminSelectedTestIds: [],
@@ -9853,6 +10289,7 @@ function isTabAllowed(tabKey) {
   const k = String(tabKey || "").trim();
   if (k === "admin") return isAdminUser();
   if (k === "ai") return canUseLearnConcept();
+  if (k === "extra-pyq") return isTabAllowed("pyq");
   if (isAdminUser()) return true;
   return getAllowedTabs().includes(k);
 }
@@ -10543,15 +10980,54 @@ function stripOuterMath(expr) {
  */
 const MATRIX_ENV_NAMES_CLIENT = "bmatrix|pmatrix|vmatrix|Vmatrix|Bmatrix|matrix|smallmatrix|cases|aligned|gathered|array";
 
+// Exact LaTeX command lookaheads so \nwhere, \nfor, \ngiven, \nNext become real newlines
+// while ALL real LaTeX \n... and \t... commands (\neq, \nabla, \notin, \text, \times...) stay 100% intact!
+const REAL_LATEX_N_CMD_CLIENT_RE =
+  /\\n(?!(?:eq\b|e\b|u\b|abla\b|otin\b|ot\b|eg\b|i\b|mid\b|orm\b|parallel\b|exists\b|leq\b|geq\b|less\b|gtr\b|cong\b|sim\b|sub|sup|vdash|Vdash|ewline\b|onumber\b|otag\b|atural\b|warrow\b|earrow\b|ormalsize\b))/g;
+
+const REAL_LATEX_T_CMD_CLIENT_RE =
+  /\\t(?!(?:ext[a-z]*\b|imes\b|heta\b|au\b|o\b|an\b|anh\b|ilde\b|riangle\b|op\b|iny\b|herefore\b|frac\b|binom\b|hickapprox\b|hicksim\b))/g;
+
 /**
- * Safely restores missing backslashes on bare LaTeX operators, symbols, roots,
- * uppercase Greek, and trig/log functions (e.g. sum_{n=-infty}^{infty} ->
- * \sum_{n=-\infty}^{\infty}) while strictly masking \text{...} / \mathrm{...}
- * so normal English words inside math mode are never altered.
+ * EE Studio v7.0.2a Universal LaTeX Recovery Engine (Client-Side):
+ * Systematically repairs EVERY class of LaTeX rendering error across all 11
+ * sections of EE Studio (for both cached and live output):
+ *  - Package macros (\bm, \mathbbm, \mathds, \mathscr, \mbox, \degree, \ohm,
+ *    \micro, \nicefrac, \abs, \norm, \label, equation-star & align-star)
+ *  - Dropped backslash before math spacing punctuation (,; -> ,\; , : -> ,\:)
+ *  - Literal \n / \t inside math mode (preserving \neq, \nabla, \text, \times)
+ *  - Parenthesized roots/fractions & unbraced signed exponents (z^-1, sqrt(x))
+ *  - ALL relational & set operators (nge0, n ge 0, |z|ge0.9, 0le|z|le1/0.9,
+ *    n in Z, <=, >=, !=) while strictly preserving V_{ge} & Z_{in}
+ *  - ALL arrows, Greek (lower/upper + 2pi/jomega), fonts & EE \operatorname
  */
 function repairBareLatexOperatorsClient(tex) {
   let s = String(tex || "");
   if (!s) return "";
+
+  // 0. Normalize KaTeX-unsupported package macros, display envs, accidental \n/\t & ',;' spacing BEFORE masking
+  s = s
+    .replace(/\\r\\n/g, " ")
+    .replace(REAL_LATEX_N_CMD_CLIENT_RE, " ")
+    .replace(REAL_LATEX_T_CMD_CLIENT_RE, " ")
+    .replace(/\\(?:label|nonumber|notag)\s*(?:\{[^{}]*\})?/g, "")
+    .replace(/\\begin\{(?:equation\*?|multline\*?|gather\*?)\}/g, "\\begin{gathered}")
+    .replace(/\\end\{(?:equation\*?|multline\*?|gather\*?)\}/g, "\\end{gathered}")
+    .replace(/\\begin\{(?:align\*?|eqnarray\*?|flalign\*?)\}/g, "\\begin{aligned}")
+    .replace(/\\end\{(?:align\*?|eqnarray\*?|flalign\*?)\}/g, "\\end{aligned}")
+    .replace(/\\bm(?=\{)/g, "\\boldsymbol")
+    .replace(/\\(?:mathbbm|mathds)(?=\{)/g, "\\mathbb")
+    .replace(/\\mathscr(?=\{)/g, "\\mathcal")
+    .replace(/\\(?:mbox|hbox)(?=\{)/g, "\\text")
+    .replace(/\\(?:textdegree|degree)\b/g, "^{\\circ}")
+    .replace(/\\ohm\b/g, "\\Omega")
+    .replace(/\\micro\b/g, "\\mu")
+    .replace(/\\(?:nicefrac|sfrac)(?=\{)/g, "\\dfrac")
+    .replace(/\\abs\{([^{}]+)\}/g, "|$1|")
+    .replace(/\\norm\{([^{}]+)\}/g, "\\|$1\\|")
+    .replace(/,\s*;/g, ",\\; ")
+    .replace(/,\s*:/g, ",\\: ")
+    .replace(/,\s*,(?=\s*[A-Za-z0-9\\(\[])/g, ",\\, ");
 
   const protectedBlocks = [];
   const mask = (m) => {
@@ -10562,34 +11038,83 @@ function repairBareLatexOperatorsClient(tex) {
 
   s = s.replace(/\\(?:text|mathrm|mathbf|operatorname|begin|end)\{[^{}]*\}/g, mask);
 
-  // 1. Big operators (only when followed by _, ^, (, {, or \)
-  s = s.replace(/(?<![\\a-zA-Z_])(sum|prod|iint|oint|int|lim)(?=\s*(?:[_^({\\]))/g, "\\$1");
+  // 1. Parenthesized roots & fractions: frac(a)(b), sqrt[3](8), sqrt(R^2+X^2)
+  s = s
+    .replace(/(?<![a-zA-Z_])\\?(?:d|t)?frac\(([^()]+)\)\(([^()]+)\)/g, "\\dfrac{$1}{$2}")
+    .replace(/(?<![a-zA-Z_])\\?sqrt\[([^\]]+)\]\(([^()]+)\)/g, "\\sqrt[$1]{$2}")
+    .replace(/(?<![a-zA-Z_])\\?sqrt\(([^()]+)\)/g, "\\sqrt{$1}");
 
-  // 2. Infinity, math symbols, arrows & uppercase Greek
+  // 2. Unbraced signed exponents & subscripts: z^-1 -> z^{-1}, 10^-6 -> 10^{-6}, e^-2t -> e^{-2t}
+  //    (Strictly preserves 0^+ and 0^-)
+  s = s
+    .replace(/\^([-+](?:\\[a-zA-Z]+|[0-9A-Za-z])+)/g, "^{$1}")
+    .replace(/_([-+](?:\\[a-zA-Z]+|[0-9A-Za-z])+)/g, "_{$1}");
+
+  // 3. ASCII relational & arrow shorthands inside math mode
+  s = s
+    .replace(/(?<!\\)<=>/g, " \\iff ")
+    .replace(/(?<!\\)=>/g, " \\implies ")
+    .replace(/(?<!\\)->/g, " \\to ")
+    .replace(/(?<!\\)<-/g, " \\leftarrow ")
+    .replace(/(?<!\\)!=/g, " \\ne ")
+    .replace(/(?<!\\)<=/g, " \\le ")
+    .replace(/(?<!\\)>=/g, " \\ge ")
+    .replace(/(?<![+\-])\+\-(?=\s*[0-9A-Za-z\\(])/g, " \\pm ");
+
+  // 4. Bare \left / \right sizing delimiters
+  s = s
+    .replace(/(?<![\\a-zA-Z_])left(?=\s*[\(\[|{.])/g, "\\left")
+    .replace(/(?<![\\a-zA-Z_])right(?=\s*[\)\]|}.])/g, "\\right");
+
+  // 5. Big operators + bare "infinity"
+  s = s
+    .replace(/(?<![\\a-zA-Z_])(sum|prod|coprod|iiint|iint|oint|int|limsup|liminf|lim|bigcup|bigcap|bigoplus|bigotimes)(?=\s*(?:[_^({\\]))/g, "\\$1")
+    .replace(/(?<![\\a-zA-Z_])infinity(?![a-zA-Z])/gi, "\\infty");
+
+  // 6. Unambiguous symbols, arrows, dots, delimiters & full Greek
   s = s.replace(
-    /(?<![\\a-zA-Z_])(infty|partial|nabla|forall|exists|approx|equiv|propto|implies|iff|neq|leq|geq|cdot|times|pm|angle|perp|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|Omega|Delta|Sigma|Gamma|Theta|Phi|Psi|Lambda|epsilon|varepsilon|kappa)(?![a-zA-Z])/g,
+    /(?<![\\a-zA-Z])(infty|partial|nabla|forall|exists|nexists|emptyset|varnothing|approx|equiv|propto|implies|iff|neq|leq|geq|simeq|cong|cdots|ldots|vdots|ddots|dots|cdot|times|oplus|otimes|subseteq|supseteq|subset|supset|notin|angle|perp|parallel|hbar|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|longmapsto|longrightarrow|mapsto|langle|rangle|lfloor|rfloor|lceil|rceil|therefore|because|Omega|Delta|Sigma|Gamma|Theta|Phi|Psi|Lambda|Upsilon|omega|alpha|beta|gamma|delta|theta|phi|varphi|sigma|varsigma|lambda|tau|rho|varrho|zeta|psi|epsilon|varepsilon|vartheta|kappa)(?![a-zA-Z])/g,
     "\\$1"
   );
 
-  // 3. Brace/bracket commands (sqrt{...}, dfrac{...}, vec{...}, text{...})
+  // 7. Short Greek/symbols guarded against _ and { + glued 2pi/jomega
+  s = s
+    .replace(/(?<![\\a-zA-Z_{])(mu|nu|xi|eta|chi|pi|Pi|Xi|pm|mp|div|cap|cup|vee|wedge|ll|gg)(?![a-zA-Z])/g, "\\$1")
+    .replace(/(\d)(pi|mu|omega|alpha|beta|gamma|delta|theta|phi|sigma|lambda|tau|rho|eta)(?![a-zA-Z])/g, "$1\\$2")
+    .replace(/(?<![\\a-zA-Z_])j(omega)(?![a-zA-Z])/g, "j\\$1");
+
+  // 8. ALL Relational & Set Operators (Universal nge0 family fix, preserves V_{ge} & Z_{in})
+  s = s
+    .replace(/([A-Za-z0-9)\]}|])\s+(ge|le|ne|in|to)\s+([+\-0-9A-Za-z(\[{|\\])/g, "$1 \\$2 $3")
+    .replace(/([A-Za-z0-9)\]}|])\s+(geq|leq|neq|ge|le|ne)(?=[-+]?[0-9])/g, "$1 \\$2 ")
+    .replace(/(\|[A-Za-z0-9_]+\||[)\]}0-9])\s*(geq|leq|neq|ge|le|ne)(?=\s*[-+0-9A-Za-z(\[{|\\])/g, "$1 \\$2 ")
+    .replace(/(?<![\\a-zA-Z_{])([a-zA-Z])(geq|leq|neq|ge|le|ne)(?=\s*(?:[-+0-9]|\\infty))/g, "$1 \\$2 ")
+    .replace(/(?<![\\a-zA-Z_])([a-zA-Z]|\\[a-zA-Z]+)\s+to\s+(?=[-+]?(?:\\infty|infty|[0-9a-zA-Z]))/g, "$1 \\to ");
+
+  // 9. Brace/bracket font, accent & layout commands
   s = s.replace(
-    /(?<![\\a-zA-Z_])(sqrt|dfrac|frac|tfrac|binom|boxed|vec|bar|hat|overline|underline|text|mathrm|mathbf)(?=\s*[\[{])/g,
+    /(?<![\\a-zA-Z_])(sqrt|dfrac|frac|tfrac|binom|boxed|vec|bar|hat|widehat|tilde|widetilde|ddot|dot|overline|underline|overrightarrow|text|mathrm|mathbf|mathbb|mathcal|mathfrak|mathsf|mathtt|operatorname|boldsymbol|color)(?=\s*[\[{])/g,
     "\\$1"
   );
 
-  // 4. Standard trig / log / linear-algebra functions
-  s = s.replace(
-    /(?<![\\a-zA-Z_])(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc|log|ln|exp|det|max|min)(?=\s*(?:[\(\\_^]|\s+[a-zA-Z0-9\\]))/g,
-    "\\$1"
-  );
+  // 10. Standard KaTeX built-in functions + EE/math \operatorname{...}
+  s = s
+    .replace(
+      /(?<![\\a-zA-Z_])(arcsin|arccos|arctan|sinh|cosh|tanh|coth|sin|cos|tan|cot|sec|csc|log|ln|exp|det|max|min|sup|inf|arg|gcd|dim|ker)(?=\s*(?:[\(\\_^0-9]|\s+[a-zA-Z0-9\\]))/g,
+      "\\$1"
+    )
+    .replace(
+      /(?<![\\a-zA-Z_])(rank|trace|tr|adj|diag|sgn|sinc|rect|tri|lcm|Re|Im)(?=\s*[\(\[{])/g,
+      "\\operatorname{$1}"
+    );
 
   return s.replace(/\u0001LP(\d+)\u0001/g, (_m, i) => protectedBlocks[Number(i)] || "");
 }
 
 /**
- * Repairs broken LaTeX matrix / alignment environments (even in already-cached
- * entries!), auto-closes truncated \begin{...} blocks, wraps stray top-level &
- * in aligned, strips silly / 1 denominators, and restores bare Greek & operators.
+ * Repairs broken LaTeX matrix / alignment environments, auto-closes truncated
+ * \begin{...} blocks, wraps stray top-level & in aligned, strips silly / 1
+ * denominators, and runs the v7.0.2 Universal Operator Engine.
  */
 function repairLatexEnvironmentsClient(tex) {
   let s = String(tex || "");
@@ -10636,28 +11161,29 @@ function repairLatexEnvironmentsClient(tex) {
   // 5. Strip artificial / 1 denominators (e.g. \dfrac{5 + 14}{1} -> 5 + 14)
   s = s.replace(/\\d?frac\{([^{}]+)\}\{\s*1\s*\}/g, "$1");
 
-  // 6. Convert bare lowercase Greek symbol names inside math mode (omega_0 -> \omega_0)
-  s = s.replace(
-    /(^|[^\\a-zA-Z])(omega|alpha|beta|gamma|delta|theta|phi|sigma|lambda|tau|rho|zeta|psi)(?![a-zA-Z])/g,
-    "$1\\$2"
-  );
-
-  // 7. Restore missing backslashes on bare operators (sum, infty, int, sqrt, sin, Omega...)
+  // 6. Run v7.0.2 Universal Operator, Macro, Relational, Greek, Root & Exponent Repair
   s = repairBareLatexOperatorsClient(s);
 
   return s;
 }
 
 /**
- * Strips accidental Markdown backticks wrapping LaTeX expressions in prose
- * (e.g. `X(z) = \sum ...` or `$\omega_0$`) so KaTeX renders them cleanly.
+ * Normalizes alternate LaTeX delimiters (\(...\) -> $...$, \[...\] -> $$...$$)
+ * and strips accidental Markdown backticks wrapping LaTeX expressions in prose.
  */
 function stripBacktickLatex(str) {
-  return String(str ?? "").replace(/`([^`\n]{1,180})`/g, (m, inner) => {
+  let s = String(str ?? "");
+  if (!s) return "";
+
+  s = s
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_m, inner) => `$$${inner.trim()}$$`)
+    .replace(/\\\(([^\n]+?)\\\)/g, (_m, inner) => `$${inner.trim()}$`);
+
+  return s.replace(/`([^`\n]{1,180})`/g, (m, inner) => {
     const t = inner.trim();
     if (!t) return m;
     if (/^\$[\s\S]+\$$/.test(t)) return t;
-    if (/\\(?:frac|dfrac|sum|int|sqrt|omega|alpha|beta|pi|theta|Delta|Omega|begin|left|text|mathrm|times|le|ge|infty)\b/.test(t)) {
+    if (/\\(?:frac|dfrac|sum|int|sqrt|omega|alpha|beta|pi|theta|Delta|Omega|begin|left|text|mathrm|times|le|ge|infty|mathbb|mathcal)\b/.test(t)) {
       return `$${t}$`;
     }
     return m;
@@ -10712,19 +11238,31 @@ function sanitizeKatexInput(mathExpr, displayMode = false) {
   let s = String(mathExpr ?? "");
   if (!s) return "";
 
-  // 1. Repair control bytes caused by single-escaped LaTeX inside cached JSON
+  // 1. Repair ALL JSON-eaten control bytes (\f, \b, \t, \r, and \n before eq/abla/otin/leq/geq/eg)
   s = s
+    .replace(/(^|[^\\])\n(eq\b|abla\b|otin\b|leq\b|geq\b|eg\b)/g, "$1\\n$2")
     .replace(/\x0crac\b/g, "\\frac")
     .replace(/\x0corall\b/g, "\\forall")
+    .replace(/\x0cbox\b/g, "\\fbox")
     .replace(/\x08ar\b/g, "\\bar")
     .replace(/\x08eta\b/g, "\\beta")
     .replace(/\x08egin\b/g, "\\begin")
+    .replace(/\x08inom\b/g, "\\binom")
+    .replace(/\x08oldsymbol\b/g, "\\boldsymbol")
     .replace(/\x08oxed\b/g, "\\boxed")
+    .replace(/\x08ullet\b/g, "\\bullet")
+    .replace(/\x08ot\b/g, "\\bot")
+    .replace(/\x08ackslash\b/g, "\\backslash")
     .replace(/\x09ext/g, "\\text")
+    .replace(/\x09frac\b/g, "\\tfrac")
     .replace(/\x09imes\b/g, "\\times")
     .replace(/\x09heta\b/g, "\\theta")
     .replace(/\x09au\b/g, "\\tau")
+    .replace(/\x09anh\b/g, "\\tanh")
     .replace(/\x09an\b/g, "\\tan")
+    .replace(/\x09ilde\b/g, "\\tilde")
+    .replace(/\x09riangle\b/g, "\\triangle")
+    .replace(/\x09herefore\b/g, "\\therefore")
     .replace(/\x09o\b/g, "\\to")
     .replace(/\x0dightarrow\b/g, "\\rightarrow")
     .replace(/\x0dight\b/g, "\\right")
@@ -10925,6 +11463,11 @@ const BARE_MATH_RE = new RegExp([
   // 3. Large operators with limits
   String.raw`\\(?:sum|prod|int|lim)(?:_${BRACE_GRP}|_[a-zA-Z0-9])?(?:\^${BRACE_GRP}|\^[a-zA-Z0-9])?\s+[a-zA-Z0-9]+(?:_${BRACE_GRP}|_[a-zA-Z0-9])?`,
 
+  // 3a. Bare unwrapped relational inequalities & parenthesized roots in prose (nge0, n ge 0, t >= 0, sqrt(R^2+X^2))
+  String.raw`\b[a-zA-Z](?:geq|leq|neq|ge|le|ne)[-+]?\d+(?:\.\d+)?\b`,
+  String.raw`\b[a-zA-Z]\s+(?:geq|leq|neq|ge|le|ne|<=|>=|!=)\s+[-+]?(?:\d+(?:\.\d+)?|\\infty|infty)\b`,
+  String.raw`\b\\?sqrt\([^()]{1,48}\)`,
+
   // 3b. Bare ROC / modulus / Re-Im inequalities (e.g. 0.9<|z|<1/0.9, |z|<1/0.9, |z|>0.9, Re(s)>-2)
   String.raw`(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*(?:<=|>=|<|>)\s*\|[a-zA-Z]\|\s*(?:<=|>=|<|>)\s*(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)`,
   String.raw`\|[a-zA-Z]\|\s*(?:<=|>=|<|>)\s*(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)`,
@@ -10951,10 +11494,11 @@ const BARE_MATH_RE = new RegExp([
 ].join("|"), "g");
 
 function cleanEscapedNewlinesOutsideMath(seg) {
+  // v7.0.2a: exact-command newline cleanup (\nwhere, \nfor, \ngiven, \nNext -> real newlines; preserves \neq, \nu, \nabla, \text, \times)
   return String(seg || "")
     .replace(/\\r\\n/g, "\n")
-    .replace(/\\n(?![a-z])/g, "\n")
-    .replace(/\\t(?=[A-Z\s])/g, " ");
+    .replace(REAL_LATEX_N_CMD_CLIENT_RE, "\n")
+    .replace(REAL_LATEX_T_CMD_CLIENT_RE, " ");
 }
 
 function wrapInlineAtomicMath(tex, html) {
@@ -11077,7 +11621,12 @@ function renderRichText(str) {
       }
       if (found !== -1 && found > i + 1) {
         const innerTex = s.slice(i + 1, found);
-        tokenized += pushToken(wrapInlineAtomicMath(innerTex, katexToHtml(innerTex, false)));
+        const isMultiEnv = /\\begin\{(?:aligned|gathered|cases|array)\}/.test(innerTex);
+        tokenized += pushToken(
+          isMultiEnv
+            ? `<div class="v702-display-env-wrap">${katexToHtml(innerTex, true)}</div>`
+            : wrapInlineAtomicMath(innerTex, katexToHtml(innerTex, false))
+        );
         i = found + 1;
         continue;
       }
@@ -11221,7 +11770,7 @@ function setView(viewName) {
   state.activeView = viewName;
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
   document.querySelectorAll("[data-drawer-view]").forEach(b => b.classList.toggle("active", b.dataset.drawerView === viewName));
-  ["dashboard", "analytics", "formulas", "study", "pyq", "battle", "notes", "concepts", "ai", "admin"].forEach(v => {
+  ["dashboard", "analytics", "formulas", "study", "pyq", "battle", "notes", "concepts", "ai", "extra-pyq", "admin"].forEach(v => {
     const el = document.getElementById(`view-${v}`);
     if (el) el.classList.toggle("active", v === viewName);
   });
@@ -11271,6 +11820,8 @@ function renderActiveView(resetIndex = false) {
     window.renderConceptLibraryView(false);
   } else if (state.activeView === "ai" && typeof window.renderAiTutorHubView === "function") {
     window.renderAiTutorHubView();
+  } else if (state.activeView === "extra-pyq" && typeof window.renderAdditionalPyqView === "function") {
+    window.renderAdditionalPyqView(false);
   } else if (state.activeView === "admin" && typeof renderAdminView === "function") {
     renderAdminView();
   }
@@ -15395,7 +15946,7 @@ function drillQuestionsInSolve(questionIds, bannerMsg = "Loaded targeted drill q
   state.activeView = "pyq";
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === "pyq"));
   document.querySelectorAll("[data-drawer-view]").forEach(b => b.classList.toggle("active", b.dataset.drawerView === "pyq"));
-  ["dashboard", "analytics", "formulas", "study", "pyq", "battle", "notes", "concepts", "admin"].forEach(v => {
+  ["dashboard", "analytics", "formulas", "study", "pyq", "battle", "notes", "concepts", "ai", "extra-pyq", "admin"].forEach(v => {
     document.getElementById(`view-${v}`)?.classList.toggle("active", v === "pyq");
   });
 
@@ -22396,10 +22947,15 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         if (found !== -1 && found > i + 1) {
           const innerTex = s.slice(i + 1, found).replace(/\s*\n\s*/g, " ");
-          const renderedMath = katexToHtml(innerTex, false);
-          tokenized += pushToken(
-            typeof wrapInlineAtomicMath === "function" ? wrapInlineAtomicMath(innerTex, renderedMath) : renderedMath
-          );
+          const isMultiEnv = /\\begin\{(?:aligned|gathered|cases|array)\}/.test(innerTex);
+          if (isMultiEnv) {
+            tokenized += pushToken(`<div class="v702-display-env-wrap">${katexToHtml(innerTex, true)}</div>`);
+          } else {
+            const renderedMath = katexToHtml(innerTex, false);
+            tokenized += pushToken(
+              typeof wrapInlineAtomicMath === "function" ? wrapInlineAtomicMath(innerTex, renderedMath) : renderedMath
+            );
+          }
           i = found + 1;
           continue;
         }
@@ -41388,6 +41944,1634 @@ window.addEventListener("DOMContentLoaded", () => {
       if (e.target.id === "voltBotFormulaModal") document.getElementById("voltBotFormulaModal")?.classList.remove("open");
     });
   });
+})();
+
+
+/* ========================================================================
+   MODULE: 16_additional_pyq.js
+   ======================================================================== */
+/* ==========================================================================
+   MODULE 16 (v7.0): ISOLATED ADDITIONAL PYQ BANK, UNLIMITED MISSING PYQ
+              DISCOVERY (DUAL-DB DEDUP + 2001..currentYear + UNLIMITED SHIFTS),
+              STAGE-2 GPU <canvas> WATERMARK & TEXT-CROP IMAGE CLEANER,
+              PYQ ARENA-IDENTICAL PRACTICE UX & ADMIN SINGLE/BULK MODERATION
+   ========================================================================== */
+
+(function initV70AdditionalPyqModule() {
+  const V70_LS = {
+    EXTRA_CACHE: "ee_studio_extra_pyqs_v70",
+    EXTRA_PROG: "ee_studio_extra_pyq_prog_v70",
+    EXTRA_CURSORS: "ee_studio_extra_pyq_cursors_v70",
+    EXTRA_CHECKED_URLS: "ee_studio_extra_pyq_checked_urls_v70"
+  };
+
+  if (typeof USER_SCOPED_LS_KEYS !== "undefined" && USER_SCOPED_LS_KEYS instanceof Set) {
+    USER_SCOPED_LS_KEYS.add(V70_LS.EXTRA_PROG);
+  }
+
+  const V70_ICONS = {
+    check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+    trash: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+    search: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`
+  };
+
+  const canAi = () => (typeof window.canUseLearnConcept !== "function" || window.canUseLearnConcept());
+  const isAdmin = () => String(state.currentUser?.role || "").toLowerCase() === "admin";
+
+  const xp = {
+    loaded: false,
+    loadingList: false,
+
+    // Finder controls
+    finderOpen: true,
+    scopeMode: "single",       // "single" | "multi" | "all"
+    finderSubject: "s02",
+    finderMultiSubjs: ["s02", "s04"],
+    finderTopic: "all",
+    finderCustomTopic: "",
+    finderYear: "all",         // "all" or 2001..currentYear (auto includes 2027+)
+    finderShift: "all",        // "all" | "S1" | "S2" | "S3" | "S4" | "custom"
+    finderCustomShift: "",
+    discovering: false,
+    discoverCtrl: null,
+    discoverStatusText: "",
+    discoverStatusKind: "ok",  // "ok" | "busy" | "warn"
+    dbChecked: false,
+    checkingDb: false,
+    dbCheckReport: null,
+    liveSteps: [],
+    liveLogLines: [],
+    liveStartedAtMs: 0,
+    liveTimerId: null,
+
+    // Practice filters (mirrors PYQ Arena cleanly)
+    fSubject: "all",
+    fTopic: "all",
+    fPaper: "all",             // Dynamic year + shift key: e.g. "2025::S1", "2014::S3", "2024::"
+    fStatus: "all",            // "all" | "unsolved" | "solved" | "wrong" | "bookmarked"
+    fSearch: "",
+
+    // Practice card interaction state (strictly isolated from PYQ Arena)
+    deck: [],
+    idx: 0,
+    selected: [],
+    natInput: "",
+    submitted: false,
+    result: null,
+    showSteps: false,
+    progressMap: loadJSON(V70_LS.EXTRA_PROG, {}),
+
+    // VoltBot inline practice drawer inside Additional PYQ
+    botOpenMap: {},
+    botStateMap: {},
+
+    // Admin bulk moderation state
+    adminBulkMode: false,
+    adminSelectedIds: new Set()
+  };
+
+  // --------------------------------------------------------------------------
+  // 1. CLOUD FETCH, LOCAL CACHE & DRAWER BADGE SYNC
+  // --------------------------------------------------------------------------
+  function updateExtraPyqDrawerBadge() {
+    const badge = document.getElementById("drawerExtraPyqBadge");
+    const cnt = (state.additionalPyqs || []).length;
+    if (badge) {
+      badge.textContent = cnt > 0 ? String(cnt) : "";
+      badge.classList.toggle("hidden", cnt <= 0);
+    }
+  }
+
+  function normalizeExtraPyqRow(r) {
+    if (!r || typeof r !== "object") return null;
+    const yr = Number(r.year) || new Date().getFullYear();
+    const sess = String(r.session || "").trim().toUpperCase();
+    const sessNum = sess.match(/^S([1-9][0-9]*)$/)?.[1] || "";
+    const marks = Number(r.marks) === 1 ? 1 : 2;
+    const paperLbl = String(r.paper_label || "").trim() || (sessNum ? `GATE ${yr} · Shift ${sessNum}` : `GATE ${yr}`);
+    const tagLbl = String(r.tag || "").trim() || `${paperLbl} · ${marks}M`;
+    const opts = Array.isArray(r.options) ? r.options : [];
+    const optImgs = r.option_images && typeof r.option_images === "object" && !Array.isArray(r.option_images)
+      ? r.option_images
+      : {};
+    const steps = Array.isArray(r.steps) ? r.steps : [];
+    const subj = String(r.subject || "s02").toLowerCase();
+
+    return {
+      ...r,
+      id: String(r.id || ""),
+      subject: subj,
+      subject_label: r.subject_label || SUBJECTS[subj] || "Electrical Engineering",
+      topic: String(r.syllabus_topic || r.topic || "General"),
+      syllabus_topic: String(r.syllabus_topic || r.topic || "General"),
+      year: yr,
+      session: sess,
+      paper_key: `${yr}::${sess}`,
+      paper_label: paperLbl,
+      tag: tagLbl,
+      marks,
+      q_type: String(r.q_type || "MCQ").toUpperCase(),
+      prompt: String(r.prompt || ""),
+      options: opts,
+      option_images: optImgs,
+      image_url: String(r.image_url || "").trim(),
+      correct_answer: String(r.correct_answer || ""),
+      final_answer: String(r.final_answer || r.correct_answer || ""),
+      steps
+    };
+  }
+
+  async function fetchAdditionalPyqsFromCloud(silent = true) {
+    xp.loadingList = true;
+    try {
+      const rows = await supabaseRpc("rpc_list_additional_pyqs", { p_subject: "all" });
+      if (Array.isArray(rows)) {
+        state.additionalPyqs = rows.map(normalizeExtraPyqRow).filter(Boolean);
+        saveJSON(V70_LS.EXTRA_CACHE, state.additionalPyqs);
+        xp.loaded = true;
+        updateExtraPyqDrawerBadge();
+        if (!silent) showToast(`Synced ${state.additionalPyqs.length} Additional PYQ(s)`);
+        return;
+      }
+    } catch {
+      // Fallback to local cache if offline or SQL not run yet
+    } finally {
+      xp.loadingList = false;
+    }
+
+    const cached = loadJSON(V70_LS.EXTRA_CACHE, []);
+    state.additionalPyqs = Array.isArray(cached) ? cached.map(normalizeExtraPyqRow).filter(Boolean) : [];
+    xp.loaded = true;
+    updateExtraPyqDrawerBadge();
+  }
+
+  // Hook syncSupabase cleanly so Additional PYQs stay synced across laptop & phone
+  const origSyncSupaV70 = syncSupabase;
+  syncSupabase = async function syncSupabaseV70(manual = false) {
+    await origSyncSupaV70(manual);
+    xp.progressMap = loadJSON(V70_LS.EXTRA_PROG, {});
+    await fetchAdditionalPyqsFromCloud(true);
+    if (state.activeView === "extra-pyq") renderAdditionalPyqView(false);
+  };
+
+  // --------------------------------------------------------------------------
+  // 2. STAGE-2 BROWSER GPU <canvas> WATERMARK REMOVAL & box_2d DIAGRAM CROPPER
+  // --------------------------------------------------------------------------
+  function cleanDiagramDataUrlOnCanvas(task) {
+    return new Promise((resolve) => {
+      const rawUrl = String(task?.data_url || "").trim();
+      if (!rawUrl) { resolve(null); return; }
+
+      const img = new Image();
+      img.onerror = () => resolve(null);
+      img.onload = () => {
+        try {
+          const nw = img.naturalWidth || img.width || 0;
+          const nh = img.naturalHeight || img.height || 0;
+          if (nw < 40 || nh < 40) { resolve(null); return; }
+
+          // 1. Tightly crop to Vision Stage-1 box_2d [ymin, xmin, ymax, xmax] (0..1000)
+          //    to strip any baked-in question or option text outside the schematic
+          let sx = 0, sy = 0, sw = nw, sh = nh;
+          if (Array.isArray(task.box_2d) && task.box_2d.length === 4) {
+            const [y0, x0, y1, x1] = task.box_2d.map(n => Math.max(0, Math.min(1000, Number(n) || 0)));
+            if (y1 - y0 >= 120 && x1 - x0 >= 120) {
+              const pad = 10; // ~1% gentle margin so lines at border aren't clipped
+              sx = Math.floor((Math.max(0, x0 - pad) / 1000) * nw);
+              sy = Math.floor((Math.max(0, y0 - pad) / 1000) * nh);
+              const ex = Math.ceil((Math.min(1000, x1 + pad) / 1000) * nw);
+              const ey = Math.ceil((Math.min(1000, y1 + pad) / 1000) * nh);
+              sw = Math.max(40, ex - sx);
+              sh = Math.max(40, ey - sy);
+            }
+          }
+
+          const maxDim = 960;
+          let dw = sw, dh = sh;
+          if (dw > maxDim || dh > maxDim) {
+            const r = Math.min(maxDim / dw, maxDim / dh);
+            dw = Math.max(40, Math.round(dw * r));
+            dh = Math.max(40, Math.round(dh * r));
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = dw;
+          canvas.height = dh;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, dw, dh);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+
+          // 2. Watermark & Pale Background Eraser (pixel luminance + low-chroma pass)
+          const imgData = ctx.getImageData(0, 0, dw, dh);
+          const px = imgData.data;
+          const aggressive = Boolean(task.has_watermark);
+          const lumThresh = aggressive ? 182 : 212;
+          const satThresh = aggressive ? 46 : 26;
+
+          let minX = dw, minY = dh, maxX = 0, maxY = 0;
+          let darkInkCount = 0;
+
+          for (let y = 0; y < dh; y++) {
+            for (let x = 0; x < dw; x++) {
+              const i = (y * dw + x) * 4;
+              const r = px[i], g = px[i + 1], b = px[i + 2], a = px[i + 3];
+              const maxC = Math.max(r, g, b);
+              const minC = Math.min(r, g, b);
+              const chroma = maxC - minC;
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+              // Erase faint gray/pastel watermarks, stamps & off-white paper tint to pure #FFFFFF
+              if (a < 24 || (lum >= lumThresh && chroma <= satThresh) || (aggressive && lum >= 200 && chroma <= 65)) {
+                px[i] = 255;
+                px[i + 1] = 255;
+                px[i + 2] = 255;
+                px[i + 3] = 255;
+              } else {
+                // Gently crisp dark schematic ink for high-contrast clarity
+                if (lum < 145 && chroma < 30) {
+                  px[i] = Math.max(0, Math.round(r * 0.85));
+                  px[i + 1] = Math.max(0, Math.round(g * 0.85));
+                  px[i + 2] = Math.max(0, Math.round(b * 0.85));
+                }
+                px[i + 3] = 255;
+                darkInkCount++;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+
+          if (darkInkCount < 45) {
+            resolve(null);
+            return;
+          }
+
+          // 3. Auto-trim excess empty white borders with clean 14px studio padding
+          const padPx = 14;
+          const tx = Math.max(0, minX - padPx);
+          const ty = Math.max(0, minY - padPx);
+          const tw = Math.min(dw - tx, (maxX - minX) + padPx * 2);
+          const th = Math.min(dh - ty, (maxY - minY) + padPx * 2);
+
+          const outCanvas = document.createElement("canvas");
+          outCanvas.width = Math.max(40, tw);
+          outCanvas.height = Math.max(40, th);
+          const octx = outCanvas.getContext("2d");
+          octx.fillStyle = "#FFFFFF";
+          octx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+          octx.drawImage(canvas, tx, ty, tw, th, 0, 0, outCanvas.width, outCanvas.height);
+
+          let cleanUrl = outCanvas.toDataURL("image/webp", 0.88);
+          if (!cleanUrl.startsWith("data:image/webp")) {
+            cleanUrl = outCanvas.toDataURL("image/jpeg", 0.88);
+          }
+          resolve(cleanUrl);
+        } catch {
+          resolve(null);
+        }
+      };
+      img.src = rawUrl;
+    });
+  }
+
+  async function processAndUploadCleanedImages(imageTaskBundles) {
+    if (!Array.isArray(imageTaskBundles) || !imageTaskBundles.length) return;
+    let cleanedCount = 0;
+
+    for (const bundle of imageTaskBundles) {
+      const addId = String(bundle?.id || "").trim();
+      const tasks = Array.isArray(bundle?.tasks) ? bundle.tasks : [];
+      if (!addId || !tasks.length) continue;
+
+      let newMainUrl = null;
+      const newOptMap = {};
+      let hasOptUpdates = false;
+
+      for (const task of tasks) {
+        const cleanedDataUrl = await cleanDiagramDataUrlOnCanvas(task);
+        if (!cleanedDataUrl) continue;
+        try {
+          const up = await callExtraPyqEdge({
+            mode: "upload_additional_pyq_image",
+            additional_pyq_id: addId,
+            slot: String(task.slot || "main"),
+            data_url: cleanedDataUrl
+          });
+          if (up?.public_url) {
+            if (task.slot === "main") newMainUrl = up.public_url;
+            else {
+              newOptMap[String(task.slot).toUpperCase()] = up.public_url;
+              hasOptUpdates = true;
+            }
+            cleanedCount++;
+          }
+        } catch { /* non-fatal */ }
+      }
+
+      if (newMainUrl || hasOptUpdates) {
+        try {
+          const existingRow = (state.additionalPyqs || []).find(r => r.id === addId);
+          const mergedOpts = { ...(existingRow?.option_images || {}), ...newOptMap };
+          await supabaseRpc("rpc_update_additional_pyq_images", {
+            p_token: state.sessionToken,
+            p_id: addId,
+            p_image_url: newMainUrl,
+            p_option_images: hasOptUpdates ? mergedOpts : null,
+            p_image_cleaned: true
+          });
+        } catch { /* ignore */ }
+      }
+    }
+
+    if (cleanedCount > 0) {
+      await fetchAdditionalPyqsFromCloud(true);
+      if (state.activeView === "extra-pyq") renderAdditionalPyqView(false);
+      showToast(`Cleaned & saved ${cleanedCount} watermark-free diagram${cleanedCount === 1 ? "" : "s"}!`);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. ONLINE MISSING PYQ DISCOVERY CALLER (UNLIMITED REPEATABLE · 2 PER RUN)
+  // --------------------------------------------------------------------------
+  async function callExtraPyqEdge(payload, signal = null) {
+    if (typeof window.callLearnConceptEdge === "function") {
+      return await window.callLearnConceptEdge(payload, signal);
+    }
+    const opts = {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ token: state.sessionToken, ...payload })
+    };
+    if (signal) opts.signal = signal;
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/learn-concept`, opts);
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch { data = null; }
+    if (!res.ok || !data?.ok) {
+      throw new Error(data?.error || `Request failed (HTTP ${res.status})`);
+    }
+    return data;
+  }
+
+  function getFinderSubjectsList() {
+    if (xp.scopeMode === "single") return [xp.finderSubject || "s02"];
+    if (xp.scopeMode === "multi") {
+      return xp.finderMultiSubjs.length ? [...xp.finderMultiSubjs] : ["s02"];
+    }
+    return [...TECH_SUBJECT_CODES];
+  }
+
+  function getEffectiveFinderShift() {
+    if (xp.finderShift === "custom") {
+      const n = Math.max(1, Math.min(20, Math.round(Number(xp.finderCustomShift) || 0)));
+      return n ? `S${n}` : "all";
+    }
+    return xp.finderShift || "all";
+  }
+
+  function resetDbCheckState() {
+    xp.dbChecked = false;
+    xp.dbCheckReport = null;
+  }
+
+  function formatScopeHumanLabel() {
+    const subjs = getFinderSubjectsList();
+    const subjStr = xp.scopeMode === "all"
+      ? "All 11 Subjects"
+      : subjs.map(s => s.toUpperCase()).join(", ");
+    const topicPart = xp.scopeMode === "single" && xp.finderTopic !== "all"
+      ? ` · ${xp.finderTopic}`
+      : (xp.finderCustomTopic ? ` · "${xp.finderCustomTopic}"` : "");
+    const yrPart = xp.finderYear === "all" ? `2001–${new Date().getFullYear()}` : `GATE ${xp.finderYear}`;
+    const shVal = getEffectiveFinderShift();
+    const shPart = shVal === "all" ? "All Shifts" : `Shift ${shVal.replace(/^S/i, "")}`;
+    return `${subjStr}${topicPart} (${yrPart} · ${shPart})`;
+  }
+
+  function stopLiveProcessTicker() {
+    if (xp.liveTimerId) {
+      clearInterval(xp.liveTimerId);
+      xp.liveTimerId = null;
+    }
+  }
+
+  function setLiveStage(activeIdx, detailOverride = "") {
+    if (!Array.isArray(xp.liveSteps) || !xp.liveSteps.length) return;
+    xp.liveSteps = xp.liveSteps.map((st, idx) => ({
+      ...st,
+      status: idx < activeIdx ? "done" : (idx === activeIdx ? "active" : "pending"),
+      detail: (idx === activeIdx && detailOverride) ? detailOverride : st.detail
+    }));
+    paintLiveTrackerInPlace();
+  }
+
+  function paintLiveTrackerInPlace() {
+    const el = document.getElementById("v702LiveTrackerMount");
+    if (!el) return;
+    el.innerHTML = buildLiveTrackerHtml();
+    window.fitWideEquations?.(el);
+  }
+
+  function buildLiveTrackerHtml() {
+    const hasSteps = Array.isArray(xp.liveSteps) && xp.liveSteps.length > 0;
+    const hasLogs = Array.isArray(xp.liveLogLines) && xp.liveLogLines.length > 0;
+    if (!hasSteps && !xp.discoverStatusText) return "";
+
+    if (xp.checkingDb || xp.discovering || hasSteps) {
+      const elapsedSec = xp.liveStartedAtMs ? Math.max(0, Math.floor((Date.now() - xp.liveStartedAtMs) / 1000)) : 0;
+      const activeStep = xp.liveSteps.find(s => s.status === "active");
+      const allDone = xp.liveSteps.length > 0 && xp.liveSteps.every(s => s.status === "done");
+      const headTitle = xp.checkingDb
+        ? "Checking Current Database…"
+        : xp.discovering
+        ? (activeStep ? `Active Process: ${activeStep.label}` : "Scanning Online GATE EE Archives…")
+        : (allDone ? "Process Completed" : "Scan Status");
+
+      return `
+        <div class="v702-live-tracker fade-in">
+          <div class="v702-live-tracker-head">
+            <span style="display:inline-flex; align-items:center; gap:7px;">
+              ${(xp.checkingDb || xp.discovering)
+                ? `<svg class="icon icon-sm spinning" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`
+                : `<span style="color:var(--emerald-ink); font-weight:800;">✓</span>`}
+              <span>${escapeHtml(headTitle)}</span>
+            </span>
+            ${(xp.checkingDb || xp.discovering) ? `<span class="badge badge-accent" style="font-variant-numeric:tabular-nums;">${elapsedSec}s elapsed</span>` : ""}
+          </div>
+          ${hasSteps ? `
+            <div class="v702-live-steps">
+              ${xp.liveSteps.map((st, idx) => `
+                <div class="v702-live-step ${st.status === "active" ? "is-active" : (st.status === "done" ? "is-done" : "")}">
+                  <span class="v702-step-ic">${st.status === "done" ? "✓" : (st.status === "active" ? "●" : (idx + 1))}</span>
+                  <div style="min-width:0; flex:1;">
+                    <div><strong>${escapeHtml(st.label)}</strong></div>
+                    ${st.detail ? `<div style="font-size:11.8px; opacity:0.9;">${renderRichText(st.detail)}</div>` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+          ${xp.discoverStatusText ? `
+            <div class="v70-dedup-status ${xp.discoverStatusKind === "busy" ? "is-busy" : (xp.discoverStatusKind === "warn" ? "is-warn" : "")}" style="margin-top:2px;">
+              ${renderRichText(xp.discoverStatusText)}
+            </div>
+          ` : ""}
+          ${hasLogs ? `
+            <div class="v702-live-log-lines">
+              ${xp.liveLogLines.map(ln => `<div>• ${renderRichText(ln)}</div>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="v70-dedup-status ${xp.discoverStatusKind === "warn" ? "is-warn" : ""}">
+        ${renderRichText(xp.discoverStatusText)}
+      </div>
+    `;
+  }
+
+  /**
+   * STEP 1: Fast 0-Token Current Database Coverage Check
+   * Syncs live Additional PYQs from Supabase, audits 100% of Main PYQs +
+   * Additional PYQs for the selected Scope/Subject/Chapter/Year/Shift,
+   * displays exact coverage & missing years, and unlocks "Find 2 Missing PYQs".
+   */
+  async function runCheckCurrentDatabase() {
+    if (xp.checkingDb || xp.discovering) return;
+
+    const subjects = getFinderSubjectsList();
+    const subjSet = new Set(subjects);
+    const topicVal = xp.scopeMode === "single" ? (xp.finderTopic || "all") : "all";
+    const customKw = String(xp.finderCustomTopic || "").trim().toLowerCase();
+    const shiftVal = getEffectiveFinderShift();
+    const curYear = new Date().getFullYear();
+    const scopeLbl = formatScopeHumanLabel();
+
+    xp.checkingDb = true;
+    xp.dbChecked = false;
+    xp.dbCheckReport = null;
+    xp.discoverStatusText = "";
+    xp.liveLogLines = [];
+    xp.liveStartedAtMs = Date.now();
+    xp.liveSteps = [
+      { label: "Syncing Additional PYQ Bank", detail: "Reading live rows from public.gate_ee_additional_pyqs…", status: "active" },
+      { label: "Auditing Main PYQ Database", detail: `Scanning all ${(state.pyqs || []).length} rows in public.gate_ee_pyqs for ${scopeLbl}…`, status: "pending" },
+      { label: "Computing Missing Years & Shift Gaps", detail: `Checking coverage across GATE 2001–${curYear} (including unlimited shifts S1..SN)…`, status: "pending" }
+    ];
+    renderAdditionalPyqView(false);
+
+    try {
+      // Stage 1: Refresh live Additional PYQs from Supabase
+      await fetchAdditionalPyqsFromCloud(true);
+      setLiveStage(1);
+
+      const mainAll = Array.isArray(state.pyqs) ? state.pyqs : [];
+      const addAll = Array.isArray(state.additionalPyqs) ? state.additionalPyqs : [];
+
+      const matchesScope = (q) => {
+        if (!q) return false;
+        const s = String(q.subject || "").toLowerCase();
+        if (!subjSet.has(s)) return false;
+        if (topicVal !== "all") {
+          const t = String(q.syllabus_topic || q.standard_topic || q.topic || "").toLowerCase();
+          if (t !== topicVal.toLowerCase() && !t.includes(topicVal.toLowerCase())) return false;
+        }
+        if (customKw) {
+          const hay = `${q.prompt || ""} ${q.syllabus_topic || q.topic || ""}`.toLowerCase();
+          if (!hay.includes(customKw)) return false;
+        }
+        if (xp.finderYear !== "all" && String(q.year || "") !== String(xp.finderYear)) return false;
+        if (shiftVal !== "all") {
+          const qs = String(q.session || "").trim().toUpperCase();
+          if (qs && qs !== shiftVal) return false;
+        }
+        return true;
+      };
+
+      const mainMatched = mainAll.filter(matchesScope);
+      const addMatched = addAll.filter(matchesScope);
+
+      await new Promise(r => setTimeout(r, 120));
+      setLiveStage(2);
+
+      // Compute covered years & missing years inside selected range
+      const yearCounts = new Map();
+      const shiftSet = new Set();
+      [...mainMatched, ...addMatched].forEach(q => {
+        const y = Number(q.year) || 0;
+        if (y >= 2001 && y <= curYear) yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+        const ss = String(q.session || "").trim().toUpperCase();
+        if (ss) shiftSet.add(ss);
+      });
+
+      const targetYears = xp.finderYear !== "all"
+        ? [Number(xp.finderYear)]
+        : Array.from({ length: curYear - 2000 }, (_, i) => curYear - i);
+      const missingYears = targetYears.filter(y => !yearCounts.has(y));
+      const presentYears = targetYears.filter(y => yearCounts.has(y));
+
+      // Mark all 3 DB check stages complete
+      xp.liveSteps = xp.liveSteps.map(s => ({ ...s, status: "done" }));
+      xp.dbCheckReport = {
+        scopeLabel: scopeLbl,
+        mainTotal: mainAll.length,
+        addTotal: addAll.length,
+        mainScopeCount: mainMatched.length,
+        addScopeCount: addMatched.length,
+        presentYears,
+        missingYears,
+        shiftsFound: [...shiftSet].sort(),
+        checkedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      };
+      xp.dbChecked = true;
+      xp.discoverStatusKind = "ok";
+      xp.discoverStatusText = `Database checked for **${scopeLbl}**: found **${mainMatched.length}** in Main DB + **${addMatched.length}** in Additional PYQ (${missingYears.length} empty year${missingYears.length === 1 ? "" : "s"} detected). Ready to scan online for 2 missing PYQs!`;
+      showToast("Database checked — ready to Find 2 Missing PYQs!");
+    } catch (err) {
+      xp.dbChecked = false;
+      xp.discoverStatusKind = "warn";
+      xp.discoverStatusText = `Database check note: ${err?.message || "Please retry."}`;
+    } finally {
+      xp.checkingDb = false;
+      if (state.activeView === "extra-pyq") renderAdditionalPyqView(false);
+    }
+  }
+
+  /**
+   * STEP 2: Online Missing PYQ Discovery (2 at a Time · Live Process Display)
+   * Automatically resets back to "Check Current Database" once completed!
+   */
+  async function runFindTwoMissingPyqs() {
+    if (!canAi()) { showToast("AI access is disabled for your account."); return; }
+    if (xp.discovering || xp.checkingDb) return;
+    if (!xp.dbChecked) {
+      await runCheckCurrentDatabase();
+      return;
+    }
+
+    const subjects = getFinderSubjectsList();
+    const shiftVal = getEffectiveFinderShift();
+    const topicVal = xp.scopeMode === "single" ? (xp.finderTopic || "all") : "all";
+    const customTopic = String(xp.finderCustomTopic || "").trim();
+    const scopeLbl = formatScopeHumanLabel();
+    const scopeKey = `${xp.scopeMode}::${subjects.join(",")}::${topicVal}::${customTopic}::${xp.finderYear}::${shiftVal}`;
+
+    const cursorMap = loadJSON(V70_LS.EXTRA_CURSORS, {});
+    const curCursor = Number(cursorMap[scopeKey]) || 0;
+    const checkedUrls = loadJSON(V70_LS.EXTRA_CHECKED_URLS, []);
+
+    xp.discovering = true;
+    xp.discoverCtrl = new AbortController();
+    xp.discoverStatusKind = "busy";
+    xp.discoverStatusText = `Live scan running for **${scopeLbl}** (Cursor #${curCursor})…`;
+    xp.liveLogLines = [];
+    xp.liveStartedAtMs = Date.now();
+    xp.liveSteps = [
+      { label: "1. Loading Dual-Database Dedup Index", detail: `Hashing ${(state.pyqs || []).length} Main PYQs + ${(state.additionalPyqs || []).length} Additional PYQs…`, status: "active" },
+      { label: "2. Searching Online GATE EE Archives", detail: `Scanning practicepaper.in, Tavily & Serper for ${scopeLbl}…`, status: "pending" },
+      { label: "3. Scraping & Preserving MathJax/KaTeX Matrices", detail: "Fetching candidate pages while keeping matrices ($L$, $U$, $A$, $B$) & equations intact…", status: "pending" },
+      { label: "4. AI Completeness, Answer Verification & Dedup", detail: "Verifying official answer, rejecting incomplete/duplicate questions & normalizing LaTeX…", status: "pending" },
+      { label: "5. Diagram Watermark Cleaning & LaTeX Compile", detail: "Running Vision box_2d crop, GPU canvas watermark removal & compiling KaTeX…", status: "pending" }
+    ];
+    renderAdditionalPyqView(false);
+
+    // Real-time progress ticker updating elapsed clock & active stage display
+    stopLiveProcessTicker();
+    xp.liveTimerId = setInterval(() => {
+      if (!xp.discovering) { stopLiveProcessTicker(); return; }
+      const sec = Math.floor((Date.now() - xp.liveStartedAtMs) / 1000);
+      if (sec < 2) setLiveStage(0);
+      else if (sec < 6) setLiveStage(1);
+      else if (sec < 12) setLiveStage(2);
+      else setLiveStage(3);
+    }, 1000);
+
+    const jobId = `extra_pyq_discover::${Date.now()}`;
+    window.eeRegisterAiJob?.(jobId, {
+      label: "Finding 2 Missing PYQs",
+      mode: "discover_missing_pyqs",
+      controller: xp.discoverCtrl,
+      onOpen: () => setView("extra-pyq"),
+      onCancel: () => {
+        stopLiveProcessTicker();
+        xp.discovering = false;
+        xp.discoverCtrl = null;
+        xp.dbChecked = false; // Return button back to Check Current Database
+        xp.discoverStatusKind = "warn";
+        xp.discoverStatusText = "Missing PYQ scan cancelled. Click **Check Current Database** before your next scan.";
+        if (state.activeView === "extra-pyq") renderAdditionalPyqView(false);
+      }
+    });
+
+    try {
+      const res = await callExtraPyqEdge({
+        mode: "discover_missing_pyqs",
+        subjects,
+        syllabus_topic: topicVal,
+        custom_topic: customTopic,
+        year_filter: xp.finderYear,
+        shift_filter: shiftVal,
+        page_cursor: curCursor,
+        exclude_urls: Array.isArray(checkedUrls) ? checkedUrls.slice(-160) : [],
+        target_count: 2
+      }, xp.discoverCtrl.signal);
+
+      stopLiveProcessTicker();
+      window.eeFinishAiJob?.(jobId);
+
+      cursorMap[scopeKey] = Number(res.next_cursor) || (curCursor + 1);
+      saveJSON(V70_LS.EXTRA_CURSORS, cursorMap);
+
+      if (Array.isArray(res.checked_urls) && res.checked_urls.length) {
+        const mergedUrls = [...new Set([...(Array.isArray(checkedUrls) ? checkedUrls : []), ...res.checked_urls])].slice(-400);
+        saveJSON(V70_LS.EXTRA_CHECKED_URLS, mergedUrls);
+      }
+
+      const addedRows = Array.isArray(res.added_rows) ? res.added_rows.map(normalizeExtraPyqRow).filter(Boolean) : [];
+      const skipMain = Number(res.skipped_in_main_db) || 0;
+      const skipAdd = Number(res.skipped_in_additional_db) || 0;
+      const mainTotal = Number(res.main_db_checked) || (state.pyqs || []).length;
+      const addTotal = Number(res.additional_db_checked) || (state.additionalPyqs || []).length;
+      const scannedCnt = Number(res.scanned_candidates) || 0;
+
+      if (addedRows.length) {
+        // Stage 5: Diagram watermark cleaning + LaTeX compilation
+        if (Array.isArray(res.image_tasks) && res.image_tasks.length) {
+          setLiveStage(4, `Cleaning ${res.image_tasks.length} diagram bundle(s) on GPU canvas & compiling LaTeX…`);
+          await processAndUploadCleanedImages(res.image_tasks);
+        } else {
+          setLiveStage(4, "Verifying LaTeX compilation & refreshing Additional PYQ stage…");
+        }
+
+        await fetchAdditionalPyqsFromCloud(true);
+        xp.fSubject = "all";
+        xp.fTopic = "all";
+        xp.fPaper = "all";
+        xp.fStatus = "all";
+        xp.fSearch = "";
+        rebuildExtraDeck(false);
+        const firstNewIdx = xp.deck.findIndex(q => q.id === addedRows[0].id);
+        xp.idx = firstNewIdx >= 0 ? firstNewIdx : 0;
+        resetExtraInteraction();
+
+        xp.liveSteps = xp.liveSteps.map(s => ({ ...s, status: "done" }));
+        xp.liveLogLines = addedRows.map((r, i) =>
+          `**Added #${i + 1} (${r.paper_label} · ${r.subject.toUpperCase()}):** ${String(r.prompt || "").replace(/\s+/g, " ").slice(0, 145)}${String(r.prompt || "").length > 145 ? "…" : ""} *(Ans: ${r.final_answer})*`
+        );
+        xp.discoverStatusKind = "ok";
+        xp.discoverStatusText = `Added **${addedRows.length}** genuinely missing GATE EE PYQ${addedRows.length === 1 ? "" : "s"} (${addedRows.map(r => r.paper_label).join(", ")})! Scanned ${scannedCnt} online candidate(s) against **${mainTotal}** Main PYQs + **${addTotal}** Additional PYQs (skipped ${skipMain} in Main DB, ${skipAdd} already seen/added). Button reset to **Check Current Database** for your next run.`;
+        showToast(`+${addedRows.length} missing GATE EE PYQ${addedRows.length === 1 ? "" : "s"} added!`);
+      } else {
+        xp.liveSteps = xp.liveSteps.map(s => ({ ...s, status: "done" }));
+        xp.liveLogLines = [
+          `Scanned **${scannedCnt}** online candidate URL(s) for **${scopeLbl}** (Cursor #${curCursor} → #${cursorMap[scopeKey]}).`,
+          `Cross-checked **${mainTotal}** Main PYQs + **${addTotal}** Additional PYQs (skipped ${skipMain} in Main DB, ${skipAdd} already seen/added).`
+        ];
+        xp.discoverStatusKind = "warn";
+        xp.discoverStatusText = `No new missing PYQs on this sweep page (Cursor #${cursorMap[scopeKey]}). Click **Check Current Database** and scan again for the next archive page, or broaden Year/Topic!`;
+        showToast("No new missing PYQs on this page — check DB & scan next page!");
+      }
+    } catch (err) {
+      stopLiveProcessTicker();
+      window.eeFinishAiJob?.(jobId);
+      if (err?.name !== "AbortError") {
+        xp.discoverStatusKind = "warn";
+        xp.discoverStatusText = `Discovery note: ${err?.message || "Could not complete online scan. Please try again."}`;
+      }
+    } finally {
+      stopLiveProcessTicker();
+      xp.discovering = false;
+      xp.discoverCtrl = null;
+      // STEP 3: Always return button cleanly back to "Check Current Database" after generation!
+      xp.dbChecked = false;
+      xp.dbCheckReport = null;
+      if (state.activeView === "extra-pyq") renderAdditionalPyqView(false);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. DECK FILTERING, DYNAMIC UNLIMITED-SHIFT PAPERS & PRACTICE INTERACTION
+  // --------------------------------------------------------------------------
+  function getAvailableExtraPapers(list) {
+    const map = new Map();
+    for (const q of (list || [])) {
+      const k = q.paper_key || `${q.year}::${q.session || ""}`;
+      if (!map.has(k)) {
+        map.set(k, {
+          key: k,
+          year: Number(q.year) || 0,
+          session: String(q.session || ""),
+          label: q.paper_label || `GATE ${q.year}`,
+          count: 0
+        });
+      }
+      map.get(k).count += 1;
+    }
+    return [...map.values()].sort((a, b) => {
+      if (b.year !== a.year) return b.year - a.year;
+      const sa = parseInt(a.session.replace(/[^0-9]/g, ""), 10) || 0;
+      const sb = parseInt(b.session.replace(/[^0-9]/g, ""), 10) || 0;
+      return sa - sb;
+    });
+  }
+
+  function resetExtraInteraction() {
+    xp.selected = [];
+    xp.natInput = "";
+    xp.submitted = false;
+    xp.result = null;
+    xp.showSteps = false;
+  }
+
+  function rebuildExtraDeck(resetIdx = true) {
+    const all = Array.isArray(state.additionalPyqs) ? state.additionalPyqs : [];
+    const srch = String(xp.fSearch || "").trim().toLowerCase();
+
+    xp.deck = all.filter(q => {
+      if (xp.fSubject !== "all" && q.subject !== xp.fSubject) return false;
+      if (xp.fTopic !== "all" && q.syllabus_topic !== xp.fTopic) return false;
+      if (xp.fPaper !== "all" && q.paper_key !== xp.fPaper) return false;
+      const pr = xp.progressMap[q.id] || {};
+      if (xp.fStatus === "solved" && pr.status !== "solved") return false;
+      if (xp.fStatus === "wrong" && pr.status !== "wrong") return false;
+      if (xp.fStatus === "unsolved" && pr.status === "solved") return false;
+      if (xp.fStatus === "bookmarked" && !pr.bookmarked) return false;
+      if (srch) {
+        const hay = `${q.id} ${q.paper_label} ${q.subject_label} ${q.syllabus_topic} ${q.prompt} ${q.source_name}`.toLowerCase();
+        if (!hay.includes(srch)) return false;
+      }
+      return true;
+    });
+
+    if (resetIdx || xp.idx >= xp.deck.length) xp.idx = 0;
+    resetExtraInteraction();
+  }
+
+  function gradeExtraQuestion(q) {
+    const val = q.q_type === "NAT" ? xp.natInput : (q.q_type === "MSQ" ? xp.selected : (xp.selected[0] || ""));
+    if (typeof gradeQuestionResponse === "function") {
+      return gradeQuestionResponse(q, val, false);
+    }
+    const exp = String(q.correct_answer || q.final_answer || "").trim().toUpperCase();
+    const got = Array.isArray(val) ? val.sort().join(", ") : String(val || "").trim().toUpperCase();
+    const ok = Boolean(got && (got === exp || exp.includes(`(${got})`)));
+    return { correct: ok, expectedDisplay: q.final_answer || q.correct_answer };
+  }
+
+  function saveExtraProgress(qid, patch) {
+    xp.progressMap[qid] = { ...(xp.progressMap[qid] || {}), ...patch, updatedAt: Date.now() };
+    saveJSON(V70_LS.EXTRA_PROG, xp.progressMap);
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. ADMIN SINGLE & BULK DELETE MODERATION
+  // --------------------------------------------------------------------------
+  function adminDeleteSingleExtraPyq(qObj) {
+    if (!isAdmin() || !qObj) return;
+    const cfg = {
+      severity: "danger",
+      title: `Delete Additional PYQ (${qObj.paper_label})?`,
+      table: "public.gate_ee_additional_pyqs",
+      summary: `Permanently deletes ${qObj.id} (${qObj.subject.toUpperCase()} · ${qObj.syllabus_topic}) from Additional PYQ.`,
+      warningText: "Your main gate_ee_pyqs table is completely untouched.",
+      confirmLabel: "Delete Permanently",
+      onConfirm: async () => {
+        await supabaseRpc("rpc_admin_delete_additional_pyq", {
+          p_token: state.sessionToken,
+          p_id: qObj.id
+        });
+        state.additionalPyqs = (state.additionalPyqs || []).filter(x => x.id !== qObj.id);
+        xp.adminSelectedIds.delete(qObj.id);
+        saveJSON(V70_LS.EXTRA_CACHE, state.additionalPyqs);
+        updateExtraPyqDrawerBadge();
+        rebuildExtraDeck(false);
+        renderAdditionalPyqView(false);
+        showToast("Deleted Additional PYQ permanently");
+      }
+    };
+    if (typeof window.openAdminDbConfirmModal === "function") window.openAdminDbConfirmModal(cfg);
+    else openConfirmModal(cfg.title, cfg.summary, () => { cfg.onConfirm().catch(e => showToast(e?.message || "Delete failed")); }, cfg.confirmLabel, true);
+  }
+
+  function adminBulkDeleteSelectedExtraPyqs() {
+    const ids = [...xp.adminSelectedIds];
+    if (!isAdmin() || !ids.length) return;
+    const cfg = {
+      severity: "danger",
+      title: `Delete ${ids.length} Selected Additional PYQ${ids.length === 1 ? "" : "s"}?`,
+      table: "public.gate_ee_additional_pyqs",
+      summary: `Permanently deletes ${ids.length} selected Additional PYQ record(s) from Supabase.`,
+      warningText: "Your main gate_ee_pyqs table stays untouched.",
+      confirmLabel: `Delete (${ids.length})`,
+      onConfirm: async () => {
+        await supabaseRpc("rpc_admin_bulk_delete_additional_pyqs", {
+          p_token: state.sessionToken,
+          p_ids: ids
+        });
+        const delSet = new Set(ids);
+        state.additionalPyqs = (state.additionalPyqs || []).filter(x => !delSet.has(x.id));
+        xp.adminSelectedIds.clear();
+        saveJSON(V70_LS.EXTRA_CACHE, state.additionalPyqs);
+        updateExtraPyqDrawerBadge();
+        rebuildExtraDeck(true);
+        renderAdditionalPyqView(false);
+        showToast(`Deleted ${ids.length} Additional PYQ${ids.length === 1 ? "" : "s"}`);
+      }
+    };
+    if (typeof window.openAdminDbConfirmModal === "function") window.openAdminDbConfirmModal(cfg);
+    else openConfirmModal(cfg.title, cfg.summary, () => { cfg.onConfirm().catch(e => showToast(e?.message || "Bulk delete failed")); }, cfg.confirmLabel, true);
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. INLINE VOLTBOT TUTOR INSIDE ADDITIONAL PYQ (USES pyq_tutor_chat)
+  // --------------------------------------------------------------------------
+  async function runExtraVoltBotAction(q, action, customMsg = "") {
+    if (!q || !canAi()) return;
+    if (!xp.botStateMap[q.id]) xp.botStateMap[q.id] = { loading: false, error: "", reply: null, history: [] };
+    const bs = xp.botStateMap[q.id];
+    if (bs.loading) return;
+
+    xp.botOpenMap[q.id] = true;
+    bs.loading = true;
+    bs.error = "";
+    renderAdditionalPyqView(false);
+
+    const userAnsStr = q.q_type === "NAT" ? xp.natInput : xp.selected.join(", ");
+    try {
+      const res = await callExtraPyqEdge({
+        mode: "pyq_tutor_chat",
+        question_id: q.id,
+        action,
+        message: customMsg,
+        user_answer: userAnsStr,
+        history: bs.history.slice(-4)
+      });
+      if (res?.tutor) {
+        if (customMsg) bs.history.push({ role: "user", text: customMsg });
+        bs.history.push({ role: "bot", text: res.tutor.tutor_message || "" });
+        bs.reply = res.tutor;
+      }
+    } catch (err) {
+      bs.error = err?.message || "VoltBot could not respond right now.";
+    } finally {
+      bs.loading = false;
+      if (state.activeView === "extra-pyq") renderAdditionalPyqView(false);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. MAIN VIEW RENDERER (#view-extra-pyq — FULL DESKTOP & 360px PHONE PARITY)
+  // --------------------------------------------------------------------------
+  async function renderAdditionalPyqView(forceReload = false) {
+    const container = document.getElementById("extraPyqContainer");
+    if (!container) return;
+
+    if (forceReload || (!xp.loaded && !xp.loadingList)) {
+      container.innerHTML = `<div class="surface-card empty-state"><svg class="icon spinning" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><p>Loading Additional PYQ Bank…</p></div>`;
+      await fetchAdditionalPyqsFromCloud(true);
+      rebuildExtraDeck(true);
+    }
+
+    const allExtra = Array.isArray(state.additionalPyqs) ? state.additionalPyqs : [];
+    const curYear = new Date().getFullYear();
+    const yearOptions = [];
+    for (let y = curYear; y >= 2001; y--) yearOptions.push(y);
+
+    // Dynamic shift options: always S1..S4 + any higher shift S5..SN present in DB + Custom Shift N
+    const foundShiftNums = new Set([1, 2, 3, 4]);
+    allExtra.forEach(q => {
+      const m = String(q.session || "").match(/^S([1-9][0-9]*)$/);
+      if (m) foundShiftNums.add(Number(m[1]));
+    });
+    const shiftList = [...foundShiftNums].sort((a, b) => a - b);
+
+    // Chapters for Finder Single-Subject dropdown
+    const finderChaps = (typeof GATE_EE_SYLLABUS !== "undefined" && GATE_EE_SYLLABUS[xp.finderSubject])
+      ? GATE_EE_SYLLABUS[xp.finderSubject].map(c => c.name)
+      : [];
+    if (xp.finderTopic !== "all" && !finderChaps.includes(xp.finderTopic)) xp.finderTopic = "all";
+
+    // Filter dropdown data for practice deck
+    const subjScopedExtra = allExtra.filter(q => xp.fSubject === "all" || q.subject === xp.fSubject);
+    const availTopics = [...new Set(subjScopedExtra.map(q => q.syllabus_topic).filter(Boolean))].sort();
+    if (xp.fTopic !== "all" && !availTopics.includes(xp.fTopic)) xp.fTopic = "all";
+    const availPapers = getAvailableExtraPapers(subjScopedExtra);
+    if (xp.fPaper !== "all" && !availPapers.some(p => p.key === xp.fPaper)) xp.fPaper = "all";
+
+    // Keep deck synchronized if empty on first visit
+    if (allExtra.length && !xp.deck.length && xp.fSubject === "all" && xp.fTopic === "all" && xp.fPaper === "all" && xp.fStatus === "all" && !xp.fSearch) {
+      rebuildExtraDeck(false);
+    }
+
+    const solvedExtraCnt = allExtra.filter(q => xp.progressMap[q.id]?.status === "solved").length;
+
+    // A. Missing PYQ Online Finder Card
+    const finderHtml = canAi() ? `
+      <div class="v70-finder-card fade-in">
+        <div class="v70-finder-head">
+          <div>
+            <div class="badge-row" style="margin-bottom:3px;">
+              <span class="badge badge-accent">MISSING PYQ DISCOVERY ENGINE</span>
+              <span class="badge badge-cloud">2001 – ${curYear} (Auto Future Years)</span>
+              <span class="badge">Unlimited Shifts</span>
+            </div>
+            <strong style="font-size:15px; color:var(--text-primary);">Find Missing GATE EE PYQs Online (2 at a Time · Zero Duplicates)</strong>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="v70ToggleFinderBtn" class="btn btn-subtle" style="min-height:32px; font-size:12px;">
+              ${xp.finderOpen ? "Hide Finder ▴" : "Open Finder ▾"}
+            </button>
+          </div>
+        </div>
+
+        ${xp.finderOpen ? `
+          <div class="v70-finder-body">
+            <div class="chip-row" role="tablist" aria-label="Missing PYQ Search Scope">
+              <button type="button" class="chip-btn ${xp.scopeMode === "single" ? "active" : ""}" data-v70-scope="single">Single Subject / Topic</button>
+              <button type="button" class="chip-btn ${xp.scopeMode === "multi" ? "active" : ""}" data-v70-scope="multi">Multiple Subjects</button>
+              <button type="button" class="chip-btn ${xp.scopeMode === "all" ? "active" : ""}" data-v70-scope="all">All 11 Subjects</button>
+            </div>
+
+            ${xp.scopeMode === "single" ? `
+              <div class="v70-finder-grid">
+                <div class="field-group">
+                  <label class="field-label" for="v70FinderSubj">Subject</label>
+                  <select id="v70FinderSubj" class="select-input">
+                    ${TECH_SUBJECT_CODES.map(c => `<option value="${c}" ${xp.finderSubject === c ? "selected" : ""}>${c.toUpperCase()} · ${escapeHtml(SUBJECTS[c])}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="v70FinderTopic">Official Chapter / Topic</label>
+                  <select id="v70FinderTopic" class="select-input">
+                    <option value="all">All Chapters in Subject</option>
+                    ${finderChaps.map(ch => `<option value="${escapeHtml(ch)}" ${xp.finderTopic === ch ? "selected" : ""}>${escapeHtml(ch)}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="v70FinderCustomTopic">Sub-Topic Keyword <span class="field-hint">(optional)</span></label>
+                  <input id="v70FinderCustomTopic" class="text-input" type="text" maxlength="100" value="${escapeHtml(xp.finderCustomTopic)}" placeholder="e.g. Bode Plot, Eigenvalues, Buck Converter" />
+                </div>
+              </div>
+            ` : xp.scopeMode === "multi" ? `
+              <div>
+                <div class="field-label" style="margin-bottom:5px;">Select Subjects to Sweep (${xp.finderMultiSubjs.length} selected)</div>
+                <div class="v70-multi-subj-grid">
+                  ${TECH_SUBJECT_CODES.map(c => {
+                    const on = xp.finderMultiSubjs.includes(c);
+                    return `<button type="button" class="chip-btn ${on ? "active" : ""}" data-v70-msubj="${c}" style="font-size:11.8px; padding:4px 9px;">${c.toUpperCase()} · ${escapeHtml(SUBJECTS[c].split(" ")[0])}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+            ` : `
+              <div style="font-size:12.8px; color:var(--text-secondary);">
+                Sweeping across <strong>all 11 Electrical Engineering subjects</strong> (rotating cleanly on each run so you can keep clicking until every missing PYQ is found).
+              </div>
+            `}
+
+            <div class="v70-finder-grid">
+              <div class="field-group">
+                <label class="field-label" for="v70FinderYear">Target Exam Year (2001–${curYear})</label>
+                <select id="v70FinderYear" class="select-input">
+                  <option value="all" ${xp.finderYear === "all" ? "selected" : ""}>All Years (2001–${curYear} · Auto-Sweep)</option>
+                  ${yearOptions.map(y => `<option value="${y}" ${String(xp.finderYear) === String(y) ? "selected" : ""}>GATE ${y}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="v70FinderShift">Shift / Set (Supports 3+ Shifts)</label>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <select id="v70FinderShift" class="select-input" style="flex:1;">
+                    <option value="all" ${xp.finderShift === "all" ? "selected" : ""}>All Shifts (Auto-Detect S1..SN)</option>
+                    ${shiftList.map(n => `<option value="S${n}" ${xp.finderShift === `S${n}` ? "selected" : ""}>Shift ${n} (S${n})</option>`).join("")}
+                    <option value="custom" ${xp.finderShift === "custom" ? "selected" : ""}>Custom Shift #…</option>
+                  </select>
+                  ${xp.finderShift === "custom" ? `<input id="v70FinderCustomShift" class="text-input" type="number" min="1" max="20" value="${escapeHtml(xp.finderCustomShift || "3")}" placeholder="#" style="width:66px; text-align:center;" />` : ""}
+                </div>
+              </div>
+            </div>
+
+            <div class="v70-finder-footer">
+              <span style="font-size:12px; color:var(--text-secondary);">
+                ${xp.dbChecked
+                  ? `<strong style="color:var(--emerald-ink);">✓ Database Verified</strong> — Ready to find 2 missing PYQs for <strong>${escapeHtml(formatScopeHumanLabel())}</strong>`
+                  : `Step 1: Check <strong>100% of Main PYQs (${(state.pyqs || []).length})</strong> + <strong>Additional PYQs (${allExtra.length})</strong> before generating!`}
+              </span>
+              <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                ${xp.discovering ? `
+                  <button type="button" id="v70CancelDiscoverBtn" class="btn btn-danger" style="min-height:38px;">Cancel Scan</button>
+                ` : xp.checkingDb ? `
+                  <button type="button" class="btn btn-outline-accent" style="min-height:38px;" disabled>
+                    <svg class="icon icon-sm spinning" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                    <span>Checking Database…</span>
+                  </button>
+                ` : xp.dbChecked ? `
+                  <button type="button" id="v70RecheckDbBtn" class="btn btn-subtle" style="min-height:38px; font-size:12.2px;">↻ Re-Check DB</button>
+                  <button type="button" id="v70RunDiscoverBtn" class="btn btn-primary" style="min-height:38px;">
+                    ${V70_ICONS.search}
+                    <span>✦ Find 2 Missing PYQs</span>
+                  </button>
+                ` : `
+                  <button type="button" id="v70CheckDbBtn" class="btn btn-primary" style="min-height:38px;">
+                    ${V70_ICONS.search}
+                    <span>🔍 Check Current Database</span>
+                  </button>
+                `}
+              </div>
+            </div>
+
+            ${xp.dbChecked && xp.dbCheckReport ? `
+              <div class="v702-db-report fade-in">
+                <div class="v702-db-report-head">
+                  <div class="badge-row">
+                    <span class="badge badge-cloud">✓ DB CHECKED · ${escapeHtml(xp.dbCheckReport.checkedAt)}</span>
+                    <span class="badge badge-accent">Main DB Match: ${xp.dbCheckReport.mainScopeCount} / ${xp.dbCheckReport.mainTotal}</span>
+                    <span class="badge">Additional DB Match: ${xp.dbCheckReport.addScopeCount} / ${xp.dbCheckReport.addTotal}</span>
+                  </div>
+                  <span style="font-size:11.5px; color:var(--emerald-ink); font-weight:700;">0 AI tokens used</span>
+                </div>
+                <div style="font-size:12.5px; color:var(--text-secondary);">
+                  Scope: <strong>${renderRichText(xp.dbCheckReport.scopeLabel)}</strong>
+                  ${xp.dbCheckReport.shiftsFound.length ? ` · Shifts found: <strong>${escapeHtml(xp.dbCheckReport.shiftsFound.join(", "))}</strong>` : ""}
+                </div>
+                ${xp.dbCheckReport.missingYears.length ? `
+                  <div>
+                    <span style="font-size:11.5px; font-weight:700; color:var(--amber-ink);">Missing / Empty Years (${xp.dbCheckReport.missingYears.length}):</span>
+                    <div class="v702-year-pills">
+                      ${xp.dbCheckReport.missingYears.slice(0, 12).map(y => `<span class="v702-yr-pill is-missing">${y}</span>`).join("")}
+                      ${xp.dbCheckReport.missingYears.length > 12 ? `<span class="v702-yr-pill">+${xp.dbCheckReport.missingYears.length - 12} more</span>` : ""}
+                    </div>
+                  </div>
+                ` : `<div style="font-size:12px; color:var(--emerald-ink);">All selected years have at least 1 question — online scan will still search for individual missing questions inside those years!</div>`}
+              </div>
+            ` : ""}
+
+            <div id="v702LiveTrackerMount">${buildLiveTrackerHtml()}</div>
+          </div>
+        ` : ""}
+      </div>
+    ` : "";
+
+    // B. Admin Bulk Moderation Bar & List
+    const adminBarHtml = (isAdmin() && xp.adminBulkMode) ? `
+      <div class="v70-admin-bar fade-in">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge badge-rose">ADMIN MODERATION</span>
+          <strong style="font-size:13px;">${xp.adminSelectedIds.size} of ${xp.deck.length} selected</strong>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="v70AdmSelAllBtn" class="btn btn-subtle" style="min-height:32px; font-size:12px;">
+            ${xp.adminSelectedIds.size === xp.deck.length && xp.deck.length > 0 ? "Deselect All" : `Select All (${xp.deck.length})`}
+          </button>
+          <button type="button" id="v70AdmBulkDelBtn" class="btn btn-danger" style="min-height:32px; font-size:12px;" ${xp.adminSelectedIds.size === 0 ? "disabled" : ""}>
+            ${V70_ICONS.trash}<span>Delete Selected (${xp.adminSelectedIds.size})</span>
+          </button>
+          <button type="button" id="v70AdmExitBulkBtn" class="btn btn-subtle" style="min-height:32px; font-size:12px;">Done</button>
+        </div>
+      </div>
+    ` : "";
+
+    // C. Practice Stage (Admin Bulk List OR PYQ Arena-Identical Practice Card)
+    let stageHtml = "";
+    if (!allExtra.length) {
+      stageHtml = `
+        <div class="surface-card empty-state">
+          <h3>No Additional PYQs saved yet</h3>
+          <p>Tap <strong>✦ Find 2 Missing PYQs</strong> above to scan online GATE EE archives (2001–${curYear}), automatically skip every question already in your main PYQ bank, clean diagram watermarks, and practice them right here!</p>
+        </div>
+      `;
+    } else if (!xp.deck.length) {
+      stageHtml = `
+        <div class="surface-card empty-state">
+          <h3>No Additional PYQs match your filters</h3>
+          <p>Reset your Subject, Paper/Shift, or Search filter to view all ${allExtra.length} Additional PYQ(s).</p>
+          <button type="button" id="v70ResetFiltersBtn" class="btn btn-primary">Reset Filters</button>
+        </div>
+      `;
+    } else if (isAdmin() && xp.adminBulkMode) {
+      stageHtml = `
+        <div class="v70-admin-list fade-in">
+          ${xp.deck.map((q, i) => {
+            const sel = xp.adminSelectedIds.has(q.id);
+            return `
+              <div class="v70-admin-row ${sel ? "is-selected" : ""}">
+                <div style="display:flex; align-items:flex-start; gap:10px; min-width:0; flex:1;">
+                  <button type="button" class="v67-select-btn ${sel ? "is-selected" : ""}" data-v70-adm-sel="${escapeHtml(q.id)}" aria-pressed="${sel ? "true" : "false"}">
+                    ${V70_ICONS.check}
+                  </button>
+                  <div style="min-width:0; flex:1;">
+                    <div class="badge-row" style="margin-bottom:4px;">
+                      <span class="v70-paper-badge">${escapeHtml(q.paper_label)}</span>
+                      <span class="badge">${escapeHtml(q.subject.toUpperCase())} · ${renderRichText(q.syllabus_topic)}</span>
+                      <span class="badge">${escapeHtml(q.q_type)} · ${q.marks}M</span>
+                    </div>
+                    <div style="font-size:13.2px; color:var(--text-primary); line-height:1.5;">${renderRichText(q.prompt.slice(0, 190))}${q.prompt.length > 190 ? "…" : ""}</div>
+                    <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">ID: <code>${escapeHtml(q.id)}</code> · Answer: <strong>${renderRichText(q.final_answer)}</strong></div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; flex-shrink:0;">
+                  <button type="button" class="btn btn-subtle" style="min-height:30px; font-size:11.8px;" data-v70-adm-open="${i}">View</button>
+                  <button type="button" class="btn btn-danger" style="min-height:30px; font-size:11.8px;" data-v70-adm-del-one="${escapeHtml(q.id)}">${V70_ICONS.trash}<span>Delete</span></button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else {
+      xp.idx = Math.max(0, Math.min(xp.deck.length - 1, xp.idx));
+      const q = xp.deck[xp.idx];
+      const prog = xp.progressMap[q.id] || {};
+      const isBm = Boolean(prog.bookmarked);
+      const statusBadge = prog.status === "solved"
+        ? `<span class="badge badge-cloud">Solved ✓</span>`
+        : prog.status === "wrong"
+        ? `<span class="badge badge-rose">Needs Review</span>`
+        : `<span class="badge">Unsolved</span>`;
+
+      const letters = ["A", "B", "C", "D"];
+      const expLetters = typeof parseLetterList === "function" ? parseLetterList(q.correct_answer) : [String(q.correct_answer || "").trim().toUpperCase()];
+
+      let answerAreaHtml = "";
+      if (q.q_type === "NAT") {
+        if (typeof renderGateNatInputHtml === "function") {
+          answerAreaHtml = renderGateNatInputHtml("extraNatInput", xp.natInput, q.id, xp.submitted);
+        } else {
+          answerAreaHtml = `<input id="extraNatInput" class="text-input nat-input" type="text" inputmode="decimal" value="${escapeHtml(xp.natInput)}" placeholder="Enter numerical answer…" ${xp.submitted ? "disabled" : ""} />`;
+        }
+      } else {
+        answerAreaHtml = `
+          <div class="options-list">
+            ${q.options.slice(0, 4).map((optTxt, oi) => {
+              const L = letters[oi];
+              const isSel = xp.selected.includes(L);
+              const isCorrOpt = expLetters.includes(L);
+              let cls = isSel ? "selected" : "";
+              if (xp.submitted) {
+                if (isCorrOpt) cls = "correct";
+                else if (isSel && !isCorrOpt) cls = "wrong";
+              }
+              const optImg = q.option_images?.[L] || q.option_images?.[L.toLowerCase()] || "";
+              const cleanOpt = String(optTxt || "").replace(/^\s*\(?[A-Da-d]\)?[\.\:\-\s]*/, "");
+              return `
+                <button type="button" class="option-card ${cls}" data-extra-opt="${L}" ${xp.submitted ? "disabled" : ""}>
+                  <span class="opt-key">${L}</span>
+                  <div class="opt-body">
+                    <div>${renderRichText(cleanOpt)}</div>
+                    ${optImg ? `<div class="v70-opt-img-wrap" data-extra-zoom="${escapeHtml(optImg)}" title="Tap option diagram to zoom"><img src="${escapeHtml(optImg)}" alt="Option ${L} diagram" loading="lazy" /></div>` : ""}
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const resultBannerHtml = xp.submitted && xp.result ? `
+        <div class="callout ${xp.result.correct ? "callout-emerald" : (xp.result.revealedOnly ? "callout-accent" : "callout-rose")}" style="margin-top:12px;">
+          <strong>${xp.result.correct ? "Correct Answer! ✓" : (xp.result.revealedOnly ? "Answer Revealed" : "Incorrect — Review Solution Below")}</strong>
+          <div style="margin-top:3px;">Official Verified Answer: <strong>${renderRichText(q.final_answer || q.correct_answer)}</strong></div>
+        </div>
+      ` : "";
+
+      const stepsHtml = xp.showSteps ? `
+        <div class="v70-sol-steps-box fade-in">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <strong style="font-size:13.8px; color:var(--emerald-ink);">Verified Step-by-Step Solution</strong>
+            <span class="badge badge-cloud">Answer: ${renderRichText(q.final_answer || q.correct_answer)}</span>
+          </div>
+          ${q.steps.length ? `
+            <ol class="v60-concept-list" style="margin:0;">
+              ${q.steps.map(st => `<li style="margin-bottom:6px;">${renderRichText(st)}</li>`).join("")}
+            </ol>
+          ` : `<div style="font-size:13.5px; color:var(--text-secondary);">Tap <strong>🤖 VoltBot</strong> below for an interactive step-by-step walkthrough!</div>`}
+        </div>
+      ` : "";
+
+      // Inline VoltBot Tutor Drawer for this Additional PYQ
+      const botOpen = Boolean(xp.botOpenMap[q.id]);
+      const bs = xp.botStateMap[q.id] || { loading: false, error: "", reply: null };
+      const botDrawerHtml = botOpen ? `
+        <div class="v69-pyq-bot-drawer fade-in">
+          <div class="v69-pyq-bot-head">
+            <div style="display:flex; align-items:center; gap:7px;">
+              <span class="v68-mini-bot-badge">🤖</span>
+              <strong style="font-size:13.8px;">VoltBot · Additional PYQ Tutor</strong>
+            </div>
+            <button type="button" id="v70CloseBotBtn" class="icon-btn icon-ghost" style="width:28px; height:28px;" aria-label="Close VoltBot">${UI_ICONS.close}</button>
+          </div>
+          <div class="v68-speech-bubble" style="font-size:13.8px;">
+            ${bs.loading ? `<span><svg class="icon icon-sm spinning" style="vertical-align:-3px; margin-right:6px;" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>VoltBot is preparing your explanation…</span>`
+              : bs.error ? `<div class="auth-error" style="margin:0;">${escapeHtml(bs.error)}</div>`
+              : bs.reply ? `
+                <div>${renderRichText(bs.reply.tutor_message || "")}</div>
+                ${bs.reply.key_equation ? `<div class="v5-eq-block v66-step-eq-box"><div class="v5-eq-math">${renderFormulaDisplay(bs.reply.key_equation)}</div></div>` : ""}
+                ${Array.isArray(bs.reply.clue_points) && bs.reply.clue_points.length ? `<ul class="v60-concept-list" style="margin:6px 0 0;">${bs.reply.clue_points.map(pt => `<li style="font-size:13.2px;">${renderRichText(pt)}</li>`).join("")}</ul>` : ""}
+              ` : `<span>Ask VoltBot for a spoiler-free hint, governing equation, or ask any doubt on this Additional PYQ!</span>`}
+          </div>
+          <div class="v69-pyq-bot-chips">
+            <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:12px;" data-v70-bot-act="hint_1" ${bs.loading ? "disabled" : ""}>💡 Hint 1</button>
+            <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:12px;" data-v70-bot-act="hint_2" ${bs.loading ? "disabled" : ""}>📐 Hint 2</button>
+            <button type="button" class="btn btn-outline-accent" style="min-height:32px; font-size:12px;" data-v70-bot-act="walkthrough" ${bs.loading ? "disabled" : ""}>🧭 Full Steps</button>
+            ${xp.submitted && xp.result && !xp.result.correct && !xp.result.revealedOnly ? `<button type="button" class="btn btn-danger" style="min-height:32px; font-size:12px;" data-v70-bot-act="diagnose_wrong" ${bs.loading ? "disabled" : ""}>🩺 Why Wrong?</button>` : ""}
+          </div>
+          <form id="v70BotAskForm" class="v693-pyq-ask-wrap">
+            <textarea id="v70BotAskInp" class="v693-pyq-ask-textarea" rows="2" maxlength="400" placeholder="Ask VoltBot a doubt on this Additional PYQ…" ${bs.loading ? "disabled" : ""}></textarea>
+            <div class="v693-pyq-ask-actions">
+              <button type="submit" class="btn btn-primary" style="min-height:36px; font-size:12.5px;" ${bs.loading ? "disabled" : ""}>Ask VoltBot</button>
+            </div>
+          </form>
+        </div>
+      ` : "";
+
+      stageHtml = `
+        <article class="surface-card pyq-card fade-in">
+          <div class="badge-row" style="justify-content:space-between; margin-bottom:10px;">
+            <div class="badge-row">
+              <span class="v70-paper-badge">${escapeHtml(q.paper_label)}</span>
+              <span class="badge">${escapeHtml(q.q_type)} · ${q.marks}M</span>
+              <span class="badge badge-accent">${escapeHtml(q.subject.toUpperCase())} · ${renderRichText(q.syllabus_topic)}</span>
+              ${statusBadge}
+              ${q.answer_verified ? `<span class="badge badge-cloud">✓ Verified</span>` : ""}
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" id="v70BmBtn" class="btn btn-subtle ${isBm ? "toggle-pill-btn active" : ""}" style="min-height:30px; padding:0 9px; font-size:12px;">${isBm ? "★ Saved" : "☆ Save"}</button>
+              ${isAdmin() ? `<button type="button" id="v70AdminDelOneBtn" class="v62-btn-del-soft" style="min-height:30px;" title="Admin: Delete this Additional PYQ">${V70_ICONS.trash}<span>Delete</span></button>` : ""}
+            </div>
+          </div>
+
+          <div class="pyq-prompt">${renderRichText(q.prompt)}</div>
+
+          ${q.image_url ? `
+            <div class="v70-clean-img-box" data-extra-zoom="${escapeHtml(q.image_url)}" title="Tap diagram to zoom &amp; pan (100%–400%)">
+              <img src="${escapeHtml(q.image_url)}" alt="Question Diagram" loading="lazy" />
+            </div>
+          ` : ""}
+
+          ${answerAreaHtml}
+
+          <div class="action-row" style="margin-top:12px;">
+            ${!xp.submitted ? `
+              <button type="button" id="v70CheckBtn" class="btn btn-primary">Check Answer</button>
+              <button type="button" id="v70RevealBtn" class="btn btn-subtle">Reveal Answer</button>
+            ` : `
+              <button type="button" id="v70RetryBtn" class="btn btn-subtle">Retry</button>
+            `}
+            <button type="button" id="v70StepsBtn" class="btn btn-subtle">${xp.showSteps ? "Hide Solution" : "Solution Steps"}</button>
+            ${canAi() ? `<button type="button" id="v70VoltBotBtn" class="btn btn-subtle v69-pyq-bot-btn">🤖 VoltBot</button>` : ""}
+          </div>
+
+          ${resultBannerHtml}
+          ${botDrawerHtml}
+          ${stepsHtml}
+
+          ${q.source_url ? `
+            <div style="margin-top:12px; font-size:11.8px; color:var(--text-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <span>Archive Source: <a href="${escapeHtml(q.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text); text-decoration:none;">${escapeHtml(q.source_name || "GATE EE Archive")} ↗</a></span>
+              <span>ID: <code>${escapeHtml(q.id)}</code></span>
+            </div>
+          ` : ""}
+
+          <div class="v70-card-footer">
+            <button type="button" id="v70PrevBtn" class="btn btn-subtle" ${xp.idx <= 0 ? "disabled" : ""}>← Prev</button>
+            <span style="font-size:12.5px; font-weight:700; color:var(--text-secondary); text-align:center;">${xp.idx + 1} of ${xp.deck.length}</span>
+            <button type="button" id="v70NextBtn" class="btn btn-primary" ${xp.idx >= xp.deck.length - 1 ? "disabled" : ""}>Next →</button>
+          </div>
+        </article>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="dash-hero fade-in" style="padding:14px 18px;">
+        <div>
+          <div class="badge-row">
+            <span class="badge badge-cloud">SEPARATE PRACTICE BANK</span>
+            <span class="badge">${allExtra.length} Additional PYQ${allExtra.length === 1 ? "" : "s"}</span>
+            <span class="badge badge-accent">${solvedExtraCnt} Solved</span>
+          </div>
+          <h1 style="font-size:20px;">Additional PYQ Arena (Missing GATE EE PYQs)</h1>
+        </div>
+        <div class="dash-hero-actions">
+          ${isAdmin() && allExtra.length ? `
+            <button type="button" id="v70ToggleAdminBulkBtn" class="btn ${xp.adminBulkMode ? "btn-danger" : "btn-subtle"}" style="min-height:35px;">
+              ${V70_ICONS.trash}<span>${xp.adminBulkMode ? "Exit Admin Delete" : "Admin Delete"}</span>
+            </button>
+          ` : ""}
+          <button type="button" id="v70RefreshListBtn" class="btn btn-subtle" style="min-height:35px;">Refresh</button>
+        </div>
+      </div>
+
+      ${finderHtml}
+
+      <div class="filter-panel fade-in">
+        <div class="v70-filter-grid">
+          <select id="v70SubjFilter" class="select-input" aria-label="Additional PYQ Subject">
+            <option value="all">All Subjects (${allExtra.length})</option>
+            ${TECH_SUBJECT_CODES.map(c => {
+              const cnt = allExtra.filter(x => x.subject === c).length;
+              return `<option value="${c}" ${xp.fSubject === c ? "selected" : ""}>${c.toUpperCase()} · ${escapeHtml(SUBJECTS[c])} (${cnt})</option>`;
+            }).join("")}
+          </select>
+
+          <select id="v70TopicFilter" class="select-input" aria-label="Additional PYQ Chapter">
+            <option value="all">All Chapters (${availTopics.length})</option>
+            ${availTopics.map(tp => `<option value="${escapeHtml(tp)}" ${xp.fTopic === tp ? "selected" : ""}>${escapeHtml(tp)}</option>`).join("")}
+          </select>
+
+          <select id="v70PaperFilter" class="select-input" aria-label="Additional PYQ Year and Shift">
+            <option value="all">All Years &amp; Shifts (${availPapers.length})</option>
+            ${availPapers.map(p => `<option value="${escapeHtml(p.key)}" ${xp.fPaper === p.key ? "selected" : ""}>${escapeHtml(p.label.replace(/^GATE\s+/i, ""))} (${p.count})</option>`).join("")}
+          </select>
+
+          <select id="v70StatusFilter" class="select-input" aria-label="Additional PYQ Status">
+            <option value="all" ${xp.fStatus === "all" ? "selected" : ""}>All Status</option>
+            <option value="unsolved" ${xp.fStatus === "unsolved" ? "selected" : ""}>Unsolved</option>
+            <option value="solved" ${xp.fStatus === "solved" ? "selected" : ""}>Solved ✓</option>
+            <option value="wrong" ${xp.fStatus === "wrong" ? "selected" : ""}>Needs Review</option>
+            <option value="bookmarked" ${xp.fStatus === "bookmarked" ? "selected" : ""}>Bookmarked ★</option>
+          </select>
+
+          <input id="v70SearchFilter" class="text-input" type="search" value="${escapeHtml(xp.fSearch)}" placeholder="Search year, shift, topic…" />
+        </div>
+      </div>
+
+      ${adminBarHtml}
+      <div id="v70PracticeStage">${stageHtml}</div>
+    `;
+
+    // Wire Header & Finder Controls
+    document.getElementById("v70RefreshListBtn").onclick = () => renderAdditionalPyqView(true);
+    document.getElementById("v70ToggleAdminBulkBtn")?.addEventListener("click", () => {
+      xp.adminBulkMode = !xp.adminBulkMode;
+      if (!xp.adminBulkMode) xp.adminSelectedIds.clear();
+      renderAdditionalPyqView(false);
+    });
+    document.getElementById("v70ToggleFinderBtn")?.addEventListener("click", () => {
+      xp.finderOpen = !xp.finderOpen;
+      renderAdditionalPyqView(false);
+    });
+
+    container.querySelectorAll("[data-v70-scope]").forEach(btn => {
+      btn.onclick = () => { xp.scopeMode = btn.dataset.v70Scope; resetDbCheckState(); renderAdditionalPyqView(false); };
+    });
+    document.getElementById("v70FinderSubj")?.addEventListener("change", (e) => {
+      xp.finderSubject = e.target.value;
+      xp.finderTopic = "all";
+      resetDbCheckState();
+      renderAdditionalPyqView(false);
+    });
+    document.getElementById("v70FinderTopic")?.addEventListener("change", (e) => {
+      xp.finderTopic = e.target.value;
+      resetDbCheckState();
+      renderAdditionalPyqView(false);
+    });
+    document.getElementById("v70FinderCustomTopic")?.addEventListener("input", (e) => {
+      xp.finderCustomTopic = e.target.value;
+      if (xp.dbChecked) { resetDbCheckState(); renderAdditionalPyqView(false); }
+    });
+    container.querySelectorAll("[data-v70-msubj]").forEach(btn => {
+      btn.onclick = () => {
+        const c = btn.dataset.v70Msubj;
+        if (xp.finderMultiSubjs.includes(c)) {
+          if (xp.finderMultiSubjs.length > 1) xp.finderMultiSubjs = xp.finderMultiSubjs.filter(x => x !== c);
+        } else {
+          xp.finderMultiSubjs = [...xp.finderMultiSubjs, c];
+        }
+        resetDbCheckState();
+        renderAdditionalPyqView(false);
+      };
+    });
+    document.getElementById("v70FinderYear")?.addEventListener("change", (e) => {
+      xp.finderYear = e.target.value;
+      resetDbCheckState();
+      renderAdditionalPyqView(false);
+    });
+    document.getElementById("v70FinderShift")?.addEventListener("change", (e) => {
+      xp.finderShift = e.target.value;
+      resetDbCheckState();
+      renderAdditionalPyqView(false);
+    });
+    document.getElementById("v70FinderCustomShift")?.addEventListener("input", (e) => {
+      xp.finderCustomShift = e.target.value;
+      if (xp.dbChecked) { resetDbCheckState(); renderAdditionalPyqView(false); }
+    });
+    document.getElementById("v70CheckDbBtn")?.addEventListener("click", runCheckCurrentDatabase);
+    document.getElementById("v70RecheckDbBtn")?.addEventListener("click", runCheckCurrentDatabase);
+    document.getElementById("v70RunDiscoverBtn")?.addEventListener("click", runFindTwoMissingPyqs);
+    document.getElementById("v70CancelDiscoverBtn")?.addEventListener("click", () => {
+      try { xp.discoverCtrl?.abort(); } catch { /* ignore */ }
+    });
+
+    // Wire Deck Filter Dropdowns
+    document.getElementById("v70SubjFilter").onchange = (e) => { xp.fSubject = e.target.value; xp.fTopic = "all"; xp.fPaper = "all"; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    document.getElementById("v70TopicFilter").onchange = (e) => { xp.fTopic = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    document.getElementById("v70PaperFilter").onchange = (e) => { xp.fPaper = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    document.getElementById("v70StatusFilter").onchange = (e) => { xp.fStatus = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    const srchInp = document.getElementById("v70SearchFilter");
+    if (srchInp) {
+      let sTimer = null;
+      srchInp.oninput = (e) => {
+        xp.fSearch = e.target.value;
+        clearTimeout(sTimer);
+        sTimer = setTimeout(() => {
+          rebuildExtraDeck(true);
+          renderAdditionalPyqView(false);
+          const ni = document.getElementById("v70SearchFilter");
+          if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
+        }, 160);
+      };
+    }
+    document.getElementById("v70ResetFiltersBtn")?.addEventListener("click", () => {
+      xp.fSubject = "all"; xp.fTopic = "all"; xp.fPaper = "all"; xp.fStatus = "all"; xp.fSearch = "";
+      rebuildExtraDeck(true);
+      renderAdditionalPyqView(false);
+    });
+
+    // Wire Admin Bulk List Actions
+    document.getElementById("v70AdmSelAllBtn")?.addEventListener("click", () => {
+      if (xp.adminSelectedIds.size === xp.deck.length) xp.adminSelectedIds.clear();
+      else xp.deck.forEach(q => xp.adminSelectedIds.add(q.id));
+      renderAdditionalPyqView(false);
+    });
+    document.getElementById("v70AdmBulkDelBtn")?.addEventListener("click", adminBulkDeleteSelectedExtraPyqs);
+    document.getElementById("v70AdmExitBulkBtn")?.addEventListener("click", () => {
+      xp.adminBulkMode = false; xp.adminSelectedIds.clear(); renderAdditionalPyqView(false);
+    });
+    container.querySelectorAll("[data-v70-adm-sel]").forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.v70AdmSel;
+        if (xp.adminSelectedIds.has(id)) xp.adminSelectedIds.delete(id);
+        else xp.adminSelectedIds.add(id);
+        renderAdditionalPyqView(false);
+      };
+    });
+    container.querySelectorAll("[data-v70-adm-open]").forEach(btn => {
+      btn.onclick = () => {
+        xp.idx = Number(btn.dataset.v70AdmOpen) || 0;
+        xp.adminBulkMode = false;
+        resetExtraInteraction();
+        renderAdditionalPyqView(false);
+      };
+    });
+    container.querySelectorAll("[data-v70-adm-del-one]").forEach(btn => {
+      btn.onclick = () => {
+        const q = xp.deck.find(x => x.id === btn.dataset.v70AdmDelOne);
+        if (q) adminDeleteSingleExtraPyq(q);
+      };
+    });
+
+    // Wire Active Practice Card Controls
+    const activeQ = !xp.adminBulkMode && xp.deck.length ? xp.deck[xp.idx] : null;
+    if (activeQ) {
+      container.querySelectorAll("[data-extra-zoom]").forEach(el => {
+        el.onclick = (e) => { e.stopPropagation(); openLightbox(el.dataset.extraZoom); };
+      });
+
+      container.querySelectorAll("[data-extra-opt]").forEach(btn => {
+        btn.onclick = () => {
+          if (xp.submitted) return;
+          const L = btn.dataset.extraOpt;
+          if (activeQ.q_type === "MSQ") {
+            xp.selected = xp.selected.includes(L) ? xp.selected.filter(x => x !== L) : [...xp.selected, L];
+          } else {
+            xp.selected = [L];
+          }
+          container.querySelectorAll("[data-extra-opt]").forEach(b => b.classList.toggle("selected", xp.selected.includes(b.dataset.extraOpt)));
+        };
+      });
+
+      if (activeQ.q_type === "NAT") {
+        if (typeof bindGateNatKeypadEvents === "function") {
+          bindGateNatKeypadEvents(container, "extraNatInput", {
+            onChange: (val) => { xp.natInput = val; },
+            onEnter: () => document.getElementById("v70CheckBtn")?.click()
+          });
+        } else {
+          document.getElementById("extraNatInput")?.addEventListener("input", (e) => { xp.natInput = e.target.value; });
+        }
+      }
+
+      document.getElementById("v70CheckBtn")?.addEventListener("click", () => {
+        if (activeQ.q_type === "NAT" && !String(xp.natInput || "").trim()) { showToast("Enter a numerical value first."); return; }
+        if (activeQ.q_type !== "NAT" && !xp.selected.length) { showToast("Select an option first."); return; }
+        const res = gradeExtraQuestion(activeQ);
+        xp.submitted = true;
+        xp.result = res;
+        if (!res.correct) xp.showSteps = true;
+        saveExtraProgress(activeQ.id, { status: res.correct ? "solved" : "wrong" });
+        renderAdditionalPyqView(false);
+      });
+
+      document.getElementById("v70RevealBtn")?.addEventListener("click", () => {
+        xp.submitted = true;
+        xp.result = { revealedOnly: true, correct: false, expectedDisplay: activeQ.final_answer };
+        xp.showSteps = true;
+        renderAdditionalPyqView(false);
+      });
+
+      document.getElementById("v70RetryBtn")?.addEventListener("click", () => {
+        resetExtraInteraction();
+        renderAdditionalPyqView(false);
+      });
+
+      document.getElementById("v70StepsBtn")?.addEventListener("click", () => {
+        xp.showSteps = !xp.showSteps;
+        renderAdditionalPyqView(false);
+      });
+
+      document.getElementById("v70BmBtn")?.addEventListener("click", () => {
+        const cur = Boolean(xp.progressMap[activeQ.id]?.bookmarked);
+        saveExtraProgress(activeQ.id, { bookmarked: !cur });
+        showToast(!cur ? "Saved to Additional PYQ Bookmarks" : "Removed bookmark");
+        renderAdditionalPyqView(false);
+      });
+
+      document.getElementById("v70AdminDelOneBtn")?.addEventListener("click", () => adminDeleteSingleExtraPyq(activeQ));
+
+      document.getElementById("v70VoltBotBtn")?.addEventListener("click", () => {
+        xp.botOpenMap[activeQ.id] = !xp.botOpenMap[activeQ.id];
+        renderAdditionalPyqView(false);
+      });
+      document.getElementById("v70CloseBotBtn")?.addEventListener("click", () => {
+        xp.botOpenMap[activeQ.id] = false;
+        renderAdditionalPyqView(false);
+      });
+      container.querySelectorAll("[data-v70-bot-act]").forEach(btn => {
+        btn.onclick = () => runExtraVoltBotAction(activeQ, btn.dataset.v70BotAct, "");
+      });
+      const bForm = document.getElementById("v70BotAskForm");
+      if (bForm) {
+        bForm.onsubmit = (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("v70BotAskInp");
+          const msg = String(inp?.value || "").trim();
+          if (!msg) return;
+          if (inp) inp.value = "";
+          runExtraVoltBotAction(activeQ, "ask", msg);
+        };
+      }
+
+      document.getElementById("v70PrevBtn")?.addEventListener("click", () => {
+        if (xp.idx > 0) { xp.idx -= 1; resetExtraInteraction(); renderAdditionalPyqView(false); }
+      });
+      document.getElementById("v70NextBtn")?.addEventListener("click", () => {
+        if (xp.idx < xp.deck.length - 1) { xp.idx += 1; resetExtraInteraction(); renderAdditionalPyqView(false); }
+      });
+    }
+
+    window.fitWideEquations?.(container);
+  }
+
+  window.renderAdditionalPyqView = renderAdditionalPyqView;
+  window.fetchAdditionalPyqsFromCloud = fetchAdditionalPyqsFromCloud;
 })();
 
   </script>
