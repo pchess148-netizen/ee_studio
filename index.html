@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-de0b95f2" />
+  <meta name="ee-build" content="v5.8.1-20270101-b4622e22" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-de0b95f2";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-b4622e22";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -7284,10 +7284,8 @@ html.app-fullscreen .main-container {
 
 /* 1. Atomic Unbroken Inline Math Expressions (e.g. ROC (|z| < 1/0.9)) */
 .ee-math-atomic {
-  display: inline-block;
+  display: inline;
   white-space: nowrap;
-  vertical-align: baseline;
-  max-width: 100%;
 }
 .ee-math-atomic .katex {
   white-space: nowrap;
@@ -8769,9 +8767,9 @@ html[data-theme="forest"] {
   --vb-amber: #FBBF24;
   --vb-grid: #25334F;
 }
-html[data-theme="paper"],
-html[data-theme="slate"],
-html[data-theme="sepia"],
+html[data-theme="parchment"],
+html[data-theme="sage"],
+html[data-theme="daylight"],
 .v72-vb-wrap[data-vb-ink="light"] {
   --vb-bg: #FFFFFF;
   --vb-card: #F8FAFC;
@@ -9071,6 +9069,375 @@ html[data-theme="sepia"],
   .v68-tutor-scroll-body {
     padding: 10px 12px 14px !important;
   }
+}
+
+
+/* ==========================================================================
+   v7.3 UNIFIED MASTER STYLES (INCLUDES ALL v7.2 + v7.3 VISUAL & PHONE POLISH):
+   1. Phone Settings Tabs: Zero '...' Truncation on "Study & Exam" (320px+)
+   2. Compiled CircuiTikZ Schematic Board, Kroki.io & Zero-Typo Vector Board
+   3. Centered & Everywhere-Floatable Phone/Desktop TCS iON GATE Calculator
+   4. Clean 2-Row Studio Learn Concept Header (Desktop Top-Right + Phone Grid)
+   5. Spacious Stacked Inline Fraction Line-Height (1.92) + Elevated Menus
+   6. Phone 2-Col Audit Tabs & Short-Viewport Landscape Modal Breathing Room
+   ========================================================================== */
+
+/* 1. Phone Settings Tab Bar — Proportional Auto-Width Flex (ZERO "Study & Ex..." Ellipsis!) */
+.v71-settings-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 8px 14px !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.v71-settings-tabs::-webkit-scrollbar {
+  display: none;
+}
+.v71-stab-btn {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  padding: 5px 10px !important;
+  font-size: 12.2px !important;
+  text-align: center;
+}
+@media (max-width: 440px) {
+  .v71-settings-tabs {
+    padding: 7px 8px !important;
+    gap: 3px;
+  }
+  .v71-stab-btn {
+    padding: 5px 7px !important;
+    font-size: 11.4px !important;
+  }
+}
+
+/* 2. Spacious Line-Height for App-Wide Stacked Inline Fractions (\dfrac) */
+.pyq-prompt,
+.opt-body,
+.v5-sol-prose,
+.v66-step-text,
+.v66-opt-reason,
+.v66-whatif-eff,
+.v68-speech-bubble,
+.v68-chat-msg,
+.v69-pyq-bot-drawer,
+.v61-lib-excerpt,
+.v5-takeaway,
+.v5-fig-caption {
+  line-height: 1.92;
+}
+.katex .mfrac .frac-line {
+  border-bottom-width: 0.055em;
+}
+
+/* 3. Elevated Action Popover Menus (Fixes Background 'Export' Visual Bleed on Review Menu) */
+.v5-menu-pop,
+.action-menu-pop,
+.dropdown-menu {
+  background: var(--bg-surface) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56) !important;
+  backdrop-filter: none !important;
+  z-index: 68 !important;
+}
+
+/* 4. Clean 2-Row Studio Learn Concept Header (Desktop Top-Right Beside X + Symmetrical Phone) */
+.v73-concept-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+.v73-concept-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.v73-concept-head-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-strong);
+  margin: 0 2px;
+}
+.v73-concept-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v73-concept-mob-acts {
+  display: none;
+}
+@media (max-width: 719px) {
+  .v73-concept-desk-acts,
+  .v73-concept-head-divider {
+    display: none !important;
+  }
+  .v73-concept-mob-acts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 6px;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .v73-concept-mob-acts > * {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 5. Centered & Everywhere-Floatable Phone/Desktop TCS iON GATE Calculator */
+[data-device="phone"] .gate-calc-root:not(.is-dragged),
+.gate-calc-root.v73-phone-centered:not(.is-dragged) {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(416px, calc(100vw - 16px)) !important;
+  max-width: calc(100vw - 16px) !important;
+  margin: 0 !important;
+}
+.gate-calc-root.is-dragged {
+  transform: none !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+[data-device="phone"] .gate-calc-root.is-dragged {
+  width: min(392px, calc(100vw - 16px)) !important;
+  max-width: calc(100vw - 16px) !important;
+}
+.gate-calc-head {
+  cursor: move !important;
+  touch-action: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.v73-calc-center-btn {
+  min-height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v73-calc-center-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.v73-calc-drag-pill {
+  font-size: 9.8px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.02em;
+}
+
+/* 6. Compiled LaTeX CircuiTikZ Board, Kroki.io & Zero-Typo Vector Board */
+:root {
+  --vb-wire: #1E293B;
+  --vb-ink: #0F172A;
+  --vb-sub: #475569;
+  --vb-accent: #4F46E5;
+  --vb-emerald: #059669;
+  --vb-rose: #E11D48;
+  --vb-panel-bg: #FFFFFF;
+}
+[data-theme="obsidian"],
+[data-theme="espresso"],
+[data-theme="forest"] {
+  --vb-wire: #CBD5E1;
+  --vb-ink: #F1F5FB;
+  --vb-sub: #94A3B8;
+  --vb-accent: #818CF8;
+  --vb-emerald: #34D399;
+  --vb-rose: #FB7185;
+  --vb-panel-bg: #0D1424;
+}
+
+.v73-board-wrap {
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v73-board-sub {
+  font-size: 12.6px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.55;
+  padding: 0 6px;
+}
+.v73-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.v73-board-grid.is-single {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 680px) {
+  .v73-board-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.v73-panel-card {
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.v73-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 11px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.6px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.v73-panel-svg-host {
+  padding: 12px 10px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.v73-panel-svg-host.is-native-vector {
+  background: var(--vb-panel-bg);
+}
+.v73-panel-svg-host svg,
+.v73-panel-svg-host img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+/* Clean dark-ink adaptation for white-background compiled TeX Live / Kroki SVGs */
+[data-dark-ink="true"] .v73-panel-svg-host:not(.is-native-vector) {
+  background: #0D1424;
+}
+[data-dark-ink="true"] .v73-panel-svg-host:not(.is-native-vector) svg,
+[data-dark-ink="true"] .v73-panel-svg-host:not(.is-native-vector) img {
+  filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
+}
+.v73-panel-formula {
+  padding: 7px 10px;
+  text-align: center;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.v73-panel-caption {
+  padding: 7px 11px 9px;
+  font-size: 12.2px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  border-top: 1px dashed var(--border);
+}
+
+/* 7. Phone Audit Tabs Symmetry & Short-Viewport Landscape Modal Breathing Room (v7.2 Audit #6 & #7) */
+@media (max-width: 640px) {
+  .v703-audit-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+}
+@media (max-height: 520px) {
+  .modal-backdrop.open {
+    padding: 4px 8px !important;
+  }
+  .modal-dialog,
+  #settingsModal .modal-dialog,
+  .v68-tutor-dialog {
+    max-height: 96dvh !important;
+  }
+  #settingsModal .modal-head,
+  .v61-concept-sticky-head {
+    padding: 8px 12px !important;
+  }
+  #settingsModal .settings-sections,
+  .v61-concept-scroll-body,
+  .v68-tutor-scroll-body {
+    padding: 9px 12px 12px !important;
+  }
+}
+
+
+/* ==========================================================================
+   v7.4 BOX-OVERFLOW CONTAINMENT & READING ERGONOMICS:
+   Guarantees questions, options, exam split panes, solutions, notes & VoltBot
+   bubbles NEVER overflow outside their card bounds on desktop or mobile.
+   ========================================================================== */
+.surface-card,
+.pyq-card,
+.exam-question-pane,
+.exam-side-pane,
+.narrow-stage,
+.dash-stage,
+.v5-sol-article {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pyq-card,
+.exam-question-pane,
+.exam-side-pane {
+  overflow-x: clip;
+}
+
+.pyq-prompt,
+.opt-body,
+.step-text,
+.callout-body,
+.v5-sol-prose,
+.v66-step-text,
+.v66-opt-reason,
+.v66-whatif-eff,
+.v68-speech-bubble,
+.v68-chat-msg,
+.v70-sol-steps-box,
+.v60-note-body,
+.v61-note-cue-highlight {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.pyq-prompt .katex-display,
+.opt-body .katex-display,
+.exam-question-pane .katex-display,
+.v68-speech-bubble .katex-display,
+.v70-sol-steps-box .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .print-sheet-root { display: none; }
@@ -10167,7 +10534,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-de0b95f2</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-b4622e22</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -10436,7 +10803,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 14:55:44 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 19:58:37 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -11739,7 +12106,7 @@ function upgradeSettingsModalToTabsV71() {
   const h3 = modal.querySelector(".modal-head h3");
   if (h3) h3.textContent = "Settings";
 
-  // Bind v7.1/v7.2 Settings toggles & Audit Fix #4 Notification controls reliably
+  // Bind Hide Scrollbars & Floating VoltBot controls cleanly
   const hsChk = document.getElementById("toggleHideScrollbars");
   if (hsChk) {
     hsChk.checked = state.settings?.hideScrollbars !== false;
@@ -11760,27 +12127,12 @@ function upgradeSettingsModalToTabsV71() {
       showToast(state.settings.voltBotFloating ? "VoltBot PYQ Tutor: Floating Draggable Window" : "VoltBot PYQ Tutor: Docked Below Question");
     };
   }
-  const osNotifChk = document.getElementById("toggleOsNotifications");
-  if (osNotifChk) {
-    osNotifChk.checked = state.settings?.osNotifications !== false;
-    osNotifChk.onchange = (e) => {
-      state.settings.osNotifications = e.target.checked;
-      saveJSON(LS_KEYS.SETTINGS, state.settings);
-      syncNotificationSettingsUI();
-      showToast(state.settings.osNotifications
-        ? "Notifications enabled (in-app + browser when allowed)"
-        : "Browser/OS notifications muted (in-app banners remain)");
-    };
-  }
-  const osNotifBtn = document.getElementById("settingsNotifActionBtn");
-  if (osNotifBtn) osNotifBtn.onclick = handleNotificationActionBtnClick;
-  syncNotificationSettingsUI();
 
-  if (modal.dataset.v72Tabbed === "1") return;
+  if (modal.dataset.v73Tabbed === "1") return;
   const head = modal.querySelector(".modal-head");
   const sectionsHost = modal.querySelector(".settings-sections");
   if (!head || !sectionsHost) return;
-  modal.dataset.v72Tabbed = "1";
+  modal.dataset.v73Tabbed = "1";
   modal.dataset.v71Tabbed = "1";
 
   let tabBar = modal.querySelector(".v71-settings-tabs");
@@ -11814,15 +12166,15 @@ function upgradeSettingsModalToTabsV71() {
     g.innerHTML = `<div class="settings-group-title">${title}</div>`;
     return g;
   };
-  const gApp = mkGroup("Display & Reading Experience");
-  const gStudy = mkGroup("Exam Input, Countdown & Wellness");
+  const gApp = mkGroup("Display, Font & Visuals");
+  const gStudy = mkGroup("Exam, Countdown & Wellness");
   const gTools = mkGroup("VoltBot AI & Rough-Work Pad");
 
-  // Flatten any pre-existing v7.1 panes back to groups so re-classification is 100% deterministic
+  // Collect every existing .settings-group cleanly (whether flat or previously tabbed)
   const existingGroups = [...sectionsHost.querySelectorAll(".settings-group")];
   const movedRows = new Set();
 
-  const pullRowBySelector = (sel, destGroup) => {
+  const pullRowBySel = (sel, destGroup) => {
     const el = modal.querySelector(sel);
     const row = el ? el.closest(".setting-row") : null;
     if (row && !movedRows.has(row)) {
@@ -11831,7 +12183,7 @@ function upgradeSettingsModalToTabsV71() {
     }
   };
 
-  // Audit Fix #3: Map EVERY REAL DOM ID in 00_shell.html to its exact logical tab!
+  // Accurate mapping of EVERY real DOM setting ID into its logical tab (v7.2 Audit Fix #3)
   [
     "[data-set-scale]",
     "#toggleClutterFree",
@@ -11840,10 +12192,9 @@ function upgradeSettingsModalToTabsV71() {
     "#toggleSafeBottomPad",
     "#toggleShowQid",
     "#toggleOpenNotation",
-    "#toggleDarkInk",
     "#togglePdfHeaderFooter",
-    "#solFontRange"
-  ].forEach(sel => pullRowBySelector(sel, gApp));
+    "#toggleDarkInk"
+  ].forEach(sel => pullRowBySel(sel, gApp));
 
   [
     "#toggleNatKeypad",
@@ -11852,7 +12203,7 @@ function upgradeSettingsModalToTabsV71() {
     "#toggleScreenBreak",
     "#selectScreenBreakPreset",
     "#toggleSoloLock"
-  ].forEach(sel => pullRowBySelector(sel, gStudy));
+  ].forEach(sel => pullRowBySel(sel, gStudy));
 
   [
     "#toggleVoltBotFloat",
@@ -11860,29 +12211,20 @@ function upgradeSettingsModalToTabsV71() {
     "#selectScribbleSize",
     "#toggleScribblePalm",
     "#toggleScribbleFloat"
-  ].forEach(sel => pullRowBySelector(sel, gTools));
+  ].forEach(sel => pullRowBySel(sel, gTools));
 
   for (const grp of existingGroups) {
     const txt = String(grp.querySelector(".settings-group-title")?.textContent || "").toLowerCase();
-    const hasChild = (sel) => Boolean(grp.querySelector(sel));
-    if (hasChild("#themeGrid")) {
+    if (grp.querySelector("#themeGrid") || /theme/.test(txt)) {
       panes.appearance.appendChild(grp);
     } else if (grp.id === "settingsNotifGroup" || /notif|alert/.test(txt)) {
       panes.ai_tools.appendChild(grp);
-    } else if (hasChild("#settingsInstallAppBtn, #settingsExportBackupBtn, #settingsCheckUpdateBtn, #settingsResetProgressBtn") || /backup|update|install|data|device/.test(txt)) {
+    } else if (grp.querySelector("#settingsInstallAppBtn, #settingsExportBackupBtn, #settingsCheckUpdateBtn, #settingsResetProgressBtn") || /backup|update|install|data|device/.test(txt)) {
       panes.app_data.appendChild(grp);
-    } else if (/reading|display|visual|theme|appearance/.test(txt)) {
-      if (grp.querySelector(".setting-row")) panes.appearance.appendChild(grp);
-      else grp.remove();
-    } else if (/focus|exam|study|countdown|wellness/.test(txt)) {
-      if (grp.querySelector(".setting-row")) panes.study.appendChild(grp);
-      else grp.remove();
-    } else if (/voltbot|rough|scribble|ai/.test(txt)) {
-      if (grp.querySelector(".setting-row")) panes.ai_tools.appendChild(grp);
-      else grp.remove();
-    } else {
-      if (grp.querySelector(".setting-row, .theme-grid, button, input, select")) panes.app_data.appendChild(grp);
-      else grp.remove();
+    } else if (grp.querySelector(".setting-row, button, input, select")) {
+      if (/study|exam|focus|countdown/.test(txt)) panes.study.appendChild(grp);
+      else if (/ai|voltbot|scribble|rough/.test(txt)) panes.ai_tools.appendChild(grp);
+      else panes.app_data.appendChild(grp);
     }
   }
 
@@ -11898,15 +12240,6 @@ function upgradeSettingsModalToTabsV71() {
   });
   switchSettingsTabV71(v71ActiveSettingsTab);
 }
-
-// Audit Fix #2 & #4: Guarantee Hide Scrollbars, Equation Glow, Notification wiring & 4-Tab Settings activate cleanly on boot!
-window.addEventListener("DOMContentLoaded", () => {
-  try {
-    applyHideScrollbarsUI();
-    initEquationScrollGlowObserver();
-    upgradeSettingsModalToTabsV71();
-  } catch { /* ignore */ }
-});
 
 window.applyHideScrollbarsUI = applyHideScrollbarsUI;
 window.eeScrollToTarget = eeScrollToTarget;
@@ -12371,6 +12704,9 @@ const REAL_LATEX_T_CMD_CLIENT_RE =
 // Layer 2 Super LaTeX Engine (v7.2): Collapses accidental double/triple backslashes
 // before ALL 160+ standard KaTeX commands (e.g. \\sum -> \sum, \\infty -> \infty,
 // \\dfrac -> \dfrac) while preserving genuine matrix/aligned row breaks (a & b \\ c & d)!
+// Layer 2 Super LaTeX Engine (v7.3.5): Collapses accidental double/triple backslashes
+// before ALL 160+ standard KaTeX commands (e.g. \\sum -> \sum, \\infty -> \infty,
+// \\dfrac -> \dfrac) while preserving genuine matrix/aligned row breaks (a & b \\ c & d)!
 const OVER_ESCAPED_KATEX_CMD_CLIENT_RE = new RegExp(
   String.raw`\\{2,}(?=(?:` + [
     "sum", "prod", "coprod", "iiint", "iint", "oint", "int", "lim", "limsup", "liminf",
@@ -12415,6 +12751,69 @@ function collapseOverEscapedLatexCommandsClient(tex) {
 window.collapseOverEscapedLatexCommandsClient = collapseOverEscapedLatexCommandsClient;
 
 /**
+ * v7.3.6 Full 70+ Unicode Superscript/Subscript, Symbol, Black-Dot & \color{black}
+ * Normalizer: Converts stray Unicode math symbols, superscripts/subscripts (x², ω₀, 10⁻³),
+ * JSON-eaten nabla operators (\n + abla -> \nabla), and strips invisible \color{black}
+ * or stray black-dot/bullet tokens so equations stay legible in dark & light themes.
+ */
+function normalizeMathUnicodeAndDotsClient(tex) {
+  // v7.4 aligned dot/bullet + 70+ Unicode normalizer
+  let s = String(tex || "");
+  if (!s) return "";
+  const SUP_MAP = {
+    "\u2070": "0", "\u00B9": "1", "\u00B2": "2", "\u00B3": "3", "\u2074": "4",
+    "\u2075": "5", "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9",
+    "\u207A": "+", "\u207B": "-"
+  };
+  const SUB_MAP = {
+    "\u2080": "0", "\u2081": "1", "\u2082": "2", "\u2083": "3", "\u2084": "4",
+    "\u2085": "5", "\u2086": "6", "\u2087": "7", "\u2088": "8", "\u2089": "9",
+    "\u208A": "+", "\u208B": "-"
+  };
+  const UNI_SYM_MAP = {
+    "\u2207": "\\nabla ", "\u2202": "\\partial ", "\u222B": "\\int ", "\u222C": "\\iint ",
+    "\u222D": "\\iiint ", "\u222E": "\\oint ", "\u2211": "\\sum ", "\u220F": "\\prod ",
+    "\u221A": "\\sqrt ", "\u221E": "\\infty ", "\u2200": "\\forall ", "\u2203": "\\exists ",
+    "\u2204": "\\nexists ", "\u2205": "\\emptyset ", "\u2208": "\\in ", "\u2209": "\\notin ",
+    "\u2282": "\\subset ", "\u2283": "\\supset ", "\u2286": "\\subseteq ", "\u2287": "\\supseteq ",
+    "\u222A": "\\cup ", "\u2229": "\\cap ", "\u2227": "\\wedge ", "\u2228": "\\vee ",
+    "\u00AC": "\\neg ", "\u2264": "\\le ", "\u2265": "\\ge ", "\u2260": "\\ne ",
+    "\u2248": "\\approx ", "\u2261": "\\equiv ", "\u2245": "\\cong ", "\u2243": "\\simeq ",
+    "\u223C": "\\sim ", "\u221D": "\\propto ", "\u226A": "\\ll ", "\u226B": "\\gg ",
+    "\u00B1": "\\pm ", "\u2213": "\\mp ", "\u00D7": "\\times ", "\u00F7": "\\div ",
+    "\u22C5": "\\cdot ", "\u2219": "\\cdot ", "\u2295": "\\oplus ", "\u2297": "\\otimes ",
+    "\u2220": "\\angle ", "\u22A5": "\\perp ", "\u2225": "\\parallel ", "\u2234": "\\therefore ",
+    "\u2235": "\\because ", "\u2192": "\\to ", "\u2190": "\\leftarrow ", "\u2194": "\\leftrightarrow ",
+    "\u21D2": "\\implies ", "\u21D0": "\\Leftarrow ", "\u21D4": "\\iff ", "\u2191": "\\uparrow ",
+    "\u2193": "\\downarrow ", "\u2026": "\\dots ", "\u22EF": "\\cdots ", "\u00B0": "^{\\circ}",
+    "\u03B1": "\\alpha ", "\u03B2": "\\beta ", "\u03B3": "\\gamma ", "\u03B4": "\\delta ",
+    "\u03B5": "\\epsilon ", "\u03F5": "\\varepsilon ", "\u03B6": "\\zeta ", "\u03B7": "\\eta ",
+    "\u03B8": "\\theta ", "\u03B9": "\\iota ", "\u03BA": "\\kappa ", "\u03BB": "\\lambda ",
+    "\u03BC": "\\mu ", "\u00B5": "\\mu ", "\u03BD": "\\nu ", "\u03BE": "\\xi ",
+    "\u03C0": "\\pi ", "\u03C1": "\\rho ", "\u03C3": "\\sigma ", "\u03C4": "\\tau ",
+    "\u03C6": "\\phi ", "\u03D5": "\\varphi ", "\u03C7": "\\chi ", "\u03C8": "\\psi ",
+    "\u03C9": "\\omega ", "\u0393": "\\Gamma ", "\u0394": "\\Delta ", "\u0398": "\\Theta ",
+    "\u039B": "\\Lambda ", "\u039E": "\\Xi ", "\u03A0": "\\Pi ", "\u03A3": "\\Sigma ",
+    "\u03A6": "\\Phi ", "\u03A8": "\\Psi ", "\u03A9": "\\Omega ", "\u2126": "\\Omega "
+  };
+  s = s
+    .replace(/\\textcolor\s*\{\s*(?:black|#000(?:000)?)\s*\}\s*\{([^{}]*)\}/gi, "$1")
+    .replace(/\\color\s*\{\s*(?:black|#000(?:000)?)\s*\}/gi, "")
+    .replace(/(\d(?:\.\d+)?)\s*[\u00B7\u2022\u2219\u22C5\u25CF\u26AB\u25AA\u25A0]\s*(\d(?:\.\d+)?)/g, "$1 \\times $2")
+    .replace(/[\u00B7\u2022\u2219\u22C5\u25CF\u26AB\u25AA\u25A0\u25C6\u2756]/g, " \\cdot ")
+    .replace(/([A-Za-z0-9}\)])\s*\\bullet\s*([A-Za-z0-9{\\(\\])/g, "$1 \\cdot $2")
+    .replace(/[\u2070\u00B9\u00B2\u00B3\u2074-\u207B]+/g, (m) => `^{${[...m].map(c => SUP_MAP[c] || c).join("")}}`)
+    .replace(/[\u2080-\u208B]+/g, (m) => `_{${[...m].map(c => SUB_MAP[c] || c).join("")}}`)
+    .replace(/(^|[^\\a-zA-Z])ablacdot\b/g, "$1\\nabla \\cdot ")
+    .replace(/(^|[^\\a-zA-Z])ablatimes\b/g, "$1\\nabla \\times ")
+    .replace(/(^|[^\\a-zA-Z])abla\s*(\\cdot|·|\.)/g, "$1\\nabla \\cdot ")
+    .replace(/(^|[^\\a-zA-Z])abla\s*(\\times|×)/g, "$1\\nabla \\times ")
+    .replace(/[\u00B0\u00B1\u00B5\u00AC\u00D7\u00F7\u0393-\u03C9\u03D5\u03F5\u2026\u2126\u2190-\u21D4\u2200-\u22EF]/g, (ch) => UNI_SYM_MAP[ch] || ch);
+  return s;
+}
+window.normalizeMathUnicodeAndDotsClient = normalizeMathUnicodeAndDotsClient;
+
+/**
  * Layer 4 Token-Safe Atomic Math & Trailing Punctuation Gluer (v7.2):
  * Operates on placeholder tokens (\u0000MT<n>\u0000) BEFORE HTML substitution so
  * deeply nested KaTeX <span> trees are never mis-parsed, gluing parentheses,
@@ -12422,35 +12821,40 @@ window.collapseOverEscapedLatexCommandsClient = collapseOverEscapedLatexCommands
  * so '.' can NEVER orphan onto the next line!
  */
 function glueTokenizedAtomicMath(seg, mathTokens) {
+  // v7.4 token-safe atomic gluer (operates strictly on single placeholder tokens, never across prose)
   let s = String(seg || "");
   if (!s || !s.includes("\u0000MT") || !Array.isArray(mathTokens)) return s;
   const isAtom = (idx) => {
     const h = mathTokens[idx];
     return typeof h === "string" && h.startsWith('<span class="ee-math-atomic">');
   };
-  const pushAtom = (html) => {
+  const unwrapAtom = (html) =>
+    html.startsWith('<span class="ee-math-atomic">') && html.endsWith("</span>")
+      ? html.slice('<span class="ee-math-atomic">'.length, -7)
+      : html;
+  const pushAtom = (innerHtml) => {
     const id = mathTokens.length;
-    mathTokens.push(`<span class="ee-math-atomic">${html}</span>`);
+    mathTokens.push(`<span class="ee-math-atomic">${innerHtml}</span>`);
     return `\u0000MT${id}\u0000`;
   };
 
-  // 1. Glue optional label ("ROC ") + "(" + atomic token + ")" + optional trailing punctuation [.,;:!?]
+  // 1. Glue optional label ("ROC ") + "(" + single atomic token + ")" + optional trailing punctuation [.,;:!?]
   s = s.replace(
-    /(\b(?:ROC|annulus|region|disk|pole|zero)\s+)?\(\u0000MT(\d+)\u0000\)([.,;:!?])?(?=\s|$|\n|<)/gi,
+    /(\b(?:ROC|annulus|region|disk|pole|zero)\s+)?\(\u0000MT(\d+)\u0000\)([.,;:!?])?(?=\s|$|\n|<|\*)/gi,
     (m, lbl, idxStr, punct) => {
       const idx = Number(idxStr);
       if (!isAtom(idx)) return m;
-      return pushAtom(`${lbl ? escapeHtml(lbl) : ""}(${mathTokens[idx]})${punct ? escapeHtml(punct) : ""}`);
+      return pushAtom(`${lbl ? escapeHtml(lbl) : ""}(${unwrapAtom(mathTokens[idx])})${punct ? escapeHtml(punct) : ""}`);
     }
   );
 
-  // 2. Glue bare atomic token + trailing punctuation [.,;:!?] (e.g. "$n \ge 0$.")
+  // 2. Glue single bare atomic token + trailing punctuation [.,;:!?] (e.g. "$I > 0$,")
   s = s.replace(
-    /\u0000MT(\d+)\u0000([.,;:!?])(?=\s|$|\n|<)/g,
+    /\u0000MT(\d+)\u0000([.,;:!?])(?=\s|$|\n|<|\*)/g,
     (m, idxStr, punct) => {
       const idx = Number(idxStr);
       if (!isAtom(idx)) return m;
-      return pushAtom(`${mathTokens[idx]}${escapeHtml(punct)}`);
+      return pushAtom(`${unwrapAtom(mathTokens[idx])}${escapeHtml(punct)}`);
     }
   );
   return s;
@@ -12496,6 +12900,9 @@ function repairBareLatexOperatorsClient(tex) {
 
   s = s.replace(/\\(?:text|mathrm|mathbf|operatorname|begin|end)\{[^{}]*\}/g, mask);
 
+  // 0a. v7.3.5 Recover JSON-eaten nabla/times & Unicode math
+  s = normalizeMathUnicodeAndDotsClient(s);
+
   // 0b. v7.0.5 Glued EE phasor angles & units (10angle 30^{circ}Omega, 40angle- 45^{circ}Omega, 1Omega, 10kOmega, 10muF)
   s = s
     .replace(/(\d+(?:\.\d+)?)\s*imes(?=\s*[-+0-9A-Za-z\\(])/g, "$1 \\times ")
@@ -12527,10 +12934,12 @@ function repairBareLatexOperatorsClient(tex) {
     .replace(/(?<!\\)>=/g, " \\ge ")
     .replace(/(?<![+\-])\+\-(?=\s*[0-9A-Za-z\\(])/g, " \\pm ");
 
-  // 4. Bare \left / \right sizing delimiters
+  // 4. v7.3.6 Bare \left/\right, Bigl/Bigr sizing delimiters & eaten thin-space commas (u, dv / e^x, dx)
   s = s
     .replace(/(?<![\\a-zA-Z_])left(?=\s*[\(\[|{.])/g, "\\left")
-    .replace(/(?<![\\a-zA-Z_])right(?=\s*[\)\]|}.])/g, "\\right");
+    .replace(/(?<![\\a-zA-Z_])right(?=\s*[\)\]|}.])/g, "\\right")
+    .replace(/(?<![\\a-zA-Z_])(Biggl|Biggr|biggl|biggr|Bigl|Bigr|bigl|bigr|Bigg|bigg|Big|big)(?=\s*[\(\)\[\]|{.])/g, "\\$1")
+    .replace(/([A-Za-z0-9)\]}])\s*,\s*(d(?:[xyztruvs]|\\(?:theta|phi|omega|tau))(?![a-zA-Z])|\\d?frac\{d)/g, "$1\\,$2");
 
   // 5. Big operators + bare "infinity"
   s = s
@@ -12656,12 +13065,18 @@ function stripBacktickLatex(str) {
   });
 }
 
+/**
+ * v7.3 App-Wide Equation-Only Multi-Pass Stacked Fraction Engine:
+ * Converts every math division inside equations (e.g. P_{max} = V_{DD}^2(1/R_1 + 1/R_2),
+ * V_{DD}^2/R_1, {1}/{R_1}, 1/\sqrt{2}, |z| < 1/0.9, (1+s/\omega_0)/(s/\omega_0))
+ * into crisp stacked \dfrac{numerator}{denominator} while strictly protecting
+ * units (\text{rad/s}, \mathrm{dB/dec}) and compact superscript ratios (e^{-t/RC}).
+ */
 function upgradeInlineFractionsToDfrac(tex) {
   let s = String(tex || "");
   if (!s || !s.includes("/")) return s;
-  const UNIT_DEN_RE = /^(?:s|sec|ms|us|min|hr|h|dec|oct|m|cm|mm|km|Hz|kHz|MHz|rad|deg|V|mV|kV|A|mA|kA|W|kW|MW|VA|kVA|MVA|Ω|ohm|ohms|K|C|kg|g|mol|bit|bits|B|KB|MB|p\.u\.)$/i;
+  const UNIT_DEN_RE = /^(?:s|sec|ms|us|min|hr|h|dec|oct|m|cm|mm|km|Hz|kHz|MHz|GHz|rad|deg|V|mV|kV|A|mA|kA|W|kW|MW|VA|kVA|MVA|VAR|kVAR|Ω|ohm|ohms|K|C|kg|g|mol|bit|bits|B|KB|MB|p\.u\.|pu)$/i;
 
-  // Mask \text{...}, \mathrm{...} (protects rad/s, dB/dec) & compact superscript ratios (protects e^{-t/RC})
   const masked = [];
   const hold = (m) => {
     const idx = masked.length;
@@ -12671,37 +13086,65 @@ function upgradeInlineFractionsToDfrac(tex) {
   s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\{[^{}]*\}/g, hold);
   s = s.replace(/\^\{[^{}]*\/[^{}]*\}/g, hold);
 
-  const ATOM = String.raw`(?:[0-9]+(?:\.[0-9]+)?|\\[a-zA-Z]+(?:\{[^{}]*\})?(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?|[A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+)?)`;
+  const SUB_SUP = String.raw`(?:(?:_\{[^{}]+\}|_[A-Za-z0-9]+|\^\{[^{}]+\}|\^[A-Za-z0-9]+){0,2})`;
+  const ATOM = String.raw`(?:\{[^{}/]+\}|[0-9]+(?:\.[0-9]+)?|\\[a-zA-Z]+(?:\{[^{}]*\})?${SUB_SUP}|[A-Za-z]${SUB_SUP})`;
+  const BOUND_L = String.raw`(^|[\s=+\-(,;:{<>|\[])`;
+  const BOUND_R = String.raw`(?=[\s=+\-),;:.}<>|\]\\^]|$)`;
 
-  // 0. Symbolic/nested ratio pattern like (1 + s/\omega_0)/(s/\omega_0)
-  s = s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g, (_m, a, b) => `\\dfrac{${upgradeInlineFractionsToDfrac(a)}}{${upgradeInlineFractionsToDfrac(b)}}`);
+  const unwrapBraces = (tok) =>
+    tok.startsWith("{") && tok.endsWith("}") && !tok.slice(1, -1).includes("{") ? tok.slice(1, -1) : tok;
 
-  // 1. Parenthesized numerator over single atom/command: (1-0.7071)/0.2 -> \dfrac{1-0.7071}{0.2}
-  s = s.replace(
-    new RegExp(`\\(([^()]+)\\)\\s*\\/\\s*(${ATOM})`, "g"),
-    (m, num, den) => (UNIT_DEN_RE.test(den) ? m : `\\dfrac{${upgradeInlineFractionsToDfrac(num)}}{${den}}`)
-  );
+  // v7.3.7 Partial & total differential ratios (dy/dx, d^2y/dx^2, \partial V/\partial x, d/dt)
+  s = s
+    .replace(
+      /(^|[\s=+\-(,;:{<>|\[])((?:\\partial|d)(?:\^(?:\{[^{}]+\}|[0-9]))?\s*(?:\\[a-zA-Z]+|[A-Za-z])(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?)\s*\/\s*((?:\\partial|d)\s*(?:\\[a-zA-Z]+|[A-Za-z])(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?(?:\^(?:\{[^{}]+\}|[0-9]))?)(?=[\s=+\-),;:.}<>|\]\\^]|$)/g,
+      (_m, pre, num, den) => `${pre}\\dfrac{${String(num).trim()}}{${String(den).trim()}}`
+    )
+    .replace(
+      /(^|[\s=+\-(,;:{<>|\[])(\\partial|d)\s*\/\s*((?:\\partial|d)\s*(?:\\[a-zA-Z]+|[A-Za-z]))(?=[\s=+\-),;:.}<>|\]\\^]|$)/g,
+      (_m, pre, num, den) => `${pre}\\dfrac{${String(num).trim()}}{${String(den).trim()}}`
+    );
 
-  // 1b. Single atom/command over parenthesized denominator: K/(s+1), 1/(s+2) -> \dfrac{K}{s+1}
-  s = s.replace(
-    new RegExp(`(^|[\\s=+\\-(,;:{<>|\\[])(${ATOM})\\s*\\/\\s*\\(([^()]+)\\)`, "g"),
-    (_m, pre, num, den) => `${pre}\\dfrac{${num}}{${upgradeInlineFractionsToDfrac(den)}}`
-  );
+  for (let pass = 0; pass < 4; pass++) {
+    const before = s;
 
-  // 2. Atom/command over atom/command (supports |z|<1/0.9, V_m/\sqrt{2}, 1/\sqrt{3}, R_2/R_1, s/\omega_0)
-  s = s.replace(
-    new RegExp(`(^|[\\s=+\\-(,;:{<>|\\[])(${ATOM})\\s*\\/\\s*(${ATOM})(?=[\\s=+\\-),;:.}<>|\\]]|$)`, "g"),
-    (m, pre, num, den) => {
-      if (UNIT_DEN_RE.test(den) || UNIT_DEN_RE.test(num)) return m;
-      return `${pre}\\dfrac{${num}}{${den}}`;
-    }
-  );
+    // 1. (expr)/(expr) -> \dfrac{expr}{expr}
+    s = s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g, (_m, a, b) => `\\dfrac{${a.trim()}}{${b.trim()}}`);
+
+    // 2. (expr)/atom -> \dfrac{expr}{atom}
+    s = s.replace(
+      new RegExp(`\\(([^()]+)\\)\\s*\\/\\s*(${ATOM})${BOUND_R}`, "g"),
+      (m, num, den) => {
+        const dClean = unwrapBraces(String(den).trim());
+        return UNIT_DEN_RE.test(dClean) ? m : `\\dfrac{${String(num).trim()}}{${dClean}}`;
+      }
+    );
+
+    // 3. atom/(expr) -> \dfrac{atom}{expr}
+    s = s.replace(
+      new RegExp(`${BOUND_L}(${ATOM})\\s*\\/\\s*\\(([^()]+)\\)`, "g"),
+      (_m, pre, num, den) => `${pre}\\dfrac{${unwrapBraces(String(num).trim())}}{${String(den).trim()}}`
+    );
+
+    // 4. atom/atom (handles 1/R_1 right before \right), V_{DD}^2/R_1, {1}/{R_1}, 1/\sqrt{2}, |z|<1/0.9)
+    s = s.replace(
+      new RegExp(`${BOUND_L}(${ATOM})\\s*\\/\\s*(${ATOM})${BOUND_R}`, "g"),
+      (m, pre, num, den) => {
+        const nClean = unwrapBraces(String(num).trim());
+        const dClean = unwrapBraces(String(den).trim());
+        if (UNIT_DEN_RE.test(dClean) || UNIT_DEN_RE.test(nClean)) return m;
+        return `${pre}\\dfrac{${nClean}}{${dClean}}`;
+      }
+    );
+
+    if (s === before) break;
+  }
 
   return s.replace(/\u0003FM(\d+)\u0003/g, (_m, i) => masked[Number(i)] || "");
 }
 
 function sanitizeKatexInput(mathExpr, displayMode = false) {
-  let s = collapseOverEscapedLatexCommandsClient(String(mathExpr ?? ""));
+  let s = normalizeMathUnicodeAndDotsClient(collapseOverEscapedLatexCommandsClient(String(mathExpr ?? "")));
   if (!s) return "";
 
   // 1. Repair ALL JSON-eaten control bytes (\f, \b, \t, \r, and \n before eq/abla/otin/leq/geq/eg)
@@ -12787,8 +13230,18 @@ function sanitizeKatexInput(mathExpr, displayMode = false) {
     .replace(/\b([A-Za-z])_(loss|max|min|avg|rms|in|out|th|eq|load|ref|sat|dc|ac|eff)\b/gi, "$1_{\\text{$2}}");
 
   s = upgradeInlineFractionsToDfrac(s);
-  if (displayMode) {
+  // v7.3: Upgrade \frac -> stacked \dfrac everywhere inside equations except compact ^{...} exponents
+  {
+    const expHold = [];
+    s = s.replace(/\^\{[^{}]*\}/g, (m) => {
+      const idx = expHold.length;
+      expHold.push(m);
+      return `\u0004EX${idx}\u0004`;
+    });
     s = s.replace(/\\frac(?=\{)/g, "\\dfrac");
+    s = s.replace(/\u0004EX(\d+)\u0004/g, (_m, i) => expHold[Number(i)] || "");
+  }
+  if (displayMode) {
     const cMask = [];
     s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\{[^{}]*\}/g, (m) => {
       const idx = cMask.length;
@@ -12957,6 +13410,10 @@ const BARE_MATH_RE = new RegExp([
   String.raw`\|[a-zA-Z]\|\s*(?:<=|>=|<|>)\s*(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)`,
   String.raw`\b(?:Re|Im)\([a-zA-Z]\)\s*(?:<=|>=|<|>)\s*(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)`,
 
+  // 3c. v7.3 Strict Equation-Only bare ratios (matches 'P = V^2/R', 'Gain = 1/2', '1/R_1 + 1/R_2'; skips 'PDF/HTML', 'AC/DC', '22/31', dates & URLs)
+  String.raw`\b[A-Za-z](?:_[A-Za-z0-9]+)?\s*=\s*[A-Za-z0-9^_()+-]+\s*\/\s*[A-Za-z0-9^_()+-]+`,
+  String.raw`(?<![A-Za-z0-9/])(?:1|[A-Za-z](?:_[A-Za-z0-9]+|\^[0-9])+)\s*\/\s*[A-Za-z]_[A-Za-z0-9]+`,
+
   // 4. Bare parenthesized fraction chains in prose: (1-0.7071)/0.2, (1·1)/0.2·0.7071
   String.raw`\([0-9A-Za-z.\s+\-·×*]+\)\s*\/\s*[0-9]+(?:\.[0-9]+)?(?:\s*[·×*]\s*[0-9]+(?:\.[0-9]+)?)?`,
 
@@ -12978,8 +13435,10 @@ const BARE_MATH_RE = new RegExp([
 ].join("|"), "g");
 
 function cleanEscapedNewlinesOutsideMath(seg) {
-  // v7.0.2a: exact-command newline cleanup (\nwhere, \nfor, \ngiven, \nNext -> real newlines; preserves \neq, \nu, \nabla, \text, \times)
-  return String(seg || "")
+  // v7.3.5: collapse over-escaped \\sum/\\infty, recover prose ablacdot/ablatimes + exact-command newline cleanup
+  return collapseOverEscapedLatexCommandsClient(String(seg || ""))
+    .replace(/(^|[^\\a-zA-Z])ablacdot\b/g, "$1\\nabla \\cdot ")
+    .replace(/(^|[^\\a-zA-Z])ablatimes\b/g, "$1\\nabla \\times ")
     .replace(/\\r\\n/g, "\n")
     .replace(REAL_LATEX_N_CMD_CLIENT_RE, "\n")
     .replace(REAL_LATEX_T_CMD_CLIENT_RE, " ");
@@ -12987,26 +13446,18 @@ function cleanEscapedNewlinesOutsideMath(seg) {
 
 function wrapInlineAtomicMath(tex, html) {
   const cleanLen = String(tex || "").trim().length;
-  // Keep compact inline expressions unbroken while allowing extra-long inline formulas to wrap on narrow phones
-  if (cleanLen > 0 && cleanLen <= 56 && !html.includes("katex-display")) {
+  // v7.4: Only keep compact inline math (<= 32 chars) atomic so longer inline expressions wrap cleanly
+  if (cleanLen > 0 && cleanLen <= 32 && !html.includes("katex-display")) {
     return `<span class="ee-math-atomic">${html}</span>`;
   }
   return html;
 }
 
 function glueAtomicInlineMathGroups(html) {
-  if (!html || !html.includes("ee-math-atomic")) return html;
-  // 1. Glue surrounding parentheses directly onto atomic inline math: (<span class="ee-math-atomic">...</span>)
-  let out = html.replace(
-    /\((<span class="ee-math-atomic">[\s\S]*?<\/span>)\)/g,
-    '<span class="ee-math-atomic">($1)</span>'
-  );
-  // 2. Glue short technical label directly before a parenthesized atomic expression (e.g. ROC ($|z| < 1/0.9$))
-  out = out.replace(
-    /\b(ROC|annulus|region|disk|pole|zero)\s+(<span class="ee-math-atomic">\(<span class="ee-math-atomic">[\s\S]*?<\/span>\)<\/span>)/gi,
-    '<span class="ee-math-atomic">$1 $2</span>'
-  );
-  return out;
+  // v7.4 no-op: token-level gluing (glueTokenizedAtomicMath + renderBareMathOnly) handles
+  // parentheses, ROC labels & trailing punctuation cleanly without greedy HTML regex backtracking
+  // across nested KaTeX <span> trees (which previously caused sentences to overflow card boxes).
+  return html;
 }
 
 function normalizeBareMathToken(tok) {
@@ -13454,6 +13905,24 @@ function initCoreEvents() {
   // Settings Modal (Display + Backup JSON)
   const setBtn = document.getElementById("settingsBtn");
   if (setBtn) setBtn.onclick = openSettingsModal;
+
+  const osNotifChk = document.getElementById("toggleOsNotifications");
+  if (osNotifChk) {
+    osNotifChk.onchange = (e) => {
+      state.settings.osNotifications = e.target.checked;
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      syncNotificationSettingsUI();
+      showToast(state.settings.osNotifications
+        ? "Notifications enabled (in-app + browser when allowed)"
+        : "Browser/OS notifications muted (in-app banners remain)");
+    };
+  }
+  const osNotifBtn = document.getElementById("settingsNotifActionBtn");
+  if (osNotifBtn) osNotifBtn.onclick = handleNotificationActionBtnClick;
+  syncNotificationSettingsUI();
+  applyHideScrollbarsUI();
+  initEquationScrollGlowObserver();
+  upgradeSettingsModalToTabsV71();
   const closeSetBtn = document.getElementById("closeSettingsModal");
   if (closeSetBtn) closeSetBtn.onclick = () => document.getElementById("settingsModal")?.classList.remove("open");
   const setModal = document.getElementById("settingsModal");
@@ -22989,7 +23458,8 @@ window.addEventListener("DOMContentLoaded", () => {
     mobTab: "basic",    // "basic" | "sci" (mobile compact tab)
     showHelp: false,
     posLeft: null,
-    posTop: null
+    posTop: null,
+    userDragged: false
   };
 
   const OP_PRECEDENCE = {
@@ -23622,7 +24092,7 @@ window.addEventListener("DOMContentLoaded", () => {
   // 4. INSERT INTO NAT INPUT (EXAM, SOLVE PYQ & PYQ BLITZ) & COPY HELPERS
   // --------------------------------------------------------------------------
   function getActiveNatInput() {
-    const candidates = ["cdAnswerInp", "examNatInput", "blitzNatInput", "natAnswerInput"];
+    const candidates = ["cdAnswerInp", "examNatInput", "blitzNatInput", "natAnswerInput", "extraNatInput"];
     for (const id of candidates) {
       const el = document.getElementById(id);
       if (el && !el.disabled && el.offsetParent !== null) {
@@ -23811,6 +24281,7 @@ window.addEventListener("DOMContentLoaded", () => {
         </span>
         <div style="display:flex; align-items:center; gap:5px;">
           <button type="button" id="gcHelpBtn" class="btn btn-subtle" style="min-height:26px; padding:0 8px; font-size:11.5px;">Help</button>
+          <button type="button" id="gcCenterBtn" class="v73-calc-center-btn ${calc.userDragged ? "" : "hidden"}" title="Snap calculator back to center">Center</button>
           <button type="button" id="gcCloseBtn" class="icon-btn icon-ghost" style="width:28px; height:28px;" aria-label="Close Calculator">
             ${UI_ICONS.close}
           </button>
@@ -23876,13 +24347,16 @@ window.addEventListener("DOMContentLoaded", () => {
 
     patchDOM(root, html, { animate: false, preserveScroll: false });
 
-    // Restore dragged position on desktop
-    if (state.deviceProfile !== "phone" && calc.posLeft !== null && calc.posTop !== null) {
+    // v7.3.5 Preserve dragged coordinates on BOTH desktop and phone (zero 1-frame jump on key taps)
+    if (calc.userDragged && calc.posLeft !== null && calc.posTop !== null) {
+      root.classList.add("is-dragged");
+      root.classList.remove("v73-phone-centered");
       root.style.left = `${calc.posLeft}px`;
       root.style.top = `${calc.posTop}px`;
       root.style.right = "auto";
       root.style.bottom = "auto";
-    } else if (state.deviceProfile === "phone") {
+    } else {
+      root.classList.remove("is-dragged");
       root.style.left = "";
       root.style.top = "";
       root.style.right = "";
@@ -23890,7 +24364,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     bindCalculatorEvents(root);
-    v72EnhanceCalcEverywhere(root);
     requestAnimationFrame(autoSizeCalculatorForViewport);
   }
 
@@ -23955,33 +24428,48 @@ window.addEventListener("DOMContentLoaded", () => {
       };
     });
 
-    // Desktop Dragging via Header Bar
+    // v7.3.5 Universal Desktop + Phone Touch/Mouse Dragging via Header Bar
+    const centerBtn = document.getElementById("gcCenterBtn");
+    if (centerBtn) centerBtn.onclick = resetCalcToDefaultCenter;
+
     const handle = document.getElementById("gateCalcDragHandle");
     if (handle && !handle.dataset.dragBound) {
       handle.dataset.dragBound = "1";
       handle.addEventListener("pointerdown", (e) => {
-        if (state.deviceProfile === "phone") return;
         if (e.target.closest("button")) return;
+        e.preventDefault();
         const rect = root.getBoundingClientRect();
         const offX = e.clientX - rect.left;
         const offY = e.clientY - rect.top;
+        try { handle.setPointerCapture(e.pointerId); } catch { /* ignore */ }
 
         const onMove = (ev) => {
-          const maxL = Math.max(8, window.innerWidth - rect.width - 8);
-          const maxT = Math.max(8, window.innerHeight - rect.height - 8);
-          calc.posLeft = Math.max(8, Math.min(maxL, ev.clientX - offX));
-          calc.posTop = Math.max(8, Math.min(maxT, ev.clientY - offY));
+          const vw = window.innerWidth || 1024;
+          const vh = window.innerHeight || 768;
+          const w = root.offsetWidth || rect.width || 360;
+          const h = root.offsetHeight || rect.height || 300;
+          const minTop = state.deviceProfile === "phone" ? 48 : 8;
+          const maxL = Math.max(8, vw - w - 8);
+          const maxT = Math.max(minTop, vh - Math.min(h, 220) - 8);
+          calc.posLeft = Math.max(8, Math.min(maxL, Math.round(ev.clientX - offX)));
+          calc.posTop = Math.max(minTop, Math.min(maxT, Math.round(ev.clientY - offY)));
+          calc.userDragged = true;
+          root.classList.add("is-dragged");
+          root.classList.remove("v73-phone-centered");
           root.style.left = `${calc.posLeft}px`;
           root.style.top = `${calc.posTop}px`;
           root.style.right = "auto";
           root.style.bottom = "auto";
+          document.getElementById("gcCenterBtn")?.classList.remove("hidden");
         };
         const onUp = () => {
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
         };
         window.addEventListener("pointermove", onMove);
         window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
       });
     }
   }
@@ -23989,31 +24477,11 @@ window.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------------------------------
   // 6. PUBLIC API & AUTO-WIRING TO CALCULATOR TRIGGER BUTTONS
   // --------------------------------------------------------------------------
-  // v7.2 Universal Floating & Centered Phone/Desktop Calculator State
-  const v72CalcPos = { dragged: false, left: null, top: null };
-
-  function clampCalcIntoViewport(root) {
-    if (!root || !v72CalcPos.dragged) return;
-    const vw = window.innerWidth || 1024;
-    const vh = window.innerHeight || 768;
-    const rect = root.getBoundingClientRect();
-    const w = Math.max(240, rect.width || root.offsetWidth || 360);
-    const h = Math.max(200, Math.min(rect.height || root.offsetHeight || 380, vh - 20));
-    const maxL = Math.max(4, vw - w - 4);
-    const maxT = Math.max(4, vh - Math.min(h, 240) - 4);
-    v72CalcPos.left = Math.max(4, Math.min(maxL, Math.round(v72CalcPos.left ?? 8)));
-    v72CalcPos.top = Math.max(4, Math.min(maxT, Math.round(v72CalcPos.top ?? 56)));
-    root.style.left = `${v72CalcPos.left}px`;
-    root.style.top = `${v72CalcPos.top}px`;
-    root.style.right = "auto";
-    root.style.bottom = "auto";
-    root.style.transform = "none";
-  }
-
+  // v7.3.5 Single Unified Calculator Position Reset (Works on Phone & Desktop)
   function resetCalcToDefaultCenter() {
-    v72CalcPos.dragged = false;
-    v72CalcPos.left = null;
-    v72CalcPos.top = null;
+    calc.userDragged = false;
+    calc.posLeft = null;
+    calc.posTop = null;
     const root = document.getElementById("gateCalcRoot");
     if (root) {
       root.classList.remove("is-dragged");
@@ -24024,23 +24492,17 @@ window.addEventListener("DOMContentLoaded", () => {
       root.style.transform = "";
       autoSizeCalculatorForViewport();
     }
-    const cBtn = document.getElementById("v72CalcCenterBtn");
-    if (cBtn) cBtn.classList.add("hidden");
+    document.getElementById("gcCenterBtn")?.classList.add("hidden");
   }
 
-  function getActiveExtraOrStandardNatInput() {
-    const ids = ["examNatInput", "pNatInput", "extraNatInput", "cdAnswerInp"];
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el && !el.disabled && el.offsetParent !== null) return el;
-    }
-    return null;
-  }
-
-  /**
+    /**
    * Dynamically auto-sizes the TCS iON Calculator on phones & compact screens,
    * centering cleanly by default AND preserving dragged coordinates across all
    * button taps, tab switches (123 <-> Sci), and Help toggles!
+   */
+  /**
+   * Dynamically auto-sizes & centers the TCS iON Calculator on phones & compact
+   * screens while strictly preserving user-dragged coordinates across key taps!
    */
   function autoSizeCalculatorForViewport() {
     const root = document.getElementById("gateCalcRoot");
@@ -24051,21 +24513,8 @@ window.addEventListener("DOMContentLoaded", () => {
     const isCompact = state.deviceProfile === "phone" || vw <= 980;
     const drillOpen = document.body.classList.contains("v64-calc-drill-open");
 
-    if (v72CalcPos.dragged) {
-      root.classList.add("is-dragged");
-      clampCalcIntoViewport(root);
-    } else {
-      root.classList.remove("is-dragged");
-      if (isCompact) {
-        root.style.left = "";
-        root.style.top = "";
-        root.style.right = "";
-        root.style.bottom = "";
-        root.style.transform = "";
-      }
-    }
-
     if (!isCompact) {
+      root.classList.remove("v73-phone-centered");
       root.style.removeProperty("--gc-max-h");
       root.style.removeProperty("--gc-key-h");
       root.style.removeProperty("--gc-key-fs");
@@ -24073,8 +24522,30 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    let availH = Math.floor(vh * 0.64);
-    if (drillOpen && !v72CalcPos.dragged) {
+    if (calc.userDragged && calc.posLeft !== null && calc.posTop !== null) {
+      // Preserve dragged coordinates and clamp gently inside visible viewport
+      root.classList.add("is-dragged");
+      root.classList.remove("v73-phone-centered");
+      const w = root.offsetWidth || Math.min(392, vw - 16);
+      const h = root.offsetHeight || 300;
+      calc.posLeft = Math.max(8, Math.min(Math.max(8, vw - w - 8), calc.posLeft));
+      calc.posTop = Math.max(52, Math.min(Math.max(52, vh - Math.min(h, 220) - 8), calc.posTop));
+      root.style.left = `${calc.posLeft}px`;
+      root.style.top = `${calc.posTop}px`;
+      root.style.right = "auto";
+      root.style.bottom = "auto";
+    } else {
+      // Symmetrical centered default on phone (zero right-shift clipping!)
+      root.classList.remove("is-dragged");
+      root.classList.add("v73-phone-centered");
+      root.style.left = "";
+      root.style.top = "";
+      root.style.right = "";
+      root.style.bottom = "";
+    }
+
+    let availH = Math.floor(vh * 0.62);
+    if (drillOpen) {
       const drillDlg = document.querySelector("#calcDrillModal .modal-dialog");
       const drillRect = drillDlg ? drillDlg.getBoundingClientRect() : null;
       const usedTop = drillRect && drillRect.bottom > 40 ? Math.ceil(drillRect.bottom) + 10 : Math.floor(vh * 0.37);
@@ -24083,7 +24554,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const overhead = calc.showHelp ? 235 : 168;
     const rowsCount = calc.mobTab === "sci" ? 6 : 5;
-    const keyH = Math.max(25, Math.min(39, Math.floor((availH - overhead - (rowsCount * 4)) / rowsCount)));
+    const keyH = Math.max(24, Math.min(39, Math.floor((availH - overhead - (rowsCount * 4)) / rowsCount)));
     const keyFs = keyH <= 28 ? 11.5 : keyH <= 32 ? 12.5 : 13.5;
     const lcdFs = keyH <= 28 ? 16 : keyH <= 32 ? 18 : 20;
 
@@ -24091,104 +24562,6 @@ window.addEventListener("DOMContentLoaded", () => {
     root.style.setProperty("--gc-key-h", `${keyH}px`);
     root.style.setProperty("--gc-key-fs", `${keyFs}px`);
     root.style.setProperty("--gc-lcd-fs", `${lcdFs}px`);
-  }
-
-  /**
-   * Wires smooth touch & mouse dragging EVERYWHERE (phone, tablet & desktop),
-   * injects the 1-tap `Center` reset button, and syncs `Insert -> NAT` for
-   * Additional PYQ (#extraNatInput) as well as PYQ Arena & Timed Tests!
-   */
-  function v72EnhanceCalcEverywhere(root) {
-    if (!root) return;
-
-    // 1. Inject subtle Drag hint & 1-tap Center reset button into calculator header
-    const head = root.querySelector("#gateCalcDragHandle") || root.querySelector(".gate-calc-head");
-    if (head) {
-      if (!head.querySelector(".v72-calc-drag-hint")) {
-        const titleEl = head.querySelector(".gate-calc-title") || head.firstElementChild;
-        if (titleEl) {
-          const hint = document.createElement("span");
-          hint.className = "v72-calc-drag-hint";
-          hint.textContent = "Drag ✥";
-          titleEl.insertAdjacentElement("afterend", hint);
-        }
-      }
-      let cBtn = head.querySelector("#v72CalcCenterBtn");
-      if (!cBtn) {
-        cBtn = document.createElement("button");
-        cBtn.type = "button";
-        cBtn.id = "v72CalcCenterBtn";
-        cBtn.className = "v72-calc-center-btn" + (v72CalcPos.dragged ? "" : " hidden");
-        cBtn.title = "Reset calculator back to centered default position";
-        cBtn.textContent = "Center";
-        const closeBtn = head.querySelector("[data-gc-close], #gcCloseBtn, button:last-child");
-        if (closeBtn) closeBtn.insertAdjacentElement("beforebegin", cBtn);
-        else head.appendChild(cBtn);
-      }
-      cBtn.classList.toggle("hidden", !v72CalcPos.dragged);
-      cBtn.onclick = (e) => {
-        e.stopPropagation();
-        resetCalcToDefaultCenter();
-      };
-
-      // 2. Unified smooth touch + mouse dragging via Pointer Events (works on Phone + Desktop!)
-      if (head.dataset.v72DragBound !== "1") {
-        head.dataset.v72DragBound = "1";
-        head.addEventListener("pointerdown", (e) => {
-          if (e.target.closest("button")) return;
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          const rect = root.getBoundingClientRect();
-          const offX = e.clientX - rect.left;
-          const offY = e.clientY - rect.top;
-          v72CalcPos.dragged = true;
-          v72CalcPos.left = Math.round(rect.left);
-          v72CalcPos.top = Math.round(rect.top);
-          root.classList.add("is-dragged");
-          clampCalcIntoViewport(root);
-          document.getElementById("v72CalcCenterBtn")?.classList.remove("hidden");
-          try { head.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-
-          const onMove = (ev) => {
-            v72CalcPos.left = Math.round(ev.clientX - offX);
-            v72CalcPos.top = Math.round(ev.clientY - offY);
-            clampCalcIntoViewport(root);
-          };
-          const onUp = () => {
-            window.removeEventListener("pointermove", onMove);
-            window.removeEventListener("pointerup", onUp);
-            window.removeEventListener("pointercancel", onUp);
-          };
-          window.addEventListener("pointermove", onMove);
-          window.addEventListener("pointerup", onUp);
-          window.addEventListener("pointercancel", onUp);
-        }, true);
-      }
-    }
-
-    // 3. Ensure `Insert -> NAT` works seamlessly inside Additional PYQ (#extraNatInput) too!
-    const extraNat = document.getElementById("extraNatInput");
-    if (extraNat && !extraNat.disabled && extraNat.offsetParent !== null) {
-      const insBtn = root.querySelector('[data-gc-act="insert"], #gcInsertNatBtn, .gc-insert-btn');
-      if (insBtn) {
-        insBtn.disabled = false;
-        insBtn.removeAttribute("disabled");
-        insBtn.onclick = (e) => {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          const valEl = root.querySelector(".gate-calc-val");
-          const rawVal = String(calc?.display ?? valEl?.textContent ?? "").trim();
-          if (!rawVal || /error|nan|infinity/i.test(rawVal)) {
-            showToast("Compute a valid number before inserting.");
-            return;
-          }
-          extraNat.value = rawVal;
-          extraNat.dispatchEvent(new Event("input", { bubbles: true }));
-          extraNat.focus();
-          showToast(`Inserted ${rawVal} into NAT answer`);
-        };
-      }
-    }
   }
 
   function openGateCalculator() {
@@ -24214,16 +24587,6 @@ window.addEventListener("DOMContentLoaded", () => {
   window.refreshGateCalculator = () => { if (calc.isOpen) renderCalculator(); };
   window.autoSizeCalculatorForViewport = autoSizeCalculatorForViewport;
   window.resetGateCalculatorPosition = resetCalcToDefaultCenter;
-  document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (String(e.key || "").toUpperCase() !== "C") return;
-    const tag = String(document.activeElement?.tagName || "").toUpperCase();
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) return;
-    if (state.activeView === "extra-pyq" && !state.activeExam) {
-      e.preventDefault();
-      window.toggleGateCalculator?.();
-    }
-  });
   window.addEventListener("resize", () => { if (calc.isOpen) autoSizeCalculatorForViewport(); });
   window.addEventListener("orientationchange", () => { if (calc.isOpen) setTimeout(autoSizeCalculatorForViewport, 120); });
 
@@ -24238,15 +24601,16 @@ window.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("keydown", (e) => {
     if (!state || !state.isAuthenticated) return;
-    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
 
     if (e.key === "Escape" && calc.isOpen) {
       closeGateCalculator();
       return;
     }
 
+    // v7.4 Unified authenticated 'C' shortcut across Exam, PYQ Arena & Additional PYQ
     if ((e.key === "c" || e.key === "C") && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      if (state.activeExam || state.activeView === "pyq") {
+      if (state.activeExam || state.activeView === "pyq" || state.activeView === "extra-pyq") {
         e.preventDefault();
         toggleGateCalculator();
       }
@@ -24692,16 +25056,20 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!clean) return "";
     clean = clean.split("\n").filter(l => !/^CLOZE\s*:/i.test(l.trim())).join("\n").trim();
 
-    const stripped = stripOuterMath(clean);
+    let stripped = stripOuterMath(clean);
+    if (typeof collapseOverEscapedLatexCommandsClient === "function") {
+      stripped = collapseOverEscapedLatexCommandsClient(stripped);
+    }
+    if (typeof normalizeMathUnicodeAndDotsClient === "function") {
+      stripped = normalizeMathUnicodeAndDotsClient(stripped);
+    }
     if (/\*\*[^*]+\*\*/.test(stripped) || /(^|[^\\])\$/.test(stripped)) {
       return `<div style="font-size:1.03rem; line-height:1.65;">${renderRichText(clean)}</div>`;
     }
 
-    const unOverEsc = typeof collapseOverEscapedLatexCommandsClient === "function"
-      ? collapseOverEscapedLatexCommandsClient(stripped)
-      : stripped;
+    // v7.3.5 Single-pass environment repair & polar protection
     let mathBody = protectPolarPhasors(
-      typeof repairLatexEnvironmentsClient === "function" ? repairLatexEnvironmentsClient(unOverEsc) : unOverEsc
+      typeof repairLatexEnvironmentsClient === "function" ? repairLatexEnvironmentsClient(stripped) : stripped
     );
     const startsWithAlignEnv = /^\s*\\begin\{(?:gathered|aligned|align\*?|cases|array|eqnarray\*?)\}/.test(mathBody);
     if (!startsWithAlignEnv) {
@@ -26056,7 +26424,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ) : "";
 
     const html = `
-      <article class="surface-card" data-morph-key="solve-${escapeHtml(q.id)}">
+      <article class="surface-card pyq-card" data-morph-key="solve-${escapeHtml(q.id)}">
         <div class="card-header">
           <div style="min-width:0; flex:1;">
             <div class="badge-row" style="margin-bottom:5px;">
@@ -28297,7 +28665,7 @@ window.addEventListener("DOMContentLoaded", () => {
         const att = state.myTests.find(t => t.id === btn.dataset.testKebab);
         if (!att) return;
         openActionMenu(btn, [
-          { label: "Review Full Analysis", icon: "chart", onClick: () => openAttemptReviewModal(att) },
+          { label: "Review (Full Analysis)", icon: "chart", onClick: () => openAttemptReviewModal(att) },
           { label: "Retake Same Questions", icon: "bolt", cls: "accent", onClick: () => retakeTestAttemptSolo(att) },
           { divider: true },
           {
@@ -29931,7 +30299,7 @@ window.addEventListener("DOMContentLoaded", () => {
           const obj = state.myTests.find(t => t.id === id);
           if (!obj) return;
           openActionMenu(kebab, [
-            { label: "Review Full Analysis", icon: "chart", onClick: () => openAttemptReviewModal(obj) },
+            { label: "Review (Full Analysis)", icon: "chart", onClick: () => openAttemptReviewModal(obj) },
             { label: "Retake Same Questions", icon: "bolt", cls: "accent", onClick: () => retakeTestAttemptSolo(obj) },
             { divider: true },
             { label: "Export PDF", icon: "pdf", onClick: () => openPdfExportModal({ mode: "attempt", title: `Response Sheet — ${obj.scope_label}`, subtitle: `${obj.marks_obtained}/${obj.max_marks} Marks`, attempt: obj }) }
@@ -31269,7 +31637,12 @@ window.addEventListener("DOMContentLoaded", () => {
       };
     });
 
-    const markDirty = () => { adm.editorDirty = true; };
+    bindPreviewZoom(bodyEl);
+    const markDirty = () => {
+      adm.editorDirty = true;
+      window.__eeAdminEditorDirty = true;
+      scheduleAdminPreviewRefresh(q);
+    };
     document.getElementById("edSolTitle")?.addEventListener("input", (e) => { sd.approach_title = e.target.value; markDirty(); });
     document.getElementById("edSolDefault")?.addEventListener("change", (e) => { sd.is_default = e.target.checked; markDirty(); });
     document.getElementById("edSolGiven")?.addEventListener("input", (e) => {
@@ -33621,10 +33994,33 @@ window.addEventListener("DOMContentLoaded", () => {
     const vectorBoardPdfHtml = (c.vector_board && typeof window.renderVectorBoardForPdfHtml === "function")
       ? window.renderVectorBoardForPdfHtml(c.vector_board)
       : "";
+    // Crisp Light-Theme Vector Schematic (CircuiTikZ -> Kroki -> Vector Board -> Exact Plot -> Web)
+    const tikzPanels = Array.isArray(c.circuitikz_board?.panels) ? c.circuitikz_board.panels : [];
+    const krokiObj = c.kroki_diagram && typeof c.kroki_diagram === "object" ? c.kroki_diagram : null;
+    const vbPanels = Array.isArray(c.vector_board?.panels) ? c.vector_board.panels : [];
     const specSvg = (c.visual_spec && typeof window.renderVisualSpecToSvg === "function")
       ? window.renderVisualSpecToSvg(c.visual_spec, -1, true)
       : "";
     const webImgs = Array.isArray(c.visual_images) ? c.visual_images.filter(im => im && im.url) : [];
+    const pdfTikzHtml = tikzPanels.length ? `
+      <div class="ps-q-card">
+        <div class="ps-q-head"><span>PART 2 · COMPILED CIRCUIT SCHEMATIC</span><span>${renderRichText(c.circuitikz_board.board_title || "")}</span></div>
+        ${tikzPanels.map(p => `
+          <div style="margin:8px 0; text-align:center; page-break-inside:avoid;">
+            <div style="font-weight:700; margin-bottom:4px;">${renderRichText(p.title || "")}</div>
+            ${p.svg_markup ? `<div style="max-width:100%;">${p.svg_markup}</div>` : (p.svg_url ? `<img class="ps-img" src="${escapeHtml(p.svg_url)}" alt="${escapeHtml(p.title || "Schematic")}" />` : "")}
+            ${p.formula ? `<div style="margin-top:4px;">${renderFormulaDisplay(p.formula)}</div>` : ""}
+            ${p.caption ? `<div style="font-size:8.5pt; color:#475569; margin-top:2px;">${renderRichText(p.caption)}</div>` : ""}
+          </div>
+        `).join("")}
+      </div>
+    ` : (krokiObj && (krokiObj.svg_markup || krokiObj.svg_url) ? `
+      <div class="ps-q-card">
+        <div class="ps-q-head"><span>PART 2 · ENGINEERING DIAGRAM (${escapeHtml(String(krokiObj.engine || "").toUpperCase())})</span><span>${renderRichText(krokiObj.title || "")}</span></div>
+        <div style="text-align:center;">${krokiObj.svg_markup || `<img class="ps-img" src="${escapeHtml(krokiObj.svg_url)}" alt="Diagram" />`}</div>
+        ${krokiObj.caption ? `<div style="font-size:8.5pt; color:#475569; margin-top:4px;">${renderRichText(krokiObj.caption)}</div>` : ""}
+      </div>
+    ` : "");
 
     const renderPdfSteps = (stepsArr) => {
       if (!Array.isArray(stepsArr) || !stepsArr.length) return "";
@@ -33719,7 +34115,7 @@ window.addEventListener("DOMContentLoaded", () => {
         ` : ""}
 
         ${vectorBoardPdfHtml}
-        ${specSvg ? `
+        ${pdfTikzHtml || (specSvg ? `
           <div class="ps-q-card">
             <div class="ps-q-head"><span>PART 2 · VISUAL SCHEMATIC</span><span>${renderRichText(c.visual_spec?.title || "")}</span></div>
             <div style="text-align:center; padding:4px 0;">${specSvg}</div>
@@ -33730,7 +34126,7 @@ window.addEventListener("DOMContentLoaded", () => {
             <div class="ps-q-head"><span>REFERENCE DIAGRAM</span><span>${escapeHtml(webImgs[0].source_name || "Web Reference")}</span></div>
             <img class="ps-img" src="${escapeHtml(webImgs[0].url)}" alt="Reference Diagram" />
           </div>
-        ` : "")}
+        ` : ""))}
 
         ${(solSteps.length || c.problem_bridge) ? `
           <div class="ps-q-card">
@@ -35443,76 +35839,54 @@ window.addEventListener("DOMContentLoaded", () => {
     // v7.2 Clean 2-Row Studio Learn Concept Header:
     //   Desktop (>= 720px): Actions sit cleanly top-right beside X; Row 2 is strictly calm metadata pills!
     //   Phone   (< 720px) : Symmetrical full-width action strip directly beneath metadata pills!
+    // v7.3 Clean 2-Row Studio Header: desktop buttons beside X, Row 2 strictly metadata + mobile symmetric bar
     const canDelActiveVer = activeRow ? canDeleteConceptRow(activeRow) : false;
     const modalCreatorHtml = activeRow ? formatCreatorChipHtml(activeRow, true) : "";
 
-    const buildConceptActionBtnsHtml = (suffix = "") => `
-      <button type="button" id="conceptPrintPdfBtn${suffix}" class="v67-pdf-btn" data-cact="pdf" title="Print or Save this Concept as A4 PDF">${V67_ICONS.pdf}<span>PDF</span></button>
-      <button type="button" id="conceptToggleExplainAgainBtn${suffix}" class="btn btn-outline-accent" data-cact="explain" style="min-height:30px; padding:0 10px; font-size:12px;">${v60.explainAgainOpen ? "Hide Explain Again" : "✦ Explain Again"}</button>
-      ${canDelActiveVer && activeRow ? `<button type="button" id="conceptAdminDelVerBtn${suffix}" class="v62-btn-del-soft" data-cact="del_ver" title="Delete this explanation version">${V62_TRASH_ICON}<span>V${activeRow.version_no}</span></button>` : ""}
-      ${isAdmin && entries.length > 1 ? `<button type="button" id="conceptAdminDelAllBtn${suffix}" class="v62-btn-del-solid" data-cact="del_all" title="Delete all saved concepts &amp; versions for this question">${V62_TRASH_ICON}<span>All (${entries.length})</span></button>` : ""}
-    `;
+    const actionButtonsHtml = c && activeGroup ? `
+      <button type="button" class="v67-pdf-btn" data-v73-c-pdf="1" title="Print or Save this Concept as A4 PDF">${V67_ICONS.pdf}<span>PDF</span></button>
+      <button type="button" class="btn btn-outline-accent" data-v73-c-re="1" style="min-height:30px; padding:0 10px; font-size:12px;">${v60.explainAgainOpen ? "Hide Explain" : "Explain Again"}</button>
+      ${canDelActiveVer && activeRow ? `<button type="button" class="v62-btn-del-soft" data-v73-c-delv="1" title="Delete this explanation version">${V62_TRASH_ICON}<span>V${activeRow.version_no}</span></button>` : ""}
+      ${isAdmin && entries.length > 1 ? `<button type="button" class="v62-btn-del-solid" data-v73-c-dela="1" title="Delete all saved concepts &amp; versions for this question">${V62_TRASH_ICON}<span>All (${entries.length})</span></button>` : ""}
+    ` : "";
 
-    // Mount desktop top-right toolbar directly beside the close (×) button
-    const titleRowEl = document.querySelector("#conceptModal .v61-concept-title-row");
-    const closeBtnEl = document.getElementById("closeConceptModal");
-    if (titleRowEl && closeBtnEl) {
-      let topRight = titleRowEl.querySelector(".v72-concept-top-right");
-      if (!topRight) {
-        topRight = document.createElement("div");
-        topRight.className = "v72-concept-top-right";
-        closeBtnEl.insertAdjacentElement("beforebegin", topRight);
-        topRight.appendChild(closeBtnEl);
+    // Mount desktop action buttons right beside the Close X inside .v61-concept-title-row
+    const titleRow = document.querySelector("#conceptModal .v61-concept-title-row");
+    const closeBtn = document.getElementById("closeConceptModal");
+    if (titleRow && closeBtn) {
+      let deskSlot = document.getElementById("v73ConceptDeskActs");
+      if (!deskSlot) {
+        deskSlot = document.createElement("div");
+        deskSlot.id = "v73ConceptDeskActs";
+        deskSlot.className = "v73-concept-head-right v73-concept-desk-acts";
+        closeBtn.insertAdjacentElement("beforebegin", deskSlot);
       }
-      let topActHost = topRight.querySelector(".v72-concept-top-actions");
-      let topDiv = topRight.querySelector(".v72-head-divider");
-      if (c && activeGroup) {
-        if (!topActHost) {
-          topActHost = document.createElement("div");
-          topActHost.className = "v72-concept-top-actions";
-          topRight.insertBefore(topActHost, closeBtnEl);
-        }
-        if (!topDiv) {
-          topDiv = document.createElement("span");
-          topDiv.className = "v72-head-divider";
-          topRight.insertBefore(topDiv, closeBtnEl);
-        }
-        topActHost.innerHTML = buildConceptActionBtnsHtml("");
-      } else {
-        if (topActHost) topActHost.innerHTML = "";
-        topDiv?.remove();
-      }
+      deskSlot.innerHTML = actionButtonsHtml ? `${actionButtonsHtml}<span class="v73-concept-head-divider"></span>` : "";
     }
 
-    // Row 2: Calm metadata pills on desktop + symmetrical phone action strip below on mobile (< 720px)
     actEl.innerHTML = c && activeGroup ? `
-      <div class="v62-concept-meta-pills">
-        <span class="badge badge-accent" style="font-size:11px;">${escapeHtml(String(activeGroup.subject || "").toUpperCase())} · ${escapeHtml(SUBJECTS[activeGroup.subject] || "EE")}</span>
-        <span class="badge" style="font-size:11px;">${renderRichText(activeGroup.syllabus_topic)}</span>
-        <span class="badge badge-cloud" style="font-size:11px;">V${activeRow.version_no} · ${escapeHtml(CONCEPT_STYLES[activeRow.style_tag]?.short || "Standard")}</span>
-        ${modalCreatorHtml}
-      </div>
-      <div class="v72-concept-phone-actions">
-        ${buildConceptActionBtnsHtml("Mob")}
+      <div class="v73-concept-meta-row" style="width:100%;">
+        <div class="v62-concept-meta-pills">
+          <span class="badge badge-accent" style="font-size:11px;">${escapeHtml(String(activeGroup.subject || "").toUpperCase())} · ${escapeHtml(SUBJECTS[activeGroup.subject] || "EE")}</span>
+          <span class="badge" style="font-size:11px;">${renderRichText(activeGroup.syllabus_topic)}</span>
+          <span class="badge badge-cloud" style="font-size:11px;">${escapeHtml(CONCEPT_STYLES[activeRow.style_tag]?.short || "Standard")}</span>
+          ${modalCreatorHtml}
+        </div>
+        <div class="v73-concept-mob-acts">${actionButtonsHtml}</div>
       </div>
     ` : "";
 
-    const bindConceptHeaderActionScope = (rootScope) => {
-      if (!rootScope) return;
-      rootScope.querySelectorAll('[data-cact="pdf"]').forEach(b => { b.onclick = () => printSingleConceptPdf(activeRow); });
-      rootScope.querySelectorAll('[data-cact="explain"]').forEach(b => {
-        b.onclick = () => {
-          v60.explainAgainOpen = !v60.explainAgainOpen;
-          renderConceptModalBody();
-          if (v60.explainAgainOpen) bodyEl.scrollTo({ top: 0, behavior: "smooth" });
-        };
-      });
-      rootScope.querySelectorAll('[data-cact="del_ver"]').forEach(b => { b.onclick = () => deleteConceptVersionSafe(qid, activeRow); });
-      rootScope.querySelectorAll('[data-cact="del_all"]').forEach(b => { b.onclick = () => adminDeleteAllConceptsForQuestion(qid); });
-    };
-    bindConceptHeaderActionScope(titleRowEl);
-    bindConceptHeaderActionScope(actEl);
-
+    const modalRoot = document.getElementById("conceptModal");
+    modalRoot?.querySelectorAll("[data-v73-c-pdf]").forEach(b => { b.onclick = () => printSingleConceptPdf(activeRow); });
+    modalRoot?.querySelectorAll("[data-v73-c-re]").forEach(b => {
+      b.onclick = () => {
+        v60.explainAgainOpen = !v60.explainAgainOpen;
+        renderConceptModalBody();
+        if (v60.explainAgainOpen) bodyEl.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    });
+    modalRoot?.querySelectorAll("[data-v73-c-delv]").forEach(b => { b.onclick = () => deleteConceptVersionSafe(qid, activeRow); });
+    modalRoot?.querySelectorAll("[data-v73-c-dela]").forEach(b => { b.onclick = () => adminDeleteAllConceptsForQuestion(qid); });
     actEl.querySelectorAll("[data-clib-creator]").forEach(btn => {
       btn.onclick = () => {
         const cr = btn.dataset.clibCreator || "";
@@ -35924,8 +36298,8 @@ window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("v65RegenVisualBtn")?.addEventListener("click", () => {
       triggerVisualExplainPass(qid, activeRow, true);
     });
-    const hasAnyV68Vis = Boolean(hasVisualSpec || (Array.isArray(c.vector_board?.panels) && c.vector_board.panels.length) || (Array.isArray(c.uploaded_diagrams) && c.uploaded_diagrams.length) || c.ai_illustration?.url);
-    if (!hasAnyV68Vis && !isVisLoading && !visualExplainAttempted[String(activeRow.id)]) {
+    const hasAnyV68Vis = Boolean(hasVisualSpec || (Array.isArray(c.circuitikz_board?.panels) && c.circuitikz_board.panels.length) || (c.kroki_diagram && (c.kroki_diagram.svg_markup || c.kroki_diagram.svg_url)) || (Array.isArray(c.vector_board?.panels) && c.vector_board.panels.length) || (Array.isArray(c.uploaded_diagrams) && c.uploaded_diagrams.length) || c.ai_illustration?.url);
+    if (!hasAnyV68Vis && !c.visual_checked && !isVisLoading && !visualExplainAttempted[String(activeRow.id)]) {
       setTimeout(() => triggerVisualExplainPass(qid, activeRow, false), 120);
     }
 
@@ -41034,7 +41408,7 @@ window.addEventListener("DOMContentLoaded", () => {
   window.renderVectorBoardForPdfHtml = renderVectorBoardForPdfHtml;
   window.sanitizeVectorSvgMarkupClient = sanitizeVectorSvgMarkupClient;
 
-  const cardViewState = {}; // { [entryId]: { tab: "uploaded"|"vector"|"interactive"|"web"|"ai_img", stepIdx: 0..N|-1, upIdx: 0, webIdx: 0, customOpen: false, customMode: "auto", customDesc: "" } }
+  const cardViewState = {}; // { [entryId]: { tab, stepIdx, upIdx, webIdx, customOpen, customMode, customDesc } }
 
   function setVisualCardActiveTab(eid, tabId) {
     const k = String(eid || "vis");
@@ -41042,6 +41416,65 @@ window.addEventListener("DOMContentLoaded", () => {
     else cardViewState[k].tab = tabId;
   }
   window.setVisualCardActiveTab = setVisualCardActiveTab;
+
+  // Lazy-load browser TikZJax WASM ONLY when a CircuiTikZ panel needs client-side fallback rendering
+  let tikzJaxLoaded = false;
+  function ensureTikzJaxLoaded() {
+    if (tikzJaxLoaded || document.querySelector('script[data-ee-tikzjax="1"]')) return;
+    tikzJaxLoaded = true;
+    try {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/fonts.css";
+      document.head.appendChild(css);
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/tikzjax.js";
+      sc.async = true;
+      sc.dataset.eeTikzjax = "1";
+      document.head.appendChild(sc);
+    } catch { /* ignore */ }
+  }
+
+  // Standardized IEEE/IEC <defs> Vector Symbol Library for legacy vector_board panels (uniquely scoped for v7.3)
+  const V73_IEEE_VECTOR_DEFS_SVG = `
+    <defs>
+      <g id="sym-nmos">
+        <line x1="-18" y1="0" x2="-6" y2="0" stroke="var(--vb-wire)" stroke-width="2"/>
+        <line x1="-6" y1="-14" x2="-6" y2="14" stroke="var(--vb-emerald)" stroke-width="2.4"/>
+        <line x1="-1" y1="-14" x2="-1" y2="14" stroke="var(--vb-emerald)" stroke-width="2" stroke-dasharray="6,4"/>
+        <polyline points="12,-22 12,-10 -1,-10" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polyline points="-1,10 12,10 12,22" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polygon points="1,0 8,-3.5 8,3.5" fill="var(--vb-emerald)"/>
+      </g>
+      <g id="sym-pmos">
+        <line x1="-18" y1="0" x2="-10" y2="0" stroke="var(--vb-wire)" stroke-width="2"/>
+        <circle cx="-8" cy="0" r="2.6" fill="var(--vb-panel-bg)" stroke="var(--vb-accent)" stroke-width="1.8"/>
+        <line x1="-5" y1="-14" x2="-5" y2="14" stroke="var(--vb-accent)" stroke-width="2.4"/>
+        <line x1="0" y1="-14" x2="0" y2="14" stroke="var(--vb-accent)" stroke-width="2" stroke-dasharray="6,4"/>
+        <polyline points="12,-22 12,-10 0,-10" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polyline points="0,10 12,10 12,22" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polygon points="9,0 2,-3.5 2,3.5" fill="var(--vb-accent)"/>
+      </g>
+      <g id="sym-res"><path d="M-22,0 L-16,0 L-13,-7 L-7,7 L-1,-7 L5,7 L11,-7 L16,0 L22,0" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="sym-res-v"><path d="M0,-22 L0,-16 L-7,-13 L7,-7 L-7,-1 L7,5 L-7,11 L0,16 L0,22" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="sym-ind"><path d="M-24,0 L-18,0 Q-13,-12 -8,0 Q-3,-12 2,0 Q7,-12 12,0 Q17,-12 18,0 L24,0" fill="none" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-cap"><line x1="-18" y1="0" x2="-4" y2="0" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-4" y1="-12" x2="-4" y2="12" stroke="var(--vb-wire)" stroke-width="2.4"/><line x1="4" y1="-12" x2="4" y2="12" stroke="var(--vb-wire)" stroke-width="2.4"/><line x1="4" y1="0" x2="18" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-diode"><line x1="-18" y1="0" x2="-8" y2="0" stroke="var(--vb-wire)" stroke-width="2"/><polygon points="-8,-10 -8,10 8,0" fill="none" stroke="var(--vb-emerald)" stroke-width="2"/><line x1="8" y1="-10" x2="8" y2="10" stroke="var(--vb-emerald)" stroke-width="2.4"/><line x1="8" y1="0" x2="18" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-opamp"><polygon points="-22,-22 -22,22 24,0" fill="none" stroke="var(--vb-accent)" stroke-width="2.2"/><text x="-16" y="-8" fill="var(--vb-ink)" font-size="11" font-weight="800">−</text><text x="-16" y="14" fill="var(--vb-ink)" font-size="11" font-weight="800">+</text><line x1="-26" y1="-12" x2="-22" y2="-12" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-26" y1="12" x2="-22" y2="12" stroke="var(--vb-wire)" stroke-width="2"/><line x1="24" y1="0" x2="28" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-gnd"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-11" y1="7" x2="11" y2="7" stroke="var(--vb-wire)" stroke-width="2.2"/><line x1="-7" y1="11.5" x2="7" y2="11.5" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-3" y1="16" x2="3" y2="16" stroke="var(--vb-wire)" stroke-width="1.8"/></g>
+      <g id="sym-vdd"><line x1="0" y1="0" x2="0" y2="-11" stroke="var(--vb-rose)" stroke-width="2.2"/><line x1="-14" y1="-11" x2="14" y2="-11" stroke="var(--vb-rose)" stroke-width="2.6"/></g>
+      <g id="sym-dc"><line x1="0" y1="-20" x2="0" y2="-14" stroke="var(--vb-wire)" stroke-width="2"/><circle cx="0" cy="0" r="14" fill="none" stroke="var(--vb-accent)" stroke-width="2"/><text x="0" y="-3" text-anchor="middle" fill="var(--vb-rose)" font-size="11" font-weight="800">+</text><text x="0" y="10" text-anchor="middle" fill="var(--vb-ink)" font-size="11" font-weight="800">−</text><line x1="0" y1="14" x2="0" y2="20" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-ac"><line x1="0" y1="-20" x2="0" y2="-14" stroke="var(--vb-wire)" stroke-width="2"/><circle cx="0" cy="0" r="14" fill="none" stroke="var(--vb-accent)" stroke-width="2"/><text x="0" y="5" text-anchor="middle" fill="var(--vb-accent)" font-size="15" font-weight="700">~</text><line x1="0" y1="14" x2="0" y2="20" stroke="var(--vb-wire)" stroke-width="2"/></g>
+    </defs>
+  `;
+
+  function sanitizeClientSvgBody(raw) {
+    return String(raw || "")
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<foreignObject\b[^>]*>[\s\S]*?<\/foreignObject>/gi, "")
+      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/javascript\s*:/gi, "");
+  }
 
   function buildCustomVisualPanelHtml(eid, st, isCustomBusy, hasAnyVisual) {
     if (typeof window.canUseLearnConcept === "function" && !window.canUseLearnConcept()) return "";
@@ -41051,8 +41484,8 @@ window.addEventListener("DOMContentLoaded", () => {
       <div class="v71-custom-vis-box" data-vis-custom-eid="${escapeHtml(eid)}">
         <div class="v71-custom-vis-head">
           <div style="font-size:12.5px; color:var(--text-secondary);">
-            <strong style="color:var(--text-primary);">${hasAnyVisual ? "Need a custom or multi-circuit diagram?" : "Visual Reference"}</strong>
-            <span> Build a Zero-Typo Vector Diagram Board for ANY EE prompt, pull textbook diagrams, or generate a conceptual visual.</span>
+            <strong style="color:var(--text-primary);">${hasAnyVisual ? "Need a clearer or custom engineering diagram?" : "Visual Reference"}</strong>
+            <span> Compile real LaTeX CircuiTikZ schematics, Kroki diagrams, textbook web figures, or free AI visuals.</span>
           </div>
           <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 11px; font-size:11.8px;" data-v71-toggle-custom="${escapeHtml(eid)}">
             ${isOpen ? "Hide Options ▴" : "✦ Customize / Regenerate Visual"}
@@ -41060,28 +41493,29 @@ window.addEventListener("DOMContentLoaded", () => {
         </div>
         ${isOpen ? `
           <div class="v71-custom-vis-form fade-in">
-            <div class="v71-custom-vis-modes" role="radiogroup" aria-label="Visual Source Mode">
+            <div class="v71-custom-vis-modes" role="radiogroup" aria-label="Visual Engine">
               ${[
-                ["auto", "Auto Best (Vector + Web)"],
-                ["vector", "Vector Diagram (Zero Typos)"],
-                ["web", "Web Textbook Diagrams"],
-                ["flux", "AI Conceptual Visual"],
+                ["auto", "Auto Best"],
+                ["circuitikz", "CircuiTikZ Schematic"],
+                ["web", "Web Diagrams"],
+                ["ai_img", "AI Visual (Free Cascade)"],
+                ["kroki", "Kroki (Timing / Block)"],
                 ["plot", "Math Plot"]
               ].map(([mk, ml]) => `
-                <button type="button" class="chip-btn ${mode === mk ? "active" : ""}" style="font-size:11.5px; padding:4px 10px;" data-v71-cvis-mode="${mk}">${escapeHtml(ml)}</button>
+                <button type="button" class="chip-btn ${mode === mk ? "active" : ""}" style="font-size:11.4px; padding:4px 10px;" data-v71-cvis-mode="${mk}">${escapeHtml(ml)}</button>
               `).join("")}
             </div>
             <div class="v71-custom-vis-row">
               <input type="text"
                      class="text-input"
                      data-v71-cvis-desc="${escapeHtml(eid)}"
-                     maxlength="340"
+                     maxlength="360"
                      value="${escapeHtml(st.customDesc || "")}"
-                     placeholder="Describe any circuit/diagram (e.g. all CMOS MOSFET logic gates: NOT, NAND, NOR, OR, AND, XOR, XNOR)"
+                     placeholder="Describe exact schematic or visual (e.g. All CMOS logic gates NOT, NAND, NOR, OR, AND, XOR, XNOR)"
                      ${isCustomBusy ? "disabled" : ""} />
               <button type="button" class="btn btn-primary" style="min-height:36px; font-size:12.2px;" data-v71-cvis-go="${escapeHtml(eid)}" ${isCustomBusy ? "disabled" : ""}>
                 ${isCustomBusy
-                  ? `<svg class="icon icon-sm spinning" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Generating…</span>`
+                  ? `<svg class="icon icon-sm spinning" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Compiling &amp; Verifying…</span>`
                   : `<span>Generate Visual</span>`}
               </button>
             </div>
@@ -41094,21 +41528,26 @@ window.addEventListener("DOMContentLoaded", () => {
   function buildInteractiveVisualCardHtml(entryRow, isGenerating = false) {
     const eid = String(entryRow?.id || "vis");
     const c = entryRow?.concept_json || {};
+    const tikzBoard = c.circuitikz_board && Array.isArray(c.circuitikz_board.panels) && c.circuitikz_board.panels.length
+      ? c.circuitikz_board : null;
+    const krokiObj = c.kroki_diagram && (c.kroki_diagram.svg_markup || c.kroki_diagram.svg_url)
+      ? c.kroki_diagram : null;
+    const vectorBoard = c.vector_board && Array.isArray(c.vector_board.panels) && c.vector_board.panels.length
+      ? c.vector_board : null;
     const rawSpec = c.visual_spec && typeof c.visual_spec === "object" ? c.visual_spec : null;
     const rawSpecType = String(rawSpec?.type || "").toLowerCase();
     const spec = rawSpec && rawSpecType !== "mosfet_logic" && rawSpecType !== "circuit_schematic" ? rawSpec : null;
-    const vecBoard = c.vector_board && Array.isArray(c.vector_board.panels) && c.vector_board.panels.length ? c.vector_board : null;
     const uploaded = Array.isArray(c.uploaded_diagrams) ? c.uploaded_diagrams.filter(im => im && im.url) : [];
     const aiIllus = c.ai_illustration && typeof c.ai_illustration === "object" && c.ai_illustration.url ? c.ai_illustration : null;
     const webImgs = Array.isArray(c.visual_images) ? c.visual_images.filter(im => im && im.url) : [];
     const isCustomBusy = Boolean(window.__v71CustomVisualLoadingMap?.[eid]);
 
-    const hasAnyVisual = Boolean(uploaded.length || vecBoard || spec || webImgs.length || aiIllus);
+    const hasAnyVisual = Boolean(uploaded.length || tikzBoard || krokiObj || vectorBoard || spec || webImgs.length || aiIllus);
 
     if (!cardViewState[eid]) {
       const pref = String(c.preferred_visual_tab || "");
       cardViewState[eid] = {
-        tab: pref || (uploaded.length ? "uploaded" : vecBoard ? "vector" : spec ? "interactive" : webImgs.length ? "web" : "ai_img"),
+        tab: pref || (uploaded.length ? "uploaded" : tikzBoard ? "circuitikz" : krokiObj ? "kroki" : spec ? "interactive" : vectorBoard ? "vector" : aiIllus ? "ai_img" : "web"),
         stepIdx: 0,
         upIdx: 0,
         webIdx: 0,
@@ -41125,8 +41564,8 @@ window.addEventListener("DOMContentLoaded", () => {
           <div style="display:flex; align-items:center; gap:9px;">
             <svg class="icon icon-sm spinning" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             <div>
-              <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Composing Zero-Typo Vector Diagram &amp; Verified Visuals…</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">Building crisp IEEE vector schematics, checking uploaded figures &amp; exact math plotters</div>
+              <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Architecting &amp; Verifying Engineering Visual…</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Compiling real LaTeX CircuiTikZ / Kroki / exact plots &amp; running Vision QA check</div>
             </div>
           </div>
         </div>
@@ -41137,13 +41576,14 @@ window.addEventListener("DOMContentLoaded", () => {
       return buildCustomVisualPanelHtml(eid, st, isCustomBusy, false);
     }
 
-    // Tab Priority: Uploaded Figures -> Zero-Typo Vector Board -> Interactive Math Plot -> Web Diagrams -> AI Visual
     const availableTabs = [];
     if (uploaded.length) availableTabs.push({ id: "uploaded", label: `Uploaded Figure${uploaded.length > 1 ? `s (${uploaded.length})` : ""}` });
-    if (vecBoard) availableTabs.push({ id: "vector", label: `Vector Diagram${vecBoard.panels.length > 1 ? ` (${vecBoard.panels.length})` : ""}` });
+    if (tikzBoard) availableTabs.push({ id: "circuitikz", label: `CircuiTikZ Schematic (${tikzBoard.panels.length})` });
+    if (krokiObj) availableTabs.push({ id: "kroki", label: `${String(krokiObj.engine || "Diagram").toUpperCase()} Diagram` });
     if (spec) availableTabs.push({ id: "interactive", label: "Interactive Plot" });
+    if (vectorBoard) availableTabs.push({ id: "vector", label: `Vector Board (${vectorBoard.panels.length})` });
     if (webImgs.length) availableTabs.push({ id: "web", label: `Web Diagram${webImgs.length > 1 ? `s (${webImgs.length})` : ""}` });
-    if (aiIllus) availableTabs.push({ id: "ai_img", label: "AI Conceptual Visual" });
+    if (aiIllus) availableTabs.push({ id: "ai_img", label: "AI Visual" });
 
     if (!availableTabs.some(t => t.id === st.tab)) {
       st.tab = availableTabs[0]?.id || "uploaded";
@@ -41160,54 +41600,117 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const customPanelHtml = buildCustomVisualPanelHtml(eid, st, isCustomBusy, true);
 
-    // ENGINE 1 (PRIMARY): ZERO-TYPO UNIVERSAL MULTI-PANEL VECTOR DIAGRAM BOARD
-    if (st.tab === "vector" && vecBoard) {
-      const appDark = isAppDarkTheme();
-      const useDarkCanvas = appDark ? !darkInkOn : darkInkOn;
-      const colsCls = vecBoard.panels.length === 1 || Number(vecBoard.columns) === 1 ? "cols-1" : "";
+    // ENGINE 1 (NEW PRIMARY): Compiled Real LaTeX CircuiTikZ Schematic Board
+    if (st.tab === "circuitikz" && tikzBoard) {
+      const cols = tikzBoard.panels.length === 1 || tikzBoard.columns === 1 ? "is-single" : "";
+      let needsWasm = false;
+      const panelsHtml = tikzBoard.panels.map((p, idx) => {
+        const cleanSvg = p.svg_markup ? sanitizeClientSvgBody(p.svg_markup) : "";
+        const zoomSrc = p.svg_url || (cleanSvg ? svgToSafeDataUrl(cleanSvg) : "");
+        let visualInner = "";
+        if (cleanSvg) {
+          visualInner = cleanSvg;
+        } else if (p.svg_url) {
+          visualInner = `<img src="${escapeHtml(p.svg_url)}" alt="${escapeHtml(p.title || "CircuiTikZ Schematic")}" loading="lazy" />`;
+        } else if (p.tikz_code) {
+          needsWasm = true;
+          visualInner = `<scr` + `ipt type="text/tikz" data-tikz-libraries="circuitikz">${p.tikz_code}</scr` + `ipt>`;
+        }
+        return `
+          <div class="v73-panel-card">
+            <div class="v73-panel-head">
+              <span>${renderRichText(p.title || `Schematic ${idx + 1}`)}</span>
+              <div style="display:inline-flex; align-items:center; gap:5px;">
+                ${p.critic_passed ? `<span class="badge badge-cloud" style="font-size:9.5px; padding:1px 6px;">QA ✓</span>` : ""}
+                ${p.tikz_code ? `<button type="button" class="v5-chip-btn" style="min-height:22px; font-size:10.5px; padding:0 7px;" data-v73-copy-tikz="${idx}" title="Copy LaTeX CircuiTikZ code">TeX</button>` : ""}
+              </div>
+            </div>
+            <div class="v73-panel-svg-host" ${zoomSrc ? `data-vis-zoom="${escapeHtml(zoomSrc)}" title="Tap schematic to zoom &amp; pan (100%–400%)"` : ""}>
+              ${visualInner}
+            </div>
+            ${p.formula ? `<div class="v73-panel-formula">${renderFormulaDisplay(p.formula)}</div>` : ""}
+            ${p.caption ? `<div class="v73-panel-caption">${renderRichText(p.caption)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+      if (needsWasm) setTimeout(ensureTikzJaxLoaded, 60);
 
       return `
-        <figure class="v5-fig-clean v65-visual-card v66-native-svg-card" data-vis-eid="${escapeHtml(eid)}">
+        <figure class="v5-fig-clean v65-visual-card" data-vis-eid="${escapeHtml(eid)}">
           ${tabsHtml}
-          <div class="v72-vb-wrap" data-vb-ink="${useDarkCanvas ? "dark" : "light"}">
-            ${(vecBoard.board_title || vecBoard.board_subtitle) ? `
-              <div class="v72-vb-header">
-                ${vecBoard.board_title ? `<div class="v72-vb-title">${renderRichText(vecBoard.board_title)}</div>` : ""}
-                ${vecBoard.board_subtitle ? `<div class="v72-vb-sub">${renderRichText(vecBoard.board_subtitle)}</div>` : ""}
-              </div>
-            ` : ""}
-            <div class="v72-vb-grid ${colsCls}">
-              ${vecBoard.panels.map((panel) => {
-                const inlineSvg = buildPanelSvgMarkup(panel, false, useDarkCanvas);
-                if (!inlineSvg) return "";
-                const zoomSvg = buildPanelSvgMarkup(panel, true, useDarkCanvas);
-                const zoomUri = svgToSafeDataUrl(zoomSvg);
-                return `
-                  <div class="v72-vb-panel">
-                    <div class="v72-vb-panel-head">
-                      <span class="v72-vb-panel-title">${renderRichText(panel.title || "Schematic")}</span>
-                      <button type="button" class="v5-chip-btn" style="min-height:22px; padding:0 7px; font-size:10.5px;" data-vis-zoom="${escapeHtml(zoomUri)}">Zoom</button>
-                    </div>
-                    <div class="v72-vb-svg-box" data-vis-zoom="${escapeHtml(zoomUri)}" title="Tap schematic to zoom &amp; pan (100%–400%)">
-                      ${inlineSvg}
-                    </div>
-                    ${panel.formula ? `<div class="v72-vb-panel-formula">${renderFormulaDisplay(panel.formula)}</div>` : ""}
-                    ${panel.caption ? `<div class="v72-vb-panel-cap">${renderRichText(panel.caption)}</div>` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
+          ${tikzBoard.board_title ? `<div class="v69-vis-katex-title">${formatDiagramTitleForKatex(tikzBoard.board_title)}</div>` : ""}
+          <div class="v73-board-wrap">
+            ${tikzBoard.board_subtitle ? `<div class="v73-board-sub">${renderRichText(tikzBoard.board_subtitle)}</div>` : ""}
+            <div class="v73-board-grid ${cols}">${panelsHtml}</div>
           </div>
           <div class="v5-fig-footer">
             <div class="v5-fig-meta-row">
               <span style="font-size:12px; font-weight:700; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="badge badge-cloud" style="padding:1px 7px; font-size:10px;">Zero-Typo Vector Board</span>
-                <span>${vecBoard.panels.length} IEEE Vector Panel${vecBoard.panels.length === 1 ? "" : "s"} · Tap any panel to zoom</span>
+                <span class="badge badge-cloud" style="padding:1px 7px; font-size:10px;">LaTeX CircuiTikZ</span>
+                <span>Publication-grade compiled vector schematic · Tap any panel to zoom</span>
+              </span>
+              <button type="button" class="v5-chip-btn ${darkInkOn ? "active" : ""}" data-toggle-dark-ink="1">Dark Ink</button>
+            </div>
+          </div>
+        </figure>
+        ${customPanelHtml}
+      `;
+    }
+
+    // ENGINE 2: Kroki.io Compiled Diagram (WaveDrom / D2 / Graphviz)
+    if (st.tab === "kroki" && krokiObj) {
+      const cleanSvg = krokiObj.svg_markup ? sanitizeClientSvgBody(krokiObj.svg_markup) : "";
+      const zoomSrc = krokiObj.svg_url || (cleanSvg ? svgToSafeDataUrl(cleanSvg) : "");
+      return `
+        <figure class="v5-fig-clean v65-visual-card" data-vis-eid="${escapeHtml(eid)}">
+          ${tabsHtml}
+          ${krokiObj.title ? `<div class="v69-vis-katex-title">${formatDiagramTitleForKatex(krokiObj.title)}</div>` : ""}
+          <div class="v73-panel-svg-host" ${zoomSrc ? `data-vis-zoom="${escapeHtml(zoomSrc)}" title="Tap diagram to zoom &amp; pan"` : ""}>
+            ${cleanSvg || `<img src="${escapeHtml(krokiObj.svg_url)}" alt="${escapeHtml(krokiObj.title || "Engineering Diagram")}" loading="lazy" />`}
+          </div>
+          <div class="v5-fig-footer">
+            <div class="v5-fig-meta-row">
+              <span style="font-size:12px; font-weight:700; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-illustrated" style="padding:1px 7px; font-size:10px;">Kroki ${escapeHtml(String(krokiObj.engine || "").toUpperCase())}</span>
+                <span>${renderRichText(krokiObj.caption || krokiObj.title || "")}</span>
               </span>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="v5-chip-btn ${darkInkOn ? "active" : ""}" data-toggle-dark-ink="1" title="Switch Light/Dark Schematic Canvas">Canvas Ink</button>
+                <button type="button" class="v5-chip-btn ${darkInkOn ? "active" : ""}" data-toggle-dark-ink="1">Dark Ink</button>
+                ${zoomSrc ? `<button type="button" class="v5-chip-btn" data-vis-zoom="${escapeHtml(zoomSrc)}">Zoom</button>` : ""}
               </div>
             </div>
+          </div>
+        </figure>
+        ${customPanelHtml}
+      `;
+    }
+
+    // ENGINE 3: Legacy Zero-Typo Multi-Panel Vector Board (with Mounted IEEE <defs>)
+    if (st.tab === "vector" && vectorBoard) {
+      const cols = vectorBoard.panels.length === 1 || vectorBoard.columns === 1 ? "is-single" : "";
+      const panelsHtml = vectorBoard.panels.map((p, idx) => {
+        const vbStr = String(p.view_box || "0 0 280 220");
+        const safeInner = sanitizeClientSvgBody(p.svg_body || "");
+        const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${svgEsc(vbStr)}" role="img" aria-label="${svgEsc(p.title || "Schematic")}">${V73_IEEE_VECTOR_DEFS_SVG}${safeInner}</svg>`;
+        const zoomSrc = svgToSafeDataUrl(fullSvg.replace(/var\(--vb-wire\)/g, "#1E293B").replace(/var\(--vb-ink\)/g, "#0F172A").replace(/var\(--vb-sub\)/g, "#475569").replace(/var\(--vb-accent\)/g, "#4F46E5").replace(/var\(--vb-emerald\)/g, "#059669").replace(/var\(--vb-rose\)/g, "#E11D48").replace(/var\(--vb-panel-bg\)/g, "#FFFFFF"));
+        return `
+          <div class="v73-panel-card">
+            <div class="v73-panel-head"><span>${renderRichText(p.title || `Panel ${idx + 1}`)}</span></div>
+            <div class="v73-panel-svg-host is-native-vector" data-vis-zoom="${escapeHtml(zoomSrc)}" title="Tap schematic to zoom &amp; pan">
+              ${fullSvg}
+            </div>
+            ${p.formula ? `<div class="v73-panel-formula">${renderFormulaDisplay(p.formula)}</div>` : ""}
+            ${p.caption ? `<div class="v73-panel-caption">${renderRichText(p.caption)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+      return `
+        <figure class="v5-fig-clean v65-visual-card" data-vis-eid="${escapeHtml(eid)}">
+          ${tabsHtml}
+          ${vectorBoard.board_title ? `<div class="v69-vis-katex-title">${formatDiagramTitleForKatex(vectorBoard.board_title)}</div>` : ""}
+          <div class="v73-board-wrap">
+            ${vectorBoard.board_subtitle ? `<div class="v73-board-sub">${renderRichText(vectorBoard.board_subtitle)}</div>` : ""}
+            <div class="v73-board-grid ${cols}">${panelsHtml}</div>
           </div>
         </figure>
         ${customPanelHtml}
@@ -41243,8 +41746,9 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // ENGINE 3: Gemini Native Image Gen / Cloudflare FLUX Conceptual Visual
+    // TIER 4: 5-Provider Zero-Card Free AI Visual Cascade
     if (st.tab === "ai_img" && aiIllus) {
+      const provBadge = aiIllus.provider ? ` · ${String(aiIllus.provider).replace(/-/g, " ")}` : "";
       return `
         <figure class="v5-fig-clean v65-visual-card" data-vis-eid="${escapeHtml(eid)}">
           ${tabsHtml}
@@ -41254,7 +41758,7 @@ window.addEventListener("DOMContentLoaded", () => {
           <div class="v5-fig-footer">
             <div class="v5-fig-meta-row">
               <span style="font-size:12.5px; font-weight:700; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="badge badge-accent" style="padding:1px 7px; font-size:10px;">AI Visual</span>
+                <span class="badge badge-accent" style="padding:1px 7px; font-size:10px;">AI Visual${escapeHtml(provBadge)}</span>
                 <span>${renderRichText(aiIllus.caption || "Conceptual illustration")}</span>
               </span>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
@@ -41267,7 +41771,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // ENGINE 2: Authentic Textbook Web Diagrams
+    // TIER 5: Authentic Google / Wikimedia Engineering Diagrams
     if (st.tab === "web" && webImgs.length) {
       const wIdx = Math.max(0, Math.min(webImgs.length - 1, Number(st.webIdx) || 0));
       const im = webImgs[wIdx];
@@ -41297,7 +41801,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // ENGINE 4: Exact Mathematical Plotters Only (Power SLD, Z/S-Plane, Waveforms, Phasors, Bode, SFG, K-Map)
+    // TIER 3: Exact Mathematical Plotters (Power SLD, Z/S-Plane, Waveforms, Phasors, Bode, SFG, K-Map)
     if (!spec) return customPanelHtml;
     const steps = Array.isArray(spec.steps) ? spec.steps : [];
     if (st.stepIdx >= steps.length) st.stepIdx = -1;
@@ -41371,6 +41875,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const st = cardViewState[eid];
     const uploaded = Array.isArray(entryRow?.concept_json?.uploaded_diagrams) ? entryRow.concept_json.uploaded_diagrams : [];
     const webImgs = Array.isArray(entryRow?.concept_json?.visual_images) ? entryRow.concept_json.visual_images : [];
+    const tikzPanels = Array.isArray(entryRow?.concept_json?.circuitikz_board?.panels) ? entryRow.concept_json.circuitikz_board.panels : [];
 
     const card = hostEl.querySelector(`.v65-visual-card[data-vis-eid="${eid}"]`);
     if (card) {
@@ -41385,6 +41890,15 @@ window.addEventListener("DOMContentLoaded", () => {
       });
       card.querySelectorAll("[data-vis-step]").forEach(btn => {
         btn.onclick = () => { st.stepIdx = Number(btn.dataset.visStep); onRerender?.(); };
+      });
+      card.querySelectorAll("[data-v73-copy-tikz]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const p = tikzPanels[Number(btn.dataset.v73CopyTikz)];
+          if (p?.tikz_code && navigator.clipboard) {
+            navigator.clipboard.writeText(p.tikz_code).then(() => showToast("Copied LaTeX CircuiTikZ code!")).catch(() => {});
+          }
+        };
       });
       card.querySelectorAll("[data-vis-zoom]").forEach(el => {
         el.onclick = (e) => { e.stopPropagation(); openLightbox(el.dataset.visZoom); };
@@ -43110,8 +43624,8 @@ window.addEventListener("DOMContentLoaded", () => {
     mountSavedAiFormulasPanel(container, doc.subject);
 
     // 3. Add compact "✦ AI" button on every formula row inside .qty-actions
-    container.querySelectorAll("[data-bm-formula]").forEach(bmBtn => {
-      const fid = bmBtn.dataset.bmFormula;
+    container.querySelectorAll("[data-bm-card]").forEach(bmBtn => {
+      const fid = bmBtn.dataset.bmCard;
       const card = cardById[fid];
       const host = bmBtn.parentElement;
       if (!card || !host || host.querySelector(`[data-v68-fai="${fid}"]`)) return;
@@ -45618,8 +46132,14 @@ window.addEventListener("DOMContentLoaded", () => {
 
       let answerAreaHtml = "";
       if (q.q_type === "NAT") {
-        answerAreaHtml = typeof renderGateNatInputHtml === "function"
-          ? renderGateNatInputHtml("extraNatInput", xp.natInput, q.id, xp.submitted)
+        answerAreaHtml = typeof buildGateNatKeypadHtml === "function"
+          ? buildGateNatKeypadHtml({
+              inputId: "extraNatInput",
+              value: xp.natInput,
+              label: "Numerical Answer (NAT)",
+              disabled: xp.submitted,
+              qid: q.id
+            })
           : `<input id="extraNatInput" class="text-input nat-input" type="text" inputmode="decimal" value="${escapeHtml(xp.natInput)}" placeholder="Enter numerical answer…" ${xp.submitted ? "disabled" : ""} />`;
       } else {
         const optSlots = Math.max(q.options.length, ["A", "B", "C", "D"].filter(l => Boolean(q.option_images?.[l])).length);
@@ -45751,8 +46271,8 @@ window.addEventListener("DOMContentLoaded", () => {
               <button type="button" id="v70RetryBtn" class="btn btn-subtle">Retry</button>
             `}
             <button type="button" id="v70StepsBtn" class="btn btn-subtle">${xp.showSteps ? "Hide Solution" : "Solution Steps"}</button>
-            <button type="button" id="v72ExtraCalcBtn" class="btn btn-subtle" title="Open TCS iON GATE Scientific Calculator (C)">${typeof UI_ICONS !== "undefined" && UI_ICONS.calculator ? UI_ICONS.calculator : ""}<span>Calculator</span></button>
-            ${canAi() ? `<button type="button" id="v70VoltBotBtn" class="btn btn-subtle v69-pyq-bot-btn">🤖 VoltBot</button>` : ""}
+${canAi() ? `<button type="button" id="v70VoltBotBtn" class="btn btn-subtle v69-pyq-bot-btn">🤖 VoltBot</button>` : ""}
+            <button type="button" id="v73ExtraCalcBtn" class="btn btn-subtle" title="Open TCS iON Scientific Calculator (C)">${typeof UI_ICONS !== "undefined" && UI_ICONS.calculator ? UI_ICONS.calculator : "🖩"}<span>Calculator</span></button>
           </div>
 
           ${resultBannerHtml}
@@ -46057,10 +46577,9 @@ window.addEventListener("DOMContentLoaded", () => {
       };
       const delOneBtn = document.getElementById("v70AdminDelOneBtn");
       if (delOneBtn) delOneBtn.onclick = () => adminDeleteSingleExtraPyq(activeQ);
-      const calcBtn = document.getElementById("v72ExtraCalcBtn");
-      if (calcBtn) calcBtn.onclick = () => window.toggleGateCalculator?.();
+      const v73CalcBtn = document.getElementById("v73ExtraCalcBtn");
+      if (v73CalcBtn) v73CalcBtn.onclick = () => window.toggleGateCalculator?.();
       window.refreshGateCalculator?.();
-
       const vbBtn = document.getElementById("v70VoltBotBtn");
       if (vbBtn) vbBtn.onclick = () => {
         xp.botOpenMap[activeQ.id] = !xp.botOpenMap[activeQ.id];
@@ -46089,6 +46608,7 @@ window.addEventListener("DOMContentLoaded", () => {
           xp.idx -= 1;
           resetExtraInteraction();
           renderAdditionalPyqView(false);
+          window.refreshGateCalculator?.();
           requestAnimationFrame(() => window.eeScrollToTarget?.("#v70PracticeStage .pyq-card", 12));
         }
       };
