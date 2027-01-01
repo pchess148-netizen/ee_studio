@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-c4bef674" />
+  <meta name="ee-build" content="v5.8.1-20270101-dbdf8427" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-c4bef674";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-dbdf8427";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -8269,6 +8269,183 @@ html.app-fullscreen .main-container {
   }
 }
 
+
+/* ==========================================================================
+   v7.0.4 ZERO-FLICKER SMOOTH STEP TRANSITIONS & UPCOMING YEAR BADGE
+   ========================================================================== */
+.v703-shift-pill.is-upcoming {
+  background: var(--blue-soft);
+  border-color: rgba(59, 130, 246, 0.42);
+  color: var(--blue-ink);
+}
+.v703-prog-item {
+  animation: none !important;
+  transition: color 180ms ease;
+}
+.v703-prog-item.is-new {
+  animation: v704StepIn 200ms ease-out !important;
+}
+@keyframes v704StepIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.v704-subj-gap-note {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+
+/* ==========================================================================
+   v7.0.4b PHONE SCRIBBLE PAD ORIENTATION POLISH (360px-640px):
+   Organizes Header, Tools (Pen/Pencil/Mark/Eraser), Swatches + S/M/L,
+   Utilities (Scroll/Grid/Undo/Redo/Clear) & Footer into Crisp Full-Width Rows
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* 1. Header: Single-line ROUGH WORK + readable title on Row 1; balanced action strip on Row 2 */
+  .v60-scrib-head {
+    flex-wrap: wrap !important;
+    padding: 8px 10px !important;
+    gap: 7px !important;
+  }
+  .v60-scrib-head > div:first-child {
+    flex: 1 1 100% !important;
+    justify-content: flex-start;
+  }
+  .v60-scrib-head .badge {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+  }
+  .v60-scrib-head > div:last-child {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.35fr 1fr 34px !important;
+    align-items: center;
+    gap: 6px !important;
+  }
+  .v60-scrib-head > div:last-child .v5-chip-btn {
+    width: 100% !important;
+    min-height: 30px !important;
+    justify-content: center !important;
+    padding: 0 6px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap;
+  }
+  .v60-scrib-head #scCloseBtn {
+    width: 34px !important;
+    height: 30px !important;
+    justify-self: end;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+  }
+
+  /* 2. Toolbar: 3 Neat Flush Edge-to-Edge Rows (Zero Jagged Right Gaps) */
+  .v60-scrib-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 6px !important;
+    padding: 8px 10px !important;
+  }
+  /* Row 1: Pen | Pencil | Mark | Eraser (4 equal full-width columns) */
+  .v60-scrib-toolbar > .v5-sol-seg:first-child {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .v60-scrib-toolbar > .v5-sol-seg:first-child .v5-sol-seg-btn {
+    width: 100%;
+    min-height: 32px;
+    padding: 0 4px;
+    text-align: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  /* Row 2: 6 Ink Dots on Left + S/M/L Segmented Pill on Right */
+  .v60-scrib-toolbar > .v60-scrib-swatches {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 8px !important;
+  }
+  .v60-scrib-toolbar .v60-ink-dot {
+    width: 23px !important;
+    height: 23px !important;
+  }
+  .v60-scrib-toolbar > .v5-sol-seg:nth-of-type(2) {
+    flex-shrink: 0;
+    display: inline-grid !important;
+    grid-template-columns: repeat(3, 34px) !important;
+  }
+  .v60-scrib-toolbar > .v5-sol-seg:nth-of-type(2) .v5-sol-seg-btn {
+    min-height: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+  /* Row 3: Scroll | Grid | Undo | Redo | Clear (Full-width 5-col grid) */
+  .v60-scrib-toolbar > div:last-child {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1.45fr 1fr 0.72fr 0.72fr 1.05fr !important;
+    gap: 5px !important;
+  }
+  .v60-scrib-toolbar > div:last-child .v5-chip-btn {
+    width: 100% !important;
+    min-height: 32px !important;
+    padding: 0 4px !important;
+    justify-content: center !important;
+    font-size: 11.8px !important;
+    white-space: nowrap;
+  }
+
+  /* 3. Footer: 2 Clean Full-Width Balanced Rows */
+  .v60-scrib-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    padding: 8px 10px !important;
+  }
+  .v60-scrib-footer > div:first-child {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+  .v60-scrib-footer > div:first-child .v5-chip-btn {
+    min-height: 32px !important;
+    padding: 0 11px !important;
+  }
+  .v60-scrib-footer #scPageCounter {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .v60-scrib-footer .v67-scrib-nav-btns {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+  .v60-scrib-footer .v67-scrib-scroll-btn {
+    flex: 0 0 40px !important;
+    min-height: 34px !important;
+    justify-content: center !important;
+  }
+  .v60-scrib-footer #scExtendPageBtn {
+    flex: 1 1 auto !important;
+    min-height: 34px !important;
+    justify-content: center !important;
+    font-size: 12.2px !important;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -9329,7 +9506,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-c4bef674</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-dbdf8427</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -9598,7 +9775,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 09:24:56 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 09:52:07 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -11292,6 +11469,8 @@ function repairBareLatexOperatorsClient(tex) {
     .replace(/\\mathscr(?=\{)/g, "\\mathcal")
     .replace(/\\(?:mbox|hbox)(?=\{)/g, "\\text")
     .replace(/\\(?:textdegree|degree)\b/g, "^{\\circ}")
+    .replace(/\^\s*\{\s*\\?circ\s*\}/g, "^{\\circ}")
+    .replace(/\^\s*circ\b/g, "^{\\circ}")
     .replace(/\\ohm\b/g, "\\Omega")
     .replace(/\\micro\b/g, "\\mu")
     .replace(/\\(?:nicefrac|sfrac)(?=\{)/g, "\\dfrac")
@@ -11309,6 +11488,13 @@ function repairBareLatexOperatorsClient(tex) {
   };
 
   s = s.replace(/\\(?:text|mathrm|mathbf|operatorname|begin|end)\{[^{}]*\}/g, mask);
+
+  // 0b. v7.0.5 Glued EE phasor angles & units (10angle 30^{circ}Omega, 40angle- 45^{circ}Omega, 1Omega, 10kOmega, 10muF)
+  s = s
+    .replace(/(\d+(?:\.\d+)?)\s*\\?angle\s*([-+]?)\s*(\d)/g, "$1 \\angle $2$3")
+    .replace(/([0-9\)]|\^\{\\circ\})\s*([kKmM])\s*\\?Omega(?![a-zA-Z])/g, "$1\\,\\text{$2}\\Omega")
+    .replace(/([0-9\)]|\^\{\\circ\})\s*\\?Omega(?![a-zA-Z])/g, "$1\\,\\Omega")
+    .replace(/(\d+(?:\.\d+)?)\s*\\?mu([FHAVWs])(?![a-zA-Z])/g, "$1\\,\\mu\\text{$2}");
 
   // 1. Parenthesized roots & fractions: frac(a)(b), sqrt[3](8), sqrt(R^2+X^2)
   s = s
@@ -11739,6 +11925,12 @@ const BARE_MATH_RE = new RegExp([
   String.raw`\b[a-zA-Z](?:geq|leq|neq|ge|le|ne)[-+]?\d+(?:\.\d+)?\b`,
   String.raw`\b[a-zA-Z]\s+(?:geq|leq|neq|ge|le|ne|<=|>=|!=)\s+[-+]?(?:\d+(?:\.\d+)?|\\infty|infty)\b`,
   String.raw`\b\\?sqrt\([^()]{1,48}\)`,
+
+  // 3a2. v7.0.5 Unwrapped EE phasors, degrees & bare Omega/mu units in prose/options (10angle 30^{circ}Omega, 1Omega, 0Omega)
+  String.raw`-?\d+(?:\.\d+)?\s*(?:\\?angle|∠)\s*[-+]?\s*\d+(?:\.\d+)?(?:\s*\^\s*(?:\{\s*\\?circ\s*\}|\\?circ)|°)?(?:\s*(?:[kKmMµμnNpP]?(?:\\?Omega|Ω)|[kKmM]?[VAWF]|Hz|kHz|MHz))?`,
+  String.raw`-?\d+(?:\.\d+)?(?:\s*[kKmM])?\s*Omega\b`,
+  String.raw`-?\d+(?:\.\d+)?\s*mu[FHAVWs]\b`,
+  String.raw`-?\d+(?:\.\d+)?\s*\^\s*(?:\{\s*\\?circ\s*\}|\\?circ)`,
 
   // 3b. Bare ROC / modulus / Re-Im inequalities (e.g. 0.9<|z|<1/0.9, |z|<1/0.9, |z|>0.9, Re(s)>-2)
   String.raw`(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*(?:<=|>=|<|>)\s*\|[a-zA-Z]\|\s*(?:<=|>=|<|>)\s*(?:-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)`,
@@ -42223,10 +42415,10 @@ window.addEventListener("DOMContentLoaded", () => {
    MODULE: 16_additional_pyq.js
    ======================================================================== */
 /* ==========================================================================
-   MODULE 16 (v7.0.3): ISOLATED ADDITIONAL PYQ BANK, OFFICIAL 2001–2027 GATE EE
-              EXAM & SHIFT AUDIT, PROGRESSIVE PLAIN-ENGLISH STATUS DISPLAY,
-              MULTI-QUESTION & IMAGE PYQ DISCOVERY (1-OR-2 GRACEFUL RETURN),
-              STAGE-2 GPU <canvas> WATERMARK CLEANER & ADMIN MODERATION
+   MODULE 16 (v7.0.4b): ISOLATED ADDITIONAL PYQ BANK, OFFICIAL 2001–2027
+              GATE EE SHIFT AUDIT (SEPARATES UPCOMING 2027 & SUBJECT GAPS),
+              ZERO-FLICKER IN-PLACE PROGRESSIVE STEPS & patchDOM() RENDERING,
+              GAP-FIRST DISCOVERY (1-OR-2 RETURN) & ADMIN MODERATION
    ========================================================================== */
 
 (function initV70AdditionalPyqModule() {
@@ -42244,27 +42436,37 @@ window.addEventListener("DOMContentLoaded", () => {
   const V70_ICONS = {
     check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     trash: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
-    search: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-    spark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-    db: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`
+    db: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>`,
+    spark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
   };
 
   const canAi = () => (typeof window.canUseLearnConcept !== "function" || window.canUseLearnConcept());
   const isAdmin = () => String(state.currentUser?.role || "").toLowerCase() === "admin";
 
-  // Official GATE EE Exam & Multi-Shift Calendar (2001..currentYear — 31 papers 2001-2026 + 2027+)
+  // Official GATE EE Exam & Multi-Shift Calendar (31 conducted papers 2001-2026 + upcoming 2027)
+  function isUpcomingGateYearClient(year) {
+    const now = new Date();
+    const cy = now.getFullYear();
+    const cm = now.getMonth() + 1;
+    const cd = now.getDate();
+    if (year > cy) return true;
+    if (year === cy && (cm < 2 || (cm === 2 && cd < 10))) return true;
+    return false;
+  }
+
   function buildOfficialGateCalendarClient(maxYear) {
     const list = [];
     const multiShifts = { 2014: 3, 2015: 2, 2016: 2, 2017: 2 };
     const expQ = (y) => (y <= 2002 ? 50 : y <= 2005 ? 90 : y <= 2008 ? 85 : y === 2009 ? 60 : 55);
     for (let y = maxYear; y >= 2001; y--) {
       const sc = multiShifts[y] || 0;
+      const upc = isUpcomingGateYearClient(y);
       if (sc > 0) {
         for (let s = 1; s <= sc; s++) {
-          list.push({ year: y, session: `S${s}`, key: `${y}::S${s}`, label: `GATE ${y} · Shift ${s}`, expected: expQ(y) });
+          list.push({ year: y, session: `S${s}`, key: `${y}::S${s}`, label: `GATE ${y} · Shift ${s}`, expected: expQ(y), upcoming: upc });
         }
       } else {
-        list.push({ year: y, session: "", key: `${y}::`, label: `GATE ${y}`, expected: expQ(y) });
+        list.push({ year: y, session: "", key: `${y}::`, label: `GATE ${y}`, expected: expQ(y), upcoming: upc });
       }
     }
     return list;
@@ -42303,27 +42505,27 @@ window.addEventListener("DOMContentLoaded", () => {
     // 2-Step Check Current Database -> Find Missing PYQs workflow
     dbChecked: false,
     checkingDb: false,
-    dbAudit: null,              // Official 2001..2027+ exam & shift audit report
+    dbAudit: null,
     auditTab: "missing",        // "missing" | "incomplete" | "complete"
 
-    // Progressive step-only-when-reached tracker (plain student-friendly language)
+    // Zero-flicker progressive step tracker (shows ONLY reached steps!)
     discovering: false,
     discoverCtrl: null,
-    progSteps: [],              // ONLY contains steps reached so far (never future steps!)
+    progSteps: [],
     progStartedAt: 0,
     progTimerId: null,
 
-    // Clean single outcome banner (shown after discovery finishes)
-    resultBanner: null,         // { kind: "success"|"info", headline: string, subline: string }
+    // Single clean outcome banner after completion
+    resultBanner: null,
 
-    // Practice filters (mirrors PYQ Arena cleanly)
+    // Practice filters
     fSubject: "all",
     fTopic: "all",
     fPaper: "all",
     fStatus: "all",
     fSearch: "",
 
-    // Isolated Practice Stage state
+    // Isolated practice stage
     deck: [],
     idx: 0,
     selected: [],
@@ -42333,11 +42535,11 @@ window.addEventListener("DOMContentLoaded", () => {
     showSteps: false,
     progressMap: loadJSON(V70_LS.EXTRA_PROG, {}),
 
-    // VoltBot inline practice drawer
+    // Inline VoltBot practice drawer
     botOpenMap: {},
     botStateMap: {},
 
-    // Admin moderation
+    // Admin bulk moderation
     adminBulkMode: false,
     adminSelectedIds: new Set()
   };
@@ -42580,7 +42782,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // --------------------------------------------------------------------------
-  // 3. PROGRESSIVE PLAIN-ENGLISH STEP TRACKER (ONLY SHOWS REACHED STEPS!)
+  // 3. ZERO-FLICKER PROGRESSIVE PLAIN-ENGLISH STEP TRACKER
   // --------------------------------------------------------------------------
   async function callExtraPyqEdge(payload, signal = null) {
     if (typeof window.callLearnConceptEdge === "function") {
@@ -42615,31 +42817,65 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function pushReachedStep(label) {
     xp.progSteps = xp.progSteps.map(s => ({ ...s, done: true }));
-    if (!xp.progSteps.some(s => s.label === label)) {
-      xp.progSteps.push({ label, done: false });
+    const isDuplicate = xp.progSteps.some(s => s.label === label);
+    if (!isDuplicate) xp.progSteps.push({ label, done: false });
+
+    const mount = document.getElementById("v703ProgressMount");
+    if (!mount) return;
+
+    const listEl = mount.querySelector("#v703ProgList");
+    const clockEl = mount.querySelector("#v703ProgClock");
+    if (listEl && clockEl) {
+      const elapsed = xp.progStartedAt ? Math.max(0, Math.floor((Date.now() - xp.progStartedAt) / 1000)) : 0;
+      clockEl.textContent = `${elapsed}s`;
+
+      listEl.querySelectorAll(".v703-prog-item.is-active").forEach(row => {
+        row.classList.remove("is-active", "is-new");
+        row.classList.add("is-done");
+        const dot = row.querySelector(".v703-prog-dot");
+        if (dot) dot.textContent = "✓";
+      });
+
+      if (!isDuplicate) {
+        const row = document.createElement("div");
+        row.className = "v703-prog-item is-active is-new";
+        row.innerHTML = `<span class="v703-prog-dot">${xp.progSteps.length}</span><span>${escapeHtml(label)}</span>`;
+        listEl.appendChild(row);
+      }
+      return;
     }
-    paintProgressMountInPlace();
+
+    mount.innerHTML = buildProgressMountHtml();
+  }
+
+  function updateProgressClockInPlace() {
+    const clockEl = document.getElementById("v703ProgClock");
+    if (clockEl && xp.progStartedAt) {
+      const elapsed = Math.max(0, Math.floor((Date.now() - xp.progStartedAt) / 1000));
+      clockEl.textContent = `${elapsed}s`;
+    }
   }
 
   function clearProgressSteps() {
     stopProgressTicker();
     xp.progSteps = [];
-    paintProgressMountInPlace();
+    const mount = document.getElementById("v703ProgressMount");
+    if (mount) mount.innerHTML = buildProgressMountHtml();
   }
 
   function buildProgressMountHtml() {
     if (xp.progSteps.length > 0 && (xp.checkingDb || xp.discovering)) {
       const elapsed = xp.progStartedAt ? Math.max(0, Math.floor((Date.now() - xp.progStartedAt) / 1000)) : 0;
       return `
-        <div class="v703-prog-box fade-in">
+        <div class="v703-prog-box" id="v703ProgBox">
           <div class="v703-prog-head">
             <span style="display:inline-flex; align-items:center; gap:7px;">
               <svg class="icon icon-sm spinning" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
               <span>${xp.checkingDb ? "Checking your database" : "Searching for missing PYQs"}</span>
             </span>
-            <span class="badge badge-accent" style="font-variant-numeric:tabular-nums;">${elapsed}s</span>
+            <span id="v703ProgClock" class="badge badge-accent" style="font-variant-numeric:tabular-nums;">${elapsed}s</span>
           </div>
-          <div class="v703-prog-list">
+          <div class="v703-prog-list" id="v703ProgList">
             ${xp.progSteps.map((st, idx) => `
               <div class="v703-prog-item ${st.done ? "is-done" : "is-active"}">
                 <span class="v703-prog-dot">${st.done ? "✓" : (idx + 1)}</span>
@@ -42654,19 +42890,13 @@ window.addEventListener("DOMContentLoaded", () => {
     if (xp.resultBanner) {
       const b = xp.resultBanner;
       return `
-        <div class="v703-result-banner ${b.kind === "info" ? "is-info" : ""} fade-in">
+        <div class="v703-result-banner ${b.kind === "info" ? "is-info" : ""}">
           <div><strong>${b.kind === "success" ? "✓ " : ""}${escapeHtml(b.headline)}</strong></div>
           ${b.subline ? `<div class="v703-result-sub">${escapeHtml(b.subline)}</div>` : ""}
         </div>
       `;
     }
     return "";
-  }
-
-  function paintProgressMountInPlace() {
-    const mount = document.getElementById("v703ProgressMount");
-    if (!mount) return;
-    mount.innerHTML = buildProgressMountHtml();
   }
 
   function resetDbCheckState() {
@@ -42720,6 +42950,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const mainAll = Array.isArray(state.pyqs) ? state.pyqs : [];
     const addAll = Array.isArray(state.additionalPyqs) ? state.additionalPyqs : [];
     let mainScope = 0, addScope = 0;
+    const scopeYrSet = new Set();
 
     const tallyPaper = (q, isMain) => {
       const y = Number(q.year) || 0;
@@ -42727,12 +42958,8 @@ window.addEventListener("DOMContentLoaded", () => {
       if (y >= 2001 && y <= curYear) {
         let pKey = `${y}::${sess}`;
         if (!calMap.has(pKey)) {
-          if (sess && calMap.has(`${y}::`)) {
-            const sn = sess.replace(/^S/i, "");
-            calMap.set(pKey, { year: y, session: sess, key: pKey, label: `GATE ${y} · Shift ${sn}`, expected: 55, main_count: 0, add_count: 0 });
-          } else if (!sess && calMap.has(`${y}::S1`)) {
-            pKey = `${y}::S1`;
-          }
+          if (sess && calMap.has(`${y}::`)) pKey = `${y}::`;
+          else if (!sess && calMap.has(`${y}::S1`)) pKey = `${y}::S1`;
         }
         const slot = calMap.get(pKey);
         if (slot) {
@@ -42755,6 +42982,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
       if (isMain) mainScope++;
       else addScope++;
+      if (y >= 2001 && y <= curYear) scopeYrSet.add(y);
     };
 
     mainAll.forEach(q => tallyPaper(q, true));
@@ -42762,19 +42990,37 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const allPapers = [...calMap.values()].map(p => {
       const total = p.main_count + p.add_count;
-      const status = total === 0 ? "missing" : (total < Math.floor(p.expected * 0.85) ? "incomplete" : "complete");
+      const status = p.upcoming && total === 0
+        ? "upcoming"
+        : total === 0
+          ? "missing"
+          : (total < Math.floor(p.expected * 0.85) ? "incomplete" : "complete");
       return { ...p, total_count: total, status };
     });
+
+    const lastPastYear = isUpcomingGateYearClient(curYear) ? curYear - 1 : curYear;
+    const subjectMissingYears = [];
+    for (let y = lastPastYear; y >= 2001; y--) {
+      if (!scopeYrSet.has(y)) subjectMissingYears.push(y);
+    }
+
+    const shifts2010Present = allPapers.filter(p => p.year >= 2010);
 
     return {
       main_total: mainAll.length,
       additional_total: addAll.length,
       main_scope_count: mainScope,
       additional_scope_count: addScope,
-      total_official_papers: allPapers.length,
+      total_official_papers: allPapers.filter(p => p.status !== "upcoming").length,
+      live_archive_verified: false,
+      shifts_2010_present: shifts2010Present,
+      missing_2010_present_count: shifts2010Present.filter(p => p.status === "missing").length,
+      incomplete_2010_present_count: shifts2010Present.filter(p => p.status === "incomplete").length,
       missing_papers: allPapers.filter(p => p.status === "missing"),
+      upcoming_papers: allPapers.filter(p => p.status === "upcoming"),
       incomplete_papers: allPapers.filter(p => p.status === "incomplete"),
-      complete_papers: allPapers.filter(p => p.status === "complete")
+      complete_papers: allPapers.filter(p => p.status === "complete"),
+      subject_missing_years: subjectMissingYears
     };
   }
 
@@ -42808,7 +43054,7 @@ window.addEventListener("DOMContentLoaded", () => {
         audit = null;
       }
 
-      pushReachedStep("Identifying missing shifts and incomplete papers…");
+      pushReachedStep("Identifying missing papers and subject gaps…");
       await new Promise(r => setTimeout(r, 120));
 
       xp.dbAudit = audit || buildLocalOfficialShiftAudit();
@@ -42831,7 +43077,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // --------------------------------------------------------------------------
-  // 5. STEP 2: FIND MISSING PYQs (UP TO 2 · PROGRESSIVE STEPS · 1-OR-2 RETURN)
+  // 5. STEP 2: FIND MISSING PYQs (UP TO 2 · GAP-FIRST · 1-OR-2 GRACEFUL RETURN)
   // --------------------------------------------------------------------------
   async function runFindMissingPyqs() {
     if (!canAi()) { showToast("AI access is disabled for your account."); return; }
@@ -42862,23 +43108,21 @@ window.addEventListener("DOMContentLoaded", () => {
     xp.progSteps = [];
     xp.progStartedAt = Date.now();
 
-    // Reveal ONLY Step 1 right now (future steps appear strictly when reached!)
     pushReachedStep("Preparing duplicate check across all your saved questions…");
     renderAdditionalPyqView(false);
 
-    // Progressive step reveal ticker (clean natural language, never shows step 5 unless images exist)
     stopProgressTicker();
     xp.progTimerId = setInterval(() => {
       if (!xp.discovering) { stopProgressTicker(); return; }
       const sec = Math.floor((Date.now() - xp.progStartedAt) / 1000);
       if (sec >= 2 && xp.progSteps.length === 1) {
-        pushReachedStep("Searching GATE EE archives for missing questions…");
+        pushReachedStep("Jumping directly to your missing GATE EE years & archives…");
       } else if (sec >= 6 && xp.progSteps.length === 2) {
         pushReachedStep("Reading questions, circuit diagrams, and options…");
       } else if (sec >= 12 && xp.progSteps.length === 3) {
         pushReachedStep("Verifying official answers and filtering duplicates…");
       } else {
-        paintProgressMountInPlace();
+        updateProgressClockInPlace();
       }
     }, 1000);
 
@@ -42933,7 +43177,6 @@ window.addEventListener("DOMContentLoaded", () => {
       const skipAdd = Number(res.skipped_in_additional_db) || 0;
 
       if (addedRows.length > 0) {
-        // Reveal Step 5 ONLY when the newly found question(s) actually have diagrams to clean!
         let cleanedImgs = 0;
         if (Array.isArray(res.image_tasks) && res.image_tasks.length) {
           pushReachedStep("Cleaning diagram watermarks and saving crisp images…");
@@ -42951,20 +43194,19 @@ window.addEventListener("DOMContentLoaded", () => {
         xp.idx = firstNewIdx >= 0 ? firstNewIdx : 0;
         resetExtraInteraction();
 
-        // Graceful 1-or-2 success messaging (even 1 PYQ is always a clean green success!)
         const paperNames = addedRows.map(r => r.paper_label).join(" and ");
         const imgNote = cleanedImgs > 0 ? ` · Cleaned ${cleanedImgs} diagram${cleanedImgs === 1 ? "" : "s"}.` : "";
         xp.resultBanner = {
           kind: "success",
           headline: `Added ${addedRows.length} missing GATE EE PYQ${addedRows.length === 1 ? "" : "s"} — ${paperNames}.`,
-          subline: `Checked ${scannedCnt} online question${scannedCnt === 1 ? "" : "s"} (skipped ${skipMain} already in Main PYQs and ${skipAdd} already in Additional PYQs)${imgNote}`
+          subline: `Checked ${scannedCnt} online question${scannedCnt === 1 ? "" : "s"} (skipped ${skipMain} in Main PYQs and ${skipAdd} in Additional PYQs)${imgNote}`
         };
         showToast(`Added ${addedRows.length} missing PYQ${addedRows.length === 1 ? "" : "s"}!`);
       } else {
         xp.resultBanner = {
           kind: "info",
           headline: "All checked questions on these archive pages are already in your database.",
-          subline: `Checked ${scannedCnt} question${scannedCnt === 1 ? "" : "s"} (skipped ${skipMain} in Main PYQs and ${skipAdd} in Additional PYQs). Check Current Database again to scan the next set of papers, or pick a Missing Shift above.`
+          subline: `Checked ${scannedCnt} question${scannedCnt === 1 ? "" : "s"} (skipped ${skipMain} in Main PYQs and ${skipAdd} in Additional PYQs). Check Current Database again to scan the next set of papers, or pick a Missing Paper above.`
         };
       }
     } catch (err) {
@@ -42981,7 +43223,6 @@ window.addEventListener("DOMContentLoaded", () => {
       clearProgressSteps();
       xp.discovering = false;
       xp.discoverCtrl = null;
-      // Automatically return button back to "Check Current Database" after generation
       resetDbCheckState();
       if (state.activeView === "extra-pyq") renderAdditionalPyqView(false);
     }
@@ -43135,7 +43376,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // --------------------------------------------------------------------------
-  // 7. CLEAN MODERN UI RENDERER (#view-extra-pyq — DESKTOP + 360px PHONE)
+  // 7. ZERO-FLICKER MODERN UI RENDERER (#view-extra-pyq — DESKTOP + PHONE)
   // --------------------------------------------------------------------------
   async function renderAdditionalPyqView(forceReload = false) {
     const container = document.getElementById("extraPyqContainer");
@@ -43174,7 +43415,6 @@ window.addEventListener("DOMContentLoaded", () => {
       rebuildExtraDeck(false);
     }
 
-    // Live quick summary for compact stats strip
     const quickAudit = xp.dbAudit || buildLocalOfficialShiftAudit();
     const presentPaperCnt = (quickAudit.complete_papers?.length || 0) + (quickAudit.incomplete_papers?.length || 0);
     const totalOfficialPapers = quickAudit.total_official_papers || 31;
@@ -43184,42 +43424,64 @@ window.addEventListener("DOMContentLoaded", () => {
     let auditCardHtml = "";
     if (xp.dbChecked && xp.dbAudit) {
       const a = xp.dbAudit;
-      const tabList = xp.auditTab === "missing"
-        ? (a.missing_papers || [])
+      const shifts2010 = Array.isArray(a.shifts_2010_present) && a.shifts_2010_present.length
+        ? a.shifts_2010_present
+        : [...(a.complete_papers || []), ...(a.incomplete_papers || []), ...(a.missing_papers || []), ...(a.upcoming_papers || [])]
+            .filter(p => Number(p.year) >= 2010)
+            .sort((x, y) => (y.year - x.year) || ((parseInt(String(x.session || "").replace(/[^0-9]/g, ""), 10) || 0) - (parseInt(String(y.session || "").replace(/[^0-9]/g, ""), 10) || 0)));
+      const conducted2010 = shifts2010.filter(p => p.status !== "upcoming");
+      const complete2010 = conducted2010.filter(p => p.status === "complete").length;
+
+      const tabList = xp.auditTab === "shifts2010"
+        ? shifts2010
+        : xp.auditTab === "missing"
+        ? [...(a.missing_papers || []), ...(a.upcoming_papers || [])]
         : xp.auditTab === "incomplete"
         ? (a.incomplete_papers || [])
         : (a.complete_papers || []);
+      const subjMissingYrs = Array.isArray(a.subject_missing_years) ? a.subject_missing_years : [];
 
       auditCardHtml = `
-        <div class="v703-audit-card fade-in">
+        <div class="v703-audit-card">
           <div class="v703-audit-top">
             <div>
               <strong style="font-size:13.5px; color:var(--text-primary);">Database Audit Ready · ${escapeHtml(formatCleanScopeSummary())}</strong>
               <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
                 In this filter: <strong>${a.main_scope_count}</strong> in Main PYQs · <strong>${a.additional_scope_count}</strong> in Additional PYQs
+                · 2010–${curYear} Shifts: <strong style="color:${complete2010 === conducted2010.length ? "var(--emerald-ink)" : "var(--amber-ink)"};">${complete2010}/${conducted2010.length} complete</strong>${a.live_archive_verified ? " (live verified ✓)" : ""}
               </div>
             </div>
             <div class="v703-audit-tabs" role="tablist">
-              <button type="button" class="v703-audit-tab ${xp.auditTab === "missing" ? "is-active" : ""}" data-v703-atab="missing">Missing Shifts (${(a.missing_papers || []).length})</button>
+              <button type="button" class="v703-audit-tab ${xp.auditTab === "missing" ? "is-active" : ""}" data-v703-atab="missing">Missing (${(a.missing_papers || []).length})</button>
+              <button type="button" class="v703-audit-tab ${xp.auditTab === "shifts2010" ? "is-active" : ""}" data-v703-atab="shifts2010">2010–${curYear} Shifts (${shifts2010.length})</button>
               <button type="button" class="v703-audit-tab ${xp.auditTab === "incomplete" ? "is-active" : ""}" data-v703-atab="incomplete">Incomplete (${(a.incomplete_papers || []).length})</button>
               <button type="button" class="v703-audit-tab ${xp.auditTab === "complete" ? "is-active" : ""}" data-v703-atab="complete">Complete (${(a.complete_papers || []).length})</button>
             </div>
           </div>
 
+          ${subjMissingYrs.length && xp.scopeMode !== "all" ? `
+            <div class="v704-subj-gap-note">
+              For your selected subject filter, missing past years (<strong>${subjMissingYrs.length}</strong>): <strong>${subjMissingYrs.slice(0, 12).join(", ")}${subjMissingYrs.length > 12 ? "…" : ""}</strong> — finder jumps straight to these missing years first!
+            </div>
+          ` : ""}
+
           ${tabList.length ? `
             <div>
               <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">
-                ${xp.auditTab === "missing"
-                  ? "Official GATE EE papers & shifts (2001–" + curYear + ") with 0 questions in your database — tap any pill to target it:"
+                ${xp.auditTab === "shifts2010"
+                  ? `All official GATE EE papers & shifts from 2010 to ${curYear} (2014 had 3 shifts; 2015–2017 had 2 shifts each; 2018–2026 had 1 shift/yr) — tap any pill to target:`
+                  : xp.auditTab === "missing"
+                  ? "Past GATE EE papers (2001–2026) missing from your database — tap any pill to target it directly:"
                   : xp.auditTab === "incomplete"
                   ? "Papers with partial coverage in your database — tap any pill to find remaining questions:"
-                  : "Papers with strong coverage in your database:"}
+                  : "Conducted GATE EE papers with full coverage in your database:"}
               </div>
               <div class="v703-shift-pill-grid">
                 ${tabList.map(p => {
                   const shortLbl = p.label.replace(/^GATE\s+/i, "");
-                  const countStr = p.status === "missing" ? "" : ` (${p.total_count}/${p.expected})`;
-                  const cls = p.status === "missing" ? "is-missing" : (p.status === "incomplete" ? "is-incomplete" : "is-complete");
+                  const isUpc = p.status === "upcoming";
+                  const countStr = isUpc ? " · Upcoming" : (p.status === "missing" ? "" : ` (${p.total_count}/${p.expected})`);
+                  const cls = isUpc ? "is-upcoming" : (p.status === "missing" ? "is-missing" : (p.status === "incomplete" ? "is-incomplete" : "is-complete"));
                   return `<button type="button" class="v703-shift-pill ${cls}" data-v703-pick-paper="${p.year}::${escapeHtml(p.session || "")}" title="Target ${escapeHtml(p.label)}">${escapeHtml(shortLbl)}${escapeHtml(countStr)}</button>`;
                 }).join("")}
               </div>
@@ -43229,14 +43491,14 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // Finder Card
+    // Finder Card (zero .fade-in on persistent shell -> zero flicker!)
     const finderHtml = canAi() ? `
-      <div class="v70-finder-card fade-in">
+      <div class="v70-finder-card">
         <div class="v70-finder-head">
           <div>
             <div class="badge-row" style="margin-bottom:3px;">
               <span class="badge badge-accent">MISSING PYQ FINDER</span>
-              <span class="badge badge-cloud">2001 – ${curYear} · All Shifts</span>
+              <span class="badge badge-cloud">2001–${curYear} · All Shifts</span>
             </div>
             <strong style="font-size:15px; color:var(--text-primary);">Find Missing GATE EE Questions &amp; Diagrams (Up to 2 Per Scan)</strong>
           </div>
@@ -43285,7 +43547,7 @@ window.addEventListener("DOMContentLoaded", () => {
               </div>
             ` : `
               <div style="font-size:12.8px; color:var(--text-secondary);">
-                Sweeping across <strong>all 11 Electrical Engineering subjects</strong> and prioritizing your missing official shifts first.
+                Sweeping across <strong>all 11 Electrical Engineering subjects</strong> and prioritizing your missing past papers first.
               </div>
             `}
 
@@ -43348,7 +43610,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     // Admin Moderation Bar
     const adminBarHtml = (isAdmin() && xp.adminBulkMode) ? `
-      <div class="v70-admin-bar fade-in">
+      <div class="v70-admin-bar">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="badge badge-rose">ADMIN MODERATION</span>
           <strong style="font-size:13px;">${xp.adminSelectedIds.size} of ${xp.deck.length} selected</strong>
@@ -43384,7 +43646,7 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     } else if (isAdmin() && xp.adminBulkMode) {
       stageHtml = `
-        <div class="v70-admin-list fade-in">
+        <div class="v70-admin-list">
           ${xp.deck.map((q, i) => {
             const sel = xp.adminSelectedIds.has(q.id);
             return `
@@ -43444,7 +43706,7 @@ window.addEventListener("DOMContentLoaded", () => {
                 else if (isSel && !isCorrOpt) cls = "wrong";
               }
               const optImg = q.option_images?.[L] || q.option_images?.[L.toLowerCase()] || "";
-              const cleanOpt = String(optTxt || "").replace(/^\s*\(?[A-Da-d]\)?[\.\:\-\s]*/, "");
+              const cleanOpt = String(optTxt || "").replace(/^\s*(?:\([A-Da-d]\)|[A-Da-d][\).:\-])\s+/, "");
               return `
                 <button type="button" class="option-card ${cls}" data-extra-opt="${L}" ${xp.submitted ? "disabled" : ""}>
                   <span class="opt-key">${L}</span>
@@ -43467,7 +43729,7 @@ window.addEventListener("DOMContentLoaded", () => {
       ` : "";
 
       const stepsHtml = xp.showSteps ? `
-        <div class="v70-sol-steps-box fade-in">
+        <div class="v70-sol-steps-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
             <strong style="font-size:13.8px; color:var(--emerald-ink);">Verified Step-by-Step Solution</strong>
             <span class="badge badge-cloud">Answer: ${renderRichText(q.final_answer || q.correct_answer)}</span>
@@ -43483,7 +43745,7 @@ window.addEventListener("DOMContentLoaded", () => {
       const botOpen = Boolean(xp.botOpenMap[q.id]);
       const bs = xp.botStateMap[q.id] || { loading: false, error: "", reply: null };
       const botDrawerHtml = botOpen ? `
-        <div class="v69-pyq-bot-drawer fade-in">
+        <div class="v69-pyq-bot-drawer">
           <div class="v69-pyq-bot-head">
             <div style="display:flex; align-items:center; gap:7px;">
               <span class="v68-mini-bot-badge">🤖</span>
@@ -43516,7 +43778,7 @@ window.addEventListener("DOMContentLoaded", () => {
       ` : "";
 
       stageHtml = `
-        <article class="surface-card pyq-card fade-in">
+        <article class="surface-card pyq-card">
           <div class="badge-row" style="justify-content:space-between; margin-bottom:10px;">
             <div class="badge-row">
               <span class="v70-paper-badge">${escapeHtml(q.paper_label)}</span>
@@ -43572,8 +43834,8 @@ window.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    container.innerHTML = `
-      <div class="dash-hero fade-in" style="padding:14px 18px;">
+    const fullViewHtml = `
+      <div class="dash-hero" style="padding:14px 18px;">
         <div>
           <div class="badge-row">
             <span class="badge badge-cloud">SEPARATE PRACTICE BANK</span>
@@ -43591,7 +43853,7 @@ window.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
 
-      <div class="v703-stats-strip fade-in">
+      <div class="v703-stats-strip">
         <div class="v703-stat-tile">
           <span class="v703-stat-val">${(state.pyqs || []).length}</span>
           <span class="v703-stat-lbl">Main PYQs</span>
@@ -43602,17 +43864,17 @@ window.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="v703-stat-tile">
           <span class="v703-stat-val" style="color:var(--emerald-ink);">${presentPaperCnt} / ${totalOfficialPapers}</span>
-          <span class="v703-stat-lbl">Papers Present</span>
+          <span class="v703-stat-lbl">Past Papers Present</span>
         </div>
         <div class="v703-stat-tile">
           <span class="v703-stat-val" style="color:${missingShiftCnt > 0 ? "var(--rose-ink)" : "var(--emerald-ink)"};">${missingShiftCnt}</span>
-          <span class="v703-stat-lbl">Missing Shifts</span>
+          <span class="v703-stat-lbl">Missing Past Papers</span>
         </div>
       </div>
 
       ${finderHtml}
 
-      <div class="filter-panel fade-in">
+      <div class="filter-panel">
         <div class="v70-filter-grid">
           <select id="v70SubjFilter" class="select-input" aria-label="Additional PYQ Subject">
             <option value="all">All Subjects (${allExtra.length})</option>
@@ -43648,31 +43910,40 @@ window.addEventListener("DOMContentLoaded", () => {
       <div id="v70PracticeStage">${stageHtml}</div>
     `;
 
-    // Wire Header, Finder & Audit Card Controls
-    document.getElementById("v70RefreshListBtn").onclick = () => renderAdditionalPyqView(true);
-    document.getElementById("v70ToggleAdminBulkBtn")?.addEventListener("click", () => {
+    // Zero-flicker DOM-diffed render via built-in patchDOM()!
+    if (typeof patchDOM === "function") {
+      patchDOM(container, fullViewHtml);
+    } else {
+      container.innerHTML = fullViewHtml;
+    }
+
+    // Wire Header, Finder & Audit Controls
+    const refBtn = document.getElementById("v70RefreshListBtn");
+    if (refBtn) refBtn.onclick = () => renderAdditionalPyqView(true);
+    const admBulkBtn = document.getElementById("v70ToggleAdminBulkBtn");
+    if (admBulkBtn) admBulkBtn.onclick = () => {
       xp.adminBulkMode = !xp.adminBulkMode;
       if (!xp.adminBulkMode) xp.adminSelectedIds.clear();
       renderAdditionalPyqView(false);
-    });
-    document.getElementById("v70ToggleFinderBtn")?.addEventListener("click", () => {
+    };
+    const togFindBtn = document.getElementById("v70ToggleFinderBtn");
+    if (togFindBtn) togFindBtn.onclick = () => {
       xp.finderOpen = !xp.finderOpen;
       renderAdditionalPyqView(false);
-    });
+    };
 
     container.querySelectorAll("[data-v70-scope]").forEach(btn => {
       btn.onclick = () => { xp.scopeMode = btn.dataset.v70Scope; resetDbCheckState(); renderAdditionalPyqView(false); };
     });
-    document.getElementById("v70FinderSubj")?.addEventListener("change", (e) => {
-      xp.finderSubject = e.target.value; xp.finderTopic = "all"; resetDbCheckState(); renderAdditionalPyqView(false);
-    });
-    document.getElementById("v70FinderTopic")?.addEventListener("change", (e) => {
-      xp.finderTopic = e.target.value; resetDbCheckState(); renderAdditionalPyqView(false);
-    });
-    document.getElementById("v70FinderCustomTopic")?.addEventListener("input", (e) => {
+    const fSubjEl = document.getElementById("v70FinderSubj");
+    if (fSubjEl) fSubjEl.onchange = (e) => { xp.finderSubject = e.target.value; xp.finderTopic = "all"; resetDbCheckState(); renderAdditionalPyqView(false); };
+    const fTopEl = document.getElementById("v70FinderTopic");
+    if (fTopEl) fTopEl.onchange = (e) => { xp.finderTopic = e.target.value; resetDbCheckState(); renderAdditionalPyqView(false); };
+    const fCustTopEl = document.getElementById("v70FinderCustomTopic");
+    if (fCustTopEl) fCustTopEl.oninput = (e) => {
       xp.finderCustomTopic = e.target.value;
       if (xp.dbChecked) { resetDbCheckState(); renderAdditionalPyqView(false); }
-    });
+    };
     container.querySelectorAll("[data-v70-msubj]").forEach(btn => {
       btn.onclick = () => {
         const c = btn.dataset.v70Msubj;
@@ -43685,26 +43956,26 @@ window.addEventListener("DOMContentLoaded", () => {
         renderAdditionalPyqView(false);
       };
     });
-    document.getElementById("v70FinderYear")?.addEventListener("change", (e) => {
-      xp.finderYear = e.target.value; resetDbCheckState(); renderAdditionalPyqView(false);
-    });
-    document.getElementById("v70FinderShift")?.addEventListener("change", (e) => {
-      xp.finderShift = e.target.value; resetDbCheckState(); renderAdditionalPyqView(false);
-    });
-    document.getElementById("v70FinderCustomShift")?.addEventListener("input", (e) => {
+    const fYrEl = document.getElementById("v70FinderYear");
+    if (fYrEl) fYrEl.onchange = (e) => { xp.finderYear = e.target.value; resetDbCheckState(); renderAdditionalPyqView(false); };
+    const fShEl = document.getElementById("v70FinderShift");
+    if (fShEl) fShEl.onchange = (e) => { xp.finderShift = e.target.value; resetDbCheckState(); renderAdditionalPyqView(false); };
+    const fCustShEl = document.getElementById("v70FinderCustomShift");
+    if (fCustShEl) fCustShEl.oninput = (e) => {
       xp.finderCustomShift = e.target.value;
       if (xp.dbChecked) { resetDbCheckState(); renderAdditionalPyqView(false); }
-    });
+    };
 
-    // Wire 2-Step Check Current Database -> Find Missing PYQs
-    document.getElementById("v70CheckDbBtn")?.addEventListener("click", runCheckCurrentDatabase);
-    document.getElementById("v70RecheckDbBtn")?.addEventListener("click", runCheckCurrentDatabase);
-    document.getElementById("v70RunDiscoverBtn")?.addEventListener("click", runFindMissingPyqs);
-    document.getElementById("v70CancelDiscoverBtn")?.addEventListener("click", () => {
-      try { xp.discoverCtrl?.abort(); } catch { /* ignore */ }
-    });
+    // Wire 2-Step Check Current Database -> Find Missing PYQs (using .onclick so patchDOM never stacks listeners!)
+    const chkDbBtn = document.getElementById("v70CheckDbBtn");
+    if (chkDbBtn) chkDbBtn.onclick = runCheckCurrentDatabase;
+    const rechkBtn = document.getElementById("v70RecheckDbBtn");
+    if (rechkBtn) rechkBtn.onclick = runCheckCurrentDatabase;
+    const runDiscBtn = document.getElementById("v70RunDiscoverBtn");
+    if (runDiscBtn) runDiscBtn.onclick = runFindMissingPyqs;
+    const canDiscBtn = document.getElementById("v70CancelDiscoverBtn");
+    if (canDiscBtn) canDiscBtn.onclick = () => { try { xp.discoverCtrl?.abort(); } catch { /* ignore */ } };
 
-    // Wire Official Shift Audit Tabs & 1-Tap Missing Shift Target Pills
     container.querySelectorAll("[data-v703-atab]").forEach(btn => {
       btn.onclick = () => { xp.auditTab = btn.dataset.v703Atab; renderAdditionalPyqView(false); };
     });
@@ -43719,10 +43990,14 @@ window.addEventListener("DOMContentLoaded", () => {
     });
 
     // Wire Practice Filter Dropdowns
-    document.getElementById("v70SubjFilter").onchange = (e) => { xp.fSubject = e.target.value; xp.fTopic = "all"; xp.fPaper = "all"; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
-    document.getElementById("v70TopicFilter").onchange = (e) => { xp.fTopic = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
-    document.getElementById("v70PaperFilter").onchange = (e) => { xp.fPaper = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
-    document.getElementById("v70StatusFilter").onchange = (e) => { xp.fStatus = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    const sF = document.getElementById("v70SubjFilter");
+    if (sF) sF.onchange = (e) => { xp.fSubject = e.target.value; xp.fTopic = "all"; xp.fPaper = "all"; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    const tF = document.getElementById("v70TopicFilter");
+    if (tF) tF.onchange = (e) => { xp.fTopic = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    const pF = document.getElementById("v70PaperFilter");
+    if (pF) pF.onchange = (e) => { xp.fPaper = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
+    const stF = document.getElementById("v70StatusFilter");
+    if (stF) stF.onchange = (e) => { xp.fStatus = e.target.value; rebuildExtraDeck(true); renderAdditionalPyqView(false); };
     const srchInp = document.getElementById("v70SearchFilter");
     if (srchInp) {
       let sTimer = null;
@@ -43732,26 +44007,26 @@ window.addEventListener("DOMContentLoaded", () => {
         sTimer = setTimeout(() => {
           rebuildExtraDeck(true);
           renderAdditionalPyqView(false);
-          const ni = document.getElementById("v70SearchFilter");
-          if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
         }, 160);
       };
     }
-    document.getElementById("v70ResetFiltersBtn")?.addEventListener("click", () => {
+    const rstFBtn = document.getElementById("v70ResetFiltersBtn");
+    if (rstFBtn) rstFBtn.onclick = () => {
       xp.fSubject = "all"; xp.fTopic = "all"; xp.fPaper = "all"; xp.fStatus = "all"; xp.fSearch = "";
       rebuildExtraDeck(true); renderAdditionalPyqView(false);
-    });
+    };
 
     // Wire Admin Moderation Controls
-    document.getElementById("v70AdmSelAllBtn")?.addEventListener("click", () => {
+    const admSelAll = document.getElementById("v70AdmSelAllBtn");
+    if (admSelAll) admSelAll.onclick = () => {
       if (xp.adminSelectedIds.size === xp.deck.length) xp.adminSelectedIds.clear();
       else xp.deck.forEach(q => xp.adminSelectedIds.add(q.id));
       renderAdditionalPyqView(false);
-    });
-    document.getElementById("v70AdmBulkDelBtn")?.addEventListener("click", adminBulkDeleteSelectedExtraPyqs);
-    document.getElementById("v70AdmExitBulkBtn")?.addEventListener("click", () => {
-      xp.adminBulkMode = false; xp.adminSelectedIds.clear(); renderAdditionalPyqView(false);
-    });
+    };
+    const admBulkDel = document.getElementById("v70AdmBulkDelBtn");
+    if (admBulkDel) admBulkDel.onclick = adminBulkDeleteSelectedExtraPyqs;
+    const admExit = document.getElementById("v70AdmExitBulkBtn");
+    if (admExit) admExit.onclick = () => { xp.adminBulkMode = false; xp.adminSelectedIds.clear(); renderAdditionalPyqView(false); };
     container.querySelectorAll("[data-v70-adm-sel]").forEach(btn => {
       btn.onclick = () => {
         const id = btn.dataset.v70AdmSel;
@@ -43775,7 +44050,7 @@ window.addEventListener("DOMContentLoaded", () => {
       };
     });
 
-    // Wire Active Practice Card Controls
+    // Wire Active Practice Card Controls (all .onclick -> zero duplicate handlers with patchDOM!)
     const activeQ = !xp.adminBulkMode && xp.deck.length ? xp.deck[xp.idx] : null;
     if (activeQ) {
       container.querySelectorAll("[data-extra-zoom]").forEach(el => {
@@ -43801,11 +44076,13 @@ window.addEventListener("DOMContentLoaded", () => {
             onEnter: () => document.getElementById("v70CheckBtn")?.click()
           });
         } else {
-          document.getElementById("extraNatInput")?.addEventListener("input", (e) => { xp.natInput = e.target.value; });
+          const natEl = document.getElementById("extraNatInput");
+          if (natEl) natEl.oninput = (e) => { xp.natInput = e.target.value; };
         }
       }
 
-      document.getElementById("v70CheckBtn")?.addEventListener("click", () => {
+      const chkBtn = document.getElementById("v70CheckBtn");
+      if (chkBtn) chkBtn.onclick = () => {
         if (activeQ.q_type === "NAT" && !String(xp.natInput || "").trim()) { showToast("Enter a numerical value first."); return; }
         if (activeQ.q_type !== "NAT" && !xp.selected.length) { showToast("Select an option first."); return; }
         const res = gradeExtraQuestion(activeQ);
@@ -43814,24 +44091,31 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!res.correct) xp.showSteps = true;
         saveExtraProgress(activeQ.id, { status: res.correct ? "solved" : "wrong" });
         renderAdditionalPyqView(false);
-      });
-      document.getElementById("v70RevealBtn")?.addEventListener("click", () => {
+      };
+      const revBtn = document.getElementById("v70RevealBtn");
+      if (revBtn) revBtn.onclick = () => {
         xp.submitted = true;
         xp.result = { revealedOnly: true, correct: false, expectedDisplay: activeQ.final_answer };
         xp.showSteps = true;
         renderAdditionalPyqView(false);
-      });
-      document.getElementById("v70RetryBtn")?.addEventListener("click", () => { resetExtraInteraction(); renderAdditionalPyqView(false); });
-      document.getElementById("v70StepsBtn")?.addEventListener("click", () => { xp.showSteps = !xp.showSteps; renderAdditionalPyqView(false); });
-      document.getElementById("v70BmBtn")?.addEventListener("click", () => {
+      };
+      const retBtn = document.getElementById("v70RetryBtn");
+      if (retBtn) retBtn.onclick = () => { resetExtraInteraction(); renderAdditionalPyqView(false); };
+      const stBtn = document.getElementById("v70StepsBtn");
+      if (stBtn) stBtn.onclick = () => { xp.showSteps = !xp.showSteps; renderAdditionalPyqView(false); };
+      const bmBtn = document.getElementById("v70BmBtn");
+      if (bmBtn) bmBtn.onclick = () => {
         const cur = Boolean(xp.progressMap[activeQ.id]?.bookmarked);
         saveExtraProgress(activeQ.id, { bookmarked: !cur });
         showToast(!cur ? "Saved to Additional PYQ Bookmarks" : "Removed bookmark");
         renderAdditionalPyqView(false);
-      });
-      document.getElementById("v70AdminDelOneBtn")?.addEventListener("click", () => adminDeleteSingleExtraPyq(activeQ));
-      document.getElementById("v70VoltBotBtn")?.addEventListener("click", () => { xp.botOpenMap[activeQ.id] = !xp.botOpenMap[activeQ.id]; renderAdditionalPyqView(false); });
-      document.getElementById("v70CloseBotBtn")?.addEventListener("click", () => { xp.botOpenMap[activeQ.id] = false; renderAdditionalPyqView(false); });
+      };
+      const delOneBtn = document.getElementById("v70AdminDelOneBtn");
+      if (delOneBtn) delOneBtn.onclick = () => adminDeleteSingleExtraPyq(activeQ);
+      const vbBtn = document.getElementById("v70VoltBotBtn");
+      if (vbBtn) vbBtn.onclick = () => { xp.botOpenMap[activeQ.id] = !xp.botOpenMap[activeQ.id]; renderAdditionalPyqView(false); };
+      const clVbBtn = document.getElementById("v70CloseBotBtn");
+      if (clVbBtn) clVbBtn.onclick = () => { xp.botOpenMap[activeQ.id] = false; renderAdditionalPyqView(false); };
       container.querySelectorAll("[data-v70-bot-act]").forEach(btn => {
         btn.onclick = () => runExtraVoltBotAction(activeQ, btn.dataset.v70BotAct, "");
       });
@@ -43846,12 +44130,14 @@ window.addEventListener("DOMContentLoaded", () => {
           runExtraVoltBotAction(activeQ, "ask", msg);
         };
       }
-      document.getElementById("v70PrevBtn")?.addEventListener("click", () => {
+      const prevBtn = document.getElementById("v70PrevBtn");
+      if (prevBtn) prevBtn.onclick = () => {
         if (xp.idx > 0) { xp.idx -= 1; resetExtraInteraction(); renderAdditionalPyqView(false); }
-      });
-      document.getElementById("v70NextBtn")?.addEventListener("click", () => {
+      };
+      const nextBtn = document.getElementById("v70NextBtn");
+      if (nextBtn) nextBtn.onclick = () => {
         if (xp.idx < xp.deck.length - 1) { xp.idx += 1; resetExtraInteraction(); renderAdditionalPyqView(false); }
-      });
+      };
     }
 
     window.fitWideEquations?.(container);
