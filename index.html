@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-59df4c31" />
+  <meta name="ee-build" content="v5.8.1-20270101-c55a9c98" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-59df4c31";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-c55a9c98";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -72,6 +72,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%234338CA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M35 12L17 36h13l-2 16 19-24H34l1-16z' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- True Android & iOS Installable PWA Manifest & App Icons -->
+  <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 
   <!-- Editorial Sans Typography: Inter -->
@@ -7446,6 +7447,131 @@ html.app-fullscreen .main-container {
   font-size: 1.02em;
 }
 
+
+/* ==========================================================================
+   v6.9.3 POLISH:
+   - Mobile Full-Width Button Wrapping (.btn-full never overflows purple box)
+   - Full-Width Auto-Expanding Multi-Line AI Composer (Phone + Desktop)
+   - Zero-Overflow Responsive KaTeX Display Equations App-Wide
+   ========================================================================== */
+
+/* 1. Full-Width Primary CTA Wrapping (Fixes Android "Start Timed Test" Overflow) */
+.btn-full {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+.btn-full .icon {
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .btn-full {
+    font-size: 13.5px;
+    padding: 10px 13px;
+  }
+}
+
+/* 2. Zero-Overflow Responsive KaTeX Display Equations Everywhere */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 3. Full-Width Multi-Line Auto-Growing AI Composer (AI Tutor Mode + PYQ VoltBot) */
+.v693-ai-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.v693-ai-textarea {
+  width: 100%;
+  min-height: 54px;
+  max-height: 172px;
+  padding: 10px 13px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  resize: none;
+  overflow-y: auto;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.v693-ai-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.v693-ai-textarea::placeholder {
+  color: var(--text-muted);
+}
+.v693-ai-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.v693-ai-action-row .btn {
+  min-height: 40px;
+}
+@media (max-width: 640px) {
+  .v693-ai-textarea {
+    font-size: 15px;
+    min-height: 58px;
+  }
+  .v693-ai-action-row .btn {
+    flex: 1 1 120px;
+    justify-content: center;
+  }
+}
+
+.v693-pyq-ask-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.v693-pyq-ask-textarea {
+  width: 100%;
+  min-height: 44px;
+  max-height: 136px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  resize: none;
+  overflow-y: auto;
+  outline: none;
+}
+.v693-pyq-ask-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.v693-pyq-ask-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 640px) {
+  .v693-pyq-ask-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -8496,7 +8622,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-59df4c31</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-c55a9c98</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -8765,7 +8891,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 00:11:12 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 07:31:13 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -10418,9 +10544,52 @@ function stripOuterMath(expr) {
 const MATRIX_ENV_NAMES_CLIENT = "bmatrix|pmatrix|vmatrix|Vmatrix|Bmatrix|matrix|smallmatrix|cases|aligned|gathered|array";
 
 /**
+ * Safely restores missing backslashes on bare LaTeX operators, symbols, roots,
+ * uppercase Greek, and trig/log functions (e.g. sum_{n=-infty}^{infty} ->
+ * \sum_{n=-\infty}^{\infty}) while strictly masking \text{...} / \mathrm{...}
+ * so normal English words inside math mode are never altered.
+ */
+function repairBareLatexOperatorsClient(tex) {
+  let s = String(tex || "");
+  if (!s) return "";
+
+  const protectedBlocks = [];
+  const mask = (m) => {
+    const idx = protectedBlocks.length;
+    protectedBlocks.push(m);
+    return `\u0001LP${idx}\u0001`;
+  };
+
+  s = s.replace(/\\(?:text|mathrm|mathbf|operatorname|begin|end)\{[^{}]*\}/g, mask);
+
+  // 1. Big operators (only when followed by _, ^, (, {, or \)
+  s = s.replace(/(?<![\\a-zA-Z_])(sum|prod|iint|oint|int|lim)(?=\s*(?:[_^({\\]))/g, "\\$1");
+
+  // 2. Infinity, math symbols, arrows & uppercase Greek
+  s = s.replace(
+    /(?<![\\a-zA-Z_])(infty|partial|nabla|forall|exists|approx|equiv|propto|implies|iff|neq|leq|geq|cdot|times|pm|angle|perp|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|Omega|Delta|Sigma|Gamma|Theta|Phi|Psi|Lambda|epsilon|varepsilon|kappa)(?![a-zA-Z])/g,
+    "\\$1"
+  );
+
+  // 3. Brace/bracket commands (sqrt{...}, dfrac{...}, vec{...}, text{...})
+  s = s.replace(
+    /(?<![\\a-zA-Z_])(sqrt|dfrac|frac|tfrac|binom|boxed|vec|bar|hat|overline|underline|text|mathrm|mathbf)(?=\s*[\[{])/g,
+    "\\$1"
+  );
+
+  // 4. Standard trig / log / linear-algebra functions
+  s = s.replace(
+    /(?<![\\a-zA-Z_])(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc|log|ln|exp|det|max|min)(?=\s*(?:[\(\\_^]|\s+[a-zA-Z0-9\\]))/g,
+    "\\$1"
+  );
+
+  return s.replace(/\u0001LP(\d+)\u0001/g, (_m, i) => protectedBlocks[Number(i)] || "");
+}
+
+/**
  * Repairs broken LaTeX matrix / alignment environments (even in already-cached
- * entries!) where JSON single-escaping turned \\ into \ and stripped \ before
- * end{bmatrix}, and strips silly artificial / 1 denominators.
+ * entries!), auto-closes truncated \begin{...} blocks, wraps stray top-level &
+ * in aligned, strips silly / 1 denominators, and restores bare Greek & operators.
  */
 function repairLatexEnvironmentsClient(tex) {
   let s = String(tex || "");
@@ -10432,7 +10601,19 @@ function repairLatexEnvironmentsClient(tex) {
     "$1\\end{$2}"
   );
 
-  // 2. Inside matrix/cases/aligned bodies, convert single-backslash row breaks (\43, \-2, \x) into \\
+  // 2. Auto-close any unclosed \begin{env} missing its matching \end{env}
+  const openStack = [];
+  const envRe = new RegExp(`\\\\(begin|end)\\{(${MATRIX_ENV_NAMES_CLIENT})\\}`, "g");
+  let em;
+  while ((em = envRe.exec(s)) !== null) {
+    if (em[1] === "begin") openStack.push(em[2]);
+    else if (openStack.length && openStack[openStack.length - 1] === em[2]) openStack.pop();
+  }
+  while (openStack.length) {
+    s += `\\end{${openStack.pop()}}`;
+  }
+
+  // 3. Inside matrix/cases/aligned bodies, convert single-backslash row breaks (\43, \-2, \x) into \\
   s = s.replace(
     new RegExp(`(\\\\begin\\{(?:${MATRIX_ENV_NAMES_CLIENT})\\})([\\s\\S]*?)(\\\\end\\{(?:${MATRIX_ENV_NAMES_CLIENT})\\})`, "g"),
     (_m, openTag, body, closeTag) => {
@@ -10443,16 +10624,44 @@ function repairLatexEnvironmentsClient(tex) {
     }
   );
 
-  // 3. Strip artificial / 1 denominators (e.g. \dfrac{5 + 14}{1} -> 5 + 14)
+  // 4. Auto-wrap stray top-level '&' outside any environment inside aligned
+  const outsideEnvs = s.replace(
+    new RegExp(`\\\\begin\\{(?:${MATRIX_ENV_NAMES_CLIENT})\\}[\\s\\S]*?\\\\end\\{(?:${MATRIX_ENV_NAMES_CLIENT})\\}`, "g"),
+    ""
+  );
+  if (/(^|[^\\])&/.test(outsideEnvs)) {
+    s = `\\begin{aligned}${s}\\end{aligned}`;
+  }
+
+  // 5. Strip artificial / 1 denominators (e.g. \dfrac{5 + 14}{1} -> 5 + 14)
   s = s.replace(/\\d?frac\{([^{}]+)\}\{\s*1\s*\}/g, "$1");
 
-  // 4. Convert bare Greek symbol names inside math mode (omega_0 -> \omega_0)
+  // 6. Convert bare lowercase Greek symbol names inside math mode (omega_0 -> \omega_0)
   s = s.replace(
     /(^|[^\\a-zA-Z])(omega|alpha|beta|gamma|delta|theta|phi|sigma|lambda|tau|rho|zeta|psi)(?![a-zA-Z])/g,
     "$1\\$2"
   );
 
+  // 7. Restore missing backslashes on bare operators (sum, infty, int, sqrt, sin, Omega...)
+  s = repairBareLatexOperatorsClient(s);
+
   return s;
+}
+
+/**
+ * Strips accidental Markdown backticks wrapping LaTeX expressions in prose
+ * (e.g. `X(z) = \sum ...` or `$\omega_0$`) so KaTeX renders them cleanly.
+ */
+function stripBacktickLatex(str) {
+  return String(str ?? "").replace(/`([^`\n]{1,180})`/g, (m, inner) => {
+    const t = inner.trim();
+    if (!t) return m;
+    if (/^\$[\s\S]+\$$/.test(t)) return t;
+    if (/\\(?:frac|dfrac|sum|int|sqrt|omega|alpha|beta|pi|theta|Delta|Omega|begin|left|text|mathrm|times|le|ge|infty)\b/.test(t)) {
+      return `$${t}$`;
+    }
+    return m;
+  });
 }
 
 function upgradeInlineFractionsToDfrac(tex) {
@@ -10460,31 +10669,43 @@ function upgradeInlineFractionsToDfrac(tex) {
   if (!s || !s.includes("/")) return s;
   const UNIT_DEN_RE = /^(?:s|sec|ms|us|min|hr|h|dec|oct|m|cm|mm|km|Hz|kHz|MHz|rad|deg|V|mV|kV|A|mA|kA|W|kW|MW|VA|kVA|MVA|Ω|ohm|ohms|K|C|kg|g|mol|bit|bits|B|KB|MB|p\.u\.)$/i;
 
+  // Mask \text{...}, \mathrm{...} (protects rad/s, dB/dec) & compact superscript ratios (protects e^{-t/RC})
+  const masked = [];
+  const hold = (m) => {
+    const idx = masked.length;
+    masked.push(m);
+    return `\u0003FM${idx}\u0003`;
+  };
+  s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\{[^{}]*\}/g, hold);
+  s = s.replace(/\^\{[^{}]*\/[^{}]*\}/g, hold);
+
+  const ATOM = String.raw`(?:[0-9]+(?:\.[0-9]+)?|\\[a-zA-Z]+(?:\{[^{}]*\})?(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?|[A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+)?)`;
+
   // 0. Symbolic/nested ratio pattern like (1 + s/\omega_0)/(s/\omega_0)
   s = s.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g, (_m, a, b) => `\\dfrac{${upgradeInlineFractionsToDfrac(a)}}{${upgradeInlineFractionsToDfrac(b)}}`);
 
-  // 1. Parenthesized numerator over single number/symbol: (1-0.7071)/0.2 -> \dfrac{1-0.7071}{0.2}
+  // 1. Parenthesized numerator over single atom/command: (1-0.7071)/0.2 -> \dfrac{1-0.7071}{0.2}
   s = s.replace(
-    /\(([^()]+)\)\s*\/\s*([0-9]+(?:\.[0-9]+)?|\\[a-zA-Z]+(?:\{[^{}]*\})?(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?|[A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+)?)/g,
+    new RegExp(`\\(([^()]+)\\)\\s*\\/\\s*(${ATOM})`, "g"),
     (m, num, den) => (UNIT_DEN_RE.test(den) ? m : `\\dfrac{${upgradeInlineFractionsToDfrac(num)}}{${den}}`)
   );
 
-  // 1b. Single number/symbol over parenthesized denominator: K/(s+1), 1/(s+2) -> \dfrac{K}{s+1}
+  // 1b. Single atom/command over parenthesized denominator: K/(s+1), 1/(s+2) -> \dfrac{K}{s+1}
   s = s.replace(
-    /(^|[\s=+\-(,;:{<>|\[])([0-9]+(?:\.[0-9]+)?|\\[a-zA-Z]+(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?|[A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+)?)\s*\/\s*\(([^()]+)\)/g,
+    new RegExp(`(^|[\\s=+\\-(,;:{<>|\\[])(${ATOM})\\s*\\/\\s*\\(([^()]+)\\)`, "g"),
     (_m, pre, num, den) => `${pre}\\dfrac{${num}}{${upgradeInlineFractionsToDfrac(den)}}`
   );
 
-  // 2. Simple number/symbol over number/symbol (including directly after <, >, |, [):
-  //    |z|<1/0.9, 0.9<|z|<1/0.9, 1/0.9<|z|, s/\omega_0, R_2/R_1, N/2 -> \dfrac{...}{...}
+  // 2. Atom/command over atom/command (supports |z|<1/0.9, V_m/\sqrt{2}, 1/\sqrt{3}, R_2/R_1, s/\omega_0)
   s = s.replace(
-    /(^|[\s=+\-(,;:{<>|\[])([0-9]+(?:\.[0-9]+)?|\\[a-zA-Z]+(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?|[A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+)?)\s*\/\s*([0-9]+(?:\.[0-9]+)?|\\[a-zA-Z]+(?:_\{[^{}]+\}|_[A-Za-z0-9]+)?|[A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+))(?=[\s=+\-),;:.}<>|\]]|$)/g,
+    new RegExp(`(^|[\\s=+\\-(,;:{<>|\\[])(${ATOM})\\s*\\/\\s*(${ATOM})(?=[\\s=+\\-),;:.}<>|\\]]|$)`, "g"),
     (m, pre, num, den) => {
       if (UNIT_DEN_RE.test(den) || UNIT_DEN_RE.test(num)) return m;
       return `${pre}\\dfrac{${num}}{${den}}`;
     }
   );
-  return s;
+
+  return s.replace(/\u0003FM(\d+)\u0003/g, (_m, i) => masked[Number(i)] || "");
 }
 
 function sanitizeKatexInput(mathExpr, displayMode = false) {
@@ -10505,7 +10726,10 @@ function sanitizeKatexInput(mathExpr, displayMode = false) {
     .replace(/\x09au\b/g, "\\tau")
     .replace(/\x09an\b/g, "\\tan")
     .replace(/\x09o\b/g, "\\to")
+    .replace(/\x0dightarrow\b/g, "\\rightarrow")
     .replace(/\x0dight\b/g, "\\right")
+    .replace(/\x0dceil\b/g, "\\rceil")
+    .replace(/\x0dfloor\b/g, "\\rfloor")
     .replace(/\x0dho\b/g, "\\rho")
     .replace(/\x0dangle\b/g, "\\rangle")
     .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "");
@@ -10561,6 +10785,14 @@ function sanitizeKatexInput(mathExpr, displayMode = false) {
   s = upgradeInlineFractionsToDfrac(s);
   if (displayMode) {
     s = s.replace(/\\frac(?=\{)/g, "\\dfrac");
+    const cMask = [];
+    s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\{[^{}]*\}/g, (m) => {
+      const idx = cMask.length;
+      cMask.push(m);
+      return `\u0002CM${idx}\u0002`;
+    });
+    s = s.replace(/(\s+)(and|or|for|where)(\s+)/g, "\\;\\text{$2}\\;");
+    s = s.replace(/\u0002CM(\d+)\u0002/g, (_m, i) => cMask[Number(i)] || "");
   }
 
   // 4. Escape bare % inside math mode
@@ -10687,6 +10919,9 @@ const BARE_MATH_RE = new RegExp([
   String.raw`\\(?:mathrm|text)\{d\}\s*\/\s*\\(?:mathrm|text)\{d\}[a-zA-Z]`,
   String.raw`\(\\[a-zA-Z]+(?:\{[^{}]*\})?\)(?:\^(?:\{[^{}]+\}|[a-zA-Z0-9]))?`,
 
+  // 2b. Bare un-backslashed large operators & infinity (e.g. sum_{n=-infty}^{infty})
+  String.raw`\b(?:sum|prod|int|lim)(?:_${BRACE_GRP}|_[a-zA-Z0-9-]+)(?:\^${BRACE_GRP}|\^[a-zA-Z0-9-]+)?`,
+
   // 3. Large operators with limits
   String.raw`\\(?:sum|prod|int|lim)(?:_${BRACE_GRP}|_[a-zA-Z0-9])?(?:\^${BRACE_GRP}|\^[a-zA-Z0-9])?\s+[a-zA-Z0-9]+(?:_${BRACE_GRP}|_[a-zA-Z0-9])?`,
 
@@ -10787,7 +11022,7 @@ function renderBareMathOnly(segment) {
 }
 
 function renderRichText(str) {
-  const s = String(str ?? "");
+  const s = stripBacktickLatex(String(str ?? ""));
   if (!s) return "";
 
   const mathTokens = [];
@@ -22101,7 +22336,8 @@ window.addEventListener("DOMContentLoaded", () => {
   renderRichText = function renderRichTextV58(str) {
     let s = String(str ?? "");
     if (!s) return "";
-    // Fix legacy cached split subscripts like $Q_G$1 -> $Q_{G1}$ or $jQ_G$1 -> $jQ_{G1}$
+    // Strip accidental backticks around LaTeX & fix legacy split subscripts like $Q_G$1 -> $Q_{G1}$
+    if (typeof stripBacktickLatex === "function") s = stripBacktickLatex(s);
     s = s.replace(/\$([A-Za-z]{1,2})_([A-Za-z])\$(\d+)/g, "$$$1_{$2$3}$$");
 
     const mathTokens = [];
@@ -22260,6 +22496,11 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     if (canKatexRender(mathBody, true)) return katexToHtml(mathBody, true);
+    // If input looks like a genuine mathematical equation (not plain prose sentences), use katexToHtml()'s 3-pass rescue directly
+    const looksLikeProse = /[a-zA-Z]{4,}\s+[a-zA-Z]{4,}\s+[a-zA-Z]{4,}/.test(mathBody.replace(/\\(?:text|mathrm|mathbf|operatorname|begin|end)\{[^{}]*\}/g, ""));
+    if (!looksLikeProse && /[=^_\\]|\b(?:sum|int|infty|sqrt|frac|dfrac|sin|cos|tan|log)\b/.test(mathBody)) {
+      return katexToHtml(mathBody, true);
+    }
     return `<div style="font-size:1.03rem; line-height:1.65;">${renderRichText(clean)}</div>`;
   };
 
@@ -32934,9 +33175,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const d = activeRow?.derivation_json || null;
     const isAdmin = state.currentUser?.role === "admin";
 
-    titleEl.textContent = c?.concept_title
-      ? String(c.concept_title)
-      : `Concept Guide · ${q.subject_label || ""}`;
+    titleEl.innerHTML = c?.concept_title
+      ? renderRichText(String(c.concept_title))
+      : escapeHtml(`Concept Guide · ${q.subject_label || ""}`);
 
     // Clean dedicated sub-bar directly inside the sticky header (Creator link + Print PDF + Ownership-safe Delete)
     const canDelActiveVer = activeRow ? canDeleteConceptRow(activeRow) : false;
@@ -33019,7 +33260,7 @@ window.addEventListener("DOMContentLoaded", () => {
             <button type="button"
                     class="v5-approach-pill ${g.concept_key === activeGroup.concept_key ? "active" : ""}"
                     data-pick-ckey="${escapeHtml(g.concept_key)}">
-              <span>${idx + 1}. ${escapeHtml(g.concept_title)}</span>
+              <span>${idx + 1}. ${renderRichText(g.concept_title)}</span>
               <span class="badge" style="padding:0 5px; font-size:10px;">${escapeHtml(g.subject.toUpperCase())}</span>
             </button>
           `).join("")}
@@ -33041,7 +33282,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     const explainAgainHtml = v60.explainAgainOpen ? `
       <div class="v60-reexplain-box fade-in">
-        <div style="font-size:14.5px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">Explain "${escapeHtml(activeGroup.concept_title)}" Again</div>
+        <div style="font-size:14.5px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">Explain "${renderRichText(activeGroup.concept_title)}" Again</div>
         <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
           Choose a fresh teaching angle. Saved permanently as <strong>Version ${versions.length + 1}</strong> without overwriting earlier versions.
         </div>
@@ -36854,7 +37095,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     if (location.protocol === "http:" || location.protocol === "https:") {
       try {
-        const mr = await fetch("./manifest.json", { cache: "no-cache" });
+        const mr = await fetch("./manifest.json", { cache: "no-store" });
         if (mr.ok) {
           const mj = await mr.json();
           manOk = Boolean(mj && mj.name && Array.isArray(mj.icons) && mj.icons.length >= 2);
@@ -36863,15 +37104,18 @@ window.addEventListener("DOMContentLoaded", () => {
 
       try {
         const [i1, i2] = await Promise.all([
-          fetch("./icons/icon-192.png", { method: "HEAD", cache: "no-cache" }),
-          fetch("./icons/icon-512.png", { method: "HEAD", cache: "no-cache" })
+          fetch("./icons/icon-192.png", { method: "GET", cache: "no-store" }),
+          fetch("./icons/icon-512.png", { method: "GET", cache: "no-store" })
         ]);
         iconOk = Boolean(i1.ok && i2.ok);
       } catch { iconOk = false; }
 
       try {
         if ("serviceWorker" in navigator) {
-          const reg = await navigator.serviceWorker.getRegistration("./") || await navigator.serviceWorker.getRegistration();
+          let reg = await navigator.serviceWorker.getRegistration("./") || await navigator.serviceWorker.getRegistration();
+          if (!reg && isHttps) {
+            reg = await navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => null);
+          }
           swOk = Boolean(reg && (reg.active || reg.waiting || reg.installing));
         }
       } catch { swOk = false; }
@@ -36889,21 +37133,28 @@ window.addEventListener("DOMContentLoaded", () => {
       : badge(false, "", "Use Chrome ⋮ → Install app", true);
 
     const fixTip = !isHttps
-      ? "Open your GitHub Pages HTTPS link (file:// cannot install as an Android app)."
-      : !manOk || !iconOk
-      ? "Push manifest.json, sw.js & the icons/ folder to GitHub alongside index.html."
+      ? "Open your live HTTPS link (file:// cannot install as an Android/Desktop app)."
+      : (!manOk || !iconOk || !swOk)
+      ? "Upload ALL 5 items together to your host beside index.html: index.html, manifest.json, manifest.webmanifest, sw.js & the icons/ folder — then tap Re-Check."
       : inAppBrowser
       ? "Tap ⋮ → 'Open in Chrome' — in-app browsers block Android PWA installation."
-      : (!swOk ? "Reload once on HTTPS so sw.js activates, then tap Install App." : "");
+      : "";
 
     box.innerHTML = `
       <div class="v65-pwa-diag-row"><span>1. HTTPS Secure Origin</span>${badge(isHttps, "HTTPS Active", "Requires HTTPS")}</div>
       <div class="v65-pwa-diag-row"><span>2. App Manifest (manifest.json)</span>${badge(manOk, "Loaded", "Missing on host")}</div>
-      <div class="v65-pwa-diag-row"><span>3. PNG Icons (192 &amp; 512px)</span>${badge(iconOk, "Verified", "Push icons/ folder")}</div>
+      <div class="v65-pwa-diag-row"><span>3. PNG Icons (192 &amp; 512px)</span>${badge(iconOk, "Verified", "Upload icons/ folder")}</div>
       <div class="v65-pwa-diag-row"><span>4. Offline Service Worker (sw.js)</span>${badge(swOk, "Active", "Not registered")}</div>
-      <div class="v65-pwa-diag-row"><span>5. Android Install Status</span>${promptRow}</div>
+      <div class="v65-pwa-diag-row"><span>5. Install Status</span>${promptRow}</div>
       ${fixTip ? `<div style="margin-top:4px; padding-top:6px; border-top:1px dashed var(--border); color:var(--amber-ink); font-weight:600;">Tip: ${escapeHtml(fixTip)}</div>` : ""}
+      <div style="margin-top:6px; display:flex; justify-content:flex-end;">
+        <button type="button" id="v693PwaRecheckBtn" class="btn btn-subtle" style="min-height:28px; padding:0 10px; font-size:11.5px;">↻ Re-Check</button>
+      </div>
     `;
+    document.getElementById("v693PwaRecheckBtn")?.addEventListener("click", () => {
+      box.style.opacity = "0.6";
+      runLivePwaDiagnostics().finally(() => { box.style.opacity = "1"; });
+    });
   }
 
   function injectPwaManifest() {
@@ -39684,9 +39935,9 @@ window.addEventListener("DOMContentLoaded", () => {
     vb.formulaRelatedOnly = relatedOnly;
     vb.formulaError = "";
     vb.formulaAppendingMore = false;
-    titleEl.textContent = relatedOnly
-      ? `Related Engineering Formulas · ${cardObj.subject_label || cardObj.section || ""}`
-      : `Formula Tutor · ${cardObj.title || "Equation"}`;
+    titleEl.innerHTML = relatedOnly
+      ? `Related Engineering Formulas · ${renderRichText(cardObj.subject_label || cardObj.section || "")}`
+      : `Formula Tutor · ${renderRichText(cardObj.title || "Equation")}`;
     modal.classList.add("open");
 
     const paintFormulaTutor = (loading = false, err = "") => {
@@ -40661,14 +40912,21 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
         ` : ""}
 
-        <form id="v68ChatForm" class="v69-ai-compose-row">
+        <form id="v68ChatForm" class="v693-ai-composer">
           <input type="file" id="v69AiImgFileInput" accept="image/*" multiple hidden />
-          <button type="button" id="v69AiImgPickBtn" class="btn btn-subtle" style="min-height:42px; padding:0 11px;" ${vb.chatLoading || pendingImgs.length >= 2 ? "disabled" : ""} title="Upload or snap a photo of your doubt (max 2 images)">
-            ${UI_ICONS.diagram}
-            <span>Image${pendingImgs.length ? ` (${pendingImgs.length}/2)` : ""}</span>
-          </button>
-          <input id="v68ChatInput" class="text-input" type="text" maxlength="600" placeholder="Type doubt or paste image (Ctrl+V)…" style="flex:1; min-height:42px;" ${vb.chatLoading ? "disabled" : ""} />
-          <button type="submit" class="btn btn-primary" style="min-height:42px;" ${vb.chatLoading ? "disabled" : ""}>Ask VoltBot</button>
+          <textarea id="v68ChatInput"
+                    class="v693-ai-textarea"
+                    rows="2"
+                    maxlength="1200"
+                    placeholder="Type your Electrical Engineering doubt, equation, or paste a screenshot (Ctrl+V)…"
+                    ${vb.chatLoading ? "disabled" : ""}></textarea>
+          <div class="v693-ai-action-row">
+            <button type="button" id="v69AiImgPickBtn" class="btn btn-subtle" style="padding:0 13px;" ${vb.chatLoading || pendingImgs.length >= 2 ? "disabled" : ""} title="Upload or snap a photo of your doubt (max 2 images)">
+              ${UI_ICONS.diagram}
+              <span>Image${pendingImgs.length ? ` (${pendingImgs.length}/2)` : ""}</span>
+            </button>
+            <button type="submit" class="btn btn-primary" style="padding:0 18px;" ${vb.chatLoading ? "disabled" : ""}>Ask VoltBot</button>
+          </div>
         </form>
       </div>
     ` : vb.hubTab === "primer" ? `
@@ -40770,21 +41028,35 @@ window.addEventListener("DOMContentLoaded", () => {
         };
       }
       const chatInp = document.getElementById("v68ChatInput");
-      chatInp?.addEventListener("paste", (e) => {
-        const items = e.clipboardData?.items;
-        if (!items) return;
-        const pastedImgs = [];
-        for (const it of items) {
-          if (it.type && it.type.startsWith("image/")) {
-            const f = it.getAsFile();
-            if (f) pastedImgs.push(f);
+      if (chatInp) {
+        const autoGrowChat = () => {
+          chatInp.style.height = "auto";
+          chatInp.style.height = Math.min(172, Math.max(54, chatInp.scrollHeight)) + "px";
+        };
+        chatInp.addEventListener("input", autoGrowChat);
+        chatInp.addEventListener("keydown", (e) => {
+          const isPhone = state.deviceProfile === "phone" || (window.innerWidth || 1024) <= 640;
+          if (e.key === "Enter" && !e.shiftKey && !isPhone) {
+            e.preventDefault();
+            document.getElementById("v68ChatForm")?.requestSubmit();
           }
-        }
-        if (pastedImgs.length) {
-          e.preventDefault();
-          addImagesToAiChatDraft(pastedImgs);
-        }
-      });
+        });
+        chatInp.addEventListener("paste", (e) => {
+          const items = e.clipboardData?.items;
+          if (!items) return;
+          const pastedImgs = [];
+          for (const it of items) {
+            if (it.type && it.type.startsWith("image/")) {
+              const f = it.getAsFile();
+              if (f) pastedImgs.push(f);
+            }
+          }
+          if (pastedImgs.length) {
+            e.preventDefault();
+            addImagesToAiChatDraft(pastedImgs);
+          }
+        });
+      }
 
       const sendChat = async (txt) => {
         const clean = String(txt || "").trim();
@@ -41011,9 +41283,16 @@ window.addEventListener("DOMContentLoaded", () => {
         ${isWrongSub ? `<button type="button" class="btn btn-danger" style="min-height:32px; font-size:12px;" data-pyqbot-act="diagnose_wrong" ${bs.loading ? "disabled" : ""}>🩺 Why Was I Wrong?</button>` : ""}
       </div>
 
-      <form id="v69PyqBotAskForm" class="v69-pyq-bot-ask">
-        <input id="v69PyqBotAskInp" class="text-input" type="text" maxlength="320" placeholder="Ask VoltBot a doubt on this question…" style="flex:1; min-height:36px; font-size:13px;" ${bs.loading ? "disabled" : ""} />
-        <button type="submit" class="btn btn-primary" style="min-height:36px; font-size:12.5px;" ${bs.loading ? "disabled" : ""}>Ask</button>
+      <form id="v69PyqBotAskForm" class="v693-pyq-ask-wrap">
+        <textarea id="v69PyqBotAskInp"
+                  class="v693-pyq-ask-textarea"
+                  rows="2"
+                  maxlength="500"
+                  placeholder="Ask VoltBot a doubt on this question…"
+                  ${bs.loading ? "disabled" : ""}></textarea>
+        <div class="v693-pyq-ask-actions">
+          <button type="submit" class="btn btn-primary" style="min-height:36px; font-size:12.5px; padding:0 16px;" ${bs.loading ? "disabled" : ""}>Ask VoltBot</button>
+        </div>
       </form>
     `;
 
@@ -41036,12 +41315,26 @@ window.addEventListener("DOMContentLoaded", () => {
     drawer.querySelector("#v69WalkNextBtn")?.addEventListener("click", () => {
       if (bs.walkIdx < bs.walkSteps.length - 1) { bs.walkIdx += 1; renderPyqBotDrawerInPlace(q); }
     });
+    const pyqAskInp = drawer.querySelector("#v69PyqBotAskInp");
+    if (pyqAskInp) {
+      pyqAskInp.addEventListener("input", () => {
+        pyqAskInp.style.height = "auto";
+        pyqAskInp.style.height = Math.min(136, Math.max(44, pyqAskInp.scrollHeight)) + "px";
+      });
+      pyqAskInp.addEventListener("keydown", (e) => {
+        const isPhone = state.deviceProfile === "phone" || (window.innerWidth || 1024) <= 640;
+        if (e.key === "Enter" && !e.shiftKey && !isPhone) {
+          e.preventDefault();
+          drawer.querySelector("#v69PyqBotAskForm")?.requestSubmit();
+        }
+      });
+    }
     drawer.querySelector("#v69PyqBotAskForm").onsubmit = (e) => {
       e.preventDefault();
       const inp = drawer.querySelector("#v69PyqBotAskInp");
       const msg = String(inp?.value || "").trim();
       if (!msg) return;
-      if (inp) inp.value = "";
+      if (inp) { inp.value = ""; inp.style.height = "44px"; }
       runPyqBotAction(q, "ask", msg);
     };
 
