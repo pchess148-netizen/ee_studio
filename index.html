@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-d4695fcb" />
+  <meta name="ee-build" content="v5.8.1-20270101-8508003d" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-d4695fcb";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-8508003d";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -10687,7 +10687,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-d4695fcb</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-8508003d</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -10956,7 +10956,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 23:26:11 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 23:34:11 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -41768,8 +41768,6 @@ window.addEventListener("DOMContentLoaded", () => {
   // Lazy-load browser TikZJax WASM ONLY when a CircuiTikZ panel needs client-side fallback rendering
   let tikzJaxLoaded = false;
   function ensureTikzJaxLoaded() {
-    if (tikzJaxLoaded || document.getElementById("eeTikzJaxScript")) return;
-    tikzJaxLoaded = true;
     // v7.5 Configure @rod2ik/tikzjax@1.6.0 BEFORE script load so circuitikz is loaded as a LaTeX PACKAGE (not a tikz library)
     window.TikzJaxOptions = Object.assign({}, window.TikzJaxOptions || {}, {
       tex: {
@@ -41779,15 +41777,109 @@ window.addEventListener("DOMContentLoaded", () => {
       renderTimeout: 20000,
       maxRetries: 1
     });
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/fonts.css";
-    document.head.appendChild(link);
-    const s = document.createElement("script");
-    s.id = "eeTikzJaxScript";
-    s.src = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/tikzjax.min.js";
-    s.async = true;
-    document.head.appendChild(s);
+    if (tikzJaxLoaded || document.querySelector('script[data-ee-tikzjax="1"]')) return;
+    tikzJaxLoaded = true;
+    try {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/fonts.css";
+      document.head.appendChild(css);
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/@rod2ik/tikzjax@1.6.0/dist/tikzjax.js";
+      sc.async = true;
+      sc.dataset.eeTikzjax = "1";
+      document.head.appendChild(sc);
+    } catch { /* ignore */ }
+  }
+
+  // Standardized IEEE/IEC <defs> Vector Symbol Library for legacy vector_board panels (uniquely scoped for v7.3)
+  const V73_IEEE_VECTOR_DEFS_SVG = `
+    <defs>
+      <g id="sym-nmos">
+        <line x1="-18" y1="0" x2="-6" y2="0" stroke="var(--vb-wire)" stroke-width="2"/>
+        <line x1="-6" y1="-14" x2="-6" y2="14" stroke="var(--vb-emerald)" stroke-width="2.4"/>
+        <line x1="-1" y1="-14" x2="-1" y2="14" stroke="var(--vb-emerald)" stroke-width="2" stroke-dasharray="6,4"/>
+        <polyline points="12,-22 12,-10 -1,-10" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polyline points="-1,10 12,10 12,22" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polygon points="1,0 8,-3.5 8,3.5" fill="var(--vb-emerald)"/>
+      </g>
+      <g id="sym-pmos">
+        <line x1="-18" y1="0" x2="-10" y2="0" stroke="var(--vb-wire)" stroke-width="2"/>
+        <circle cx="-8" cy="0" r="2.6" fill="var(--vb-panel-bg)" stroke="var(--vb-accent)" stroke-width="1.8"/>
+        <line x1="-5" y1="-14" x2="-5" y2="14" stroke="var(--vb-accent)" stroke-width="2.4"/>
+        <line x1="0" y1="-14" x2="0" y2="14" stroke="var(--vb-accent)" stroke-width="2" stroke-dasharray="6,4"/>
+        <polyline points="12,-22 12,-10 0,-10" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polyline points="0,10 12,10 12,22" fill="none" stroke="var(--vb-wire)" stroke-width="2"/>
+        <polygon points="9,0 2,-3.5 2,3.5" fill="var(--vb-accent)"/>
+      </g>
+      <g id="sym-res"><path d="M-22,0 L-16,0 L-13,-7 L-7,7 L-1,-7 L5,7 L11,-7 L16,0 L22,0" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="sym-res-v"><path d="M0,-22 L0,-16 L-7,-13 L7,-7 L-7,-1 L7,5 L-7,11 L0,16 L0,22" fill="none" stroke="var(--vb-wire)" stroke-width="2" stroke-linejoin="round"/></g>
+      <g id="sym-ind"><path d="M-24,0 L-18,0 Q-13,-12 -8,0 Q-3,-12 2,0 Q7,-12 12,0 Q17,-12 18,0 L24,0" fill="none" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-cap"><line x1="-18" y1="0" x2="-4" y2="0" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-4" y1="-12" x2="-4" y2="12" stroke="var(--vb-wire)" stroke-width="2.4"/><line x1="4" y1="-12" x2="4" y2="12" stroke="var(--vb-wire)" stroke-width="2.4"/><line x1="4" y1="0" x2="18" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-diode"><line x1="-18" y1="0" x2="-8" y2="0" stroke="var(--vb-wire)" stroke-width="2"/><polygon points="-8,-10 -8,10 8,0" fill="none" stroke="var(--vb-emerald)" stroke-width="2"/><line x1="8" y1="-10" x2="8" y2="10" stroke="var(--vb-emerald)" stroke-width="2.4"/><line x1="8" y1="0" x2="18" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-opamp"><polygon points="-22,-22 -22,22 24,0" fill="none" stroke="var(--vb-accent)" stroke-width="2.2"/><text x="-16" y="-8" fill="var(--vb-ink)" font-size="11" font-weight="800">−</text><text x="-16" y="14" fill="var(--vb-ink)" font-size="11" font-weight="800">+</text><line x1="-26" y1="-12" x2="-22" y2="-12" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-26" y1="12" x2="-22" y2="12" stroke="var(--vb-wire)" stroke-width="2"/><line x1="24" y1="0" x2="28" y2="0" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-gnd"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-11" y1="7" x2="11" y2="7" stroke="var(--vb-wire)" stroke-width="2.2"/><line x1="-7" y1="11.5" x2="7" y2="11.5" stroke="var(--vb-wire)" stroke-width="2"/><line x1="-3" y1="16" x2="3" y2="16" stroke="var(--vb-wire)" stroke-width="1.8"/></g>
+      <g id="sym-vdd"><line x1="0" y1="0" x2="0" y2="-11" stroke="var(--vb-rose)" stroke-width="2.2"/><line x1="-14" y1="-11" x2="14" y2="-11" stroke="var(--vb-rose)" stroke-width="2.6"/></g>
+      <g id="sym-dc"><line x1="0" y1="-20" x2="0" y2="-14" stroke="var(--vb-wire)" stroke-width="2"/><circle cx="0" cy="0" r="14" fill="none" stroke="var(--vb-accent)" stroke-width="2"/><text x="0" y="-3" text-anchor="middle" fill="var(--vb-rose)" font-size="11" font-weight="800">+</text><text x="0" y="10" text-anchor="middle" fill="var(--vb-ink)" font-size="11" font-weight="800">−</text><line x1="0" y1="14" x2="0" y2="20" stroke="var(--vb-wire)" stroke-width="2"/></g>
+      <g id="sym-ac"><line x1="0" y1="-20" x2="0" y2="-14" stroke="var(--vb-wire)" stroke-width="2"/><circle cx="0" cy="0" r="14" fill="none" stroke="var(--vb-accent)" stroke-width="2"/><text x="0" y="5" text-anchor="middle" fill="var(--vb-accent)" font-size="15" font-weight="700">~</text><line x1="0" y1="14" x2="0" y2="20" stroke="var(--vb-wire)" stroke-width="2"/></g>
+    </defs>
+  `;
+
+  function sanitizeClientSvgBody(raw) {
+    return String(raw || "")
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<foreignObject\b[^>]*>[\s\S]*?<\/foreignObject>/gi, "")
+      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/javascript\s*:/gi, "");
+  }
+
+  function buildCustomVisualPanelHtml(eid, st, isCustomBusy, hasAnyVisual) {
+    if (typeof window.canUseLearnConcept === "function" && !window.canUseLearnConcept()) return "";
+    const isOpen = Boolean(st.customOpen);
+    const mode = st.customMode || "auto";
+    return `
+      <div class="v71-custom-vis-box" data-vis-custom-eid="${escapeHtml(eid)}">
+        <div class="v71-custom-vis-head">
+          <div style="font-size:12.5px; color:var(--text-secondary);">
+            <strong style="color:var(--text-primary);">${hasAnyVisual ? "Need a clearer or custom engineering diagram?" : "Visual Reference"}</strong>
+            <span> Compile real LaTeX CircuiTikZ schematics, Kroki diagrams, textbook web figures, or free AI visuals.</span>
+          </div>
+          <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 11px; font-size:11.8px;" data-v71-toggle-custom="${escapeHtml(eid)}">
+            ${isOpen ? "Hide Options ▴" : "✦ Customize / Regenerate Visual"}
+          </button>
+        </div>
+        ${isOpen ? `
+          <div class="v71-custom-vis-form fade-in">
+            <div class="v71-custom-vis-modes" role="radiogroup" aria-label="Visual Engine">
+              ${[
+                ["auto", "Auto Best"],
+                ["circuitikz", "CircuiTikZ Schematic"],
+                ["web", "Web Diagrams"],
+                ["ai_img", "AI Visual (Free Cascade)"],
+                ["kroki", "Kroki (Timing / Block)"],
+                ["plot", "Math Plot"]
+              ].map(([mk, ml]) => `
+                <button type="button" class="chip-btn ${mode === mk ? "active" : ""}" style="font-size:11.4px; padding:4px 10px;" data-v71-cvis-mode="${mk}">${escapeHtml(ml)}</button>
+              `).join("")}
+            </div>
+            <div class="v71-custom-vis-row">
+              <input type="text"
+                     class="text-input"
+                     data-v71-cvis-desc="${escapeHtml(eid)}"
+                     maxlength="360"
+                     value="${escapeHtml(st.customDesc || "")}"
+                     placeholder="Describe exact schematic or visual (e.g. All CMOS logic gates NOT, NAND, NOR, OR, AND, XOR, XNOR)"
+                     ${isCustomBusy ? "disabled" : ""} />
+              <button type="button" class="btn btn-primary" style="min-height:36px; font-size:12.2px;" data-v71-cvis-go="${escapeHtml(eid)}" ${isCustomBusy ? "disabled" : ""}>
+                ${isCustomBusy
+                  ? `<svg class="icon icon-sm spinning" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Compiling &amp; Verifying…</span>`
+                  : `<span>Generate Visual</span>`}
+              </button>
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    `;
   }
 
   function buildInteractiveVisualCardHtml(entryRow, isGenerating = false) {
