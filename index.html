@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270101-4de34a82" />
+  <meta name="ee-build" content="v5.8.1-20270101-f9a9b211" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270101-4de34a82";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270101-f9a9b211";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -8446,6 +8446,308 @@ html.app-fullscreen .main-container {
   }
 }
 
+
+/* ==========================================================================
+   v7.1 MASTER DESIGN & UX POLISH:
+   1. Zero Unwanted Horizontal Formula Scrollbars (Fade-In ONLY While Scrolling)
+   2. App-Wide Hide Scrollbars Toggle (html[data-hide-scrollbars="true"])
+   3. Clean 4-Tab Settings Modal (Appearance | Study & Exam | AI & Tools | App)
+   4. Unified Studio-Grade 3-Tier Button & Toolbar Hierarchy (Laptop & Phone)
+   5. Floating Draggable VoltBot PYQ Tutor Window (Mouse + Touch)
+   6. Learn Concept Custom Visual Regenerator Panel
+   ========================================================================== */
+
+/* 1. Hide Horizontal Formula Scrollbar Completely by Default; Show ONLY While Actively Scrolling Genuine Overflow */
+.katex-display,
+.v5-eq-block,
+.v5-eq-math,
+.formula-cell-box {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.katex-display::-webkit-scrollbar,
+.v5-eq-block::-webkit-scrollbar,
+.v5-eq-math::-webkit-scrollbar,
+.formula-cell-box::-webkit-scrollbar {
+  height: 0 !important;
+  width: 0 !important;
+  background: transparent !important;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+}
+.katex-display.has-h-overflow.is-h-scrolling,
+.v5-eq-block.has-h-overflow.is-h-scrolling,
+.formula-cell-box.has-h-overflow.is-h-scrolling {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--accent) transparent !important;
+}
+.katex-display.has-h-overflow.is-h-scrolling::-webkit-scrollbar,
+.v5-eq-block.has-h-overflow.is-h-scrolling::-webkit-scrollbar,
+.formula-cell-box.has-h-overflow.is-h-scrolling::-webkit-scrollbar {
+  height: 4px !important;
+}
+.katex-display.has-h-overflow.is-h-scrolling::-webkit-scrollbar-thumb,
+.v5-eq-block.has-h-overflow.is-h-scrolling::-webkit-scrollbar-thumb,
+.formula-cell-box.has-h-overflow.is-h-scrolling::-webkit-scrollbar-thumb {
+  background: var(--accent) !important;
+  border-radius: 999px !important;
+}
+
+/* 2. Global Hide Scrollbars (Clean Edge-to-Edge Scroll — Desktop & Phone) */
+html[data-hide-scrollbars="true"],
+html[data-hide-scrollbars="true"] body,
+html[data-hide-scrollbars="true"] * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html[data-hide-scrollbars="true"] ::-webkit-scrollbar,
+html[data-hide-scrollbars="true"] *::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+/* Still allow active horizontal formula indicator when genuinely scrolling a super-wide equation */
+html[data-hide-scrollbars="true"] .has-h-overflow.is-h-scrolling::-webkit-scrollbar {
+  display: block !important;
+  height: 4px !important;
+}
+
+/* 3. Clean 4-Tab Settings Modal (#settingsModal) */
+#settingsModal .modal-dialog {
+  max-width: 640px !important;
+}
+.v71-settings-tabs {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.v71-stab-btn {
+  min-height: 33px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.2px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+.v71-stab-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.v71-stab-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.v71-settings-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.v71-settings-pane.hidden {
+  display: none !important;
+}
+@media (max-width: 560px) {
+  .v71-settings-tabs {
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .v71-stab-btn {
+    min-height: 32px;
+    padding: 4px 4px;
+    font-size: 11.2px;
+  }
+}
+
+/* 4. Unified Studio-Grade 3-Tier Button & Toolbar Hierarchy */
+.v61-concept-sticky-head {
+  padding: 13px 18px 11px !important;
+  gap: 9px !important;
+}
+.v62-concept-act-btns {
+  gap: 6px !important;
+}
+.v62-concept-act-btns .btn,
+.v62-concept-act-btns .v67-pdf-btn,
+.v62-concept-act-btns .v62-btn-del-soft,
+.v62-concept-act-btns .v62-btn-del-solid {
+  min-height: 31px !important;
+  border-radius: 8px !important;
+  font-size: 11.8px !important;
+  font-weight: 700 !important;
+}
+.v62-btn-del-soft {
+  background: transparent !important;
+  border: 1px solid rgba(244, 63, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+.v62-btn-del-solid {
+  background: rgba(225, 29, 72, 0.90) !important;
+  border: 1px solid rgba(251, 113, 133, 0.45) !important;
+  box-shadow: none !important;
+}
+
+/* Calm Hairline Studio Styling for Additional PYQ Finder & Stats */
+.v70-finder-card {
+  border: 1px solid var(--border-strong) !important;
+  background: var(--bg-surface) !important;
+  border-top: 3px solid var(--accent) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.v703-audit-card {
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border) !important;
+  border-left: 3px solid var(--emerald) !important;
+}
+.v70-paper-badge {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--accent-text) !important;
+}
+.v69-pyq-bot-btn {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-primary) !important;
+}
+.v69-pyq-bot-btn:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+  background: var(--accent-soft) !important;
+}
+
+/* 5. Floating Draggable VoltBot PYQ Tutor Window (Laptop Mouse + Phone Touch) */
+.v69-pyq-bot-drawer.is-floating {
+  position: fixed !important;
+  top: 72px;
+  right: 16px;
+  width: min(470px, calc(100vw - 20px));
+  max-height: min(76dvh, 620px);
+  margin: 0 !important;
+  z-index: 84;
+  background: var(--bg-surface) !important;
+  border: 1.5px solid var(--accent) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 !important;
+}
+.v69-pyq-bot-drawer.is-floating .v69-pyq-bot-head {
+  padding: 10px 13px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+.v71-pyq-bot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v69-pyq-bot-drawer.is-floating .v71-pyq-bot-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 13px 13px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.v71-bot-head-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.v71-bot-mini-btn {
+  min-height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+.v71-bot-mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+@media (max-width: 640px) {
+  .v69-pyq-bot-drawer.is-floating {
+    left: 10px;
+    right: 10px;
+    top: 60px;
+    width: auto;
+    max-height: 74dvh;
+  }
+}
+
+/* 6. Learn Concept Custom Visual Regenerator Panel */
+.v71-custom-vis-box {
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.v71-custom-vis-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v71-custom-vis-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.v71-custom-vis-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v71-custom-vis-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.v71-custom-vis-row .text-input {
+  flex: 1 1 220px;
+  min-height: 36px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .v71-custom-vis-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -8764,7 +9066,7 @@ overflow: hidden !important;
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
             <span>Sources</span>
           </button>
-          <button type="button" id="drawerSettingsBtn" class="btn btn-subtle" title="Display &amp; Backup Settings">
+          <button type="button" id="drawerSettingsBtn" class="btn btn-subtle" title="Settings">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span>Settings</span>
           </button>
@@ -9256,7 +9558,7 @@ overflow: hidden !important;
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3>Display &amp; Backup Settings</h3>
+        <h3>Settings</h3>
         <button type="button" id="closeSettingsModal" class="icon-btn icon-ghost" aria-label="Close">
           <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
@@ -9367,6 +9669,17 @@ overflow: hidden !important;
             <input type="date" id="settingsExamDateInput" class="text-input" style="min-height:34px; padding:0 8px; width:152px;" />
           </div>
 
+          <div class="setting-row" id="settingRowHideScrollbars">
+            <div>
+              <div class="setting-title">Hide Scrollbars (Clean Edge-to-Edge Scroll)</div>
+              <div class="setting-desc">Makes vertical &amp; panel scrollbars invisible while keeping smooth mouse-wheel and touch scrolling everywhere.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleHideScrollbars" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
           <div class="setting-row">
             <div>
               <div class="setting-title">Auto-Fullscreen on Open</div>
@@ -9462,6 +9775,17 @@ overflow: hidden !important;
               <span class="slider"></span>
             </label>
           </div>
+
+          <div class="setting-row" id="settingRowVoltBotFloat">
+            <div>
+              <div class="setting-title">Floating Draggable VoltBot PYQ Tutor</div>
+              <div class="setting-desc">OFF: docks cleanly below the active question · ON: movable floating tutor window on laptop &amp; phone.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleVoltBotFloat" />
+              <span class="slider"></span>
+            </label>
+          </div>
         </div>
 
         <div class="settings-group" id="settingsNotifGroup">
@@ -9506,7 +9830,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-4de34a82</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270101-f9a9b211</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -9775,7 +10099,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-01 10:06:55 */
+/* EE Studio Compiled Bundle — Built 2027-01-01 14:07:30 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -9980,7 +10304,9 @@ const state = {
     screenBreakEnabled: savedSettings.screenBreakEnabled !== false,
     screenBreakMinutes: Math.max(15, Math.min(360, Number(savedSettings.screenBreakMinutes) || 120)),
     focusCustomWorkMin: Math.max(1, Math.min(240, Number(savedSettings.focusCustomWorkMin) || 45)),
-    focusCustomBreakMin: Math.max(0, Math.min(60, Number(savedSettings.focusCustomBreakMin) || 10))
+    focusCustomBreakMin: Math.max(0, Math.min(60, Number(savedSettings.focusCustomBreakMin) || 10)),
+    hideScrollbars: savedSettings.hideScrollbars !== false,
+    voltBotFloating: Boolean(savedSettings.voltBotFloating)
   },
 
   // Synced Data Banks
@@ -10928,6 +11254,9 @@ async function handleNotificationActionBtnClick() {
       showToast("Could not request notification permission.");
     }
     syncNotificationSettingsUI();
+  applyHideScrollbarsUI();
+  initEquationScrollGlowObserver();
+  upgradeSettingsModalToTabsV71();
     return;
   }
 
@@ -10993,6 +11322,204 @@ function eeHasActiveAiJobs() {
 window.eeRegisterAiJob = eeRegisterAiJob;
 window.eeFinishAiJob = eeFinishAiJob;
 window.eeHasActiveAiJobs = eeHasActiveAiJobs;
+
+// 10D. v7.1 SMART ANCHOR SCROLLING, HIDE SCROLLBARS, EQUATION SCROLL GLOW & TABBED SETTINGS
+function applyHideScrollbarsUI() {
+  const on = state.settings?.hideScrollbars !== false;
+  document.documentElement.setAttribute("data-hide-scrollbars", on ? "true" : "false");
+  const chk = document.getElementById("toggleHideScrollbars");
+  if (chk) chk.checked = on;
+}
+
+/**
+ * Unified topbar-aware smooth anchor scroller used across PYQ Arena, Additional
+ * PYQ, Formulas, Concepts, Notes, AI Tutor, Study, Scribble Pad & VoltBot so
+ * clicking Next/Prev or opening a tool never jumps back to the top filter bar.
+ */
+function eeScrollToTarget(targetOrSelector, extraPad = 12) {
+  try {
+    const el = typeof targetOrSelector === "string"
+      ? document.querySelector(targetOrSelector)
+      : targetOrSelector;
+    if (!el || typeof el.getBoundingClientRect !== "function") return;
+    const tb = document.getElementById("mainTopbar");
+    const tbH = tb ? Math.ceil(tb.getBoundingClientRect().height) : 56;
+    const rect = el.getBoundingClientRect();
+    const absTop = rect.top + (window.scrollY || window.pageYOffset || 0);
+    const destY = Math.max(0, Math.round(absTop - tbH - extraPad));
+    window.scrollTo({ top: destY, behavior: "smooth" });
+  } catch { /* ignore */ }
+}
+
+/**
+ * Fades in a sleek 4px horizontal scrollbar ONLY during active horizontal
+ * scrolling of a genuinely overflowing formula container (>4px overflow).
+ */
+function initEquationScrollGlowObserver() {
+  if (window.__v71EqScrollBound) return;
+  window.__v71EqScrollBound = true;
+  const timers = new WeakMap();
+  document.addEventListener("scroll", (e) => {
+    const t = e.target;
+    if (!t || !(t instanceof Element)) return;
+    if (!t.matches(".katex-display, .v5-eq-block, .formula-cell-box")) return;
+    if (t.scrollWidth <= t.clientWidth + 4) {
+      t.classList.remove("has-h-overflow", "is-h-scrolling");
+      return;
+    }
+    t.classList.add("has-h-overflow", "is-h-scrolling");
+    const prev = timers.get(t);
+    if (prev) clearTimeout(prev);
+    timers.set(t, setTimeout(() => t.classList.remove("is-h-scrolling"), 700));
+  }, true);
+}
+
+/**
+ * Non-destructively organizes #settingsModal into 4 crisp tabs:
+ *   Appearance | Study & Exam | AI & Tools | App & Data
+ * Moves existing DOM rows cleanly without cloning, preserving 100% of bound
+ * event listeners across all modules!
+ */
+let v71ActiveSettingsTab = "appearance";
+
+function switchSettingsTabV71(tabKey) {
+  v71ActiveSettingsTab = tabKey || "appearance";
+  const modal = document.getElementById("settingsModal");
+  if (!modal) return;
+  modal.querySelectorAll("[data-v71-stab]").forEach(btn => {
+    const on = btn.dataset.v71Stab === v71ActiveSettingsTab;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  modal.querySelectorAll("[data-v71-spane]").forEach(pane => {
+    pane.classList.toggle("hidden", pane.dataset.v71Spane !== v71ActiveSettingsTab);
+  });
+  const scrollWrap = modal.querySelector(".settings-sections");
+  if (scrollWrap) scrollWrap.scrollTop = 0;
+}
+
+function upgradeSettingsModalToTabsV71() {
+  const modal = document.getElementById("settingsModal");
+  if (!modal) return;
+
+  // Ensure crisp title
+  const h3 = modal.querySelector(".modal-head h3");
+  if (h3) h3.textContent = "Settings";
+
+  // Bind new v7.1 settings switches
+  const hsChk = document.getElementById("toggleHideScrollbars");
+  if (hsChk) {
+    hsChk.checked = state.settings?.hideScrollbars !== false;
+    hsChk.onchange = (e) => {
+      state.settings.hideScrollbars = e.target.checked;
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      applyHideScrollbarsUI();
+      showToast(state.settings.hideScrollbars ? "Clean Edge-to-Edge Scroll ON" : "Standard Scrollbars Visible");
+    };
+  }
+  const vbChk = document.getElementById("toggleVoltBotFloat");
+  if (vbChk) {
+    vbChk.checked = Boolean(state.settings?.voltBotFloating);
+    vbChk.onchange = (e) => {
+      state.settings.voltBotFloating = e.target.checked;
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      window.syncVoltBotFloatingUI?.();
+      showToast(state.settings.voltBotFloating ? "VoltBot PYQ Tutor: Floating Draggable Window" : "VoltBot PYQ Tutor: Docked Below Question");
+    };
+  }
+
+  if (modal.dataset.v71Tabbed === "1") return;
+  const head = modal.querySelector(".modal-head");
+  const sectionsHost = modal.querySelector(".settings-sections");
+  if (!head || !sectionsHost) return;
+  modal.dataset.v71Tabbed = "1";
+
+  // Insert pinned 4-tab switcher directly below sticky Settings header
+  const tabBar = document.createElement("div");
+  tabBar.className = "v71-settings-tabs";
+  tabBar.setAttribute("role", "tablist");
+  tabBar.innerHTML = `
+    <button type="button" class="v71-stab-btn is-active" role="tab" data-v71-stab="appearance">Appearance</button>
+    <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="study">Study &amp; Exam</button>
+    <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="ai_tools">AI &amp; Tools</button>
+    <button type="button" class="v71-stab-btn" role="tab" data-v71-stab="app_data">App &amp; Data</button>
+  `;
+  head.insertAdjacentElement("afterend", tabBar);
+
+  const panes = {
+    appearance: document.createElement("div"),
+    study: document.createElement("div"),
+    ai_tools: document.createElement("div"),
+    app_data: document.createElement("div")
+  };
+  Object.entries(panes).forEach(([k, el]) => {
+    el.className = "v71-settings-pane" + (k === "appearance" ? "" : " hidden");
+    el.dataset.v71Spane = k;
+  });
+
+  // Helper to create tidy sub-group containers inside each tab
+  const mkGroup = (title) => {
+    const g = document.createElement("div");
+    g.className = "settings-group";
+    g.innerHTML = `<div class="settings-group-title">${title}</div>`;
+    return g;
+  };
+  const gApp = mkGroup("Display & Visuals");
+  const gStudy = mkGroup("Exam, Countdown & Wellness");
+  const gTools = mkGroup("VoltBot AI & Rough-Work Pad");
+
+  // Classify every existing .settings-group cleanly without losing any event listeners
+  const existingGroups = [...sectionsHost.querySelectorAll(":scope > .settings-group")];
+  const movedRows = new Set();
+
+  const pullRowByChildId = (id, destGroup) => {
+    const el = document.getElementById(id);
+    const row = el ? el.closest(".setting-row") : null;
+    if (row && !movedRows.has(row)) {
+      movedRows.add(row);
+      destGroup.appendChild(row);
+    }
+  };
+
+  // Pull specific rows into their exact logical tabs
+  ["toggleHideScrollbars", "toggleAutoFullscreen", "toggleDarkInk", "toggleZenMode", "examScaleRange", "solFontRange"].forEach(id => pullRowByChildId(id, gApp));
+  ["settingsExamDateInput", "toggleNatMouseOnly", "toggleScreenBreak", "selectScreenBreakPreset", "toggleSoloLock"].forEach(id => pullRowByChildId(id, gStudy));
+  ["toggleVoltBotFloat", "toggleScribblePad", "selectScribbleSize", "toggleScribblePalm", "toggleScribbleFloat"].forEach(id => pullRowByChildId(id, gTools));
+
+  for (const grp of existingGroups) {
+    const txt = String(grp.querySelector(".settings-group-title")?.textContent || "").toLowerCase();
+    const hasChild = (sel) => Boolean(grp.querySelector(sel));
+    if (hasChild("#themeGrid") || /theme|appearance|display|font|visual/.test(txt)) {
+      panes.appearance.appendChild(grp);
+    } else if (grp.id === "settingsNotifGroup" || /notif|alert/.test(txt)) {
+      panes.ai_tools.appendChild(grp);
+    } else if (hasChild("#settingsInstallAppBtn, #settingsExportBackupBtn, #settingsCheckUpdateBtn") || /backup|update|install|data|device/.test(txt)) {
+      panes.app_data.appendChild(grp);
+    } else if (/focus|exam|study|countdown|rough|scribble/.test(txt)) {
+      if (grp.querySelector(".setting-row")) panes.study.appendChild(grp);
+      else grp.remove();
+    } else {
+      if (grp.querySelector(".setting-row, .theme-grid, button, input, select")) panes.app_data.appendChild(grp);
+      else grp.remove();
+    }
+  }
+
+  if (gApp.querySelector(".setting-row")) panes.appearance.appendChild(gApp);
+  if (gStudy.querySelector(".setting-row")) panes.study.prepend(gStudy);
+  if (gTools.querySelector(".setting-row")) panes.ai_tools.prepend(gTools);
+
+  sectionsHost.innerHTML = "";
+  Object.values(panes).forEach(el => sectionsHost.appendChild(el));
+
+  tabBar.querySelectorAll("[data-v71-stab]").forEach(btn => {
+    btn.onclick = () => switchSettingsTabV71(btn.dataset.v71Stab);
+  });
+  switchSettingsTabV71(v71ActiveSettingsTab);
+}
+
+window.applyHideScrollbarsUI = applyHideScrollbarsUI;
+window.eeScrollToTarget = eeScrollToTarget;
+window.switchSettingsTabV71 = switchSettingsTabV71;
 
 // 10. USERNAME + PASSWORD AUTHENTICATION FLOW
 function setAuthError(msg) {
@@ -11491,6 +12018,7 @@ function repairBareLatexOperatorsClient(tex) {
 
   // 0b. v7.0.5 Glued EE phasor angles & units (10angle 30^{circ}Omega, 40angle- 45^{circ}Omega, 1Omega, 10kOmega, 10muF)
   s = s
+    .replace(/(\d+(?:\.\d+)?)\s*imes(?=\s*[-+0-9A-Za-z\\(])/g, "$1 \\times ")
     .replace(/(\d+(?:\.\d+)?)\s*\\?angle\s*([-+]?)\s*(\d)/g, "$1 \\angle $2$3")
     .replace(/([0-9\)]|\^\{\\circ\})\s*([kKmM])\s*\\?Omega(?![a-zA-Z])/g, "$1\\,\\text{$2}\\Omega")
     .replace(/([0-9\)]|\^\{\\circ\})\s*\\?Omega(?![a-zA-Z])/g, "$1\\,\\Omega")
@@ -11926,6 +12454,9 @@ const BARE_MATH_RE = new RegExp([
   String.raw`\b[a-zA-Z]\s+(?:geq|leq|neq|ge|le|ne|<=|>=|!=)\s+[-+]?(?:\d+(?:\.\d+)?|\\infty|infty)\b`,
   String.raw`\b\\?sqrt\([^()]{1,48}\)`,
 
+  // 3a1. v7.1 Repair unwrapped eaten \times (e.g. 7.5imes10^{-3})
+  String.raw`\d+(?:\.\d+)?\s*imes\s*10(?:\^\{?[-+]?\d+\}?)?`,
+
   // 3a2. v7.0.5 Unwrapped EE phasors, degrees & bare Omega/mu units in prose/options (10angle 30^{circ}Omega, 1Omega, 0Omega)
   String.raw`-?\d+(?:\.\d+)?\s*(?:\\?angle|∠)\s*[-+]?\s*\d+(?:\.\d+)?(?:\s*\^\s*(?:\{\s*\\?circ\s*\}|\\?circ)|°)?(?:\s*(?:[kKmMµμnNpP]?(?:\\?Omega|Ω)|[kKmM]?[VAWF]|Hz|kHz|MHz))?`,
   String.raw`-?\d+(?:\.\d+)?(?:\s*[kKmM])?\s*Omega\b`,
@@ -12025,8 +12556,12 @@ function renderBareMathOnly(segment) {
         .replace(/\\ /g, " ");
       out += escapeHtml(plain).replace(/\n/g, "<br>");
     }
-    const normTok = normalizeBareMathToken(m[0]);
-    out += wrapInlineAtomicMath(normTok, katexToHtml(normTok, false));
+    if (/^[A-Z]{2,}_[A-Z0-9_]{2,}$/.test(m[0])) {
+      out += escapeHtml(m[0]);
+    } else {
+      const normTok = normalizeBareMathToken(m[0]);
+      out += wrapInlineAtomicMath(normTok, katexToHtml(normTok, false));
+    }
     last = BARE_MATH_RE.lastIndex;
   }
   if (last < cleanedSeg.length) {
@@ -12227,6 +12762,8 @@ function openSettingsModal() {
   if (notEl) notEl.checked = state.settings.openNotation;
   syncNatSettingsUI();
   syncNotificationSettingsUI();
+  upgradeSettingsModalToTabsV71();
+  applyHideScrollbarsUI();
   applyExamScale(state.settings.examScale);
   document.getElementById("settingsModal")?.classList.add("open");
 }
@@ -23535,21 +24072,56 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function fitWideEquations(rootEl = document) {
     requestAnimationFrame(() => {
-      (rootEl || document).querySelectorAll(".formula-cell-box, .math-stage, .v5-eq-block").forEach(box => {
-        const target = box.querySelector(".katex-display, .katex");
+      (rootEl || document).querySelectorAll(".formula-cell-box, .math-stage, .v5-eq-block, .katex-display").forEach(box => {
+        const isDisp = box.classList.contains("katex-display");
+        const target = isDisp ? (box.querySelector(".katex") || box) : box.querySelector(".katex-display, .katex");
         if (!target) return;
         target.style.fontSize = "";
-        const pad = box.classList.contains("v5-eq-block") ? 28 : 8;
+        const pad = box.classList.contains("v5-eq-block") ? 24 : (isDisp ? 6 : 8);
         const availW = Math.max(80, box.clientWidth - pad);
         const contentW = target.scrollWidth;
         if (contentW > availW + 2) {
           const ratio = Math.max(0.56, Math.min(1, (availW / contentW) * 0.96));
           target.style.fontSize = `${ratio.toFixed(3)}em`;
         }
+        // Tag .has-h-overflow strictly when genuine overflow (>4px) still exists after scaling
+        const postOverflow = box.scrollWidth > box.clientWidth + 4;
+        box.classList.toggle("has-h-overflow", postOverflow);
+        if (!postOverflow) box.classList.remove("is-h-scrolling");
       });
     });
   }
   window.fitWideEquations = fitWideEquations;
+
+  // v7.1 Smart Anchor Scrolling in PYQ Arena (Next/Prev -> Active Question Card; Solution -> Solution Pane)
+  window.addEventListener("DOMContentLoaded", () => {
+    const pyqStage = document.getElementById("pyqStageContainer");
+    if (!pyqStage || pyqStage.dataset.v71ScrollHook === "1") return;
+    pyqStage.dataset.v71ScrollHook = "1";
+
+    pyqStage.addEventListener("click", (e) => {
+      const btn = e.target?.closest?.("button");
+      if (!btn) return;
+      const id = String(btn.id || "");
+      const txt = String(btn.textContent || "").trim();
+
+      if (
+        id === "pNextBtn" || id === "pPrevBtn" ||
+        id === "orderNextBtn" || id === "orderPrevBtn" ||
+        /^(?:next|prev|←\s*prev|next\s*→|prev\s*<|next\s*>|<\s*prev)$/i.test(txt)
+      ) {
+        setTimeout(() => {
+          const card = document.querySelector("#pyqStageContainer .pyq-card, #pyqStageContainer .surface-card");
+          if (card) window.eeScrollToTarget?.(card, 12);
+        }, 70);
+      } else if (id === "toggleStepsBtn" || id === "revealSolveBtn") {
+        setTimeout(() => {
+          const sol = document.querySelector("#pyqStageContainer .v5-sol-article, #pyqStageContainer .sol-box, #pyqStageContainer .v5-sol-shell");
+          if (sol) window.eeScrollToTarget?.(sol, 14);
+        }, 140);
+      }
+    });
+  });
 
   const origRenderFormulasReference = renderFormulasReference;
   renderFormulasReference = function renderFormulasReferenceV58() {
@@ -34528,7 +35100,8 @@ window.addEventListener("DOMContentLoaded", () => {
     ` : "";
 
     const isVisLoading = Boolean(visualExplainInFlight[String(activeRow.id)]);
-    const hasVisualSpec = Boolean(c.visual_spec && typeof c.visual_spec === "object");
+    const specTypeLow = String(c.visual_spec?.type || "").toLowerCase();
+    const hasVisualSpec = Boolean(c.visual_spec && typeof c.visual_spec === "object" && specTypeLow !== "mosfet_logic" && specTypeLow !== "circuit_schematic");
     const interactiveVisualHtml = typeof window.buildInteractiveVisualCardHtml === "function"
       ? window.buildInteractiveVisualCardHtml(activeRow, isVisLoading)
       : visualBlockHtml;
@@ -34652,6 +35225,65 @@ window.addEventListener("DOMContentLoaded", () => {
 
     window.fitWideEquations?.(bodyEl);
   }
+
+  const customVisualInFlight = {};
+
+  function requestCustomConceptVisual(qid, entryRow, visualMode = "auto", customDescription = "") {
+    if (!qid || !entryRow || !entryRow.id) return;
+    if (!canAiConcept()) {
+      showToast("AI visual regeneration is disabled for your account.");
+      return;
+    }
+    const eid = String(entryRow.id);
+    if (customVisualInFlight[eid]) return;
+
+    customVisualInFlight[eid] = true;
+    window.__v71CustomVisualLoadingMap = customVisualInFlight;
+    if (v60.conceptQid === qid && document.getElementById("conceptModal")?.classList.contains("open")) {
+      renderConceptModalBody();
+    }
+
+    const ctrl = new AbortController();
+    const jobId = `custom_vis::${eid}`;
+    window.eeRegisterAiJob?.(jobId, {
+      label: "Customizing Concept Visual",
+      mode: "custom_visual_regen",
+      controller: ctrl,
+      onOpen: () => openLearnConceptModal(qid, false, entryRow.concept_key || "")
+    });
+
+    callLearnConceptEdge({
+      question_id: qid,
+      mode: "custom_visual_regen",
+      entry_id: eid,
+      visual_mode: String(visualMode || "auto").toLowerCase(),
+      custom_description: String(customDescription || "").trim().slice(0, 320)
+    }, ctrl.signal)
+      .then((res) => {
+        delete customVisualInFlight[eid];
+        window.eeFinishAiJob?.(jobId);
+        if (res?.preferred_tab && typeof window.setVisualCardActiveTab === "function") {
+          window.setVisualCardActiveTab(eid, res.preferred_tab);
+        }
+        if (v60.conceptQid === qid && document.getElementById("conceptModal")?.classList.contains("open")) {
+          renderConceptModalBody();
+        }
+        showToast(res?.visual_summary || "Visual updated!");
+      })
+      .catch((err) => {
+        delete customVisualInFlight[eid];
+        window.eeFinishAiJob?.(jobId);
+        if (v60.conceptQid === qid && document.getElementById("conceptModal")?.classList.contains("open")) {
+          renderConceptModalBody();
+        }
+        if (err?.name !== "AbortError") {
+          showToast(err?.message || "Could not regenerate visual right now.");
+        }
+      });
+  }
+
+  window.requestCustomConceptVisual = requestCustomConceptVisual;
+  window.__v71CustomVisualLoadingMap = customVisualInFlight;
 
   window.openLearnConceptModal = openLearnConceptModal;
   window.callLearnConceptEdge = callLearnConceptEdge;
@@ -37767,7 +38399,13 @@ window.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(() => {
       redrawScribbleCanvas();
       if (!state.settings.scribbleFloating && !readOnly) {
-        root?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (state.activeExam) {
+          root?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (typeof window.eeScrollToTarget === "function") {
+          window.eeScrollToTarget(root, 12);
+        } else {
+          root?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
     });
   }
@@ -39494,10 +40132,10 @@ window.addEventListener("DOMContentLoaded", () => {
     const t = String(spec.type || "").toLowerCase();
 
     if (t === "power_sld")         return renderPowerSld(spec, st, pal);
-    if (t === "circuit_schematic") return renderCircuitSchematic(spec, st, pal);
+    if (t === "circuit_schematic") return ""; // Retired in v7.1 -> uses Uploaded Figures / Web Diagrams / FLUX
     if (t === "plane_plot")        return renderPlanePlot(spec, st, pal);
     if (t === "waveform_plot")     return renderWaveformPlot(spec, st, pal);
-    if (t === "mosfet_logic")      return renderMosfetLogic(spec, st, pal);
+    if (t === "mosfet_logic")      return ""; // Retired in v7.1 -> uses Uploaded Figures / Web Diagrams / FLUX
     if (t === "phasor_vector")     return renderPhasorVector(spec, st, pal);
     if (t === "bode_freq")         return renderBodeFreq(spec, st, pal);
     if (t === "signal_flow")       return renderSignalFlow(spec, st, pal);
@@ -39510,46 +40148,117 @@ window.addEventListener("DOMContentLoaded", () => {
     return svgStr ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr) : "";
   }
 
-  const cardViewState = {}; // { [entryId]: { tab: "interactive"|"uploaded"|"ai_img"|"web", stepIdx: 0..N|-1, upIdx: 0 } }
+  const cardViewState = {}; // { [entryId]: { tab: "uploaded"|"interactive"|"web"|"ai_img", stepIdx: 0..N|-1, upIdx: 0, webIdx: 0, customOpen: false, customMode: "auto", customDesc: "" } }
+
+  function setVisualCardActiveTab(eid, tabId) {
+    const k = String(eid || "vis");
+    if (!cardViewState[k]) cardViewState[k] = { tab: tabId, stepIdx: 0, upIdx: 0, webIdx: 0, customOpen: false, customMode: "auto", customDesc: "" };
+    else cardViewState[k].tab = tabId;
+  }
+  window.setVisualCardActiveTab = setVisualCardActiveTab;
+
+  function buildCustomVisualPanelHtml(eid, st, isCustomBusy, hasAnyVisual) {
+    if (typeof window.canUseLearnConcept === "function" && !window.canUseLearnConcept()) return "";
+    const isOpen = Boolean(st.customOpen);
+    const mode = st.customMode || "auto";
+    return `
+      <div class="v71-custom-vis-box" data-vis-custom-eid="${escapeHtml(eid)}">
+        <div class="v71-custom-vis-head">
+          <div style="font-size:12.5px; color:var(--text-secondary);">
+            <strong style="color:var(--text-primary);">${hasAnyVisual ? "Need a clearer or different diagram?" : "Visual Reference"}</strong>
+            <span> Pull authentic engineering diagrams from the web or generate a custom illustration.</span>
+          </div>
+          <button type="button" class="btn btn-subtle" style="min-height:30px; padding:0 11px; font-size:11.8px;" data-v71-toggle-custom="${escapeHtml(eid)}">
+            ${isOpen ? "Hide Options ▴" : "✦ Customize / Regenerate Visual"}
+          </button>
+        </div>
+        ${isOpen ? `
+          <div class="v71-custom-vis-form fade-in">
+            <div class="v71-custom-vis-modes" role="radiogroup" aria-label="Visual Source Mode">
+              ${[
+                ["auto", "Auto Best (Web + FLUX)"],
+                ["web", "Web Diagrams"],
+                ["flux", "AI Visual (FLUX)"],
+                ["plot", "Math Plot"]
+              ].map(([mk, ml]) => `
+                <button type="button" class="chip-btn ${mode === mk ? "active" : ""}" style="font-size:11.5px; padding:4px 10px;" data-v71-cvis-mode="${mk}">${escapeHtml(ml)}</button>
+              `).join("")}
+            </div>
+            <div class="v71-custom-vis-row">
+              <input type="text"
+                     class="text-input"
+                     data-v71-cvis-desc="${escapeHtml(eid)}"
+                     maxlength="300"
+                     value="${escapeHtml(st.customDesc || "")}"
+                     placeholder="Optional: describe exact circuit/plot to show (e.g. series-parallel NMOS gate for Y=(AB+C)')"
+                     ${isCustomBusy ? "disabled" : ""} />
+              <button type="button" class="btn btn-primary" style="min-height:36px; font-size:12.2px;" data-v71-cvis-go="${escapeHtml(eid)}" ${isCustomBusy ? "disabled" : ""}>
+                ${isCustomBusy
+                  ? `<svg class="icon icon-sm spinning" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Generating…</span>`
+                  : `<span>Generate Visual</span>`}
+              </button>
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
 
   function buildInteractiveVisualCardHtml(entryRow, isGenerating = false) {
     const eid = String(entryRow?.id || "vis");
     const c = entryRow?.concept_json || {};
-    const spec = c.visual_spec && typeof c.visual_spec === "object" ? c.visual_spec : null;
+    const rawSpec = c.visual_spec && typeof c.visual_spec === "object" ? c.visual_spec : null;
+    const rawSpecType = String(rawSpec?.type || "").toLowerCase();
+    // Strictly retire broken hardcoded fake-circuit SVG boxes (mosfet_logic & circuit_schematic)
+    const spec = rawSpec && rawSpecType !== "mosfet_logic" && rawSpecType !== "circuit_schematic" ? rawSpec : null;
     const uploaded = Array.isArray(c.uploaded_diagrams) ? c.uploaded_diagrams.filter(im => im && im.url) : [];
     const aiIllus = c.ai_illustration && typeof c.ai_illustration === "object" && c.ai_illustration.url ? c.ai_illustration : null;
     const webImgs = Array.isArray(c.visual_images) ? c.visual_images.filter(im => im && im.url) : [];
+    const isCustomBusy = Boolean(window.__v71CustomVisualLoadingMap?.[eid]);
 
-    const hasAnyVisual = Boolean(spec || uploaded.length || aiIllus || webImgs.length);
+    const hasAnyVisual = Boolean(uploaded.length || spec || webImgs.length || aiIllus);
 
-    if (!hasAnyVisual && isGenerating) {
+    if (!cardViewState[eid]) {
+      const pref = String(c.preferred_visual_tab || "");
+      cardViewState[eid] = {
+        tab: pref || (uploaded.length ? "uploaded" : spec ? "interactive" : webImgs.length ? "web" : "ai_img"),
+        stepIdx: 0,
+        upIdx: 0,
+        webIdx: 0,
+        customOpen: false,
+        customMode: "auto",
+        customDesc: ""
+      };
+    }
+    const st = cardViewState[eid];
+
+    if (!hasAnyVisual && (isGenerating || isCustomBusy)) {
       return `
         <div class="v65-visual-card v65-vis-loading">
           <div style="display:flex; align-items:center; gap:9px;">
             <svg class="icon icon-sm spinning" style="color:var(--accent-text);" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             <div>
-              <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Building Visual Explanation (Uploaded Diagrams + IEEE Schematic)…</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">Checking your uploaded solution figures &amp; syncing step-by-step electrical labels</div>
+              <div style="font-size:13px; font-weight:700; color:var(--text-primary);">Preparing Verified Visual Explanation…</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Checking uploaded figures, authentic engineering diagrams &amp; exact math plotters</div>
             </div>
           </div>
         </div>
       `;
     }
 
-    if (!hasAnyVisual) return "";
-
-    const availableTabs = [];
-    if (spec) availableTabs.push({ id: "interactive", label: "Interactive Schematic" });
-    if (uploaded.length) availableTabs.push({ id: "uploaded", label: `Uploaded Figure${uploaded.length > 1 ? `s (${uploaded.length})` : ""}` });
-    if (aiIllus) availableTabs.push({ id: "ai_img", label: "AI Concept Visual" });
-    if (webImgs.length) availableTabs.push({ id: "web", label: `Web Ref (${webImgs.length})` });
-
-    if (!cardViewState[eid]) {
-      cardViewState[eid] = { tab: availableTabs[0]?.id || "interactive", stepIdx: 0, upIdx: 0 };
+    if (!hasAnyVisual) {
+      return buildCustomVisualPanelHtml(eid, st, isCustomBusy, false);
     }
-    const st = cardViewState[eid];
+
+    // Tab Priority: Verified Uploaded Figures FIRST -> Exact Math Plotter -> Web Reference -> AI FLUX
+    const availableTabs = [];
+    if (uploaded.length) availableTabs.push({ id: "uploaded", label: `Uploaded Figure${uploaded.length > 1 ? `s (${uploaded.length})` : ""}` });
+    if (spec) availableTabs.push({ id: "interactive", label: "Interactive Plot" });
+    if (webImgs.length) availableTabs.push({ id: "web", label: `Web Diagram${webImgs.length > 1 ? `s (${webImgs.length})` : ""}` });
+    if (aiIllus) availableTabs.push({ id: "ai_img", label: "AI Visual (FLUX)" });
+
     if (!availableTabs.some(t => t.id === st.tab)) {
-      st.tab = availableTabs[0]?.id || "interactive";
+      st.tab = availableTabs[0]?.id || "uploaded";
     }
 
     const darkInkOn = Boolean(state?.settings?.darkInkDiagrams);
@@ -39561,7 +40270,9 @@ window.addEventListener("DOMContentLoaded", () => {
       </div>
     ` : "";
 
-    // TIER 1: Supabase Uploaded Solution & Question Diagrams
+    const customPanelHtml = buildCustomVisualPanelHtml(eid, st, isCustomBusy, true);
+
+    // TIER 1: Verified Uploaded Solution & Question Figures
     if (st.tab === "uploaded" && uploaded.length) {
       const uIdx = Math.max(0, Math.min(uploaded.length - 1, Number(st.upIdx) || 0));
       const im = uploaded[uIdx];
@@ -39574,8 +40285,8 @@ window.addEventListener("DOMContentLoaded", () => {
           <div class="v5-fig-footer">
             <div class="v5-fig-meta-row">
               <span style="font-size:12.5px; font-weight:700; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="badge badge-cloud" style="padding:1px 7px; font-size:10px;">Verified Uploaded Figure${uploaded.length > 1 ? ` ${uIdx + 1}/${uploaded.length}` : ""}</span>
-                <span>${renderRichText(im.title || "Solution Diagram")}</span>
+                <span class="badge badge-cloud" style="padding:1px 7px; font-size:10px;">Verified Figure${uploaded.length > 1 ? ` ${uIdx + 1}/${uploaded.length}` : ""}</span>
+                <span>${renderRichText(im.title || "Reference Figure")}</span>
               </span>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
                 ${uploaded.length > 1 ? `<button type="button" class="v5-chip-btn" data-vis-next-up="1">Next Fig ›</button>` : ""}
@@ -39586,22 +40297,23 @@ window.addEventListener("DOMContentLoaded", () => {
             ${(im.caption || im.description) ? `<figcaption class="v5-fig-caption">${renderRichText(im.caption || im.description)}</figcaption>` : ""}
           </div>
         </figure>
+        ${customPanelHtml}
       `;
     }
 
-    // TIER 3: 2-Stage Prompt-Architect -> Free Cloudflare FLUX Conceptual Illustration
+    // TIER 3: Cloudflare FLUX AI Conceptual Visual
     if (st.tab === "ai_img" && aiIllus) {
       return `
         <figure class="v5-fig-clean v65-visual-card" data-vis-eid="${escapeHtml(eid)}">
           ${tabsHtml}
           <div class="v5-fig-surface" data-vis-zoom="${escapeHtml(aiIllus.url)}" title="Tap to zoom &amp; pan (100%–400%)">
-            <img src="${escapeHtml(aiIllus.url)}" alt="AI Concept Illustration" loading="lazy" />
+            <img src="${escapeHtml(aiIllus.url)}" alt="AI Concept Visual" loading="lazy" />
           </div>
           <div class="v5-fig-footer">
             <div class="v5-fig-meta-row">
               <span style="font-size:12.5px; font-weight:700; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="badge badge-accent" style="padding:1px 7px; font-size:10px;">AI Concept Visual</span>
-                <span>${renderRichText(aiIllus.caption || "Physical intuition illustration")}</span>
+                <span class="badge badge-accent" style="padding:1px 7px; font-size:10px;">AI Visual</span>
+                <span>${renderRichText(aiIllus.caption || "Conceptual illustration")}</span>
               </span>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
                 <button type="button" class="v5-chip-btn" data-vis-zoom="${escapeHtml(aiIllus.url)}">Zoom</button>
@@ -39609,22 +40321,28 @@ window.addEventListener("DOMContentLoaded", () => {
             </div>
           </div>
         </figure>
+        ${customPanelHtml}
       `;
     }
 
-    // TIER 4: Strict Relevance-Filtered Web Reference Diagram
+    // TIER 4: Authentic Google / Wikimedia Engineering Diagrams (supports cycling multiple hits!)
     if (st.tab === "web" && webImgs.length) {
-      const im = webImgs[0];
+      const wIdx = Math.max(0, Math.min(webImgs.length - 1, Number(st.webIdx) || 0));
+      const im = webImgs[wIdx];
       return `
         <figure class="v5-fig-clean v65-visual-card" data-vis-eid="${escapeHtml(eid)}">
           ${tabsHtml}
           <div class="v5-fig-surface" data-vis-zoom="${escapeHtml(im.url)}" title="Tap to zoom &amp; pan (100%–400%)">
-            <img src="${escapeHtml(im.url)}" alt="${escapeHtml(im.title || "Web Diagram")}" loading="lazy" />
+            <img src="${escapeHtml(im.url)}" alt="${escapeHtml(im.title || "Web Engineering Diagram")}" loading="lazy" />
           </div>
           <div class="v5-fig-footer">
             <div class="v5-fig-meta-row">
-              <span style="font-size:12.5px; font-weight:600; color:var(--text-primary);">${escapeHtml(im.title || "Verified Web Reference")}</span>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:12.5px; font-weight:600; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-illustrated" style="padding:1px 7px; font-size:10px;">Web Diagram${webImgs.length > 1 ? ` ${wIdx + 1}/${webImgs.length}` : ""}</span>
+                <span>${escapeHtml(im.title || "Engineering Reference")}</span>
+              </span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                ${webImgs.length > 1 ? `<button type="button" class="v5-chip-btn" data-vis-next-web="1">Next Diagram ›</button>` : ""}
                 <button type="button" class="v5-chip-btn ${darkInkOn ? "active" : ""}" data-toggle-dark-ink="1">Theme Ink</button>
                 <button type="button" class="v5-chip-btn" data-vis-zoom="${escapeHtml(im.url)}">Zoom</button>
                 ${im.source_url ? `<a href="${escapeHtml(im.source_url)}" target="_blank" rel="noopener noreferrer" class="v5-chip-btn" style="text-decoration:none;">Source ↗</a>` : ""}
@@ -39633,17 +40351,17 @@ window.addEventListener("DOMContentLoaded", () => {
             ${im.caption ? `<figcaption class="v5-fig-caption">${renderRichText(im.caption)}</figcaption>` : ""}
           </div>
         </figure>
+        ${customPanelHtml}
       `;
     }
 
-    // TIER 2: Fixed State-Evolving IEEE/IEC Interactive Schematic (with HTML+KaTeX stacked-fraction header)
-    if (!spec) return "";
+    // TIER 2: Exact Mathematical Plotters Only (Power SLD, Z/S-Plane, Waveforms, Phasors, Bode, SFG, K-Map)
+    if (!spec) return customPanelHtml;
     const steps = Array.isArray(spec.steps) ? spec.steps : [];
     if (st.stepIdx >= steps.length) st.stepIdx = -1;
-    // Keep full title inside zoomed SVG data URI, omit duplicate SVG title inline above KaTeX header
     __v69OmitSvgTitle = false;
     const zoomSvgStr = renderVisualSpecToSvg(spec, st.stepIdx, false);
-    if (!zoomSvgStr) return "";
+    if (!zoomSvgStr) return customPanelHtml;
     const svgUri = svgToSafeDataUrl(zoomSvgStr);
     __v69OmitSvgTitle = true;
     const inlineSvgStr = renderVisualSpecToSvg(spec, st.stepIdx, false);
@@ -39671,7 +40389,7 @@ window.addEventListener("DOMContentLoaded", () => {
           </div>
         ` : ""}
         ${katexTitleHtml}
-        <div class="v66-vis-svg-stage" data-vis-zoom="${escapeHtml(svgUri)}" title="Tap schematic to zoom &amp; pan (100%–400%)">
+        <div class="v66-vis-svg-stage" data-vis-zoom="${escapeHtml(svgUri)}" title="Tap diagram to zoom &amp; pan (100%–400%)">
           ${inlineSvgStr}
         </div>
         ${activeStep ? `
@@ -39687,60 +40405,79 @@ window.addEventListener("DOMContentLoaded", () => {
         <div class="v5-fig-footer">
           <div class="v5-fig-meta-row">
             <span style="font-size:12px; font-weight:700; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span class="badge badge-illustrated" style="padding:1px 7px; font-size:10px;">Live Schematic</span>
+              <span class="badge badge-illustrated" style="padding:1px 7px; font-size:10px;">Exact Plot</span>
               <span>${renderRichText(spec.caption || spec.title || "")}</span>
             </span>
             <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              <button type="button" class="v5-chip-btn ${darkInkOn ? "active" : ""}" data-toggle-dark-ink="1" title="Switch Light/Dark Schematic Canvas">Canvas Ink</button>
+              <button type="button" class="v5-chip-btn ${darkInkOn ? "active" : ""}" data-toggle-dark-ink="1" title="Switch Light/Dark Canvas">Canvas Ink</button>
               <button type="button" class="v5-chip-btn" data-vis-zoom="${escapeHtml(svgUri)}">Zoom</button>
             </div>
           </div>
         </div>
       </figure>
+      ${customPanelHtml}
     `;
   }
 
   function bindInteractiveVisualCardEvents(hostEl, entryRow, onRerender) {
     if (!hostEl || !entryRow) return;
     const eid = String(entryRow.id || "vis");
-    const card = hostEl.querySelector(`.v65-visual-card[data-vis-eid="${eid}"]`);
-    if (!card) return;
+    const qid = String(entryRow.question_id || "");
+    if (!cardViewState[eid]) {
+      cardViewState[eid] = { tab: "uploaded", stepIdx: 0, upIdx: 0, webIdx: 0, customOpen: false, customMode: "auto", customDesc: "" };
+    }
+    const st = cardViewState[eid];
     const uploaded = Array.isArray(entryRow?.concept_json?.uploaded_diagrams) ? entryRow.concept_json.uploaded_diagrams : [];
+    const webImgs = Array.isArray(entryRow?.concept_json?.visual_images) ? entryRow.concept_json.visual_images : [];
 
-    card.querySelectorAll("[data-vis-tab]").forEach(btn => {
-      btn.onclick = () => {
-        if (!cardViewState[eid]) cardViewState[eid] = { tab: "interactive", stepIdx: 0, upIdx: 0 };
-        cardViewState[eid].tab = btn.dataset.visTab;
-        if (typeof onRerender === "function") onRerender();
-      };
-    });
-    card.querySelectorAll("[data-vis-next-up]").forEach(btn => {
-      btn.onclick = () => {
-        if (!cardViewState[eid]) cardViewState[eid] = { tab: "uploaded", stepIdx: 0, upIdx: 0 };
-        cardViewState[eid].upIdx = ((Number(cardViewState[eid].upIdx) || 0) + 1) % Math.max(1, uploaded.length);
-        if (typeof onRerender === "function") onRerender();
-      };
-    });
-    card.querySelectorAll("[data-vis-step]").forEach(btn => {
-      btn.onclick = () => {
-        if (!cardViewState[eid]) cardViewState[eid] = { tab: "interactive", stepIdx: 0, upIdx: 0 };
-        cardViewState[eid].stepIdx = Number(btn.dataset.visStep);
-        if (typeof onRerender === "function") onRerender();
-      };
-    });
-    card.querySelectorAll("[data-vis-zoom]").forEach(el => {
-      el.onclick = (e) => {
-        e.stopPropagation();
-        openLightbox(el.dataset.visZoom);
-      };
-    });
-    card.querySelectorAll("[data-toggle-dark-ink]").forEach(btn => {
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        window.toggleDarkInkDiagrams?.();
-        if (typeof onRerender === "function") onRerender();
-      };
-    });
+    const card = hostEl.querySelector(`.v65-visual-card[data-vis-eid="${eid}"]`);
+    if (card) {
+      card.querySelectorAll("[data-vis-tab]").forEach(btn => {
+        btn.onclick = () => { st.tab = btn.dataset.visTab; onRerender?.(); };
+      });
+      card.querySelectorAll("[data-vis-next-up]").forEach(btn => {
+        btn.onclick = () => { st.upIdx = ((Number(st.upIdx) || 0) + 1) % Math.max(1, uploaded.length); onRerender?.(); };
+      });
+      card.querySelectorAll("[data-vis-next-web]").forEach(btn => {
+        btn.onclick = () => { st.webIdx = ((Number(st.webIdx) || 0) + 1) % Math.max(1, webImgs.length); onRerender?.(); };
+      });
+      card.querySelectorAll("[data-vis-step]").forEach(btn => {
+        btn.onclick = () => { st.stepIdx = Number(btn.dataset.visStep); onRerender?.(); };
+      });
+      card.querySelectorAll("[data-vis-zoom]").forEach(el => {
+        el.onclick = (e) => { e.stopPropagation(); openLightbox(el.dataset.visZoom); };
+      });
+      card.querySelectorAll("[data-toggle-dark-ink]").forEach(btn => {
+        btn.onclick = (e) => { e.stopPropagation(); window.toggleDarkInkDiagrams?.(); onRerender?.(); };
+      });
+    }
+
+    const cBox = hostEl.querySelector(`.v71-custom-vis-box[data-vis-custom-eid="${eid}"]`);
+    if (cBox) {
+      cBox.querySelector(`[data-v71-toggle-custom="${eid}"]`)?.addEventListener("click", () => {
+        st.customOpen = !st.customOpen;
+        onRerender?.();
+      });
+      cBox.querySelectorAll("[data-v71-cvis-mode]").forEach(btn => {
+        btn.onclick = () => {
+          st.customMode = btn.dataset.v71CvisMode;
+          cBox.querySelectorAll("[data-v71-cvis-mode]").forEach(b => b.classList.toggle("active", b === btn));
+        };
+      });
+      const dInp = cBox.querySelector(`[data-v71-cvis-desc="${eid}"]`);
+      if (dInp) {
+        dInp.oninput = (e) => { st.customDesc = e.target.value; };
+        dInp.onkeydown = (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            window.requestCustomConceptVisual?.(qid, entryRow, st.customMode, st.customDesc);
+          }
+        };
+      }
+      cBox.querySelector(`[data-v71-cvis-go="${eid}"]`)?.addEventListener("click", () => {
+        window.requestCustomConceptVisual?.(qid, entryRow, st.customMode, st.customDesc);
+      });
+    }
   }
 
   window.renderVisualSpecToSvg = renderVisualSpecToSvg;
@@ -42144,14 +42881,48 @@ window.addEventListener("DOMContentLoaded", () => {
   window.renderAiTutorHubView = renderAiTutorHubView;
 
   // --------------------------------------------------------------------------
-  // 6B. VOLTBOT INTERACTIVE TUTOR DIRECTLY INSIDE PYQ ARENA ("SOLVE PYQ")
-  //     Spoiler-free Hint 1, Hint 2, 1-Step-at-a-Time Walkthrough, Wrong-Answer
-  //     Diagnosis & Follow-Up Doubt Q&A (Strictly Practice-Only, Never in Tests!)
+  // 6B. v7.1 FLOATING DRAGGABLE VOLTBOT PYQ TUTOR + PERSISTENT PER-QUESTION
+  //     MEMORY (SAVED UNTIL MOVING TO NEXT QUESTION OR CLICKING CLEAR)
   // --------------------------------------------------------------------------
-  function getPyqBotState(qid) {
-    if (!vb.pyqBotMap[qid]) {
+  const V71_PYQ_BOT_MEM_KEY = "ee_studio_voltbot_pyq_mem_v71";
+  let v71BotPos = { left: null, top: null };
+  let v71LastActiveQid = "";
+
+  function loadPersistedPyqBotMem() {
+    const uid = state.currentUser?.id || "anon";
+    try {
+      const raw = localStorage.getItem(`${V71_PYQ_BOT_MEM_KEY}::${uid}`);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch { return null; }
+  }
+
+  function savePersistedPyqBotMem(qid, bs) {
+    const uid = state.currentUser?.id || "anon";
+    try {
+      if (!qid || !bs || (!bs.lastReply && (!bs.history || !bs.history.length))) {
+        localStorage.removeItem(`${V71_PYQ_BOT_MEM_KEY}::${uid}`);
+        return;
+      }
+      localStorage.setItem(`${V71_PYQ_BOT_MEM_KEY}::${uid}`, JSON.stringify({
+        qid: String(qid),
+        open: Boolean(bs.open),
+        walkSteps: Array.isArray(bs.walkSteps) ? bs.walkSteps : [],
+        walkIdx: Number(bs.walkIdx) || 0,
+        finalCheck: String(bs.finalCheck || ""),
+        lastReply: bs.lastReply || null,
+        history: Array.isArray(bs.history) ? bs.history.slice(-8) : [],
+        savedAt: Date.now()
+      }));
+    } catch { /* ignore */ }
+  }
+
+  function clearPersistedPyqBotMem(qid = "") {
+    const uid = state.currentUser?.id || "anon";
+    try { localStorage.removeItem(`${V71_PYQ_BOT_MEM_KEY}::${uid}`); } catch { /* ignore */ }
+    if (qid && vb.pyqBotMap[qid]) {
       vb.pyqBotMap[qid] = {
-        open: false,
+        open: Boolean(vb.pyqBotMap[qid].open),
         loading: false,
         error: "",
         walkSteps: [],
@@ -42161,7 +42932,77 @@ window.addEventListener("DOMContentLoaded", () => {
         history: []
       };
     }
-    return vb.pyqBotMap[qid];
+  }
+
+  function getPyqBotState(qid) {
+    const id = String(qid || "");
+    if (!vb.pyqBotMap[id]) {
+      const saved = loadPersistedPyqBotMem();
+      if (saved && saved.qid === id) {
+        vb.pyqBotMap[id] = {
+          open: Boolean(saved.open),
+          loading: false,
+          error: "",
+          walkSteps: Array.isArray(saved.walkSteps) ? saved.walkSteps : [],
+          walkIdx: Number(saved.walkIdx) || 0,
+          finalCheck: String(saved.finalCheck || ""),
+          lastReply: saved.lastReply || null,
+          history: Array.isArray(saved.history) ? saved.history : []
+        };
+      } else {
+        vb.pyqBotMap[id] = {
+          open: false,
+          loading: false,
+          error: "",
+          walkSteps: [],
+          walkIdx: 0,
+          finalCheck: "",
+          lastReply: null,
+          history: []
+        };
+      }
+    }
+    return vb.pyqBotMap[id];
+  }
+
+  function removeFloatingPyqBotFromBody() {
+    document.querySelectorAll("body > #v69PyqBotDrawer").forEach(el => el.remove());
+  }
+
+  function bindVoltBotDragHandle(drawer) {
+    const handle = drawer?.querySelector(".v69-pyq-bot-head");
+    if (!handle || handle.dataset.v71DragBound === "1") return;
+    handle.dataset.v71DragBound = "1";
+
+    handle.addEventListener("pointerdown", (e) => {
+      if (!drawer.classList.contains("is-floating")) return;
+      if (e.target.closest("button")) return;
+      e.preventDefault();
+      const rect = drawer.getBoundingClientRect();
+      const offX = e.clientX - rect.left;
+      const offY = e.clientY - rect.top;
+      try { handle.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+
+      const onMove = (ev) => {
+        const w = drawer.offsetWidth || rect.width;
+        const h = drawer.offsetHeight || rect.height;
+        const maxL = Math.max(8, window.innerWidth - w - 8);
+        const maxT = Math.max(54, window.innerHeight - Math.min(h, 240) - 8);
+        v71BotPos.left = Math.max(8, Math.min(maxL, Math.round(ev.clientX - offX)));
+        v71BotPos.top = Math.max(54, Math.min(maxT, Math.round(ev.clientY - offY)));
+        drawer.style.left = `${v71BotPos.left}px`;
+        drawer.style.top = `${v71BotPos.top}px`;
+        drawer.style.right = "auto";
+      };
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        window.removeEventListener("pointercancel", onUp);
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("pointercancel", onUp);
+    });
   }
 
   async function runPyqBotAction(q, action, customMsg = "") {
@@ -42172,12 +43013,12 @@ window.addEventListener("DOMContentLoaded", () => {
     bs.open = true;
     bs.loading = true;
     bs.error = "";
-    renderPyqBotDrawerInPlace(q);
+    renderPyqBotDrawerInPlace(q, false);
 
     const jobId = `pyqbot::${q.id}::${action}`;
     const ctrl = new AbortController();
     window.eeRegisterAiJob?.(jobId, {
-      label: `VoltBot PYQ Tutor`,
+      label: "VoltBot PYQ Tutor",
       mode: "pyq_tutor_chat",
       controller: ctrl
     });
@@ -42207,6 +43048,7 @@ window.addEventListener("DOMContentLoaded", () => {
           bs.walkIdx = 0;
           bs.finalCheck = t.final_check || "";
         }
+        savePersistedPyqBotMem(q.id, bs);
       } else {
         bs.error = "VoltBot returned an empty response. Please retry.";
       }
@@ -42217,29 +43059,64 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     } finally {
       bs.loading = false;
-      renderPyqBotDrawerInPlace(q);
+      renderPyqBotDrawerInPlace(q, false);
     }
   }
 
-  function renderPyqBotDrawerInPlace(q) {
+  function renderPyqBotDrawerInPlace(q, scrollIntoViewOnOpen = false) {
     const stage = document.getElementById("pyqStageContainer");
     if (!stage || !q) return;
     const bs = getPyqBotState(q.id);
-    const existing = stage.querySelector("#v69PyqBotDrawer");
+    const isFloat = Boolean(state.settings?.voltBotFloating);
+
+    const existingInStage = stage.querySelector("#v69PyqBotDrawer");
+    const existingInBody = document.querySelector("body > #v69PyqBotDrawer");
+
     if (!bs.open) {
-      existing?.remove();
+      existingInStage?.remove();
+      existingInBody?.remove();
       return;
     }
 
-    const drawer = existing || document.createElement("div");
-    drawer.id = "v69PyqBotDrawer";
-    drawer.className = "v69-pyq-bot-drawer fade-in";
+    let drawer = isFloat ? existingInBody : existingInStage;
+    if (isFloat && existingInStage) existingInStage.remove();
+    if (!isFloat && existingInBody) existingInBody.remove();
+
+    const wasCreated = !drawer;
+    if (!drawer) {
+      drawer = document.createElement("div");
+      drawer.id = "v69PyqBotDrawer";
+    }
+    drawer.className = `v69-pyq-bot-drawer fade-in${isFloat ? " is-floating" : ""}`;
+
+    if (isFloat) {
+      if (drawer.parentElement !== document.body) document.body.appendChild(drawer);
+      if (v71BotPos.left !== null && v71BotPos.top !== null) {
+        drawer.style.left = `${v71BotPos.left}px`;
+        drawer.style.top = `${v71BotPos.top}px`;
+        drawer.style.right = "auto";
+      } else {
+        drawer.style.left = "";
+        drawer.style.top = "";
+        drawer.style.right = "";
+      }
+    } else {
+      drawer.style.left = "";
+      drawer.style.top = "";
+      drawer.style.right = "";
+      if (wasCreated || drawer.parentElement !== stage) {
+        const anchor = stage.querySelector("#v60InlineNoteStrip") || stage.querySelector("#v60ToolsRow") || stage.querySelector(".action-row");
+        if (anchor) anchor.insertAdjacentElement("afterend", drawer);
+        else stage.appendChild(drawer);
+      }
+    }
 
     const isWrongSub = Boolean(
       state.solveSubmitted && state.solveResult && !state.solveResult.correct && !state.solveResult.revealedOnly
     );
     const hasWalk = bs.lastReply?.action === "walkthrough" && bs.walkSteps.length > 0;
     const curStep = hasWalk ? bs.walkSteps[Math.max(0, Math.min(bs.walkSteps.length - 1, bs.walkIdx))] : null;
+    const hasContentToClear = Boolean(bs.lastReply || (bs.history && bs.history.length));
 
     let bubbleHtml = "";
     if (bs.loading) {
@@ -42287,63 +43164,90 @@ window.addEventListener("DOMContentLoaded", () => {
     } else {
       bubbleHtml = `
         <strong>Hi! I'm VoltBot, your practice tutor for this question.</strong><br/>
-        <span style="font-size:13.2px; color:var(--text-secondary);">Tap a spoiler-free hint below, walk through the solution 1 step at a time, or ask me any specific doubt!</span>
+        <span style="font-size:13.2px; color:var(--text-secondary);">Tap a spoiler-free hint below, walk through the solution 1 step at a time, or ask any doubt! Responses stay saved here until you move to the next question or tap Clear.</span>
       `;
     }
 
     drawer.innerHTML = `
-      <div class="v69-pyq-bot-head">
-        <div style="display:flex; align-items:center; gap:7px;">
+      <div class="v69-pyq-bot-head" title="${isFloat ? "Drag header to move VoltBot anywhere on screen" : "VoltBot PYQ Tutor"}">
+        <div style="display:flex; align-items:center; gap:7px; min-width:0;">
           <span class="v68-mini-bot-badge">🤖</span>
-          <strong style="font-size:13.8px;">VoltBot PYQ Tutor</strong>
+          <strong style="font-size:13.5px; white-space:nowrap;">VoltBot Tutor</strong>
+          ${isFloat ? `<span class="badge" style="font-size:10px; padding:1px 6px;">Drag ✥</span>` : ""}
         </div>
-        <button type="button" id="v69ClosePyqBotBtn" class="icon-btn icon-ghost" style="width:28px; height:28px;" aria-label="Close VoltBot">${UI_ICONS.close}</button>
-      </div>
-
-      <div class="v68-dialogue-row">
-        ${buildVoltBotSvg(Boolean(bs.loading || bs.lastReply), true)}
-        <div class="v68-speech-bubble" style="font-size:13.8px;">${bubbleHtml}</div>
-      </div>
-
-      <div class="v69-pyq-bot-chips">
-        <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:12px;" data-pyqbot-act="hint_1" ${bs.loading ? "disabled" : ""}>💡 Hint 1 (Concept)</button>
-        <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:12px;" data-pyqbot-act="hint_2" ${bs.loading ? "disabled" : ""}>📐 Hint 2 (Equation)</button>
-        <button type="button" class="btn btn-outline-accent" style="min-height:32px; font-size:12px;" data-pyqbot-act="walkthrough" ${bs.loading ? "disabled" : ""}>🧭 Step-by-Step</button>
-        ${isWrongSub ? `<button type="button" class="btn btn-danger" style="min-height:32px; font-size:12px;" data-pyqbot-act="diagnose_wrong" ${bs.loading ? "disabled" : ""}>🩺 Why Was I Wrong?</button>` : ""}
-      </div>
-
-      <form id="v69PyqBotAskForm" class="v693-pyq-ask-wrap">
-        <textarea id="v69PyqBotAskInp"
-                  class="v693-pyq-ask-textarea"
-                  rows="2"
-                  maxlength="500"
-                  placeholder="Ask VoltBot a doubt on this question…"
-                  ${bs.loading ? "disabled" : ""}></textarea>
-        <div class="v693-pyq-ask-actions">
-          <button type="submit" class="btn btn-primary" style="min-height:36px; font-size:12.5px; padding:0 16px;" ${bs.loading ? "disabled" : ""}>Ask VoltBot</button>
+        <div class="v71-bot-head-btns">
+          ${hasContentToClear ? `<button type="button" id="v71ClearPyqBotBtn" class="v71-bot-mini-btn" title="Clear VoltBot reply memory for this question">Clear</button>` : ""}
+          <button type="button" id="v71FloatToggleBotBtn" class="v71-bot-mini-btn" title="${isFloat ? "Dock below question" : "Float as movable window"}">${isFloat ? "Dock ↙" : "Float ↗"}</button>
+          <button type="button" id="v69ClosePyqBotBtn" class="icon-btn icon-ghost" style="width:28px; height:28px;" aria-label="Close VoltBot">${UI_ICONS.close}</button>
         </div>
-      </form>
+      </div>
+
+      <div class="v71-pyq-bot-body">
+        <div class="v68-dialogue-row">
+          ${buildVoltBotSvg(Boolean(bs.loading || bs.lastReply), true)}
+          <div class="v68-speech-bubble" style="font-size:13.8px;">${bubbleHtml}</div>
+        </div>
+
+        <div class="v69-pyq-bot-chips">
+          <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:12px;" data-pyqbot-act="hint_1" ${bs.loading ? "disabled" : ""}>💡 Hint 1</button>
+          <button type="button" class="btn btn-subtle" style="min-height:32px; font-size:12px;" data-pyqbot-act="hint_2" ${bs.loading ? "disabled" : ""}>📐 Hint 2</button>
+          <button type="button" class="btn btn-outline-accent" style="min-height:32px; font-size:12px;" data-pyqbot-act="walkthrough" ${bs.loading ? "disabled" : ""}>🧭 Step-by-Step</button>
+          ${isWrongSub ? `<button type="button" class="btn btn-danger" style="min-height:32px; font-size:12px;" data-pyqbot-act="diagnose_wrong" ${bs.loading ? "disabled" : ""}>🩺 Why Wrong?</button>` : ""}
+        </div>
+
+        <form id="v69PyqBotAskForm" class="v693-pyq-ask-wrap">
+          <textarea id="v69PyqBotAskInp"
+                    class="v693-pyq-ask-textarea"
+                    rows="2"
+                    maxlength="500"
+                    placeholder="Ask VoltBot a doubt on this question…"
+                    ${bs.loading ? "disabled" : ""}></textarea>
+          <div class="v693-pyq-ask-actions">
+            <button type="submit" class="btn btn-primary" style="min-height:36px; font-size:12.5px; padding:0 16px;" ${bs.loading ? "disabled" : ""}>Ask VoltBot</button>
+          </div>
+        </form>
+      </div>
     `;
 
-    if (!existing) {
-      const anchor = stage.querySelector("#v60InlineNoteStrip") || stage.querySelector("#v60ToolsRow") || stage.querySelector(".action-row");
-      if (anchor) anchor.insertAdjacentElement("afterend", drawer);
-      else stage.appendChild(drawer);
-    }
+    if (isFloat) bindVoltBotDragHandle(drawer);
 
     drawer.querySelector("#v69ClosePyqBotBtn").onclick = () => {
       bs.open = false;
+      savePersistedPyqBotMem(q.id, bs);
       drawer.remove();
     };
+    drawer.querySelector("#v71ClearPyqBotBtn")?.addEventListener("click", () => {
+      clearPersistedPyqBotMem(q.id);
+      renderPyqBotDrawerInPlace(q, false);
+      showToast("Cleared VoltBot conversation for this question");
+    });
+    drawer.querySelector("#v71FloatToggleBotBtn").onclick = () => {
+      state.settings.voltBotFloating = !Boolean(state.settings?.voltBotFloating);
+      saveJSON(LS_KEYS.SETTINGS, state.settings);
+      const chk = document.getElementById("toggleVoltBotFloat");
+      if (chk) chk.checked = Boolean(state.settings.voltBotFloating);
+      renderPyqBotDrawerInPlace(q, false);
+      showToast(state.settings.voltBotFloating ? "VoltBot Floating Mode — drag header anywhere!" : "VoltBot Docked below question");
+    };
+
     drawer.querySelectorAll("[data-pyqbot-act]").forEach(btn => {
       btn.onclick = () => runPyqBotAction(q, btn.dataset.pyqbotAct, "");
     });
     drawer.querySelector("#v69WalkPrevBtn")?.addEventListener("click", () => {
-      if (bs.walkIdx > 0) { bs.walkIdx -= 1; renderPyqBotDrawerInPlace(q); }
+      if (bs.walkIdx > 0) {
+        bs.walkIdx -= 1;
+        savePersistedPyqBotMem(q.id, bs);
+        renderPyqBotDrawerInPlace(q, false);
+      }
     });
     drawer.querySelector("#v69WalkNextBtn")?.addEventListener("click", () => {
-      if (bs.walkIdx < bs.walkSteps.length - 1) { bs.walkIdx += 1; renderPyqBotDrawerInPlace(q); }
+      if (bs.walkIdx < bs.walkSteps.length - 1) {
+        bs.walkIdx += 1;
+        savePersistedPyqBotMem(q.id, bs);
+        renderPyqBotDrawerInPlace(q, false);
+      }
     });
+
     const pyqAskInp = drawer.querySelector("#v69PyqBotAskInp");
     if (pyqAskInp) {
       pyqAskInp.addEventListener("input", () => {
@@ -42368,13 +43272,40 @@ window.addEventListener("DOMContentLoaded", () => {
     };
 
     window.fitWideEquations?.(drawer);
+    if (scrollIntoViewOnOpen && !isFloat) {
+      requestAnimationFrame(() => window.eeScrollToTarget?.(drawer, 14));
+    }
   }
 
-  // Non-destructively hook Solve PYQ to inject the "🤖 VoltBot" button & drawer
+  window.syncVoltBotFloatingUI = () => {
+    const curQ = state.activeView === "pyq" && state.pyqMode === "solve" ? state.pDeck?.[state.pIndex] : null;
+    if (curQ && getPyqBotState(curQ.id).open) renderPyqBotDrawerInPlace(curQ, false);
+    else removeFloatingPyqBotFromBody();
+  };
+
+  // Auto-hide floating VoltBot whenever leaving PYQ Arena or starting a Timed Exam
+  const origSetViewV71Bot = setView;
+  setView = function setViewV71Bot(viewName) {
+    if (viewName !== "pyq") removeFloatingPyqBotFromBody();
+    origSetViewV71Bot(viewName);
+  };
+
+  // Non-destructively hook Solve PYQ to inject the "🤖 VoltBot" button & manage per-question memory
   const origRenderSolveV69 = renderSolveCard;
   renderSolveCard = function renderSolveCardV69(stage, q, prog, diagramHtml, statusBadge, footerCenter) {
     origRenderSolveV69(stage, q, prog, diagramHtml, statusBadge, footerCenter);
-    if (!stage || !q || !canAi() || state.activeExam || state.pyqMode !== "solve") return;
+    if (!stage || !q || !canAi() || state.activeExam || state.pyqMode !== "solve") {
+      removeFloatingPyqBotFromBody();
+      return;
+    }
+
+    // Moving to a different question cleanly resets the previous question's VoltBot memory!
+    if (v71LastActiveQid && v71LastActiveQid !== q.id) {
+      clearPersistedPyqBotMem(v71LastActiveQid);
+      if (vb.pyqBotMap[v71LastActiveQid]) vb.pyqBotMap[v71LastActiveQid].open = false;
+      removeFloatingPyqBotFromBody();
+    }
+    v71LastActiveQid = q.id;
 
     const toolsRow = stage.querySelector("#v60ToolsRow");
     if (toolsRow && !toolsRow.querySelector("#pVoltBotBtn")) {
@@ -42387,13 +43318,14 @@ window.addEventListener("DOMContentLoaded", () => {
       btn.onclick = () => {
         const bs = getPyqBotState(q.id);
         bs.open = !bs.open;
-        renderPyqBotDrawerInPlace(q);
+        savePersistedPyqBotMem(q.id, bs);
+        renderPyqBotDrawerInPlace(q, bs.open);
       };
       toolsRow.prepend(btn);
     }
 
     if (getPyqBotState(q.id).open) {
-      renderPyqBotDrawerInPlace(q);
+      renderPyqBotDrawerInPlace(q, false);
     }
   };
 
@@ -44168,7 +45100,11 @@ window.addEventListener("DOMContentLoaded", () => {
       const retBtn = document.getElementById("v70RetryBtn");
       if (retBtn) retBtn.onclick = () => { resetExtraInteraction(); renderAdditionalPyqView(false); };
       const stBtn = document.getElementById("v70StepsBtn");
-      if (stBtn) stBtn.onclick = () => { xp.showSteps = !xp.showSteps; renderAdditionalPyqView(false); };
+      if (stBtn) stBtn.onclick = () => {
+        xp.showSteps = !xp.showSteps;
+        renderAdditionalPyqView(false);
+        if (xp.showSteps) requestAnimationFrame(() => window.eeScrollToTarget?.("#v70PracticeStage .v70-sol-steps-box", 14));
+      };
       const bmBtn = document.getElementById("v70BmBtn");
       if (bmBtn) bmBtn.onclick = () => {
         const cur = Boolean(xp.progressMap[activeQ.id]?.bookmarked);
@@ -44179,7 +45115,11 @@ window.addEventListener("DOMContentLoaded", () => {
       const delOneBtn = document.getElementById("v70AdminDelOneBtn");
       if (delOneBtn) delOneBtn.onclick = () => adminDeleteSingleExtraPyq(activeQ);
       const vbBtn = document.getElementById("v70VoltBotBtn");
-      if (vbBtn) vbBtn.onclick = () => { xp.botOpenMap[activeQ.id] = !xp.botOpenMap[activeQ.id]; renderAdditionalPyqView(false); };
+      if (vbBtn) vbBtn.onclick = () => {
+        xp.botOpenMap[activeQ.id] = !xp.botOpenMap[activeQ.id];
+        renderAdditionalPyqView(false);
+        if (xp.botOpenMap[activeQ.id]) requestAnimationFrame(() => window.eeScrollToTarget?.("#v70PracticeStage .v69-pyq-bot-drawer", 14));
+      };
       const clVbBtn = document.getElementById("v70CloseBotBtn");
       if (clVbBtn) clVbBtn.onclick = () => { xp.botOpenMap[activeQ.id] = false; renderAdditionalPyqView(false); };
       container.querySelectorAll("[data-v70-bot-act]").forEach(btn => {
@@ -44198,11 +45138,21 @@ window.addEventListener("DOMContentLoaded", () => {
       }
       const prevBtn = document.getElementById("v70PrevBtn");
       if (prevBtn) prevBtn.onclick = () => {
-        if (xp.idx > 0) { xp.idx -= 1; resetExtraInteraction(); renderAdditionalPyqView(false); }
+        if (xp.idx > 0) {
+          xp.idx -= 1;
+          resetExtraInteraction();
+          renderAdditionalPyqView(false);
+          requestAnimationFrame(() => window.eeScrollToTarget?.("#v70PracticeStage .pyq-card", 12));
+        }
       };
       const nextBtn = document.getElementById("v70NextBtn");
       if (nextBtn) nextBtn.onclick = () => {
-        if (xp.idx < xp.deck.length - 1) { xp.idx += 1; resetExtraInteraction(); renderAdditionalPyqView(false); }
+        if (xp.idx < xp.deck.length - 1) {
+          xp.idx += 1;
+          resetExtraInteraction();
+          renderAdditionalPyqView(false);
+          requestAnimationFrame(() => window.eeScrollToTarget?.("#v70PracticeStage .pyq-card", 12));
+        }
       };
     }
 
