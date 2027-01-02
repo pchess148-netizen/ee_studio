@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270102-2c3893d5" />
+  <meta name="ee-build" content="v5.8.1-20270102-31a5fd20" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270102-2c3893d5";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270102-31a5fd20";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -9631,8 +9631,8 @@ html[data-theme="daylight"],
 
 
 /* ==========================================================================
-   v7.7 VOLTBOT PRO — 5 ANIMATED SKINS, 6 MOODS, ICON+TEXT PHONE ERGONOMICS
-   & KROKI D2-LATEX / MERMAID VIEWER POLISH
+   v7.7.2 VOLTBOT PRO — 5 ANIMATED SKINS, 6 MOODS, SETTINGS-ONLY CONTROLS,
+   PHONE-SAFE TABS (NO "Ask Volt..." CLIPPING) & KROKI VIEWER POLISH
    ========================================================================== */
 
 /* --- Base VoltBot Animated SVG Avatar & Skins --- */
@@ -9651,6 +9651,10 @@ html[data-theme="daylight"],
   height: 100%;
   overflow: visible;
   display: block;
+}
+.vb77-avatar--tab {
+  width: 15px;
+  height: 15px;
 }
 .vb77-avatar--mini {
   width: 20px;
@@ -9871,15 +9875,40 @@ html[data-theme="daylight"] .vb77-skin-mecha {
 .vb77-btn-upgraded .vb77-btn-label {
   display: inline-block;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
 }
 .vb77-formula-ai-btn {
   padding: 4px 9px !important;
   min-height: 32px !important;
   gap: 5px !important;
   flex-shrink: 0 !important;
+}
+
+/* AI Hub Segmented Tab Strip: NEVER clip "Ask VoltBot" to "Ask Volt..." on phone! */
+.vb77-tab-bar {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  width: 100% !important;
+}
+.vb77-tab-bar > button {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: fit-content !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+.vb77-tab-btn {
+  gap: 5px !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+.vb77-tab-btn .vb77-btn-label {
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: none !important;
 }
 
 /* Floating VoltBot Pill (Safe above mobile bottom nav) */
@@ -9899,44 +9928,67 @@ html[data-theme="daylight"] .vb77-skin-mecha {
   white-space: nowrap !important;
 }
 
-/* Compact VoltBot Skin & Persona Control Bar */
-.vb77-ctrl-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  margin: 6px 0 8px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+/* Single Unified VoltBot Settings Card (Inside Settings -> Appearance ONLY) */
+.vb77-settings-card {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
   background: var(--bg-elevated, rgba(255, 255, 255, 0.03));
 }
+.vb77-settings-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.vb77-settings-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent, #f59e0b);
+}
+.vb77-settings-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted, #a8a29e);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.vb77-ctrl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
 .vb77-ctrl-group {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
   min-width: 0;
 }
 .vb77-ctrl-lbl {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted, #a8a29e);
-  margin-right: 2px;
 }
 .vb77-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 8px;
-  min-height: 28px;
+  padding: 5px 10px;
+  min-height: 30px;
   border-radius: 999px;
   border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
   background: var(--bg-card, transparent);
   color: var(--text-secondary, #d6d3d1);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -9948,17 +10000,31 @@ html[data-theme="daylight"] .vb77-skin-mecha {
   background: var(--accent-soft, rgba(245, 158, 11, 0.16));
   color: var(--accent-text, var(--text-primary));
 }
-.vb77-status-line {
-  width: 100%;
-  font-size: 0.74rem;
-  color: var(--accent-text, var(--accent));
-  font-weight: 600;
-  display: none;
-  align-items: center;
-  gap: 6px;
-}
-.vb77-status-line.is-visible {
+.vb77-voice-row {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.vb77-voice-select {
+  flex: 1 1 170px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
+  background: var(--bg-card, #181613);
+  color: var(--text-primary, #f5f5f4);
+  font-size: 0.78rem;
+}
+
+/* Guarantee #settingsModal dialog NEVER squishes on phones */
+#settingsModal > :first-child {
+  box-sizing: border-box;
+  max-width: min(560px, calc(100vw - 24px)) !important;
+  width: 100% !important;
 }
 
 /* 1-Tap Reply Action Bar (Save to Note, Listen, Copy, Quick Follow-Ups) */
@@ -10121,6 +10187,13 @@ html[data-theme="daylight"] .vb77-skin-mecha {
 
 /* Mobile Phone Tuning (320px - 767px) */
 @media (max-width: 767px) {
+  .vb77-tab-bar {
+    gap: 3px !important;
+  }
+  .vb77-tab-bar > button {
+    font-size: 0.77rem !important;
+    padding: 7px 6px !important;
+  }
   .vb77-fab-pill {
     bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
     right: 12px !important;
@@ -10140,14 +10213,6 @@ html[data-theme="daylight"] .vb77-skin-mecha {
     min-height: 40px !important;
     padding: 6px 8px !important;
     font-size: 0.8rem !important;
-  }
-  .vb77-ctrl-bar {
-    padding: 7px 8px;
-    gap: 5px;
-  }
-  .vb77-pill {
-    font-size: 0.71rem;
-    padding: 3px 7px;
   }
   .vb77-reply-actions {
     gap: 5px;
@@ -11252,7 +11317,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-2c3893d5</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-31a5fd20</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -11521,7 +11586,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-02 00:39:33 */
+/* EE Studio Compiled Bundle — Built 2027-01-02 08:56:32 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -45802,15 +45867,19 @@ window.addEventListener("DOMContentLoaded", () => {
 })();
 
 /* ============================================================================
-   EE STUDIO v7.7 — VOLTBOT PRO ENGINE (5 SKINS, 6 REACTIVE MOODS, CRISP
-   ICON+TEXT MOBILE BUTTONS, 4 PERSONAS, SAVE-TO-NOTE, $0 LISTEN & NUDGES)
+   EE STUDIO v7.7.3 — VOLTBOT PRO ENGINE (SETTINGS-ONLY CONTROLS, NON-CLIPPING
+   MOBILE TABS, ZERO-DUPLICATE KATEX MATH-TO-SPEECH & EXPRESSIVE VOICE ENGINE)
    ============================================================================ */
 (function initVoltBotProV77() {
+  // v7.7.3 deepest-settings-pane + expressive-tts
   if (window.__eeVoltBotProV77Init) return;
   window.__eeVoltBotProV77Init = true;
 
   const SKIN_STORAGE_KEY = "ee_vb_skin_v77";
   const PERSONA_STORAGE_KEY = "ee_vb_persona_v77";
+  const VOICE_STORAGE_KEY = "ee_vb_voice_v77";
+  const RATE_STORAGE_KEY = "ee_vb_rate_v77";
+
   const VALID_SKINS = ["spark", "scope", "tesla", "mecha", "zen"];
   const SKIN_META = {
     spark: { label: "Classic Spark", short: "Spark" },
@@ -45826,12 +45895,6 @@ window.addEventListener("DOMContentLoaded", () => {
     rapid_exam: { label: "Rapid Exam", short: "Rapid Exam" },
     analogy: { label: "Intuitive Analogy", short: "Analogy" }
   };
-  const THINKING_STATUSES = [
-    "Checking KCL & KVL sign conventions...",
-    "Verifying governing equations & SI units...",
-    "Checking boundary & stability conditions...",
-    "Cross-checking phasor & vector geometry..."
-  ];
   const EE_MICRO_TIPS = [
     "Quick Check: For a lossless transmission line, P = (|V1||V2|/X) sin δ — max power occurs at δ = 90°.",
     "Quick Check: Autotransformer kVA gain = V_HV / (V_HV − V_LV) over its 2-winding base.",
@@ -45844,10 +45907,13 @@ window.addEventListener("DOMContentLoaded", () => {
 
   let currentSkin = "spark";
   let currentPersona = "balanced";
+  let currentVoiceName = "";
+  let currentSpeechRate = 1.0;
   let currentMood = "idle";
   let moodRevertTimer = 0;
-  let thinkingStatusTimer = 0;
   let activeSpeechBtn = null;
+  let speechSessionId = 0;
+  let speechPauseTimer = 0;
   let practiceStuckTimer = 0;
   let lastPracticeQid = "";
   let nudgeDismissedForQid = "";
@@ -45857,14 +45923,23 @@ window.addEventListener("DOMContentLoaded", () => {
     if (savedSkin && VALID_SKINS.includes(savedSkin)) currentSkin = savedSkin;
     const savedPersona = localStorage.getItem(PERSONA_STORAGE_KEY);
     if (savedPersona && VALID_PERSONAS.includes(savedPersona)) currentPersona = savedPersona;
+    const savedVoice = localStorage.getItem(VOICE_STORAGE_KEY);
+    if (savedVoice) currentVoiceName = savedVoice;
+    const savedRate = Number(localStorage.getItem(RATE_STORAGE_KEY));
+    if (Number.isFinite(savedRate) && savedRate >= 0.8 && savedRate <= 1.3) currentSpeechRate = savedRate;
   } catch { /* storage unavailable */ }
 
   // --------------------------------------------------------------------------
-  // 1. 5-SKIN ANIMATED SVG FACTORY (SHARP AT 20px, 30px & 44px)
+  // 1. 5-SKIN ANIMATED SVG FACTORY (SHARP AT 15px, 20px, 30px & 44px)
   // --------------------------------------------------------------------------
-  function getVoltBotSvgV77(skinName, isMini) {
+  function getVoltBotSvgV77(skinName, sizeMode) {
     const skin = VALID_SKINS.includes(skinName) ? skinName : currentSkin;
-    const cls = `vb77-avatar vb77-skin-${skin} ${isMini ? "vb77-avatar--mini" : "vb77-avatar--fab"}`;
+    let sizeCls = "vb77-avatar--fab";
+    if (sizeMode === true || sizeMode === "mini") sizeCls = "vb77-avatar--mini";
+    else if (sizeMode === "tab") sizeCls = "vb77-avatar--tab";
+    else if (sizeMode === "hero") sizeCls = "vb77-avatar--hero";
+
+    const cls = `vb77-avatar vb77-skin-${skin} ${sizeCls}`;
     let headMarkup = "";
 
     if (skin === "scope") {
@@ -45895,7 +45970,6 @@ window.addEventListener("DOMContentLoaded", () => {
         <circle cx="18" cy="19" r="12.5" fill="var(--vb-shell)" stroke="var(--vb-shell-stroke)" stroke-width="2"/>
         <circle cx="18" cy="19" r="8.8" fill="var(--vb-visor)" stroke="var(--vb-shell-stroke)" stroke-width="1" stroke-opacity="0.5"/>`;
     } else {
-      // Classic Spark (default)
       headMarkup = `
         <path d="M19 2 L15 7.5 H18.5 L16.8 11.5 L21.5 6 H18 Z" fill="var(--vb-glow)"/>
         <rect x="3" y="15" width="2.6" height="7" rx="1.3" fill="var(--vb-shell-stroke)"/>
@@ -45933,7 +46007,7 @@ window.addEventListener("DOMContentLoaded", () => {
   window.getVoltBotSvgV77 = getVoltBotSvgV77;
 
   // --------------------------------------------------------------------------
-  // 2. SKIN, PERSONA & MOOD CONTROLLERS
+  // 2. SKIN, PERSONA, VOICE & MOOD CONTROLLERS
   // --------------------------------------------------------------------------
   function getVoltBotSkinV77() { return currentSkin; }
   function getVoltBotPersonaV77() { return currentPersona; }
@@ -45958,6 +46032,21 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   window.setVoltBotPersonaV77 = setVoltBotPersonaV77;
 
+  function setVoltBotVoiceV77(voiceName) {
+    currentVoiceName = String(voiceName || "");
+    try { localStorage.setItem(VOICE_STORAGE_KEY, currentVoiceName); } catch { /* ignore */ }
+  }
+  window.setVoltBotVoiceV77 = setVoltBotVoiceV77;
+
+  function setVoltBotRateV77(rate) {
+    const r = Number(rate);
+    if (!Number.isFinite(r) || r < 0.8 || r > 1.3) return;
+    currentSpeechRate = r;
+    try { localStorage.setItem(RATE_STORAGE_KEY, String(r)); } catch { /* ignore */ }
+    syncControlBarsState();
+  }
+  window.setVoltBotRateV77 = setVoltBotRateV77;
+
   function setVoltBotMood(mood, durationMs) {
     const valid = ["idle", "thinking", "speaking", "celebrate", "encourage", "rest"];
     const next = valid.includes(mood) ? mood : "idle";
@@ -45966,157 +46055,466 @@ window.addEventListener("DOMContentLoaded", () => {
       clearTimeout(moodRevertTimer);
       moodRevertTimer = 0;
     }
-    if (typeof document !== "undefined") {
+    if (typeof document !== "undefined" && typeof document.querySelectorAll === "function") {
       document.querySelectorAll(".vb77-avatar").forEach((el) => {
         el.setAttribute("data-vb-mood", next);
       });
     }
-    updateThinkingStatus(next === "thinking");
     if (durationMs && durationMs > 0 && next !== "idle") {
       moodRevertTimer = setTimeout(() => setVoltBotMood("idle", 0), durationMs);
     }
   }
   window.setVoltBotMood = setVoltBotMood;
 
-  function updateThinkingStatus(isThinking) {
-    if (thinkingStatusTimer) {
-      clearInterval(thinkingStatusTimer);
-      thinkingStatusTimer = 0;
-    }
-    if (typeof document === "undefined") return;
-    const lines = document.querySelectorAll(".vb77-status-line");
-    if (!isThinking) {
-      lines.forEach((l) => l.classList.remove("is-visible"));
-      return;
-    }
-    let idx = 0;
-    const apply = () => {
-      const msg = THINKING_STATUSES[idx % THINKING_STATUSES.length];
-      idx++;
-      lines.forEach((l) => {
-        l.textContent = msg;
-        l.classList.add("is-visible");
-      });
-    };
-    apply();
-    thinkingStatusTimer = setInterval(apply, 2200);
-  }
-
   function refreshAllVoltBotAvatars() {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
     document.querySelectorAll(".vb77-avatar").forEach((oldEl) => {
-      const isMini = oldEl.classList.contains("vb77-avatar--mini");
-      const isHero = oldEl.classList.contains("vb77-avatar--hero");
+      const mode = oldEl.classList.contains("vb77-avatar--hero")
+        ? "hero"
+        : oldEl.classList.contains("vb77-avatar--tab")
+          ? "tab"
+          : oldEl.classList.contains("vb77-avatar--mini")
+            ? "mini"
+            : "fab";
       const tmp = document.createElement("span");
-      tmp.innerHTML = getVoltBotSvgV77(currentSkin, isMini);
+      tmp.innerHTML = getVoltBotSvgV77(currentSkin, mode);
       const fresh = tmp.firstElementChild;
-      if (!fresh) return;
-      if (isHero) {
-        fresh.classList.remove("vb77-avatar--fab", "vb77-avatar--mini");
-        fresh.classList.add("vb77-avatar--hero");
-      }
-      oldEl.replaceWith(fresh);
+      if (fresh) oldEl.replaceWith(fresh);
     });
   }
 
   function syncControlBarsState() {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
     document.querySelectorAll("[data-vb77-set-skin]").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-vb77-set-skin") === currentSkin);
     });
     document.querySelectorAll("[data-vb77-set-persona]").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-vb77-set-persona") === currentPersona);
     });
+    document.querySelectorAll("[data-vb77-set-rate]").forEach((b) => {
+      b.classList.toggle("is-active", Number(b.getAttribute("data-vb77-set-rate")) === currentSpeechRate);
+    });
   }
 
   // --------------------------------------------------------------------------
-  // 3. $0 SPEECH SYNTHESIS (BRACE-SAFE MATH-TO-SPEECH CLEANER) & MICRO-TIP TOAST
+  // 3. ZERO-DUPLICATE KATEX MATH-TO-SPEECH & EXPRESSIVE NEURAL VOICE ENGINE
   // --------------------------------------------------------------------------
-  function cleanSpeechTextV77(rawText) {
-    // v7.7.1 brace-safe speech cleaner (handles nested V_{HV} inside \dfrac{...}{...} and 30^\circ)
-    let s = String(rawText || "");
+  const EE_SUBSCRIPT_SPOKEN = {
+    out: "out", in: "in", rms: "R M S", avg: "average", max: "max", min: "min",
+    th: "thevenin", eq: "equivalent", ph: "phase", hv: "H V", lv: "L V",
+    pq: "P Q", pv: "P V", dc: "D C", ac: "A C", ref: "reference",
+    load: "load", loss: "loss", sat: "saturation", eff: "effective",
+    oc: "open circuit", sc: "short circuit", nl: "no load", fl: "full load"
+  };
+
+  function readBalancedBraceGroup(str, idx) {
+    let i = idx;
+    while (i < str.length && /\s/.test(str[i])) i++;
+    if (i >= str.length || str[i] !== "{") return null;
+    let depth = 0;
+    const start = i + 1;
+    for (; i < str.length; i++) {
+      if (str[i] === "{" && str[i - 1] !== "\\") depth++;
+      else if (str[i] === "}" && str[i - 1] !== "\\") {
+        depth--;
+        if (depth === 0) return { content: str.slice(start, i), nextIdx: i + 1 };
+      }
+    }
+    return null;
+  }
+
+  function speakSubscriptToken(rawSub) {
+    const clean = String(rawSub || "").replace(/^\\(?:text|mathrm)\{([^{}]*)\}$/, "$1").trim();
+    if (!clean) return "";
+    const low = clean.toLowerCase();
+    if (EE_SUBSCRIPT_SPOKEN[low]) return EE_SUBSCRIPT_SPOKEN[low];
+    if (/^[A-Z]{2,4}$/.test(clean)) return clean.split("").join(" ");
+    return clean;
+  }
+
+  function latexToNaturalEnglishV77(rawLatex) {
+    let s = String(rawLatex || "").trim();
     if (!s) return "";
 
+    // Unwrap outer $...$ or $$...$$ if passed directly
+    if (s.startsWith("$$") && s.endsWith("$$") && s.length > 4) s = s.slice(2, -2).trim();
+    else if (s.startsWith("$") && s.endsWith("$") && s.length > 2) s = s.slice(1, -1).trim();
+
+    // 1. Replace balanced \dfrac{a}{b}, \frac{a}{b}, \tfrac{a}{b} (supports nested braces!)
+    let safety = 0;
+    while (safety++ < 16) {
+      const m = /\\(?:d|t)?frac\b/.exec(s);
+      if (!m) break;
+      const g1 = readBalancedBraceGroup(s, m.index + m[0].length);
+      if (!g1) break;
+      const g2 = readBalancedBraceGroup(s, g1.nextIdx);
+      if (!g2) break;
+
+      const numRaw = g1.content.trim();
+      const denRaw = g2.content.trim();
+      let phrase = "";
+
+      // Natural calculus phrasing: di/dt -> "d i by d t"
+      const mDiff = numRaw.match(/^d\s*([a-zA-Z]|\\[a-zA-Z]+)$/);
+      const mDenDiff = denRaw.match(/^d\s*([a-zA-Z]|\\[a-zA-Z]+)$/);
+      const mPartNum = numRaw.match(/^\\partial\s*(.+)$/);
+      const mPartDen = denRaw.match(/^\\partial\s*(.+)$/);
+
+      if (numRaw === "d" && mDenDiff) {
+        phrase = `d by d ${latexToNaturalEnglishV77(mDenDiff[1])}`;
+      } else if (mDiff && mDenDiff) {
+        phrase = `d ${latexToNaturalEnglishV77(mDiff[1])} by d ${latexToNaturalEnglishV77(mDenDiff[1])}`;
+      } else if (mPartNum && mPartDen) {
+        phrase = `partial ${latexToNaturalEnglishV77(mPartNum[1])} by partial ${latexToNaturalEnglishV77(mPartDen[1])}`;
+      } else {
+        const spokenNum = latexToNaturalEnglishV77(numRaw);
+        const spokenDen = latexToNaturalEnglishV77(denRaw);
+        const complexDen = /\b(?:plus|minus)\b/.test(spokenDen);
+        phrase = complexDen
+          ? `${spokenNum} divided by the quantity ${spokenDen}`
+          : `${spokenNum} divided by ${spokenDen}`;
+      }
+
+      s = s.slice(0, m.index) + ` ${phrase} ` + s.slice(g2.nextIdx);
+    }
+
+    // 2. Replace balanced \sqrt[n]{x} and \sqrt{x}
+    safety = 0;
+    while (safety++ < 12) {
+      const m = /\\sqrt(?:\[([^\]]+)\])?/.exec(s);
+      if (!m) break;
+      const g = readBalancedBraceGroup(s, m.index + m[0].length);
+      if (!g) break;
+      const idx = String(m[1] || "").trim();
+      const inner = latexToNaturalEnglishV77(g.content);
+      const rootName = idx === "3" ? "cube root of" : idx ? `${idx}th root of` : "square root of";
+      s = s.slice(0, m.index) + ` ${rootName} ${inner} ` + s.slice(g.nextIdx);
+    }
+
+    // 3. Unwrap \text{...}, \mathrm{...}, \mathbf{...}, \operatorname{...}
+    s = s.replace(/\\(?:text|textrm|textbf|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, " $1 ");
+
+    // 4. Angles, exponents & EE subscripts
     s = s
-      .replace(/\$\$[\s\S]*?\$\$/g, " equation ")
-      .replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]+)\}/g, " $1 ")
       .replace(/\^\s*\{\s*\\circ\s*\}|\^\s*\\circ|°/g, " degrees ")
       .replace(/\^\{2\}|\^2(?![0-9])/g, " squared ")
       .replace(/\^\{3\}|\^3(?![0-9])/g, " cubed ")
-      .replace(/\^\{([^{}]+)\}/g, " to the power of $1 ")
-      .replace(/_\{([^{}]+)\}/g, " $1 ");
+      .replace(/\^\{-1\}/g, " inverse ")
+      .replace(/\^\{([^{}]+)\}/g, (_m, exp) => ` to the power of ${latexToNaturalEnglishV77(exp)} `)
+      .replace(/\^([0-9a-zA-Z])/g, " to the power of $1 ")
+      .replace(/_\{([^{}]+)\}/g, (_m, sub) => ` ${speakSubscriptToken(sub)} `)
+      .replace(/_([a-zA-Z0-9])/g, (_m, sub) => ` ${speakSubscriptToken(sub)} `);
 
-    // Run 2 passes so nested fractions/roots resolve cleanly after inner subscript braces are flattened
-    for (let pass = 0; pass < 2; pass++) {
-      s = s
-        .replace(/\\(?:d|t)?frac\{([^{}]+)\}\{([^{}]+)\}/g, " $1 divided by $2 ")
-        .replace(/\\sqrt\{([^{}]+)\}/g, " square root of $1 ");
-    }
+    // 5. Operators, relations, Greek letters & SI units
+    s = s
+      .replace(/\\approx|≈/g, " is approximately ")
+      .replace(/\\equiv|≡/g, " is equivalent to ")
+      .replace(/\\propto|∝/g, " is proportional to ")
+      .replace(/\\ge(?:q)?|≥/g, " is greater than or equal to ")
+      .replace(/\\le(?:q)?|≤/g, " is less than or equal to ")
+      .replace(/\\ne(?:q)?|≠/g, " is not equal to ")
+      .replace(/\\implies|⇒/g, " implies ")
+      .replace(/\\iff|⇔/g, " if and only if ")
+      .replace(/\\to|\\rightarrow|→/g, " approaches ")
+      .replace(/\\times|×/g, " times ")
+      .replace(/\\cdot|·/g, " dot ")
+      .replace(/\\pm|±/g, " plus or minus ")
+      .replace(/\\infty|∞/g, " infinity ")
+      .replace(/\\angle|∠/g, " at an angle of ")
+      .replace(/\\nabla|∇/g, " del ")
+      .replace(/\\partial|∂/g, " partial ")
+      .replace(/\\sum|∑/g, " sum of ")
+      .replace(/\\int|∫/g, " integral of ")
+      .replace(/\\Delta|Δ/g, " delta ")
+      .replace(/\\delta|δ/g, " delta ")
+      .replace(/\\omega|ω/g, " omega ")
+      .replace(/\\Omega|Ω/g, " ohms ")
+      .replace(/\\theta|θ/g, " theta ")
+      .replace(/\\phi|\\varphi|φ|ϕ/g, " phi ")
+      .replace(/\\alpha|α/g, " alpha ")
+      .replace(/\\beta|β/g, " beta ")
+      .replace(/\\gamma|γ/g, " gamma ")
+      .replace(/\\lambda|λ/g, " lambda ")
+      .replace(/\\mu|μ/g, " micro ")
+      .replace(/\\pi|π/g, " pi ")
+      .replace(/\\sigma|σ/g, " sigma ")
+      .replace(/\\tau|τ/g, " tau ")
+      .replace(/\\left|\\right|\\[Bigglr]+|\\,|\\;|\\:|\\quad|\\qquad/g, " ")
+      .replace(/=/g, " equals ")
+      .replace(/>/g, " is greater than ")
+      .replace(/</g, " is less than ")
+      .replace(/\+/g, " plus ")
+      .replace(/(^|[(=,]\s*)-(\s*[0-9a-zA-Z])/g, "$1 negative $2")
+      .replace(/-/g, " minus ")
+      .replace(/\bp\.u\./gi, " per unit ")
+      .replace(/\\[a-zA-Z]+|[{}^_\\$]/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/\s+([.,;:!?])/g, "$1")
+      .trim();
 
-    return s
-      .replace(/\\times/g, " times ")
-      .replace(/\\cdot/g, " dot ")
-      .replace(/\\pm/g, " plus or minus ")
-      .replace(/\\le(?:q)?/g, " less than or equal to ")
-      .replace(/\\ge(?:q)?/g, " greater than or equal to ")
-      .replace(/\\ne(?:q)?/g, " not equal to ")
-      .replace(/\\infty/g, " infinity ")
-      .replace(/\\Delta/g, " delta ")
-      .replace(/\\delta/g, " delta ")
-      .replace(/\\omega/g, " omega ")
-      .replace(/\\Omega/g, " ohms ")
-      .replace(/\\theta/g, " theta ")
-      .replace(/\\phi|\\varphi/g, " phi ")
-      .replace(/\\pi/g, " pi ")
-      .replace(/\\angle/g, " angle ")
-      .replace(/\$|\\\\|\\[a-zA-Z]+|[{}^_]/g, " ")
+    return s;
+  }
+  window.latexToNaturalEnglishV77 = latexToNaturalEnglishV77;
+
+  function cleanSpeechTextV77(rawText) {
+    // Handles raw prose + $...$ / $$...$$ while leaving English hyphens (e.g. "low-impedance") intact!
+    const s = String(rawText || "");
+    if (!s) return "";
+    const parts = s.split(/(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$)/g);
+    const joined = parts
+      .map((seg) => {
+        if (!seg) return "";
+        if ((seg.startsWith("$$") && seg.endsWith("$$")) || (seg.startsWith("$") && seg.endsWith("$"))) {
+          return ` ${latexToNaturalEnglishV77(seg)} `;
+        }
+        return seg
+          .replace(/[📌🔊📋⚡✦✨🤖⏹✓•·]/g, " ")
+          .replace(/≈/g, " is approximately ")
+          .replace(/≥/g, " is greater than or equal to ")
+          .replace(/≤/g, " is less than or equal to ")
+          .replace(/≠/g, " is not equal to ")
+          .replace(/±/g, " plus or minus ")
+          .replace(/×/g, " times ")
+          .replace(/°/g, " degrees ")
+          .replace(/Ω/g, " ohms ")
+          .replace(/∞/g, " infinity ");
+      })
+      .join("");
+    return joined
       .replace(/\s+/g, " ")
       .replace(/\s+([.,;:!?])/g, "$1")
       .trim();
   }
   window.cleanSpeechTextV77 = cleanSpeechTextV77;
 
-  function toggleSpeakReplyV77(btn, textToRead) {
+  /**
+   * DOM-Aware Zero-Duplicate Extractor:
+   * Clones the reply bubble, strips buttons/chips/quizzes, and replaces EVERY
+   * `.katex-display` / `.katex` tree (both .katex-mathml AND .katex-html) with
+   * ONE clean English translation of its `<annotation encoding="application/x-tex">`.
+   */
+  function extractReadableSpeechFromElementV77(bubbleEl) {
+    if (!bubbleEl || typeof bubbleEl.cloneNode !== "function") {
+      return cleanSpeechTextV77(String(bubbleEl || ""));
+    }
+    const clone = bubbleEl.cloneNode(true);
+
+    // 1. Strip interactive buttons, follow-up prompt pills, action bars, quizzes & SVGs
+    if (typeof clone.querySelectorAll === "function") {
+      clone
+        .querySelectorAll(
+          ".vb77-reply-actions, .vb77-micro-quiz, .vb77-followup-row, .v68-followup-btn, .v68-followups, button, [role='button'], svg, script, style"
+        )
+        .forEach((n) => {
+          if (typeof n.remove === "function") n.remove();
+        });
+
+      // 2. Replace display math first, then inline .katex — eliminating 100% of duplicate math readings!
+      const replaceMathNodes = (selector, isDisplay) => {
+        clone.querySelectorAll(selector).forEach((kNode) => {
+          if (!kNode.parentNode) return;
+          const ann = typeof kNode.querySelector === "function"
+            ? kNode.querySelector('annotation[encoding="application/x-tex"]')
+            : null;
+          const rawTex = ann
+            ? String(ann.textContent || "").trim()
+            : String((kNode.querySelector && kNode.querySelector(".katex-html")?.textContent) || kNode.textContent || "").trim();
+          const spoken = latexToNaturalEnglishV77(rawTex);
+          const textVal = isDisplay ? `. ${spoken}. ` : ` ${spoken} `;
+          if (typeof document !== "undefined" && typeof document.createTextNode === "function") {
+            kNode.parentNode.replaceChild(document.createTextNode(textVal), kNode);
+          } else {
+            kNode.textContent = textVal;
+          }
+        });
+      };
+      replaceMathNodes(".katex-display", true);
+      replaceMathNodes(".katex", false);
+
+      // 3. Insert gentle punctuation boundaries after bullets / paragraphs / headings
+      clone.querySelectorAll("p, li, h1, h2, h3, h4, br").forEach((blk) => {
+        if (blk.tagName === "BR") {
+          if (blk.parentNode && typeof document !== "undefined" && typeof document.createTextNode === "function") {
+            blk.parentNode.replaceChild(document.createTextNode(". "), blk);
+          }
+        } else {
+          const t = String(blk.textContent || "").trim();
+          if (t && !/[.!?:]$/.test(t) && typeof blk.appendChild === "function" && typeof document !== "undefined" && typeof document.createTextNode === "function") {
+            blk.appendChild(document.createTextNode(". "));
+          }
+        }
+      });
+    }
+
+    return cleanSpeechTextV77(String(clone.textContent || ""))
+      .replace(/\.{2,}/g, ".")
+      .replace(/\s+\./g, ".")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  window.extractReadableSpeechFromElementV77 = extractReadableSpeechFromElementV77;
+
+  function scoreVoiceQualityV77(voice) {
+    if (!voice) return -999;
+    const name = String(voice.name || "");
+    const lang = String(voice.lang || "").toLowerCase();
+    if (!lang.startsWith("en")) return -200;
+    let score = 20;
+    if (currentVoiceName && name === currentVoiceName) score += 200;
+    if (/natural|neural|online/i.test(name)) score += 70;
+    if (/google\s+(?:us|uk)\s+english/i.test(name)) score += 60;
+    else if (/google/i.test(name)) score += 48;
+    if (/aria|jenny|guy|sonia|neerja|prabhat|samantha|karen|daniel|rishi|ava|allison|enhanced|premium/i.test(name)) score += 45;
+    if (voice.localService === false) score += 12;
+    if (/en-in|en-us|en-gb/i.test(lang)) score += 8;
+    if (/espeak|festival|compact|robot/i.test(name)) score -= 60;
+    return score;
+  }
+
+  function pickBestNaturalVoiceV77(voicesList) {
+    const list = Array.isArray(voicesList)
+      ? voicesList
+      : (typeof window !== "undefined" && window.speechSynthesis && typeof window.speechSynthesis.getVoices === "function"
+          ? window.speechSynthesis.getVoices()
+          : []);
+    if (!list || !list.length) return null;
+    let best = null;
+    let bestScore = -9999;
+    for (const v of list) {
+      const sc = scoreVoiceQualityV77(v);
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = v;
+      }
+    }
+    return best;
+  }
+  window.pickBestNaturalVoiceV77 = pickBestNaturalVoiceV77;
+
+  /**
+   * Splits speech into natural sentence chunks with expressive prosody profiles
+   * (measured slower delivery for equations, rising tone for questions, warm
+   * energy for key takeaways, and natural breath pauses between sentences).
+   */
+  function splitIntoExpressiveChunksV77(fullText) {
+    const clean = String(fullText || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [];
+
+    const rawSentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const chunks = [];
+    for (const sent of rawSentences) {
+      const subParts = sent.length > 175 ? sent.split(/(?<=[,;:])\s+/).filter(Boolean) : [sent];
+      for (const piece of subParts) {
+        const t = piece.trim();
+        if (!t) continue;
+        const isQuestion = t.endsWith("?");
+        const isMathHeavy = /\b(?:equals|divided by|by d [a-z]|partial|squared|cubed|square root|approximately|greater than|less than|at an angle of)\b/i.test(t);
+        const isEnthusiastic = t.endsWith("!") || /^(?:great|notice|key|important|remember|tip|quick check)\b/i.test(t);
+
+        let kind = "narrative";
+        let rateFactor = 1.0;
+        let pitch = 1.02;
+        let pauseMs = 170;
+
+        if (isQuestion) {
+          kind = "question";
+          rateFactor = 1.0;
+          pitch = 1.1;
+          pauseMs = 240;
+        } else if (isMathHeavy) {
+          kind = "equation";
+          rateFactor = 0.9;
+          pitch = 0.98;
+          pauseMs = 220;
+        } else if (isEnthusiastic) {
+          kind = "enthusiastic";
+          rateFactor = 1.03;
+          pitch = 1.08;
+          pauseMs = 200;
+        }
+        chunks.push({ text: t, kind, rateFactor, pitch, pauseMs });
+      }
+    }
+    return chunks.slice(0, 28);
+  }
+  window.splitIntoExpressiveChunksV77 = splitIntoExpressiveChunksV77;
+
+  function stopVoltBotSpeechV77() {
+    speechSessionId++;
+    if (speechPauseTimer) {
+      clearTimeout(speechPauseTimer);
+      speechPauseTimer = 0;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+    }
+    if (activeSpeechBtn) {
+      activeSpeechBtn.classList.remove("is-speaking");
+      activeSpeechBtn.textContent = activeSpeechBtn.dataset.vb77OrigLabel || "🔊 Listen";
+      activeSpeechBtn = null;
+    }
+    setVoltBotMood("idle", 0);
+  }
+
+  function toggleSpeakReplyV77(btn, targetElOrText) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       showVoltBotTipToast("Voice read-aloud is not supported in this browser.");
       return;
     }
-    const synth = window.speechSynthesis;
-    if (activeSpeechBtn === btn && synth.speaking) {
-      synth.cancel();
-      btn.classList.remove("is-speaking");
-      btn.textContent = "🔊 Listen";
-      activeSpeechBtn = null;
-      setVoltBotMood("idle", 0);
+    if (activeSpeechBtn === btn) {
+      stopVoltBotSpeechV77();
       return;
     }
-    synth.cancel();
-    if (activeSpeechBtn) {
-      activeSpeechBtn.classList.remove("is-speaking");
-      activeSpeechBtn.textContent = "🔊 Listen";
-    }
-    const spoken = cleanSpeechTextV77(textToRead).slice(0, 1400);
-    if (!spoken) return;
-    const utt = new SpeechSynthesisUtterance(spoken);
-    utt.rate = 1.02;
-    utt.onstart = () => {
-      activeSpeechBtn = btn;
-      btn.classList.add("is-speaking");
-      btn.textContent = "⏹ Stop";
-      setVoltBotMood("speaking", 0);
+    stopVoltBotSpeechV77();
+
+    const readable = typeof targetElOrText === "string"
+      ? cleanSpeechTextV77(targetElOrText)
+      : extractReadableSpeechFromElementV77(targetElOrText);
+    const chunks = splitIntoExpressiveChunksV77(readable.slice(0, 2200));
+    if (!chunks.length) return;
+
+    const mySession = ++speechSessionId;
+    const synth = window.speechSynthesis;
+    const chosenVoice = pickBestNaturalVoiceV77();
+
+    activeSpeechBtn = btn;
+    if (!btn.dataset.vb77OrigLabel) btn.dataset.vb77OrigLabel = btn.textContent || "🔊 Listen";
+    btn.classList.add("is-speaking");
+    btn.textContent = "⏹ Stop";
+    setVoltBotMood("speaking", 0);
+
+    let idx = 0;
+    const speakNext = () => {
+      if (mySession !== speechSessionId) return;
+      if (idx >= chunks.length) {
+        stopVoltBotSpeechV77();
+        return;
+      }
+      const ch = chunks[idx++];
+      const utt = new SpeechSynthesisUtterance(ch.text);
+      if (chosenVoice) {
+        utt.voice = chosenVoice;
+        utt.lang = chosenVoice.lang || "en-US";
+      } else {
+        utt.lang = "en-US";
+      }
+      utt.rate = Math.max(0.75, Math.min(1.35, Number((currentSpeechRate * ch.rateFactor).toFixed(2))));
+      utt.pitch = ch.pitch;
+      utt.onend = () => {
+        if (mySession !== speechSessionId) return;
+        speechPauseTimer = setTimeout(speakNext, ch.pauseMs);
+      };
+      utt.onerror = () => {
+        if (mySession === speechSessionId) stopVoltBotSpeechV77();
+      };
+      synth.speak(utt);
     };
-    utt.onend = utt.onerror = () => {
-      btn.classList.remove("is-speaking");
-      btn.textContent = "🔊 Listen";
-      if (activeSpeechBtn === btn) activeSpeechBtn = null;
-      setVoltBotMood("idle", 0);
-    };
-    synth.speak(utt);
+    speakNext();
   }
 
   let tipToastTimer = 0;
   function showVoltBotTipToast(msg) {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined" || !document.body) return;
     let toast = document.getElementById("vb77TipToast");
     if (!toast) {
       toast = document.createElement("div");
@@ -46207,31 +46605,97 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // --------------------------------------------------------------------------
-  // 5. CRISP ICON + TEXT BUTTON UPGRADER, SKIN/PERSONA BARS & REPLY ACTION BAR
+  // 5. SETTINGS-ONLY VOLTBOT CARD, NON-TRUNCATED TABS & REPLY ACTION BAR
   // --------------------------------------------------------------------------
-  function upgradeButtonWithVoltBotIcon(btn, labelText, isFab) {
+  function upgradeButtonWithVoltBotIcon(btn, labelText, sizeMode) {
     if (!btn || btn.dataset.vb77Iconized === "1") return;
     const cleanLabel = String(labelText || btn.textContent || "").replace(/^[🤖⚡✦✨\s]+/, "").trim();
     if (!cleanLabel) return;
     btn.dataset.vb77Iconized = "1";
     btn.classList.add("vb77-btn-upgraded");
-    if (isFab) btn.classList.add("vb77-fab-pill");
-    const iconHtml = getVoltBotSvgV77(currentSkin, !isFab);
+    if (sizeMode === "fab") btn.classList.add("vb77-fab-pill");
+    if (sizeMode === "tab") btn.classList.add("vb77-tab-btn");
+    const iconHtml = getVoltBotSvgV77(currentSkin, sizeMode);
     btn.innerHTML = `${iconHtml}<span class="vb77-btn-label">${cleanLabel}</span>`;
   }
 
-  function buildControlBarHtml(barId) {
+  /**
+   * Safely locates the Appearance tab pane INSIDE #settingsModal's dialog box.
+   * STRICTLY refuses to return #settingsModal itself (which is the flex backdrop).
+   */
+  function findVoltBotSettingsTargetV77(settingsModal) {
+    if (!settingsModal) return null;
+
+    // 1. Direct Appearance tab pane attributes (if present)
+    const directPane =
+      settingsModal.querySelector('[data-settings-pane="appearance"], [data-v71-pane="appearance"], [data-tab-pane="appearance"], [data-pane="appearance"], #settingsPaneAppearance');
+    if (directPane && directPane !== settingsModal) return directPane;
+
+    // 2. Find the DEEPEST (innermost) card containing "Question Text Size" & "Zen / Focus Mode",
+    //    then return its parent Appearance tab pane. Using `<=` breaks pre-order length ties in
+    //    favor of the child card rather than its outer wrapper pane!
+    const candidates = Array.from(settingsModal.querySelectorAll("section, div"));
+    let smallestDisplayCard = null;
+    let smallestLen = Infinity;
+    for (const el of candidates) {
+      if (el === settingsModal || el.parentElement === settingsModal) continue;
+      const txt = String(el.textContent || "").replace(/\s+/g, " ").trim();
+      if (txt.includes("Question Text Size") && txt.includes("Zen / Focus Mode") && txt.length <= smallestLen) {
+        smallestLen = txt.length;
+        smallestDisplayCard = el;
+      }
+    }
+    if (smallestDisplayCard && smallestDisplayCard.parentElement && smallestDisplayCard.parentElement !== settingsModal) {
+      return smallestDisplayCard.parentElement;
+    }
+
+    // 3. Fallback strictly to an INNER modal container (NEVER settingsModal backdrop!)
+    const inner =
+      settingsModal.querySelector(".modal-body, .settings-body, .modal-content, .modal-card, .modal-dialog, .modal-sheet") ||
+      settingsModal.firstElementChild;
+    if (!inner || inner === settingsModal) return null;
+    return inner;
+  }
+  window.findVoltBotSettingsTargetV77 = findVoltBotSettingsTargetV77;
+
+  function populateVoiceSelectV77(sel) {
+    if (!sel || typeof window === "undefined" || !window.speechSynthesis) return;
+    const voices = (window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [])
+      .filter((v) => String(v.lang || "").toLowerCase().startsWith("en"))
+      .sort((a, b) => scoreVoiceQualityV77(b) - scoreVoiceQualityV77(a));
+    const best = pickBestNaturalVoiceV77(voices);
+    const prev = currentVoiceName;
+    sel.innerHTML = `<option value="">Auto Best (${best ? best.name.slice(0, 26) : "System Natural"})</option>` +
+      voices.slice(0, 14).map((v) => {
+        const selected = prev && v.name === prev ? " selected" : "";
+        return `<option value="${v.name.replace(/"/g, "&quot;")}"${selected}>${v.name} (${v.lang})</option>`;
+      }).join("");
+  }
+
+  function buildSettingsVoltBotCardHtml() {
     const skinBtns = VALID_SKINS.map(
       (s) => `<button type="button" class="vb77-pill ${s === currentSkin ? "is-active" : ""}" data-vb77-set-skin="${s}">${SKIN_META[s].short}</button>`
     ).join("");
     const persBtns = VALID_PERSONAS.map(
       (p) => `<button type="button" class="vb77-pill ${p === currentPersona ? "is-active" : ""}" data-vb77-set-persona="${p}">${PERSONA_META[p].short}</button>`
     ).join("");
+    const rateBtns = [0.9, 1.0, 1.1, 1.2].map(
+      (r) => `<button type="button" class="vb77-pill ${currentSpeechRate === r ? "is-active" : ""}" data-vb77-set-rate="${r}">${r.toFixed(1)}×</button>`
+    ).join("");
 
-    return `<div class="vb77-ctrl-bar" data-vb77-ctrl-bar="${barId}">` +
-      `<div class="vb77-ctrl-group"><span class="vb77-ctrl-lbl">Style</span>${skinBtns}</div>` +
-      `<div class="vb77-ctrl-group"><span class="vb77-ctrl-lbl">Mode</span>${persBtns}</div>` +
-      `<div class="vb77-status-line"></div>` +
+    return `<div class="vb77-settings-card" data-vb77-ctrl-bar="settings">` +
+      `<div class="vb77-settings-head">` +
+      `${getVoltBotSvgV77(currentSkin, "hero")}` +
+      `<div style="min-width:0; flex:1;">` +
+      `<div class="vb77-settings-kicker">VOLTBOT APPEARANCE, MODE & VOICE</div>` +
+      `<div class="vb77-settings-sub">Applies globally across AI Tutor, PYQ Arena & Formula Reference.</div>` +
+      `</div></div>` +
+      `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Avatar Style</span><div class="vb77-ctrl-group">${skinBtns}</div></div>` +
+      `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Teaching Mode</span><div class="vb77-ctrl-group">${persBtns}</div></div>` +
+      `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Voice & Speed</span>` +
+      `<div class="vb77-voice-row"><select id="vb77VoiceSelect" class="vb77-voice-select" aria-label="VoltBot Voice"></select>` +
+      `<button type="button" class="vb77-pill" data-vb77-test-voice="1">🔊 Test Voice</button></div>` +
+      `<div class="vb77-ctrl-group">${rateBtns}</div></div>` +
       `</div>`;
   }
 
@@ -46277,7 +46741,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function attachReplyActionBars(root) {
-    if (!root) return;
+    if (!root || typeof root.querySelectorAll !== "function") return;
     const bubbles = root.querySelectorAll(".v68-chat-msg.assistant, .v68-chat-msg.bot, .v68-speech-bubble, .v68-ai-msg-bot, [data-vb-reply='1']");
     bubbles.forEach((b) => {
       if (b.dataset.vb77ActionsBound === "1") return;
@@ -46285,7 +46749,6 @@ window.addEventListener("DOMContentLoaded", () => {
       if (txt.length < 36) return;
       b.dataset.vb77ActionsBound = "1";
 
-      // Attach optional collapsible Micro-Quiz in #view-ai when recently returned
       const quiz = window.__eeVb77LastCheckQuiz;
       if (quiz && quiz.q && Date.now() - quiz.ts < 8000 && b.closest("#view-ai")) {
         window.__eeVb77LastCheckQuiz = null;
@@ -46304,21 +46767,22 @@ window.addEventListener("DOMContentLoaded", () => {
       btnSave.type = "button";
       btnSave.className = "vb77-act-btn";
       btnSave.textContent = "📌 Save to Note";
-      btnSave.onclick = () => saveReplyToMyNoteV77(txt);
+      btnSave.onclick = () => saveReplyToMyNoteV77(extractReadableSpeechFromElementV77(b));
 
       const btnSpeak = document.createElement("button");
       btnSpeak.type = "button";
       btnSpeak.className = "vb77-act-btn";
       btnSpeak.textContent = "🔊 Listen";
-      btnSpeak.onclick = () => toggleSpeakReplyV77(btnSpeak, txt);
+      btnSpeak.onclick = () => toggleSpeakReplyV77(btnSpeak, b);
 
       const btnCopy = document.createElement("button");
       btnCopy.type = "button";
       btnCopy.className = "vb77-act-btn";
       btnCopy.textContent = "📋 Copy";
       btnCopy.onclick = () => {
+        const cleanCopy = extractReadableSpeechFromElementV77(b);
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => {});
+          navigator.clipboard.writeText(cleanCopy).catch(() => {});
         }
         btnCopy.textContent = "✓ Copied";
         setTimeout(() => { btnCopy.textContent = "📋 Copy"; }, 1400);
@@ -46347,8 +46811,11 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function enhanceVoltBotUiV77() {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
     try {
+      // 0. Remove any legacy hub Style/Mode bars outside Settings
+      document.querySelectorAll('[data-vb77-ctrl-bar="hub"]').forEach((el) => el.remove());
+
       // 1. Upgrade VoltBot, Formula AI, Saved AI, Related Formulas & Review CTAs to crisp Icon + Text
       document.querySelectorAll("button").forEach((btn) => {
         const rawTxt = String(btn.textContent || "").trim();
@@ -46357,41 +46824,63 @@ window.addEventListener("DOMContentLoaded", () => {
           /voltbot|ai\s*tutor|ask\s*volt/i.test(`${rawTxt} ${btn.title || ""} ${btn.id || ""}`);
 
         if (isFab) {
-          upgradeButtonWithVoltBotIcon(btn, rawTxt.length >= 2 && rawTxt.length <= 18 ? rawTxt : "VoltBot", true);
+          upgradeButtonWithVoltBotIcon(btn, rawTxt.length >= 2 && rawTxt.length <= 18 ? rawTxt : "VoltBot", "fab");
           return;
         }
         if (/^(?:🤖\s*|⚡\s*)?voltbot$/i.test(rawTxt)) {
-          upgradeButtonWithVoltBotIcon(btn, "VoltBot", false);
-        } else if (/^(?:🤖\s*|⚡\s*)?(?:ask\s+voltbot|review\s+with\s+voltbot)$/i.test(rawTxt)) {
-          upgradeButtonWithVoltBotIcon(btn, rawTxt, false);
+          upgradeButtonWithVoltBotIcon(btn, "VoltBot", "mini");
+        } else if (/^(?:🤖\s*|⚡\s*)?ask\s+voltbot$/i.test(rawTxt)) {
+          // Detect if this is inside the AI Hub segmented tab bar so it NEVER truncates to "Ask Volt..."
+          const parentBar = btn.parentElement;
+          const isHubTab = Boolean(
+            btn.closest("#view-ai") &&
+            parentBar &&
+            Array.from(parentBar.children).filter((c) => c.tagName === "BUTTON").length >= 2 &&
+            Array.from(parentBar.children).some((c) => /topic\s+primer|daily\s+plan/i.test(String(c.textContent || "")))
+          );
+          if (isHubTab && parentBar) {
+            parentBar.classList.add("vb77-tab-bar");
+            upgradeButtonWithVoltBotIcon(btn, "Ask VoltBot", "tab");
+          } else {
+            upgradeButtonWithVoltBotIcon(btn, "Ask VoltBot", "mini");
+          }
+        } else if (/^(?:🤖\s*|⚡\s*)?review\s+with\s+voltbot$/i.test(rawTxt)) {
+          upgradeButtonWithVoltBotIcon(btn, rawTxt, "mini");
         } else if (/^✦\s*ai$/i.test(rawTxt) || (btn.hasAttribute("data-v68-formula-ai") && btn.dataset.vb77Iconized !== "1")) {
           btn.classList.add("vb77-formula-ai-btn");
-          upgradeButtonWithVoltBotIcon(btn, "AI", false);
+          upgradeButtonWithVoltBotIcon(btn, "AI", "mini");
         } else if (/^✦\s*related\s+formulas$/i.test(rawTxt)) {
-          upgradeButtonWithVoltBotIcon(btn, "Related Formulas", false);
+          upgradeButtonWithVoltBotIcon(btn, "Related Formulas", "mini");
         } else if (/^✦\s*saved\s+ai\b/i.test(rawTxt)) {
-          upgradeButtonWithVoltBotIcon(btn, rawTxt, false);
+          upgradeButtonWithVoltBotIcon(btn, rawTxt, "mini");
         }
       });
 
-      // 2. Inject Skin + Persona Control Bar into AI Hub (#view-ai) & Settings Modal (#settingsModal)
-      const aiView = document.getElementById("view-ai");
-      if (aiView && !aiView.querySelector('[data-vb77-ctrl-bar="hub"]')) {
-        const hdr = aiView.querySelector("h2, h3, .v68-hub-header, .section-head, header") || aiView.firstElementChild;
-        if (hdr) {
-          const wrap = document.createElement("div");
-          wrap.innerHTML = buildControlBarHtml("hub");
-          hdr.insertAdjacentElement("afterend", wrap.firstElementChild);
-        }
-      }
-
+      // 2. Place ONE single VoltBot Settings card cleanly INSIDE Settings -> Appearance (NEVER on backdrop!)
       const settingsModal = document.getElementById("settingsModal");
-      if (settingsModal && !settingsModal.querySelector('[data-vb77-ctrl-bar="settings"]')) {
-        const body = settingsModal.querySelector(".modal-body, .settings-body") || settingsModal;
-        const sec = document.createElement("div");
-        sec.style.marginTop = "12px";
-        sec.innerHTML = `<div style="font-size:0.78rem; font-weight:700; margin-bottom:4px; color:var(--text-primary); display:flex; align-items:center; gap:6px;">${getVoltBotSvgV77(currentSkin, true)} VoltBot Appearance & Teaching Persona</div>` + buildControlBarHtml("settings");
-        body.appendChild(sec);
+      if (settingsModal) {
+        // Heal any mistakenly direct-child VoltBot node on #settingsModal
+        Array.from(settingsModal.children).forEach((ch) => {
+          if (ch.querySelector && ch.querySelector('[data-vb77-ctrl-bar="settings"]') && !ch.querySelector("h2, h3, .modal-close, .close-btn")) {
+            ch.remove();
+          }
+        });
+        if (!settingsModal.querySelector('[data-vb77-ctrl-bar="settings"]')) {
+          const targetPane = findVoltBotSettingsTargetV77(settingsModal);
+          if (targetPane && targetPane !== settingsModal) {
+            const wrap = document.createElement("div");
+            wrap.innerHTML = buildSettingsVoltBotCardHtml();
+            const card = wrap.firstElementChild;
+            if (card) {
+              targetPane.appendChild(card);
+              const sel = card.querySelector("#vb77VoiceSelect");
+              if (sel) {
+                populateVoiceSelectV77(sel);
+                sel.onchange = () => setVoltBotVoiceV77(sel.value);
+              }
+            }
+          }
+        }
       }
 
       // 3. Inject 1-Tap Reply Action Bars across AI Hub & PYQ VoltBot drawers
@@ -46400,24 +46889,35 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   window.enhanceVoltBotUiV77 = enhanceVoltBotUiV77;
 
+  if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.onvoiceschanged = () => {
+        const sel = document.getElementById("vb77VoiceSelect");
+        if (sel) populateVoiceSelectV77(sel);
+      };
+    } catch { /* ignore */ }
+  }
+
   // --------------------------------------------------------------------------
-  // 6. PROACTIVE PRACTICE COMPANION (AUTO-MUTED IN TIMED TESTS & 1v1 BATTLES)
+  // 6. PROACTIVE HELPING-OUT COMPANION (STRICTLY MUTED IN EXAMS & 1v1 BATTLES)
   // --------------------------------------------------------------------------
   function isExamOrBattleActiveV77() {
     try {
       const st = typeof state !== "undefined" ? state : window.state;
-      if (st && (st.activeExam || st.activeBattle || st.battleRoom)) return true;
-      if (typeof document !== "undefined") {
-        const examEl = document.getElementById("examOverlay") || document.querySelector(".exam-shell:not(.hidden), #battleArenaOverlay:not(.hidden)");
-        if (examEl && !examEl.classList.contains("hidden")) return true;
-      }
+      if (st && (st.activeExam || st.activeBattle || st.activeView === "battle")) return true;
+      const examRoot = document.getElementById("examRunnerView") || document.querySelector(".exam-shell:not(.hidden)");
+      if (examRoot && !examRoot.classList.contains("hidden")) return true;
     } catch { /* ignore */ }
     return false;
   }
-  window.isExamOrBattleActiveV77 = isExamOrBattleActiveV77;
+
+  function hideProactiveNudgeV77() {
+    const el = document.getElementById("vb77ProactiveNudge");
+    if (el) el.classList.remove("is-open");
+  }
 
   function showProactiveNudgeV77(message, ctaLabel, onCta) {
-    if (isExamOrBattleActiveV77() || typeof document === "undefined") return;
+    if (typeof document === "undefined" || !document.body || isExamOrBattleActiveV77()) return;
     let box = document.getElementById("vb77ProactiveNudge");
     if (!box) {
       box = document.createElement("div");
@@ -46425,63 +46925,63 @@ window.addEventListener("DOMContentLoaded", () => {
       document.body.appendChild(box);
     }
     box.innerHTML =
-      `${getVoltBotSvgV77(currentSkin, false)}` +
+      `${getVoltBotSvgV77(currentSkin, "mini")}` +
       `<span style="flex:1; min-width:0; line-height:1.3;">${message}</span>` +
       `<button type="button" class="vb77-nudge-cta">${ctaLabel}</button>` +
       `<button type="button" class="vb77-nudge-x" aria-label="Dismiss">&times;</button>`;
-    box.querySelector(".vb77-nudge-cta").onclick = () => {
-      box.classList.remove("is-open");
-      if (typeof onCta === "function") onCta();
-    };
-    box.querySelector(".vb77-nudge-x").onclick = () => {
-      box.classList.remove("is-open");
-      nudgeDismissedForQid = lastPracticeQid;
-    };
+    const ctaBtn = box.querySelector(".vb77-nudge-cta");
+    const xBtn = box.querySelector(".vb77-nudge-x");
+    if (ctaBtn) {
+      ctaBtn.onclick = () => {
+        hideProactiveNudgeV77();
+        if (typeof onCta === "function") onCta();
+      };
+    }
+    if (xBtn) {
+      xBtn.onclick = () => {
+        nudgeDismissedForQid = lastPracticeQid || "dismissed";
+        hideProactiveNudgeV77();
+      };
+    }
     box.classList.add("is-open");
   }
 
-  function openPyqVoltBotWithActionV77(preferredTextRegex) {
-    const vbBtn = Array.from(document.querySelectorAll("#view-pyq button, #view-extra-pyq button")).find((b) =>
+  function openPyqVoltBotFromNudgeV77() {
+    const pyqView = document.getElementById("view-pyq") || document.getElementById("view-extra-pyq") || document;
+    const vbBtn = Array.from(pyqView.querySelectorAll("button")).find((b) =>
       /voltbot/i.test(String(b.textContent || ""))
     );
     if (vbBtn) vbBtn.click();
-    setTimeout(() => {
-      const actBtn = Array.from(document.querySelectorAll("button")).find((b) =>
-        preferredTextRegex.test(String(b.textContent || "").trim())
-      );
-      if (actBtn) actBtn.click();
-    }, 260);
   }
 
-  function resetStuckTimerForPracticeV77() {
-    if (practiceStuckTimer) {
-      clearTimeout(practiceStuckTimer);
-      practiceStuckTimer = 0;
+  function watchPracticeStuckTimerV77() {
+    if (practiceStuckTimer) clearTimeout(practiceStuckTimer);
+    if (isExamOrBattleActiveV77()) {
+      hideProactiveNudgeV77();
+      return;
     }
-    if (isExamOrBattleActiveV77() || typeof document === "undefined") return;
-    const pyqView = document.getElementById("view-pyq");
-    if (!pyqView || pyqView.classList.contains("hidden")) return;
-    const card = pyqView.querySelector("[data-morph-key]");
-    const qid = card ? String(card.getAttribute("data-morph-key") || "") : "";
+    const card = document.querySelector("#view-pyq .pyq-card[data-morph-key], #view-extra-pyq .pyq-card[data-morph-key]");
+    if (!card) return;
+    const qid = card.getAttribute("data-morph-key") || "";
     if (!qid || qid === lastPracticeQid) return;
     lastPracticeQid = qid;
-    document.getElementById("vb77ProactiveNudge")?.classList.remove("is-open");
+    hideProactiveNudgeV77();
 
     practiceStuckTimer = setTimeout(() => {
       if (isExamOrBattleActiveV77() || nudgeDismissedForQid === qid) return;
-      const curCard = document.querySelector(`#view-pyq [data-morph-key="${qid}"]`);
-      if (!curCard) return;
-      const alreadyChecked = Boolean(curCard.querySelector(".feedback-banner, .correct-badge, .wrong-badge, .opt-btn.correct, .opt-btn.wrong"));
+      const stillSame = document.querySelector(`[data-morph-key="${qid}"]`);
+      if (!stillSame) return;
+      const alreadyChecked = stillSame.querySelector(".is-correct, .is-wrong, .opt-correct, .opt-wrong");
       if (alreadyChecked) return;
-      setVoltBotMood("encourage", 3000);
-      showProactiveNudgeV77("Stuck on this setup?", "Hint 1", () => openPyqVoltBotWithActionV77(/hint\s*1/i));
-    }, 90_000);
+      setVoltBotMood("encourage", 3200);
+      showProactiveNudgeV77("Stuck on this step? Want a gentle Hint 1 (no spoilers)?", "Hint 1", openPyqVoltBotFromNudgeV77);
+    }, 90000);
   }
 
   // --------------------------------------------------------------------------
-  // 7. GLOBAL DELEGATED EVENTS, MOOD REACTIONS & MUTATION OBSERVER
+  // 7. GLOBAL EVENT DELEGATION & LIVE DOM OBSERVER
   // --------------------------------------------------------------------------
-  if (typeof document !== "undefined") {
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
     document.addEventListener("click", (e) => {
       const skinBtn = e.target && e.target.closest ? e.target.closest("[data-vb77-set-skin]") : null;
       if (skinBtn) {
@@ -46495,48 +46995,70 @@ window.addEventListener("DOMContentLoaded", () => {
         setVoltBotPersonaV77(persBtn.getAttribute("data-vb77-set-persona"));
         return;
       }
+      const rateBtn = e.target && e.target.closest ? e.target.closest("[data-vb77-set-rate]") : null;
+      if (rateBtn) {
+        e.preventDefault();
+        setVoltBotRateV77(rateBtn.getAttribute("data-vb77-set-rate"));
+        return;
+      }
+      const testVoiceBtn = e.target && e.target.closest ? e.target.closest("[data-vb77-test-voice]") : null;
+      if (testVoiceBtn) {
+        e.preventDefault();
+        toggleSpeakReplyV77(
+          testVoiceBtn,
+          "Hello! I am VoltBot, your Electrical Engineering tutor. Notice how cleanly I read equations: $V_{out} = V_s - L \\dfrac{di}{dt}$. Ready to master your next problem?"
+        );
+        return;
+      }
       const avatarHit = e.target && e.target.closest ? e.target.closest(".vb77-avatar") : null;
-      if (avatarHit && !e.target.closest("button")) {
-        setVoltBotMood("celebrate", 1500);
+      if (avatarHit && !avatarHit.closest("button")) {
+        setVoltBotMood("celebrate", 1600);
         const tip = EE_MICRO_TIPS[Math.floor(Math.random() * EE_MICRO_TIPS.length)];
         showVoltBotTipToast(tip);
         return;
       }
-      // React to "Check Answer" in Solve PYQ / Additional PYQ
-      const checkBtn = e.target && e.target.closest ? e.target.closest("button") : null;
-      if (checkBtn && /^check\s+answer$/i.test(String(checkBtn.textContent || "").trim()) && !isExamOrBattleActiveV77()) {
-        setTimeout(() => {
-          const scope = checkBtn.closest(".pyq-card, .surface-card") || document;
-          const isWrong = Boolean(scope.querySelector(".opt-btn.wrong, .feedback-wrong, [data-result='wrong']")) ||
-            /\b(?:incorrect|wrong\s+answer|try\s+again)\b/i.test(String(scope.textContent || ""));
-          const isRight = Boolean(scope.querySelector(".opt-btn.correct, .feedback-correct, [data-result='correct']")) && !isWrong;
-          if (isRight) {
-            setVoltBotMood("celebrate", 2400);
-            document.getElementById("vb77ProactiveNudge")?.classList.remove("is-open");
-          } else if (isWrong) {
-            setVoltBotMood("encourage", 2600);
-            showProactiveNudgeV77("Want to spot the exact slip?", "Diagnose", () =>
-              openPyqVoltBotWithActionV77(/diagnose|wrong|mistake/i)
-            );
-          }
-        }, 220);
+      // Refresh VoltBot card & voice dropdown immediately when opening Settings
+      const settingsHit = e.target && e.target.closest
+        ? e.target.closest('[id*="settings" i], [aria-label*="settings" i], [title*="settings" i]')
+        : null;
+      if (settingsHit) {
+        setTimeout(enhanceVoltBotUiV77, 80);
       }
     });
 
-    let vb77ObsTimer = 0;
-    const scheduleVb77 = () => {
-      if (vb77ObsTimer) return;
-      vb77ObsTimer = requestAnimationFrame(() => {
-        vb77ObsTimer = 0;
+    // React to Check Answer feedback & Focus Break rest mode
+    let uiSyncFrame = 0;
+    const scheduleUiSync = () => {
+      if (uiSyncFrame) return;
+      uiSyncFrame = requestAnimationFrame(() => {
+        uiSyncFrame = 0;
         enhanceVoltBotUiV77();
-        resetStuckTimerForPracticeV77();
+        watchPracticeStuckTimerV77();
+
+        if (!isExamOrBattleActiveV77()) {
+          const breakModal = document.querySelector("#breakModal:not(.hidden), .focus-break-active");
+          if (breakModal && currentMood !== "rest") setVoltBotMood("rest", 0);
+
+          const fb = document.querySelector("#view-pyq .pyq-feedback, #view-extra-pyq .pyq-feedback, .v5-check-banner");
+          if (fb && fb.dataset.vb77Reacted !== "1") {
+            fb.dataset.vb77Reacted = "1";
+            const txt = String(fb.textContent || "").toLowerCase();
+            if (/\b(?:correct|great|spot\s+on|well\s+done)\b/.test(txt) && !/\bincorrect\b/.test(txt)) {
+              setVoltBotMood("celebrate", 2400);
+              hideProactiveNudgeV77();
+            } else if (/\b(?:incorrect|wrong|not\s+quite|try\s+again)\b/.test(txt)) {
+              setVoltBotMood("encourage", 2800);
+              showProactiveNudgeV77("Want VoltBot to pinpoint your exact mistake?", "Spot Mistake", openPyqVoltBotFromNudgeV77);
+            }
+          }
+        }
       });
     };
-    const rootObs = new MutationObserver(scheduleVb77);
-    if (document.body) {
-      rootObs.observe(document.body, { childList: true, subtree: true });
+
+    if (typeof MutationObserver === "function" && document.body) {
+      new MutationObserver(scheduleUiSync).observe(document.body, { childList: true, subtree: true });
     }
-    setTimeout(enhanceVoltBotUiV77, 160);
+    setTimeout(enhanceVoltBotUiV77, 150);
   }
 })();
 
