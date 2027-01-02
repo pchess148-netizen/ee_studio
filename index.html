@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270102-31a5fd20" />
+  <meta name="ee-build" content="v5.8.1-20270102-155233b9" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270102-31a5fd20";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270102-155233b9";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -10223,6 +10223,17 @@ html[data-theme="daylight"] .vb77-skin-mecha {
   }
 }
 
+
+/* ==========================================================================
+   v7.8 FLUENT HUMAN VOICE — SETTINGS VOICE BADGE & TONE PROFILE POLISH
+   ========================================================================== */
+.vb78-voice-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted, #a8a29e);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -11317,7 +11328,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-31a5fd20</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-155233b9</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -11586,7 +11597,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-02 08:56:32 */
+/* EE Studio Compiled Bundle — Built 2027-01-02 09:09:45 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -45867,11 +45878,11 @@ window.addEventListener("DOMContentLoaded", () => {
 })();
 
 /* ============================================================================
-   EE STUDIO v7.7.3 — VOLTBOT PRO ENGINE (SETTINGS-ONLY CONTROLS, NON-CLIPPING
-   MOBILE TABS, ZERO-DUPLICATE KATEX MATH-TO-SPEECH & EXPRESSIVE VOICE ENGINE)
+   EE STUDIO v7.8.1 — VOLTBOT PRO ENGINE + FLUENT HUMAN SPEECH & UNIVERSAL
+   MATH-TO-SPEECH TRANSLATOR (CONTINUOUS NEURAL QUEUE, SETTINGS-ONLY CONTROLS)
    ============================================================================ */
 (function initVoltBotProV77() {
-  // v7.7.3 deepest-settings-pane + expressive-tts
+  // v7.8.1 fluent-human-speech + universal-math-tts + deepest-settings-pane
   if (window.__eeVoltBotProV77Init) return;
   window.__eeVoltBotProV77Init = true;
 
@@ -45879,6 +45890,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const PERSONA_STORAGE_KEY = "ee_vb_persona_v77";
   const VOICE_STORAGE_KEY = "ee_vb_voice_v77";
   const RATE_STORAGE_KEY = "ee_vb_rate_v77";
+  const TONE_STORAGE_KEY = "ee_vb_tone_v78";
 
   const VALID_SKINS = ["spark", "scope", "tesla", "mecha", "zen"];
   const SKIN_META = {
@@ -45895,6 +45907,13 @@ window.addEventListener("DOMContentLoaded", () => {
     rapid_exam: { label: "Rapid Exam", short: "Rapid Exam" },
     analogy: { label: "Intuitive Analogy", short: "Analogy" }
   };
+  const VALID_TONES = ["warm_mentor", "calm_professor", "energetic_coach"];
+  const TONE_META = {
+    warm_mentor: { label: "Warm Mentor", short: "Warm Mentor", baseRate: 1.0, basePitch: 1.01, qPitch: 1.04, eqRate: 0.96 },
+    calm_professor: { label: "Calm Professor", short: "Calm Prof", baseRate: 0.95, basePitch: 0.99, qPitch: 1.02, eqRate: 0.92 },
+    energetic_coach: { label: "Energetic Coach", short: "Energetic", baseRate: 1.05, basePitch: 1.03, qPitch: 1.06, eqRate: 0.99 }
+  };
+
   const EE_MICRO_TIPS = [
     "Quick Check: For a lossless transmission line, P = (|V1||V2|/X) sin δ — max power occurs at δ = 90°.",
     "Quick Check: Autotransformer kVA gain = V_HV / (V_HV − V_LV) over its 2-winding base.",
@@ -45909,11 +45928,12 @@ window.addEventListener("DOMContentLoaded", () => {
   let currentPersona = "balanced";
   let currentVoiceName = "";
   let currentSpeechRate = 1.0;
+  let currentVoiceTone = "warm_mentor";
   let currentMood = "idle";
   let moodRevertTimer = 0;
   let activeSpeechBtn = null;
   let speechSessionId = 0;
-  let speechPauseTimer = 0;
+  let speechKeepAliveTimer = 0;
   let practiceStuckTimer = 0;
   let lastPracticeQid = "";
   let nudgeDismissedForQid = "";
@@ -45927,6 +45947,8 @@ window.addEventListener("DOMContentLoaded", () => {
     if (savedVoice) currentVoiceName = savedVoice;
     const savedRate = Number(localStorage.getItem(RATE_STORAGE_KEY));
     if (Number.isFinite(savedRate) && savedRate >= 0.8 && savedRate <= 1.3) currentSpeechRate = savedRate;
+    const savedTone = localStorage.getItem(TONE_STORAGE_KEY);
+    if (savedTone && VALID_TONES.includes(savedTone)) currentVoiceTone = savedTone;
   } catch { /* storage unavailable */ }
 
   // --------------------------------------------------------------------------
@@ -46007,12 +46029,14 @@ window.addEventListener("DOMContentLoaded", () => {
   window.getVoltBotSvgV77 = getVoltBotSvgV77;
 
   // --------------------------------------------------------------------------
-  // 2. SKIN, PERSONA, VOICE & MOOD CONTROLLERS
+  // 2. SKIN, PERSONA, VOICE TONE & MOOD CONTROLLERS
   // --------------------------------------------------------------------------
   function getVoltBotSkinV77() { return currentSkin; }
   function getVoltBotPersonaV77() { return currentPersona; }
+  function getVoltBotToneV78() { return currentVoiceTone; }
   window.getVoltBotSkinV77 = getVoltBotSkinV77;
   window.getVoltBotPersonaV77 = getVoltBotPersonaV77;
+  window.getVoltBotToneV78 = getVoltBotToneV78;
 
   function setVoltBotSkinV77(skin) {
     if (!VALID_SKINS.includes(skin)) return;
@@ -46031,6 +46055,15 @@ window.addEventListener("DOMContentLoaded", () => {
     showVoltBotTipToast(`VoltBot teaching style: ${PERSONA_META[persona].label}`);
   }
   window.setVoltBotPersonaV77 = setVoltBotPersonaV77;
+
+  function setVoltBotToneV78(tone) {
+    if (!VALID_TONES.includes(tone)) return;
+    currentVoiceTone = tone;
+    try { localStorage.setItem(TONE_STORAGE_KEY, tone); } catch { /* ignore */ }
+    syncControlBarsState();
+    showVoltBotTipToast(`VoltBot voice tone: ${TONE_META[tone].label}`);
+  }
+  window.setVoltBotToneV78 = setVoltBotToneV78;
 
   function setVoltBotVoiceV77(voiceName) {
     currentVoiceName = String(voiceName || "");
@@ -46091,20 +46124,25 @@ window.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-vb77-set-persona]").forEach((b) => {
       b.classList.toggle("is-active", b.getAttribute("data-vb77-set-persona") === currentPersona);
     });
+    document.querySelectorAll("[data-vb78-set-tone]").forEach((b) => {
+      b.classList.toggle("is-active", b.getAttribute("data-vb78-set-tone") === currentVoiceTone);
+    });
     document.querySelectorAll("[data-vb77-set-rate]").forEach((b) => {
       b.classList.toggle("is-active", Number(b.getAttribute("data-vb77-set-rate")) === currentSpeechRate);
     });
   }
 
   // --------------------------------------------------------------------------
-  // 3. ZERO-DUPLICATE KATEX MATH-TO-SPEECH & EXPRESSIVE NEURAL VOICE ENGINE
+  // 3. v7.8 UNIVERSAL FLUENT MATH-TO-SPEECH & CONTINUOUS HUMAN VOICE ENGINE
   // --------------------------------------------------------------------------
   const EE_SUBSCRIPT_SPOKEN = {
     out: "out", in: "in", rms: "R M S", avg: "average", max: "max", min: "min",
-    th: "thevenin", eq: "equivalent", ph: "phase", hv: "H V", lv: "L V",
+    th: "Thevenin", eq: "equivalent", ph: "phase", hv: "high voltage", lv: "low voltage",
     pq: "P Q", pv: "P V", dc: "D C", ac: "A C", ref: "reference",
     load: "load", loss: "loss", sat: "saturation", eff: "effective",
-    oc: "open circuit", sc: "short circuit", nl: "no load", fl: "full load"
+    oc: "open circuit", sc: "short circuit", nl: "no load", fl: "full load",
+    cu: "copper", core: "core", auto: "auto", "2w": "two-winding",
+    gs: "G S", ds: "D S", be: "B E", ce: "C E", unk: "unknown"
   };
 
   function readBalancedBraceGroup(str, idx) {
@@ -46123,27 +46161,205 @@ window.addEventListener("DOMContentLoaded", () => {
     return null;
   }
 
+  function readMathArgV78(str, idx) {
+    let i = idx;
+    while (i < str.length && /\s/.test(str[i])) i++;
+    if (i >= str.length) return null;
+    if (str[i] === "{") return readBalancedBraceGroup(str, i);
+    const cmdM = str.slice(i).match(/^\\[a-zA-Z]+/);
+    if (cmdM) return { content: cmdM[0], nextIdx: i + cmdM[0].length };
+    return { content: str[i], nextIdx: i + 1 };
+  }
+
   function speakSubscriptToken(rawSub) {
-    const clean = String(rawSub || "").replace(/^\\(?:text|mathrm)\{([^{}]*)\}$/, "$1").trim();
+    const clean = String(rawSub || "").replace(/^\\(?:text|mathrm|mathbf)\{([^{}]*)\}$/, "$1").trim();
     if (!clean) return "";
     const low = clean.toLowerCase();
     if (EE_SUBSCRIPT_SPOKEN[low]) return EE_SUBSCRIPT_SPOKEN[low];
     if (/^[A-Z]{2,4}$/.test(clean)) return clean.split("").join(" ");
+    if (/^[a-zA-Z]\d+$/.test(clean)) return clean.replace(/^([a-zA-Z])(\d+)$/, "$1 $2");
+    if (/[\\^_+\-=<>]/.test(clean)) return latexToNaturalEnglishV78(clean);
     return clean;
   }
 
-  function latexToNaturalEnglishV77(rawLatex) {
+  function ordinalWordV78(nStr) {
+    const n = String(nStr || "").trim();
+    if (n === "2") return "second";
+    if (n === "3") return "third";
+    if (n === "4") return "fourth";
+    return `${n}th`;
+  }
+
+  function speakMatrixEnvV78(envName, body) {
+    const cleanBody = String(body || "").trim();
+    if (!cleanBody) return "";
+    const rows = cleanBody
+      .split(/\\\\(?:\[[^\]]*\])?/)
+      .map((r) => r.trim())
+      .filter(Boolean);
+
+    if (envName === "cases") {
+      const clauses = rows.map((row) => {
+        const cols = row.split("&").map((c) => latexToNaturalEnglishV78(c.trim())).filter(Boolean);
+        if (cols.length >= 2) {
+          const cond = cols[1].replace(/^(?:for|if|when)\s+/i, "");
+          return `${cols[0]}, when ${cond}`;
+        }
+        return cols[0] || "";
+      }).filter(Boolean);
+      return clauses.length ? `piecewise: ${clauses.join("; and ")}` : "";
+    }
+
+    if (envName === "aligned" || envName === "gathered") {
+      return rows
+        .map((row) => latexToNaturalEnglishV78(row.replace(/&/g, " ")))
+        .filter(Boolean)
+        .join(", and ");
+    }
+
+    const parsedRows = rows.map((row) =>
+      row.split("&").map((c) => latexToNaturalEnglishV78(c.trim())).filter(Boolean)
+    ).filter((r) => r.length > 0);
+    if (!parsedRows.length) return "";
+    const rCount = parsedRows.length;
+    const cCount = parsedRows[0].length;
+    const kind = envName === "vmatrix" || envName === "Vmatrix" ? "determinant" : "matrix";
+    if (cCount === 1) {
+      return `the column vector ${parsedRows.map((r) => r[0]).join(", ")}`;
+    }
+    const rowSpeech = parsedRows.map((r, idx) => `row ${idx + 1}: ${r.join(", ")}`).join("; ");
+    return `the ${rCount} by ${cCount} ${kind} with ${rowSpeech}`;
+  }
+
+  function speakBigOperatorWithLimitsV78(str, cmdRe, spokenName) {
+    let s = str;
+    let guard = 0;
+    while (guard++ < 10) {
+      const m = cmdRe.exec(s);
+      if (!m) break;
+      let cursor = m.index + m[0].length;
+      while (cursor < s.length && /\s/.test(s[cursor])) cursor++;
+      if (s.slice(cursor, cursor + 7) === "\\limits") cursor += 7;
+      let lower = "";
+      let upper = "";
+      for (let k = 0; k < 2; k++) {
+        while (cursor < s.length && /\s/.test(s[cursor])) cursor++;
+        if (s[cursor] === "_") {
+          const g = readMathArgV78(s, cursor + 1);
+          if (g) { lower = g.content; cursor = g.nextIdx; continue; }
+        }
+        if (s[cursor] === "^") {
+          const g = readMathArgV78(s, cursor + 1);
+          if (g) { upper = g.content; cursor = g.nextIdx; continue; }
+        }
+        break;
+      }
+      let phrase = spokenName;
+      if (spokenName === "the limit" && lower) {
+        phrase = `the limit as ${latexToNaturalEnglishV78(lower)} of`;
+      } else if (lower && upper) {
+        phrase = `${spokenName} from ${latexToNaturalEnglishV78(lower)} to ${latexToNaturalEnglishV78(upper)} of`;
+      } else if (lower) {
+        phrase = `${spokenName} over ${latexToNaturalEnglishV78(lower)} of`;
+      } else {
+        phrase = `${spokenName} of`;
+      }
+      s = s.slice(0, m.index) + ` ${phrase} ` + s.slice(cursor);
+    }
+    return s;
+  }
+
+  function normalizeUnitsAndAcronymsV78(text) {
+    return String(text || "")
+      .replace(/\b(\d+(?:\.\d+)?)\s*kVA\b/g, "$1 K V A")
+      .replace(/\b(\d+(?:\.\d+)?)\s*MVA\b/g, "$1 M V A")
+      .replace(/\b(\d+(?:\.\d+)?)\s*kVAR\b/gi, "$1 K var")
+      .replace(/\b(\d+(?:\.\d+)?)\s*kW\b/g, "$1 kilowatts")
+      .replace(/\b(\d+(?:\.\d+)?)\s*MW\b/g, "$1 megawatts")
+      .replace(/\b(\d+(?:\.\d+)?)\s*kV\b/g, "$1 kilovolts")
+      .replace(/\b(\d+(?:\.\d+)?)\s*mV\b/g, "$1 millivolts")
+      .replace(/\b(\d+(?:\.\d+)?)\s*mA\b/g, "$1 milliamps")
+      .replace(/\b(\d+(?:\.\d+)?)\s*kA\b/g, "$1 kiloamps")
+      .replace(/\b(\d+(?:\.\d+)?)\s*MHz\b/g, "$1 megahertz")
+      .replace(/\b(\d+(?:\.\d+)?)\s*kHz\b/g, "$1 kilohertz")
+      .replace(/\b(\d+(?:\.\d+)?)\s*Hz\b/g, "$1 hertz")
+      .replace(/\b(\d+(?:\.\d+)?)\s*mH\b/g, "$1 millihenries")
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:\\mu|μ|u)\s*H\b/g, "$1 microhenries")
+      .replace(/\b(\d+(?:\.\d+)?)\s*(?:\\mu|μ|u)\s*F\b/g, "$1 microfarads")
+      .replace(/\b(\d+(?:\.\d+)?)\s*nF\b/g, "$1 nanofarads")
+      .replace(/\b(\d+(?:\.\d+)?)\s*pF\b/g, "$1 picofarads")
+      .replace(/\b(\d+(?:\.\d+)?)\s*k\s*(?:\\Omega|Ω)\b/g, "$1 kilo-ohms")
+      .replace(/\b(\d+(?:\.\d+)?)\s*M\s*(?:\\Omega|Ω)\b/g, "$1 mega-ohms")
+      .replace(/\bdB\s*\/\s*dec\b/gi, "decibels per decade")
+      .replace(/\brad\s*\/\s*s\b/gi, "radians per second")
+      .replace(/\bp\.u\./gi, "per unit")
+      .replace(/\bkVA\b/g, "K V A")
+      .replace(/\bMVA\b/g, "M V A")
+      .replace(/\bMOSFET\b/g, "moss-fet")
+      .replace(/\bCMOS\b/g, "C-moss")
+      .replace(/\bNMOS\b/g, "N-moss")
+      .replace(/\bPMOS\b/g, "P-moss")
+      .replace(/\bHVDC\b/g, "H V D C")
+      .replace(/\bPWM\b/g, "P W M")
+      .replace(/\bKCL\b/g, "K C L")
+      .replace(/\bKVL\b/g, "K V L")
+      .replace(/\bEMF\b/g, "E M F")
+      .replace(/\bMMF\b/g, "M M F")
+      .replace(/\bLTI\b/g, "L T I")
+      .replace(/\bBJT\b/g, "B J T")
+      .replace(/\bROC\b/g, "region of convergence")
+      .replace(/\bAC\b/g, "A C")
+      .replace(/\bDC\b/g, "D C");
+  }
+
+  /**
+   * Universal Fluent Math-to-Speech Translator (v7.8):
+   * Handles calculus, matrices, piecewise cases, vector calculus, transforms,
+   * phasors, magnitudes, parallel impedances, trig powers, and EE equations.
+   */
+  function latexToNaturalEnglishV78(rawLatex) {
     let s = String(rawLatex || "").trim();
     if (!s) return "";
 
-    // Unwrap outer $...$ or $$...$$ if passed directly
     if (s.startsWith("$$") && s.endsWith("$$") && s.length > 4) s = s.slice(2, -2).trim();
     else if (s.startsWith("$") && s.endsWith("$") && s.length > 2) s = s.slice(1, -1).trim();
 
-    // 1. Replace balanced \dfrac{a}{b}, \frac{a}{b}, \tfrac{a}{b} (supports nested braces!)
+    // 1. Matrix, Determinant, Piecewise Cases & Aligned Environments
+    s = s.replace(
+      /\\begin\{(bmatrix|pmatrix|vmatrix|Vmatrix|matrix|smallmatrix|cases|aligned|gathered)\}([\s\S]*?)\\end\{\1\}/g,
+      (_m, envName, body) => ` ${speakMatrixEnvV78(envName, body)} `
+    );
+
+    // 2. Transforms (\mathcal{L}^{-1}, \mathcal{L}, \mathcal{F}, \mathcal{Z})
+    s = s
+      .replace(/\\mathcal\{L\}\s*\^\s*\{?-1\}?\s*\\?\{/g, " the inverse Laplace transform of ")
+      .replace(/\\mathcal\{L\}\s*\\?\{/g, " the Laplace transform of ")
+      .replace(/\\mathcal\{F\}\s*\^\s*\{?-1\}?\s*\\?\{/g, " the inverse Fourier transform of ")
+      .replace(/\\mathcal\{F\}\s*\\?\{/g, " the Fourier transform of ")
+      .replace(/\\mathcal\{Z\}\s*\^\s*\{?-1\}?\s*\\?\{/g, " the inverse Z transform of ")
+      .replace(/\\mathcal\{Z\}\s*\\?\{/g, " the Z transform of ");
+
+    // 3. Vector Calculus (Laplacian, Divergence, Curl, Gradient)
+    s = s
+      .replace(/\\nabla\s*\^\s*\{?2\}?/g, " the Laplacian of ")
+      .replace(/\\nabla\s*\\cdot(?![a-zA-Z])/g, " the divergence of ")
+      .replace(/\\nabla\s*\\times(?![a-zA-Z])/g, " the curl of ")
+      .replace(/\\nabla(?![a-zA-Z])/g, " the gradient of ");
+
+    // 4. Big Operators with Bounds (\int, \oint, \sum, \prod, \lim)
+    //    Use (?![a-zA-Z]) instead of \b because '_' is a JS word char (\w), so \int_0 never matches \b!
+    s = speakBigOperatorWithLimitsV78(s, /\\iiint(?![a-zA-Z])/, "the triple integral");
+    s = speakBigOperatorWithLimitsV78(s, /\\iint(?![a-zA-Z])/, "the double integral");
+    s = speakBigOperatorWithLimitsV78(s, /\\oint(?![a-zA-Z])/, "the closed loop integral");
+    s = speakBigOperatorWithLimitsV78(s, /\\int(?![a-zA-Z])/, "the integral");
+    s = speakBigOperatorWithLimitsV78(s, /\\sum(?![a-zA-Z])/, "the sum");
+    s = speakBigOperatorWithLimitsV78(s, /\\prod(?![a-zA-Z])/, "the product");
+    s = speakBigOperatorWithLimitsV78(s, /\\lim(?![a-zA-Z])/, "the limit");
+
+    // 5. Balanced Fractions (\dfrac, \frac, \tfrac) + Natural Calculus Phrasing
     let safety = 0;
-    while (safety++ < 16) {
-      const m = /\\(?:d|t)?frac\b/.exec(s);
+    while (safety++ < 18) {
+      const m = /\\(?:d|t|c)?frac\b/.exec(s);
       if (!m) break;
       const g1 = readBalancedBraceGroup(s, m.index + m[0].length);
       if (!g1) break;
@@ -46154,31 +46370,52 @@ window.addEventListener("DOMContentLoaded", () => {
       const denRaw = g2.content.trim();
       let phrase = "";
 
-      // Natural calculus phrasing: di/dt -> "d i by d t"
+      const mHighDiff = numRaw.match(/^d\^\{?(\d+)\}?\s*([a-zA-Z]|\\[a-zA-Z]+)$/);
+      const mHighDenDiff = denRaw.match(/^d\s*([a-zA-Z]|\\[a-zA-Z]+)\^\{?(\d+)\}?$/);
       const mDiff = numRaw.match(/^d\s*([a-zA-Z]|\\[a-zA-Z]+)$/);
       const mDenDiff = denRaw.match(/^d\s*([a-zA-Z]|\\[a-zA-Z]+)$/);
+      const mHighPartNum = numRaw.match(/^\\partial\^\{?(\d+)\}?\s*(.+)$/);
+      const mHighPartDen = denRaw.match(/^\\partial\s*([a-zA-Z]|\\[a-zA-Z]+)\^\{?(\d+)\}?$/);
       const mPartNum = numRaw.match(/^\\partial\s*(.+)$/);
       const mPartDen = denRaw.match(/^\\partial\s*(.+)$/);
 
-      if (numRaw === "d" && mDenDiff) {
-        phrase = `d by d ${latexToNaturalEnglishV77(mDenDiff[1])}`;
+      if (mHighDiff && mHighDenDiff) {
+        phrase = `the ${ordinalWordV78(mHighDiff[1])} derivative of ${latexToNaturalEnglishV78(mHighDiff[2])} with respect to ${latexToNaturalEnglishV78(mHighDenDiff[1])}`;
+      } else if (mHighPartNum && mHighPartDen) {
+        phrase = `the ${ordinalWordV78(mHighPartNum[1])} partial derivative of ${latexToNaturalEnglishV78(mHighPartNum[2])} with respect to ${latexToNaturalEnglishV78(mHighPartDen[1])}`;
+      } else if (numRaw === "d" && mDenDiff) {
+        phrase = `d by d ${latexToNaturalEnglishV78(mDenDiff[1])}`;
       } else if (mDiff && mDenDiff) {
-        phrase = `d ${latexToNaturalEnglishV77(mDiff[1])} by d ${latexToNaturalEnglishV77(mDenDiff[1])}`;
+        phrase = `d ${latexToNaturalEnglishV78(mDiff[1])} by d ${latexToNaturalEnglishV78(mDenDiff[1])}`;
       } else if (mPartNum && mPartDen) {
-        phrase = `partial ${latexToNaturalEnglishV77(mPartNum[1])} by partial ${latexToNaturalEnglishV77(mPartDen[1])}`;
+        phrase = `partial ${latexToNaturalEnglishV78(mPartNum[1])} by partial ${latexToNaturalEnglishV78(mPartDen[1])}`;
       } else {
-        const spokenNum = latexToNaturalEnglishV77(numRaw);
-        const spokenDen = latexToNaturalEnglishV77(denRaw);
-        const complexDen = /\b(?:plus|minus)\b/.test(spokenDen);
-        phrase = complexDen
-          ? `${spokenNum} divided by the quantity ${spokenDen}`
-          : `${spokenNum} divided by ${spokenDen}`;
+        const spokenNum = latexToNaturalEnglishV78(numRaw);
+        const spokenDen = latexToNaturalEnglishV78(denRaw);
+        const simpleNum = spokenNum.length <= 16 && !/\b(?:plus|minus)\b/.test(spokenNum);
+        const simpleDen = spokenDen.length <= 16 && !/\b(?:plus|minus)\b/.test(spokenDen);
+        if (simpleNum && simpleDen) {
+          phrase = `${spokenNum} over ${spokenDen}`;
+        } else if (!simpleDen) {
+          phrase = `${spokenNum}, divided by the quantity ${spokenDen}`;
+        } else {
+          phrase = `${spokenNum} divided by ${spokenDen}`;
+        }
       }
-
       s = s.slice(0, m.index) + ` ${phrase} ` + s.slice(g2.nextIdx);
     }
 
-    // 2. Replace balanced \sqrt[n]{x} and \sqrt{x}
+    // 6. Balanced Binomials (\binom{n}{k}) & Roots (\sqrt[n]{x}, \sqrt{x})
+    safety = 0;
+    while (safety++ < 10) {
+      const m = /\\(?:t|d)?binom\b/.exec(s);
+      if (!m) break;
+      const g1 = readBalancedBraceGroup(s, m.index + m[0].length);
+      if (!g1) break;
+      const g2 = readBalancedBraceGroup(s, g1.nextIdx);
+      if (!g2) break;
+      s = s.slice(0, m.index) + ` ${latexToNaturalEnglishV78(g1.content)} choose ${latexToNaturalEnglishV78(g2.content)} ` + s.slice(g2.nextIdx);
+    }
     safety = 0;
     while (safety++ < 12) {
       const m = /\\sqrt(?:\[([^\]]+)\])?/.exec(s);
@@ -46186,27 +46423,67 @@ window.addEventListener("DOMContentLoaded", () => {
       const g = readBalancedBraceGroup(s, m.index + m[0].length);
       if (!g) break;
       const idx = String(m[1] || "").trim();
-      const inner = latexToNaturalEnglishV77(g.content);
-      const rootName = idx === "3" ? "cube root of" : idx ? `${idx}th root of` : "square root of";
+      const inner = latexToNaturalEnglishV78(g.content);
+      const rootName = idx === "3" ? "cube root of" : idx ? `${ordinalWordV78(idx)} root of` : "square root of";
       s = s.slice(0, m.index) + ` ${rootName} ${inner} ` + s.slice(g.nextIdx);
     }
 
-    // 3. Unwrap \text{...}, \mathrm{...}, \mathbf{...}, \operatorname{...}
-    s = s.replace(/\\(?:text|textrm|textbf|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, " $1 ");
-
-    // 4. Angles, exponents & EE subscripts
+    // 7. Accents, Vectors, Conjugates & Text Wrappers
     s = s
+      .replace(/\\vec\{([^{}]+)\}/g, " vector $1 ")
+      .replace(/\\hat\{([^{}]+)\}/g, " unit vector $1 ")
+      .replace(/\\(?:bar|overline)\{([^{}]+)\}/g, " $1 bar ")
+      .replace(/\\ddot\{([^{}]+)\}/g, " $1 double dot ")
+      .replace(/\\dot\{([^{}]+)\}/g, " $1 dot ")
+      .replace(/\\(?:text|textrm|textbf|mathrm|mathbf|mathbb|mathcal|operatorname|boxed)\{([^{}]*)\}/g, " $1 ");
+
+    // 8. Trig, Hyperbolic & Log Functions (including powers like \sin^2, \cos^{-1}, \log_{10})
+    s = s
+      .replace(/\\arcsin(?![a-zA-Z])|\\sin\^\{-1\}/g, " arc sine ")
+      .replace(/\\arccos(?![a-zA-Z])|\\cos\^\{-1\}/g, " arc cosine ")
+      .replace(/\\arctan(?![a-zA-Z])|\\tan\^\{-1\}/g, " arc tangent ")
+      .replace(/\\sin\^\{?2\}?/g, " sine squared ")
+      .replace(/\\cos\^\{?2\}?/g, " cosine squared ")
+      .replace(/\\tan\^\{?2\}?/g, " tangent squared ")
+      .replace(/\\sinh(?![a-zA-Z])/g, " hyperbolic sine ")
+      .replace(/\\cosh(?![a-zA-Z])/g, " hyperbolic cosine ")
+      .replace(/\\tanh(?![a-zA-Z])/g, " hyperbolic tangent ")
+      .replace(/\\sin(?![a-zA-Z])/g, " sine ")
+      .replace(/\\cos(?![a-zA-Z])/g, " cosine ")
+      .replace(/\\tan(?![a-zA-Z])/g, " tangent ")
+      .replace(/\\cot(?![a-zA-Z])/g, " cotangent ")
+      .replace(/\\sec(?![a-zA-Z])/g, " secant ")
+      .replace(/\\csc(?![a-zA-Z])/g, " cosecant ")
+      .replace(/\\ln(?![a-zA-Z])/g, " natural log of ")
+      .replace(/\\log_\{?(\d+)\}?/g, " log base $1 of ")
+      .replace(/\\log(?![a-zA-Z])/g, " log of ")
+      .replace(/\\exp(?![a-zA-Z])/g, " exponential of ");
+
+    // 9. Magnitudes / Absolute Values (|z|, |V|, |H(j\omega)|) & Discrete/Continuous Function Calls
+    s = s
+      .replace(/\\left\||\\right\||\\lvert|\\rvert/g, "|")
+      .replace(/\|([^|]{1,28})\|/g, (_m, inner) => ` magnitude of ${latexToNaturalEnglishV78(inner)} `)
+      .replace(/\b([fFgGhHxXyYvViIpPqQ])\[(n(?:\s*[-+]\s*[a-zA-Z0-9]+)?|k)\]/g, "$1 of $2")
+      .replace(/\b([fFgGhHxXyY])\((t|s|z|x|j\\omega|j\omega|\omega)\)/g, "$1 of $2");
+
+    // 10. Natural Differentials (,dt -> ", d t") & Angles / Exponents / Subscripts
+    s = s
+      .replace(/\\[,;:]\s*d([txyzuvs]|\\theta|\\phi|\\omega)\b/g, ", d $1")
       .replace(/\^\s*\{\s*\\circ\s*\}|\^\s*\\circ|°/g, " degrees ")
+      .replace(/\^\{T\}|\^T(?![a-zA-Z])/g, " transpose ")
+      .replace(/\^\{\*\}|\^\*/g, " conjugate ")
       .replace(/\^\{2\}|\^2(?![0-9])/g, " squared ")
       .replace(/\^\{3\}|\^3(?![0-9])/g, " cubed ")
       .replace(/\^\{-1\}/g, " inverse ")
-      .replace(/\^\{([^{}]+)\}/g, (_m, exp) => ` to the power of ${latexToNaturalEnglishV77(exp)} `)
-      .replace(/\^([0-9a-zA-Z])/g, " to the power of $1 ")
+      .replace(/\^\{([^{}]+)\}/g, (_m, exp) => ` to the ${latexToNaturalEnglishV78(exp)} `)
+      .replace(/\^([0-9a-zA-Z])/g, " to the $1 ")
       .replace(/_\{([^{}]+)\}/g, (_m, sub) => ` ${speakSubscriptToken(sub)} `)
       .replace(/_([a-zA-Z0-9])/g, (_m, sub) => ` ${speakSubscriptToken(sub)} `);
 
-    // 5. Operators, relations, Greek letters & SI units
+    // 11. Operators, Relations, Greek Letters & Units
     s = s
+      .replace(/\\parallel|∥/g, " in parallel with ")
+      .replace(/\\perp|⊥/g, " perpendicular to ")
       .replace(/\\approx|≈/g, " is approximately ")
       .replace(/\\equiv|≡/g, " is equivalent to ")
       .replace(/\\propto|∝/g, " is proportional to ")
@@ -46217,14 +46494,12 @@ window.addEventListener("DOMContentLoaded", () => {
       .replace(/\\iff|⇔/g, " if and only if ")
       .replace(/\\to|\\rightarrow|→/g, " approaches ")
       .replace(/\\times|×/g, " times ")
-      .replace(/\\cdot|·/g, " dot ")
+      .replace(/\\cdot|·/g, " times ")
       .replace(/\\pm|±/g, " plus or minus ")
+      .replace(/\\mp|∓/g, " minus or plus ")
       .replace(/\\infty|∞/g, " infinity ")
       .replace(/\\angle|∠/g, " at an angle of ")
-      .replace(/\\nabla|∇/g, " del ")
       .replace(/\\partial|∂/g, " partial ")
-      .replace(/\\sum|∑/g, " sum of ")
-      .replace(/\\int|∫/g, " integral of ")
       .replace(/\\Delta|Δ/g, " delta ")
       .replace(/\\delta|δ/g, " delta ")
       .replace(/\\omega|ω/g, " omega ")
@@ -46237,27 +46512,33 @@ window.addEventListener("DOMContentLoaded", () => {
       .replace(/\\lambda|λ/g, " lambda ")
       .replace(/\\mu|μ/g, " micro ")
       .replace(/\\pi|π/g, " pi ")
+      .replace(/\\rho|ρ/g, " rho ")
       .replace(/\\sigma|σ/g, " sigma ")
+      .replace(/\\Sigma|Σ/g, " sigma ")
       .replace(/\\tau|τ/g, " tau ")
-      .replace(/\\left|\\right|\\[Bigglr]+|\\,|\\;|\\:|\\quad|\\qquad/g, " ")
+      .replace(/\\varepsilon|\\epsilon|ε/g, " epsilon ")
+      .replace(/\\psi|ψ/g, " psi ")
+      .replace(/\\(?:left|right|Biggl|Biggr|Bigl|Bigr|biggl|biggr|bigl|bigr|Bigg|bigg|Big|big|quad|qquad)(?![a-zA-Z])|\\[,;:!]/g, " ")
       .replace(/=/g, " equals ")
       .replace(/>/g, " is greater than ")
       .replace(/</g, " is less than ")
       .replace(/\+/g, " plus ")
-      .replace(/(^|[(=,]\s*)-(\s*[0-9a-zA-Z])/g, "$1 negative $2")
-      .replace(/-/g, " minus ")
-      .replace(/\bp\.u\./gi, " per unit ")
+      .replace(/(^|[(=,]\s*)-(\s*[0-9a-zA-Z])/g, "$1 minus $2")
+      .replace(/-/g, " minus ");
+
+    s = normalizeUnitsAndAcronymsV78(s);
+
+    return s
       .replace(/\\[a-zA-Z]+|[{}^_\\$]/g, " ")
       .replace(/\s+/g, " ")
       .replace(/\s+([.,;:!?])/g, "$1")
+      .replace(/,\s*,+/g, ",")
       .trim();
-
-    return s;
   }
-  window.latexToNaturalEnglishV77 = latexToNaturalEnglishV77;
+  window.latexToNaturalEnglishV78 = latexToNaturalEnglishV78;
+  window.latexToNaturalEnglishV77 = latexToNaturalEnglishV78;
 
-  function cleanSpeechTextV77(rawText) {
-    // Handles raw prose + $...$ / $$...$$ while leaving English hyphens (e.g. "low-impedance") intact!
+  function cleanSpeechTextV78(rawText) {
     const s = String(rawText || "");
     if (!s) return "";
     const parts = s.split(/(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$)/g);
@@ -46265,10 +46546,13 @@ window.addEventListener("DOMContentLoaded", () => {
       .map((seg) => {
         if (!seg) return "";
         if ((seg.startsWith("$$") && seg.endsWith("$$")) || (seg.startsWith("$") && seg.endsWith("$"))) {
-          return ` ${latexToNaturalEnglishV77(seg)} `;
+          return ` ${latexToNaturalEnglishV78(seg)} `;
         }
-        return seg
-          .replace(/[📌🔊📋⚡✦✨🤖⏹✓•·]/g, " ")
+        // Prose segment: preserve English hyphens (low-impedance, two-winding) while smoothing inline symbols & units
+        let p = seg
+          .replace(/[📌🔊📋⚡✦✨🤖⏹✓•·▸▹►→←]/g, " ")
+          .replace(/\*\*/g, "")
+          .replace(/`/g, "")
           .replace(/≈/g, " is approximately ")
           .replace(/≥/g, " is greater than or equal to ")
           .replace(/≤/g, " is less than or equal to ")
@@ -46277,29 +46561,40 @@ window.addEventListener("DOMContentLoaded", () => {
           .replace(/×/g, " times ")
           .replace(/°/g, " degrees ")
           .replace(/Ω/g, " ohms ")
-          .replace(/∞/g, " infinity ");
+          .replace(/∞/g, " infinity ")
+          .replace(/<=/g, " is less than or equal to ")
+          .replace(/>=/g, " is greater than or equal to ")
+          .replace(/!=/g, " is not equal to ")
+          .replace(/\bdi\s*\/\s*dt\b/g, "d i by d t")
+          .replace(/\bdv\s*\/\s*dt\b/g, "d v by d t")
+          .replace(/\bdy\s*\/\s*dx\b/g, "d y by d x");
+        return normalizeUnitsAndAcronymsV78(p);
       })
       .join("");
+
     return joined
+      // Smooth abrupt colons right before fluent spoken formulas so voice flows without a robotic halt
+      .replace(/:\s+(?=(?:the\s+(?:integral|sum|limit|second|matrix)|[A-Z]\s+(?:out|in|high|low|R\s+M\s+S|equals)))/g, ", ")
       .replace(/\s+/g, " ")
       .replace(/\s+([.,;:!?])/g, "$1")
+      .replace(/([.,;])\s*[.,;]+/g, "$1")
       .trim();
   }
-  window.cleanSpeechTextV77 = cleanSpeechTextV77;
+  window.cleanSpeechTextV78 = cleanSpeechTextV78;
+  window.cleanSpeechTextV77 = cleanSpeechTextV78;
 
   /**
-   * DOM-Aware Zero-Duplicate Extractor:
-   * Clones the reply bubble, strips buttons/chips/quizzes, and replaces EVERY
-   * `.katex-display` / `.katex` tree (both .katex-mathml AND .katex-html) with
-   * ONE clean English translation of its `<annotation encoding="application/x-tex">`.
+   * DOM-Aware Zero-Duplicate Fluent Extractor:
+   * Clones the reply bubble, strips interactive UI controls & follow-up chips,
+   * replaces EVERY `.katex-display` and `.katex` tree with ONE fluent spoken
+   * translation (zero duplicate reading), and joins bullets/paragraphs smoothly.
    */
   function extractReadableSpeechFromElementV77(bubbleEl) {
     if (!bubbleEl || typeof bubbleEl.cloneNode !== "function") {
-      return cleanSpeechTextV77(String(bubbleEl || ""));
+      return cleanSpeechTextV78(String(bubbleEl || ""));
     }
     const clone = bubbleEl.cloneNode(true);
 
-    // 1. Strip interactive buttons, follow-up prompt pills, action bars, quizzes & SVGs
     if (typeof clone.querySelectorAll === "function") {
       clone
         .querySelectorAll(
@@ -46309,7 +46604,6 @@ window.addEventListener("DOMContentLoaded", () => {
           if (typeof n.remove === "function") n.remove();
         });
 
-      // 2. Replace display math first, then inline .katex — eliminating 100% of duplicate math readings!
       const replaceMathNodes = (selector, isDisplay) => {
         clone.querySelectorAll(selector).forEach((kNode) => {
           if (!kNode.parentNode) return;
@@ -46319,8 +46613,9 @@ window.addEventListener("DOMContentLoaded", () => {
           const rawTex = ann
             ? String(ann.textContent || "").trim()
             : String((kNode.querySelector && kNode.querySelector(".katex-html")?.textContent) || kNode.textContent || "").trim();
-          const spoken = latexToNaturalEnglishV77(rawTex);
-          const textVal = isDisplay ? `. ${spoken}. ` : ` ${spoken} `;
+          const spoken = latexToNaturalEnglishV78(rawTex);
+          // Use natural comma/period flow instead of harsh double-period stops
+          const textVal = isDisplay ? `, ${spoken}. ` : ` ${spoken} `;
           if (typeof document !== "undefined" && typeof document.createTextNode === "function") {
             kNode.parentNode.replaceChild(document.createTextNode(textVal), kNode);
           } else {
@@ -46331,43 +46626,60 @@ window.addEventListener("DOMContentLoaded", () => {
       replaceMathNodes(".katex-display", true);
       replaceMathNodes(".katex", false);
 
-      // 3. Insert gentle punctuation boundaries after bullets / paragraphs / headings
       clone.querySelectorAll("p, li, h1, h2, h3, h4, br").forEach((blk) => {
         if (blk.tagName === "BR") {
           if (blk.parentNode && typeof document !== "undefined" && typeof document.createTextNode === "function") {
-            blk.parentNode.replaceChild(document.createTextNode(". "), blk);
+            blk.parentNode.replaceChild(document.createTextNode(" "), blk);
           }
         } else {
           const t = String(blk.textContent || "").trim();
-          if (t && !/[.!?:]$/.test(t) && typeof blk.appendChild === "function" && typeof document !== "undefined" && typeof document.createTextNode === "function") {
+          if (t && !/[.!?:,;]$/.test(t) && typeof blk.appendChild === "function" && typeof document !== "undefined" && typeof document.createTextNode === "function") {
             blk.appendChild(document.createTextNode(". "));
           }
         }
       });
     }
 
-    return cleanSpeechTextV77(String(clone.textContent || ""))
+    return cleanSpeechTextV78(String(clone.textContent || ""))
+      .replace(/^[,.\s]+/, "")
+      .replace(/:\s*,/g, ",")
+      .replace(/\.\s*,/g, ".")
       .replace(/\.{2,}/g, ".")
-      .replace(/\s+\./g, ".")
       .replace(/\s+/g, " ")
       .trim();
   }
   window.extractReadableSpeechFromElementV77 = extractReadableSpeechFromElementV77;
 
-  function scoreVoiceQualityV77(voice) {
+  // Human-First Neural Voice Scorer (Explicitly Demotes Robotic SAPI5 / eSpeak Voices!)
+  function isHumanNeuralVoiceV78(voice) {
+    const n = String(voice?.name || "");
+    return /natural|neural|online\s*\(natural\)|google\s+(?:us|uk)\s+english|enhanced|premium|siri|network/i.test(n);
+  }
+
+  function scoreVoiceQualityV78(voice) {
     if (!voice) return -999;
     const name = String(voice.name || "");
     const lang = String(voice.lang || "").toLowerCase();
-    if (!lang.startsWith("en")) return -200;
+    if (!lang.startsWith("en")) return -300;
     let score = 20;
-    if (currentVoiceName && name === currentVoiceName) score += 200;
-    if (/natural|neural|online/i.test(name)) score += 70;
-    if (/google\s+(?:us|uk)\s+english/i.test(name)) score += 60;
-    else if (/google/i.test(name)) score += 48;
-    if (/aria|jenny|guy|sonia|neerja|prabhat|samantha|karen|daniel|rishi|ava|allison|enhanced|premium/i.test(name)) score += 45;
-    if (voice.localService === false) score += 12;
-    if (/en-in|en-us|en-gb/i.test(lang)) score += 8;
-    if (/espeak|festival|compact|robot/i.test(name)) score -= 60;
+    if (currentVoiceName && name === currentVoiceName) score += 300;
+
+    // Top Tier: Genuinely human Neural / Online Natural / Google Cloud / Apple Enhanced voices
+    if (/online\s*\(natural\)|natural/i.test(name)) score += 140;
+    else if (/neural/i.test(name)) score += 130;
+    if (/google\s+(?:us|uk)\s+english/i.test(name)) score += 115;
+    else if (/google/i.test(name)) score += 95;
+    if (/aria|jenny|emma|andrew|brian|ava|guy|sonia|libby|ryan|neerja|prabhat|samantha|daniel|serena|zoe|allison|karen|moira|tessa|rishi|isha|veena/i.test(name)) {
+      score += 60;
+    }
+    if (/enhanced|premium|siri|network/i.test(name)) score += 55;
+    if (voice.localService === false) score += 18;
+    if (/en-in|en-us|en-gb/i.test(lang)) score += 10;
+
+    // Heavy Penalty: Legacy robotic SAPI5 / eSpeak / synthetic voices
+    if (/\b(?:david|zira|mark|hazel|george|heera|ravi|susan|richard|sean|espeak|festival|compact|robot|fred|albert|bells|cellos)\b/i.test(name)) {
+      score -= 130;
+    }
     return score;
   }
 
@@ -46381,7 +46693,7 @@ window.addEventListener("DOMContentLoaded", () => {
     let best = null;
     let bestScore = -9999;
     for (const v of list) {
-      const sc = scoreVoiceQualityV77(v);
+      const sc = scoreVoiceQualityV78(v);
       if (sc > bestScore) {
         bestScore = sc;
         best = v;
@@ -46391,59 +46703,96 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   window.pickBestNaturalVoiceV77 = pickBestNaturalVoiceV77;
 
+  function waitForVoicesReadyV78(maxWaitMs) {
+    return new Promise((resolve) => {
+      if (typeof window === "undefined" || !window.speechSynthesis) {
+        resolve([]);
+        return;
+      }
+      const now = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (now && now.length > 0) {
+        resolve(now);
+        return;
+      }
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        resolve(window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : []);
+      };
+      const prev = window.speechSynthesis.onvoiceschanged;
+      window.speechSynthesis.onvoiceschanged = () => {
+        if (typeof prev === "function") try { prev(); } catch { /* ignore */ }
+        done();
+      };
+      setTimeout(done, maxWaitMs || 450);
+    });
+  }
+
   /**
-   * Splits speech into natural sentence chunks with expressive prosody profiles
-   * (measured slower delivery for equations, rising tone for questions, warm
-   * energy for key takeaways, and natural breath pauses between sentences).
+   * Cohesive Fluent Paragraph Grouper (v7.8):
+   * Groups adjacent sentences into smooth ~240-char spoken thoughts so the
+   * neural TTS voice maintains natural human rhythm & coarticulation with
+   * ZERO choppy mid-sentence breaks or setTimeout stutters.
    */
-  function splitIntoExpressiveChunksV77(fullText) {
+  function buildFluentSpeechParagraphsV78(fullText, toneKey) {
     const clean = String(fullText || "").replace(/\s+/g, " ").trim();
     if (!clean) return [];
+    const tone = TONE_META[toneKey || currentVoiceTone] || TONE_META.warm_mentor;
 
-    const rawSentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
-    const chunks = [];
-    for (const sent of rawSentences) {
-      const subParts = sent.length > 175 ? sent.split(/(?<=[,;:])\s+/).filter(Boolean) : [sent];
-      for (const piece of subParts) {
-        const t = piece.trim();
-        if (!t) continue;
-        const isQuestion = t.endsWith("?");
-        const isMathHeavy = /\b(?:equals|divided by|by d [a-z]|partial|squared|cubed|square root|approximately|greater than|less than|at an angle of)\b/i.test(t);
-        const isEnthusiastic = t.endsWith("!") || /^(?:great|notice|key|important|remember|tip|quick check)\b/i.test(t);
+    const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const groups = [];
+    let buf = "";
 
-        let kind = "narrative";
-        let rateFactor = 1.0;
-        let pitch = 1.02;
-        let pauseMs = 170;
+    const flush = () => {
+      const t = buf.trim();
+      buf = "";
+      if (!t) return;
+      const isQuestion = t.endsWith("?");
+      const isMathHeavy = /\b(?:integral|derivative|partial|matrix|determinant|divided by|equals|squared|square root)\b/i.test(t);
+      const isEnthusiastic = t.endsWith("!") || /^(?:great|hello|nice|key|remember|notice|ready)\b/i.test(t);
 
-        if (isQuestion) {
-          kind = "question";
-          rateFactor = 1.0;
-          pitch = 1.1;
-          pauseMs = 240;
-        } else if (isMathHeavy) {
-          kind = "equation";
-          rateFactor = 0.9;
-          pitch = 0.98;
-          pauseMs = 220;
-        } else if (isEnthusiastic) {
-          kind = "enthusiastic";
-          rateFactor = 1.03;
-          pitch = 1.08;
-          pauseMs = 200;
-        }
-        chunks.push({ text: t, kind, rateFactor, pitch, pauseMs });
+      // Gentle, realistic human micro-prosody (never harsh robotic jumps!)
+      let rateFactor = tone.baseRate;
+      let pitch = tone.basePitch;
+      let kind = "fluent";
+
+      if (isQuestion) {
+        kind = "question";
+        pitch = tone.qPitch;
+      } else if (isMathHeavy) {
+        kind = "equation";
+        rateFactor = tone.eqRate;
+        pitch = Math.max(0.96, Number((tone.basePitch - 0.01).toFixed(2)));
+      } else if (isEnthusiastic) {
+        kind = "warm";
+        rateFactor = Math.min(1.1, Number((tone.baseRate + 0.02).toFixed(2)));
+        pitch = Math.min(1.07, Number((tone.basePitch + 0.03).toFixed(2)));
+      }
+      groups.push({ text: t, kind, rateFactor, pitch });
+    };
+
+    for (const sent of sentences) {
+      // Only break to a new queued utterance when thought gets long (~250 chars) or ends with ? / !
+      if (buf && (buf.length + sent.length > 255 || buf.endsWith("?") || buf.endsWith("!"))) {
+        flush();
+      }
+      buf = buf ? `${buf} ${sent}` : sent;
+      if (buf.length >= 230 || sent.endsWith("?")) {
+        flush();
       }
     }
-    return chunks.slice(0, 28);
+    flush();
+    return groups.slice(0, 14);
   }
-  window.splitIntoExpressiveChunksV77 = splitIntoExpressiveChunksV77;
+  window.buildFluentSpeechParagraphsV78 = buildFluentSpeechParagraphsV78;
+  window.splitIntoExpressiveChunksV77 = buildFluentSpeechParagraphsV78;
 
   function stopVoltBotSpeechV77() {
     speechSessionId++;
-    if (speechPauseTimer) {
-      clearTimeout(speechPauseTimer);
-      speechPauseTimer = 0;
+    if (speechKeepAliveTimer) {
+      clearInterval(speechKeepAliveTimer);
+      speechKeepAliveTimer = 0;
     }
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
@@ -46456,7 +46805,7 @@ window.addEventListener("DOMContentLoaded", () => {
     setVoltBotMood("idle", 0);
   }
 
-  function toggleSpeakReplyV77(btn, targetElOrText) {
+  async function toggleSpeakReplyV77(btn, targetElOrText) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       showVoltBotTipToast("Voice read-aloud is not supported in this browser.");
       return;
@@ -46468,48 +46817,60 @@ window.addEventListener("DOMContentLoaded", () => {
     stopVoltBotSpeechV77();
 
     const readable = typeof targetElOrText === "string"
-      ? cleanSpeechTextV77(targetElOrText)
+      ? cleanSpeechTextV78(targetElOrText)
       : extractReadableSpeechFromElementV77(targetElOrText);
-    const chunks = splitIntoExpressiveChunksV77(readable.slice(0, 2200));
-    if (!chunks.length) return;
+    const paragraphs = buildFluentSpeechParagraphsV78(readable.slice(0, 2600), currentVoiceTone);
+    if (!paragraphs.length) return;
 
     const mySession = ++speechSessionId;
-    const synth = window.speechSynthesis;
-    const chosenVoice = pickBestNaturalVoiceV77();
-
     activeSpeechBtn = btn;
     if (!btn.dataset.vb77OrigLabel) btn.dataset.vb77OrigLabel = btn.textContent || "🔊 Listen";
     btn.classList.add("is-speaking");
     btn.textContent = "⏹ Stop";
     setVoltBotMood("speaking", 0);
 
-    let idx = 0;
-    const speakNext = () => {
-      if (mySession !== speechSessionId) return;
-      if (idx >= chunks.length) {
-        stopVoltBotSpeechV77();
-        return;
-      }
-      const ch = chunks[idx++];
-      const utt = new SpeechSynthesisUtterance(ch.text);
+    const voices = await waitForVoicesReadyV78(450);
+    if (mySession !== speechSessionId) return;
+
+    const synth = window.speechSynthesis;
+    const chosenVoice = pickBestNaturalVoiceV77(voices);
+
+    // Continuous native browser queueing: ZERO setTimeout dead-air stalls between thoughts!
+    let completed = 0;
+    const total = paragraphs.length;
+    paragraphs.forEach((grp) => {
+      const utt = new SpeechSynthesisUtterance(grp.text);
       if (chosenVoice) {
         utt.voice = chosenVoice;
         utt.lang = chosenVoice.lang || "en-US";
       } else {
         utt.lang = "en-US";
       }
-      utt.rate = Math.max(0.75, Math.min(1.35, Number((currentSpeechRate * ch.rateFactor).toFixed(2))));
-      utt.pitch = ch.pitch;
+      utt.rate = Math.max(0.82, Math.min(1.28, Number((currentSpeechRate * grp.rateFactor).toFixed(2))));
+      utt.pitch = grp.pitch;
+      utt.volume = 1.0;
       utt.onend = () => {
         if (mySession !== speechSessionId) return;
-        speechPauseTimer = setTimeout(speakNext, ch.pauseMs);
+        completed++;
+        if (completed >= total) stopVoltBotSpeechV77();
       };
       utt.onerror = () => {
         if (mySession === speechSessionId) stopVoltBotSpeechV77();
       };
       synth.speak(utt);
-    };
-    speakNext();
+    });
+
+    // Gentle Chromium watchdog so long neural playback never silently hangs after 15s
+    speechKeepAliveTimer = setInterval(() => {
+      if (mySession !== speechSessionId) {
+        clearInterval(speechKeepAliveTimer);
+        speechKeepAliveTimer = 0;
+        return;
+      }
+      try {
+        if (synth.speaking && !synth.paused) synth.resume();
+      } catch { /* ignore */ }
+    }, 10000);
   }
 
   let tipToastTimer = 0;
@@ -46626,14 +46987,10 @@ window.addEventListener("DOMContentLoaded", () => {
   function findVoltBotSettingsTargetV77(settingsModal) {
     if (!settingsModal) return null;
 
-    // 1. Direct Appearance tab pane attributes (if present)
     const directPane =
       settingsModal.querySelector('[data-settings-pane="appearance"], [data-v71-pane="appearance"], [data-tab-pane="appearance"], [data-pane="appearance"], #settingsPaneAppearance');
     if (directPane && directPane !== settingsModal) return directPane;
 
-    // 2. Find the DEEPEST (innermost) card containing "Question Text Size" & "Zen / Focus Mode",
-    //    then return its parent Appearance tab pane. Using `<=` breaks pre-order length ties in
-    //    favor of the child card rather than its outer wrapper pane!
     const candidates = Array.from(settingsModal.querySelectorAll("section, div"));
     let smallestDisplayCard = null;
     let smallestLen = Infinity;
@@ -46649,7 +47006,6 @@ window.addEventListener("DOMContentLoaded", () => {
       return smallestDisplayCard.parentElement;
     }
 
-    // 3. Fallback strictly to an INNER modal container (NEVER settingsModal backdrop!)
     const inner =
       settingsModal.querySelector(".modal-body, .settings-body, .modal-content, .modal-card, .modal-dialog, .modal-sheet") ||
       settingsModal.firstElementChild;
@@ -46662,13 +47018,15 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!sel || typeof window === "undefined" || !window.speechSynthesis) return;
     const voices = (window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [])
       .filter((v) => String(v.lang || "").toLowerCase().startsWith("en"))
-      .sort((a, b) => scoreVoiceQualityV77(b) - scoreVoiceQualityV77(a));
+      .sort((a, b) => scoreVoiceQualityV78(b) - scoreVoiceQualityV78(a));
     const best = pickBestNaturalVoiceV77(voices);
     const prev = currentVoiceName;
-    sel.innerHTML = `<option value="">Auto Best (${best ? best.name.slice(0, 26) : "System Natural"})</option>` +
-      voices.slice(0, 14).map((v) => {
+    const bestTag = best ? `${isHumanNeuralVoiceV78(best) ? "★ " : ""}${best.name.slice(0, 26)}` : "System Natural";
+    sel.innerHTML = `<option value="">Auto Best (${bestTag})</option>` +
+      voices.slice(0, 16).map((v) => {
         const selected = prev && v.name === prev ? " selected" : "";
-        return `<option value="${v.name.replace(/"/g, "&quot;")}"${selected}>${v.name} (${v.lang})</option>`;
+        const prefix = isHumanNeuralVoiceV78(v) ? "★ Natural · " : "";
+        return `<option value="${v.name.replace(/"/g, "&quot;")}"${selected}>${prefix}${v.name} (${v.lang})</option>`;
       }).join("");
   }
 
@@ -46679,6 +47037,9 @@ window.addEventListener("DOMContentLoaded", () => {
     const persBtns = VALID_PERSONAS.map(
       (p) => `<button type="button" class="vb77-pill ${p === currentPersona ? "is-active" : ""}" data-vb77-set-persona="${p}">${PERSONA_META[p].short}</button>`
     ).join("");
+    const toneBtns = VALID_TONES.map(
+      (t) => `<button type="button" class="vb77-pill ${t === currentVoiceTone ? "is-active" : ""}" data-vb78-set-tone="${t}">${TONE_META[t].short}</button>`
+    ).join("");
     const rateBtns = [0.9, 1.0, 1.1, 1.2].map(
       (r) => `<button type="button" class="vb77-pill ${currentSpeechRate === r ? "is-active" : ""}" data-vb77-set-rate="${r}">${r.toFixed(1)}×</button>`
     ).join("");
@@ -46687,15 +47048,17 @@ window.addEventListener("DOMContentLoaded", () => {
       `<div class="vb77-settings-head">` +
       `${getVoltBotSvgV77(currentSkin, "hero")}` +
       `<div style="min-width:0; flex:1;">` +
-      `<div class="vb77-settings-kicker">VOLTBOT APPEARANCE, MODE & VOICE</div>` +
+      `<div class="vb77-settings-kicker">VOLTBOT APPEARANCE, MODE & HUMAN VOICE</div>` +
       `<div class="vb77-settings-sub">Applies globally across AI Tutor, PYQ Arena & Formula Reference.</div>` +
       `</div></div>` +
       `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Avatar Style</span><div class="vb77-ctrl-group">${skinBtns}</div></div>` +
       `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Teaching Mode</span><div class="vb77-ctrl-group">${persBtns}</div></div>` +
-      `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Voice & Speed</span>` +
+      `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Voice Tone</span><div class="vb77-ctrl-group">${toneBtns}</div></div>` +
+      `<div class="vb77-ctrl-row"><span class="vb77-ctrl-lbl">Neural Voice & Speed</span>` +
       `<div class="vb77-voice-row"><select id="vb77VoiceSelect" class="vb77-voice-select" aria-label="VoltBot Voice"></select>` +
       `<button type="button" class="vb77-pill" data-vb77-test-voice="1">🔊 Test Voice</button></div>` +
-      `<div class="vb77-ctrl-group">${rateBtns}</div></div>` +
+      `<div class="vb77-ctrl-group">${rateBtns}</div>` +
+      `<div class="vb78-voice-hint">Tip: Voices marked ★ Natural sound most human (available in Edge, Chrome & modern phones).</div></div>` +
       `</div>`;
   }
 
@@ -46813,10 +47176,8 @@ window.addEventListener("DOMContentLoaded", () => {
   function enhanceVoltBotUiV77() {
     if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
     try {
-      // 0. Remove any legacy hub Style/Mode bars outside Settings
       document.querySelectorAll('[data-vb77-ctrl-bar="hub"]').forEach((el) => el.remove());
 
-      // 1. Upgrade VoltBot, Formula AI, Saved AI, Related Formulas & Review CTAs to crisp Icon + Text
       document.querySelectorAll("button").forEach((btn) => {
         const rawTxt = String(btn.textContent || "").trim();
         const isFab =
@@ -46830,7 +47191,6 @@ window.addEventListener("DOMContentLoaded", () => {
         if (/^(?:🤖\s*|⚡\s*)?voltbot$/i.test(rawTxt)) {
           upgradeButtonWithVoltBotIcon(btn, "VoltBot", "mini");
         } else if (/^(?:🤖\s*|⚡\s*)?ask\s+voltbot$/i.test(rawTxt)) {
-          // Detect if this is inside the AI Hub segmented tab bar so it NEVER truncates to "Ask Volt..."
           const parentBar = btn.parentElement;
           const isHubTab = Boolean(
             btn.closest("#view-ai") &&
@@ -46856,10 +47216,8 @@ window.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      // 2. Place ONE single VoltBot Settings card cleanly INSIDE Settings -> Appearance (NEVER on backdrop!)
       const settingsModal = document.getElementById("settingsModal");
       if (settingsModal) {
-        // Heal any mistakenly direct-child VoltBot node on #settingsModal
         Array.from(settingsModal.children).forEach((ch) => {
           if (ch.querySelector && ch.querySelector('[data-vb77-ctrl-bar="settings"]') && !ch.querySelector("h2, h3, .modal-close, .close-btn")) {
             ch.remove();
@@ -46883,7 +47241,6 @@ window.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      // 3. Inject 1-Tap Reply Action Bars across AI Hub & PYQ VoltBot drawers
       attachReplyActionBars(document);
     } catch { /* non-fatal UI polish */ }
   }
@@ -46995,6 +47352,12 @@ window.addEventListener("DOMContentLoaded", () => {
         setVoltBotPersonaV77(persBtn.getAttribute("data-vb77-set-persona"));
         return;
       }
+      const toneBtn = e.target && e.target.closest ? e.target.closest("[data-vb78-set-tone]") : null;
+      if (toneBtn) {
+        e.preventDefault();
+        setVoltBotToneV78(toneBtn.getAttribute("data-vb78-set-tone"));
+        return;
+      }
       const rateBtn = e.target && e.target.closest ? e.target.closest("[data-vb77-set-rate]") : null;
       if (rateBtn) {
         e.preventDefault();
@@ -47006,7 +47369,7 @@ window.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         toggleSpeakReplyV77(
           testVoiceBtn,
-          "Hello! I am VoltBot, your Electrical Engineering tutor. Notice how cleanly I read equations: $V_{out} = V_s - L \\dfrac{di}{dt}$. Ready to master your next problem?"
+          "Hey there! I am VoltBot, your Electrical Engineering study partner. Notice how smoothly equations flow now: $V_{out} = V_s - L \\dfrac{di}{dt}$, and $\\int_0^{\\infty} e^{-st} f(t)\\,dt$ gives the Laplace transform. Ready to solve the next one together?"
         );
         return;
       }
@@ -47017,7 +47380,6 @@ window.addEventListener("DOMContentLoaded", () => {
         showVoltBotTipToast(tip);
         return;
       }
-      // Refresh VoltBot card & voice dropdown immediately when opening Settings
       const settingsHit = e.target && e.target.closest
         ? e.target.closest('[id*="settings" i], [aria-label*="settings" i], [title*="settings" i]')
         : null;
@@ -47026,7 +47388,6 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // React to Check Answer feedback & Focus Break rest mode
     let uiSyncFrame = 0;
     const scheduleUiSync = () => {
       if (uiSyncFrame) return;
