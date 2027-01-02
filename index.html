@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270102-2824c249" />
+  <meta name="ee-build" content="v5.8.1-20270102-f2a29324" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270102-2824c249";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270102-f2a29324";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -11009,6 +11009,659 @@ canvas[class*="scribble" i] {
   }
 }
 
+
+/* ==========================================================================
+   v9.3.2 PHONE & LAPTOP HEADER FIX, LUMINOUS MINIMIZED BACKGROUND ACTIVITY
+   PILL, BLUEPRINT DIAGRAM LOADER, SYMMETRICAL ODD-ROW PILLS, CLEAN VOICE
+   DROPDOWN, REVIEW MODALS, COMPACT A-/A/A+ & 6 NOTIFICATION COLOR THEMES
+   ========================================================================== */
+
+/* --- 1. Concept Modal Header: Strict Desktop vs Phone Separation (ZERO Duplicates / Overlap!) --- */
+@media (min-width: 768px) {
+  #conceptModal #v73ConceptDeskActs {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  #conceptModal .v73-mob-concept-acts,
+  #conceptModal .concept-mobile-acts {
+    display: none !important;
+  }
+  #conceptModal .v92-concept-act-btn {
+    padding: 5px 10px !important;
+    font-size: 0.76rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #conceptModal #v73ConceptDeskActs {
+    display: none !important;
+  }
+  #conceptModal .modal-header,
+  #conceptModal .v73-concept-hdr-top {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  #conceptModal .modal-header h2,
+  #conceptModal .modal-header h3,
+  #conceptModal .modal-title,
+  #conceptModal .v73-concept-title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    line-height: 1.28 !important;
+  }
+  #conceptModal .v73-mob-concept-acts,
+  #conceptModal .concept-mobile-acts {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+  #conceptModal .v73-mob-concept-acts > button,
+  #conceptModal .concept-mobile-acts > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+}
+
+.v93-hidden-dup-del {
+  display: none !important;
+}
+
+/* --- 2. Settings Odd-Count Pill Symmetry (Fixes stranded Zen / Energetic half-width pills!) --- */
+@media (max-width: 767px) {
+  #settingsModal .vb77-ctrl-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #settingsModal .vb77-ctrl-group > .vb77-pill:last-child:nth-child(odd),
+  #settingsModal .v92-sym-btn-grid > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+}
+@media (min-width: 768px) {
+  #settingsModal .vb77-ctrl-group {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+
+/* --- 3. Clean High-Contrast Voice Select Dropdown --- */
+#settingsModal .vb77-voice-select,
+#vb77VoiceSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg-card, #1c1917) !important;
+  color: var(--accent-text, #fde68a) !important;
+  font-weight: 700 !important;
+  font-size: 0.84rem !important;
+  border: 1.5px solid var(--border-strong, rgba(245, 158, 11, 0.35)) !important;
+  border-radius: 10px !important;
+  padding: 8px 34px 8px 12px !important;
+  min-height: 40px !important;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent, #f59e0b) 50%),
+    linear-gradient(135deg, var(--accent, #f59e0b) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+#settingsModal .vb77-voice-select option,
+#vb77VoiceSelect option {
+  background-color: var(--bg-card, #1c1917);
+  color: var(--text-primary, #f5f5f4);
+  font-weight: 600;
+}
+html[data-theme="parchment"] #vb77VoiceSelect,
+html[data-theme="sage"] #vb77VoiceSelect,
+html[data-theme="daylight"] #vb77VoiceSelect {
+  background-color: #ffffff !important;
+  color: #92400e !important;
+  border-color: rgba(180, 83, 9, 0.35) !important;
+}
+
+/* --- 4. Notification Color Theme Selector Card Inside Settings --- */
+.v93-notif-card {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.03));
+}
+.v93-notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.v93-notif-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent, #f59e0b);
+}
+.v93-notif-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted, #a8a29e);
+  margin-top: 2px;
+}
+.v93-notif-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.v93-notif-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  color: var(--text-primary, #f5f5f4);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.v93-notif-swatch:hover,
+.v93-notif-swatch.is-active {
+  border-color: var(--sw-col, #f59e0b);
+  background: color-mix(in srgb, var(--sw-col, #f59e0b) 18%, transparent);
+  color: var(--text-primary);
+}
+.v93-sw-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--sw-col, #f59e0b);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+.v93-sw-dot.is-auto-multi {
+  background: conic-gradient(#10b981 0deg 90deg, #38bdf8 90deg 180deg, #f59e0b 180deg 270deg, #ef4444 270deg 360deg) !important;
+}
+@media (max-width: 767px) {
+  .v93-notif-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- 4B. Restore Compact Sleek Inline Segmented Controls (Question Text Size A- / A / A+) --- */
+#settingsModal .v93-compact-seg,
+#settingsModal [data-v93-compact-seg="1"] {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+  flex-shrink: 0 !important;
+}
+#settingsModal .v93-compact-seg > button,
+#settingsModal [data-v93-compact-seg="1"] > button {
+  width: auto !important;
+  min-width: 38px !important;
+  min-height: 30px !important;
+  padding: 4px 12px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  border-radius: 7px !important;
+}
+
+/* --- 4C. Review Full Analysis Modal: Clean Header, Symmetrical Actions & Table Scroll --- */
+.v93-review-hdr-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+.v93-review-hdr-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+.v93-review-hdr-top > h2,
+.v93-review-hdr-top > h3,
+.v93-review-hdr-top > .modal-title {
+  margin: 0 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.v93-review-acts-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.v93-review-acts-grid > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  padding: 6px 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+.v93-table-scroll {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.v93-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+@media (max-width: 767px) {
+  .v93-review-acts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .v93-review-acts-grid > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+  .v93-table-scroll th,
+  .v93-table-scroll td {
+    padding: 7px 6px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap;
+  }
+}
+
+/* --- 4D. VoltBot Interactive Review Modal: Balanced Pills & Non-Wrapping Bottom CTA Arrow --- */
+.v93-vb-review-pills {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.v93-vb-review-pills > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  padding: 6px 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+.v93-vb-review-pills > button:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+}
+.v93-cta-no-orphan-arrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 10px 14px !important;
+  font-size: 0.86rem !important;
+}
+@media (max-width: 440px) {
+  .v93-cta-no-orphan-arrow {
+    font-size: 0.8rem !important;
+    padding: 10px 10px !important;
+  }
+}
+.v93-dup-avatar-hidden {
+  display: none !important;
+}
+
+/* --- 5. Selectable Notification Color Palettes on #eeToastStackV92 & #eeBgTaskDockV93 --- */
+#eeToastStackV92[data-notif-theme="amber"] .v92-toast,
+#eeBgTaskDockV93[data-notif-theme="amber"] .v93-bg-pill,
+.v93-legacy-pill-luminous[data-notif-theme="amber"] {
+  --v92-t-accent: #f59e0b;
+  background: linear-gradient(135deg, rgba(36, 26, 14, 0.97), rgba(22, 18, 13, 0.97)) !important;
+  border-color: rgba(245, 158, 11, 0.52) !important;
+}
+#eeToastStackV92[data-notif-theme="cyan"] .v92-toast,
+#eeBgTaskDockV93[data-notif-theme="cyan"] .v93-bg-pill,
+.v93-legacy-pill-luminous[data-notif-theme="cyan"] {
+  --v92-t-accent: #38bdf8;
+  background: linear-gradient(135deg, rgba(12, 29, 42, 0.97), rgba(14, 22, 34, 0.97)) !important;
+  border-color: rgba(56, 189, 248, 0.52) !important;
+}
+#eeToastStackV92[data-notif-theme="emerald"] .v92-toast,
+#eeBgTaskDockV93[data-notif-theme="emerald"] .v93-bg-pill,
+.v93-legacy-pill-luminous[data-notif-theme="emerald"] {
+  --v92-t-accent: #10b981;
+  background: linear-gradient(135deg, rgba(10, 34, 26, 0.97), rgba(14, 26, 22, 0.97)) !important;
+  border-color: rgba(16, 185, 129, 0.52) !important;
+}
+#eeToastStackV92[data-notif-theme="violet"] .v92-toast,
+#eeBgTaskDockV93[data-notif-theme="violet"] .v93-bg-pill,
+.v93-legacy-pill-luminous[data-notif-theme="violet"] {
+  --v92-t-accent: #a78bfa;
+  background: linear-gradient(135deg, rgba(28, 19, 46, 0.97), rgba(20, 16, 34, 0.97)) !important;
+  border-color: rgba(167, 139, 250, 0.52) !important;
+}
+#eeToastStackV92[data-notif-theme="rose"] .v92-toast,
+#eeBgTaskDockV93[data-notif-theme="rose"] .v93-bg-pill,
+.v93-legacy-pill-luminous[data-notif-theme="rose"] {
+  --v92-t-accent: #fb7185;
+  background: linear-gradient(135deg, rgba(42, 16, 26, 0.97), rgba(28, 15, 21, 0.97)) !important;
+  border-color: rgba(251, 113, 133, 0.52) !important;
+}
+
+html[data-theme="parchment"] #eeToastStackV92 .v92-toast,
+html[data-theme="sage"] #eeToastStackV92 .v92-toast,
+html[data-theme="daylight"] #eeToastStackV92 .v92-toast,
+html[data-theme="parchment"] #eeBgTaskDockV93 .v93-bg-pill,
+html[data-theme="sage"] #eeBgTaskDockV93 .v93-bg-pill,
+html[data-theme="daylight"] #eeBgTaskDockV93 .v93-bg-pill,
+html[data-theme="parchment"] .v93-legacy-pill-luminous,
+html[data-theme="sage"] .v93-legacy-pill-luminous,
+html[data-theme="daylight"] .v93-legacy-pill-luminous {
+  background: rgba(255, 255, 255, 0.98) !important;
+  color: #1c1917 !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* --- 6. Luminous Minimized Floating Background Activity Dock (Fixes dim blurred pill!) --- */
+#eeBgTaskDockV93 {
+  position: fixed;
+  left: 16px;
+  bottom: 18px;
+  z-index: 3150 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(350px, calc(100vw - 28px));
+  pointer-events: none;
+}
+.v93-bg-pill,
+.v93-legacy-pill-luminous {
+  pointer-events: auto !important;
+  position: fixed !important;
+  z-index: 3150 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 12px 12px 12px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid color-mix(in srgb, var(--v92-t-accent, #38bdf8) 58%, rgba(255, 255, 255, 0.22)) !important;
+  background: linear-gradient(135deg, rgba(20, 24, 34, 0.98), rgba(14, 17, 24, 0.98)) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  filter: none !important;
+  cursor: pointer;
+}
+.v93-bg-pill {
+  position: relative !important;
+}
+.v93-legacy-pill-luminous * {
+  opacity: 1 !important;
+  filter: none !important;
+  color: inherit !important;
+}
+.v93-bg-ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.16);
+  border-top-color: var(--v92-t-accent, #38bdf8);
+  border-right-color: var(--v92-t-accent, #38bdf8);
+  animation: v92Spin 0.72s linear infinite;
+  flex-shrink: 0;
+}
+.v93-bg-pill.is-done .v93-bg-ring {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.18);
+  animation: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #34d399;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+.v93-bg-pill.is-err .v93-bg-ring {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.18);
+  animation: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f87171;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+.v93-bg-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.v93-bg-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v93-bg-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="parchment"] .v93-bg-sub,
+html[data-theme="sage"] .v93-bg-sub,
+html[data-theme="daylight"] .v93-bg-sub {
+  color: #57534e;
+}
+.v93-bg-open-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--v92-t-accent, #38bdf8) 55%, transparent);
+  background: color-mix(in srgb, var(--v92-t-accent, #38bdf8) 20%, transparent);
+  color: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.v93-bg-x {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v93-bg-shimmer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--v92-t-accent, #38bdf8), #10b981, transparent);
+  background-size: 200% 100%;
+  animation: v93Shimmer 1.35s linear infinite;
+}
+.v93-bg-pill.is-done .v93-bg-shimmer {
+  animation: none;
+  background: #10b981;
+}
+.v93-bg-pill.is-err .v93-bg-shimmer {
+  animation: none;
+  background: #ef4444;
+}
+@keyframes v93Shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (max-width: 767px) {
+  #eeBgTaskDockV93 {
+    left: 12px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+  .v93-legacy-pill-luminous {
+    left: 12px !important;
+    right: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* --- 7. In-Modal Blueprint Diagram Loader (with 1-Tap Minimize to Background) --- */
+.v93-diag-loader {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+  padding: 14px 14px 16px 14px;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--accent, #38bdf8) 55%, rgba(255, 255, 255, 0.14));
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14), transparent 55%),
+    linear-gradient(135deg, rgba(18, 22, 32, 0.96), rgba(14, 17, 25, 0.96));
+  color: #f8fafc;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+}
+html[data-theme="parchment"] .v93-diag-loader,
+html[data-theme="sage"] .v93-diag-loader,
+html[data-theme="daylight"] .v93-diag-loader {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12), transparent 55%),
+    linear-gradient(135deg, #ffffff, #f8fafc);
+  color: #0f172a;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+}
+.v93-diag-loader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.v93-diag-loader-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.v93-diag-loader-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: inherit;
+}
+.v93-diag-loader-step {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-theme="parchment"] .v93-diag-loader-step,
+html[data-theme="sage"] .v93-diag-loader-step,
+html[data-theme="daylight"] .v93-diag-loader-step {
+  color: #475569;
+}
+.v93-diag-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 11px;
+}
+.v93-diag-step-pill {
+  text-align: center;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(148, 163, 184, 0.08);
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.v93-diag-step-pill.is-active {
+  border-color: color-mix(in srgb, var(--accent, #38bdf8) 70%, transparent);
+  background: color-mix(in srgb, var(--accent, #38bdf8) 18%, transparent);
+  color: inherit;
+}
+
+/* --- 8. Live-Injected Fresh Diagram Stage Inside Concept Modal --- */
+.v93-live-diagram-box {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--accent, #f59e0b);
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+}
+.v93-live-diagram-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.v93-live-diagram-caption {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -12103,7 +12756,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-2824c249</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-f2a29324</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -12372,7 +13025,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-02 15:03:36 */
+/* EE Studio Compiled Bundle — Built 2027-01-02 15:40:57 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -16764,7 +17417,7 @@ function initCoreEvents() {
       const bar = expBtn.parentElement;
       if (!bar || bar.querySelector("[data-v92-concept-delete]")) return;
 
-      const isMobileBar = Boolean(bar.closest(".v73-mob-concept-acts, .concept-mobile-acts") || (window.innerWidth || 1024) <= 767);
+      const isMobileBar = Boolean(bar.id !== "v73ConceptDeskActs" && bar.closest(".v73-mob-concept-acts, .concept-mobile-acts"));
       if (isMobileBar) bar.classList.add("v92-concept-act-row");
 
       // 1. Regenerate button (calls mode: "concept", force: true)
@@ -16910,7 +17563,8 @@ function initCoreEvents() {
         if (div.classList.contains("vb77-ctrl-group") || div.classList.contains("vb77-voice-row")) return;
         const kids = Array.from(div.children);
         if (kids.length >= 2 && kids.length <= 5 && kids.every((k) => k.tagName === "BUTTON")) {
-          if (!div.closest(".modal-header, .settings-tabs, [role='tablist']")) {
+          const isCompactSeg = div.classList.contains("seg-group") || kids.some((k) => /^A[-+]$/.test(String(k.textContent || "").trim()));
+          if (!isCompactSeg && !div.closest(".modal-header, .settings-tabs, [role='tablist']")) {
             div.classList.add("v92-sym-btn-grid");
           }
         }
@@ -16991,6 +17645,774 @@ function initCoreEvents() {
       new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
     }
     setTimeout(runAllV92UiPasses, 140);
+  }
+})();
+
+/* ============================================================================
+   EE STUDIO v9.3.2 STABILIZATION OVERLAY:
+     1) Strict Phone vs Laptop Concept Modal Header Fix (zero duplicate bars/deletes)
+     2) Luminous Minimized Background Activity Dock & In-Modal Blueprint Loader
+     3) Direct Live DOM + Cache-Aware Delete, Regenerate & 1-Tap Visual Render
+     4) Compact A-/A/A+ Control, Review & VoltBot Modals, 6 Notification Themes
+   ============================================================================ */
+(function initEEStudioV93Overlay() {
+  // v9.3.2 live-concept-sync + luminous-bg-loader + phone-header-fix + notif-themes + review-modal-fix
+  if (window.__eeStudioV93OverlayInit) return;
+  window.__eeStudioV93OverlayInit = true;
+
+  const NOTIF_THEME_KEY = "ee_notif_palette_v93";
+  const NOTIF_THEMES = [
+    { key: "auto",    label: "Auto Status",  color: "#94a3b8", multi: true },
+    { key: "amber",   label: "Solar Amber",  color: "#f59e0b", multi: false },
+    { key: "cyan",    label: "Cyber Cyan",   color: "#38bdf8", multi: false },
+    { key: "emerald", label: "Emerald Mint", color: "#10b981", multi: false },
+    { key: "violet",  label: "Royal Violet", color: "#a78bfa", multi: false },
+    { key: "rose",    label: "Rose Coral",   color: "#fb7185", multi: false }
+  ];
+
+  function escV93(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  let currentNotifTheme = "auto";
+  try {
+    const saved = localStorage.getItem(NOTIF_THEME_KEY);
+    if (saved && NOTIF_THEMES.some((t) => t.key === saved)) currentNotifTheme = saved;
+  } catch { /* ignore */ }
+
+  function applyNotifThemeToStackV93() {
+    if (typeof document === "undefined") return;
+    const stack = document.getElementById("eeToastStackV92");
+    if (stack) stack.setAttribute("data-notif-theme", currentNotifTheme);
+    const bgDock = document.getElementById("eeBgTaskDockV93");
+    if (bgDock) bgDock.setAttribute("data-notif-theme", currentNotifTheme);
+    document.querySelectorAll(".v93-legacy-pill-luminous").forEach((p) => {
+      p.setAttribute("data-notif-theme", currentNotifTheme);
+    });
+    document.querySelectorAll("[data-v93-notif-theme]").forEach((b) => {
+      b.classList.toggle("is-active", b.getAttribute("data-v93-notif-theme") === currentNotifTheme);
+    });
+  }
+
+  function setNotificationThemeV93(themeKey) {
+    if (!NOTIF_THEMES.some((t) => t.key === themeKey)) return;
+    currentNotifTheme = themeKey;
+    try { localStorage.setItem(NOTIF_THEME_KEY, themeKey); } catch { /* ignore */ }
+    applyNotifThemeToStackV93();
+    const meta = NOTIF_THEMES.find((t) => t.key === themeKey);
+    if (typeof window.showModernToastV92 === "function") {
+      window.showModernToastV92(`Notification color set to ${meta ? meta.label : themeKey}!`, "success", 3000);
+    }
+  }
+  window.setNotificationThemeV93 = setNotificationThemeV93;
+  window.getNotificationThemeV93 = () => currentNotifTheme;
+
+  // Wrap showModernToastV92 so every new toast immediately inherits the active notification color theme
+  if (typeof window.showModernToastV92 === "function" && !window.__eeToastV93Wrapped) {
+    window.__eeToastV93Wrapped = true;
+    const origToast = window.showModernToastV92;
+    window.showModernToastV92 = function (msg, kind, ms) {
+      origToast(msg, kind, ms);
+      applyNotifThemeToStackV93();
+    };
+    window.showToast = (msg, kind, ms) => window.showModernToastV92(msg, kind, ms);
+    window.showVoltBotTipToast = (msg) => window.showModernToastV92(msg, "info", 3800);
+  }
+
+  // --------------------------------------------------------------------------
+  // LUMINOUS BACKGROUND ACTIVITY PILL & IN-MODAL BLUEPRINT DIAGRAM LOADER
+  // --------------------------------------------------------------------------
+  function ensureBgTaskDockV93() {
+    if (typeof document === "undefined" || !document.body) return null;
+    let dock = document.getElementById("eeBgTaskDockV93");
+    if (!dock) {
+      dock = document.createElement("div");
+      dock.id = "eeBgTaskDockV93";
+      dock.setAttribute("data-notif-theme", currentNotifTheme);
+      document.body.appendChild(dock);
+    }
+    return dock;
+  }
+
+  function createBgTaskPillV93(taskId, title, subText, onReopen) {
+    const dock = ensureBgTaskDockV93();
+    if (!dock) return null;
+    const existing = dock.querySelector(`[data-v93-task="${escV93(taskId)}"]`);
+    if (existing) existing.remove();
+
+    const pill = document.createElement("div");
+    pill.className = "v93-bg-pill";
+    pill.setAttribute("data-v93-task", taskId);
+    pill.innerHTML =
+      `<span class="v93-bg-ring" aria-hidden="true"></span>` +
+      `<div class="v93-bg-meta"><div class="v93-bg-title">${escV93(title)}</div><div class="v93-bg-sub">${escV93(subText)}</div></div>` +
+      `<button type="button" class="v93-bg-open-btn">Open</button>` +
+      `<button type="button" class="v93-bg-x" aria-label="Dismiss">&times;</button>` +
+      `<span class="v93-bg-shimmer"></span>`;
+
+    const openBtn = pill.querySelector(".v93-bg-open-btn");
+    const xBtn = pill.querySelector(".v93-bg-x");
+    const handleOpen = (ev) => {
+      if (ev) ev.stopPropagation();
+      if (typeof onReopen === "function") onReopen();
+    };
+    if (openBtn) openBtn.onclick = handleOpen;
+    pill.onclick = (ev) => { if (ev.target !== xBtn) handleOpen(ev); };
+    if (xBtn) xBtn.onclick = (ev) => { ev.stopPropagation(); pill.remove(); };
+
+    dock.appendChild(pill);
+    applyNotifThemeToStackV93();
+
+    return {
+      el: pill,
+      setStatus(nextTitle, nextSub) {
+        const t = pill.querySelector(".v93-bg-title");
+        const s = pill.querySelector(".v93-bg-sub");
+        if (t && nextTitle) t.textContent = nextTitle;
+        if (s && nextSub) s.textContent = nextSub;
+      },
+      finish(ok, doneTitle, doneSub) {
+        pill.classList.toggle("is-done", Boolean(ok));
+        pill.classList.toggle("is-err", !ok);
+        const ring = pill.querySelector(".v93-bg-ring");
+        if (ring) ring.textContent = ok ? "✓" : "!";
+        this.setStatus(doneTitle, doneSub);
+        if (openBtn) openBtn.textContent = ok ? "View" : "Retry";
+        setTimeout(() => { try { pill.remove(); } catch { /* ignore */ } }, ok ? 9500 : 7500);
+      }
+    };
+  }
+  window.createBgTaskPillV93 = createBgTaskPillV93;
+
+  function showInModalDiagramLoaderV93(labelTxt, onMinimize) {
+    if (typeof document === "undefined") return null;
+    const modal = document.getElementById("conceptModal");
+    if (!modal) return null;
+    modal.querySelectorAll('[data-v93-diag-loader="1"]').forEach((n) => n.remove());
+
+    const loader = document.createElement("div");
+    loader.className = "v93-diag-loader";
+    loader.setAttribute("data-v93-diag-loader", "1");
+    loader.innerHTML =
+      `<div class="v93-diag-loader-top">` +
+      `<div class="v93-diag-loader-left">` +
+      `<span class="v93-bg-ring" aria-hidden="true"></span>` +
+      `<div style="min-width:0;"><div class="v93-diag-loader-title">Compiling Precision Vector Diagram</div>` +
+      `<div class="v93-diag-loader-step">${escV93(labelTxt || "Analyzing question & rendering SVG…")}</div></div>` +
+      `</div>` +
+      `<button type="button" class="v93-bg-open-btn" data-v93-min-loader="1">🗕 Minimize</button>` +
+      `</div>` +
+      `<div class="v93-diag-steps-row">` +
+      `<div class="v93-diag-step-pill is-active" data-step="1">1. Blueprint</div>` +
+      `<div class="v93-diag-step-pill" data-step="2">2. Python SVG</div>` +
+      `<div class="v93-diag-step-pill" data-step="3">3. Vision QA</div>` +
+      `</div>` +
+      `<span class="v93-bg-shimmer"></span>`;
+
+    const visHost =
+      modal.querySelector(".v65-visual-card") ||
+      modal.querySelector(".v73-board-wrap") ||
+      modal.querySelector(".modal-body");
+    if (visHost) visHost.insertAdjacentElement("afterbegin", loader);
+
+    const minBtn = loader.querySelector("[data-v93-min-loader]");
+    if (minBtn) {
+      minBtn.onclick = () => {
+        if (typeof onMinimize === "function") onMinimize();
+        forceCloseConceptModalV93();
+      };
+    }
+
+    const t1 = setTimeout(() => {
+      loader.querySelector('[data-step="2"]')?.classList.add("is-active");
+    }, 1800);
+    const t2 = setTimeout(() => {
+      loader.querySelector('[data-step="3"]')?.classList.add("is-active");
+    }, 5200);
+
+    return {
+      remove() {
+        clearTimeout(t1);
+        clearTimeout(t2);
+        try { loader.remove(); } catch { /* ignore */ }
+      }
+    };
+  }
+
+  // Upgrade any legacy dim/blurred background-task pill (e.g. "Customizing Concept Visual") to luminous style
+  function upgradeLegacyMinimizedPillsV93() {
+    if (typeof document === "undefined") return;
+    document.querySelectorAll("div, aside, button").forEach((el) => {
+      if (el.id === "eeBgTaskDockV93" || el.closest("#eeBgTaskDockV93, #conceptModal, #settingsModal")) return;
+      const txt = String(el.textContent || "").trim();
+      if (txt.length < 8 || txt.length > 90) return;
+      if (/\b(?:customizing\s+concept\s+visual|generating\s+concept|building\s+concept|compiling\s+diagram|visual\s+ready)\b/i.test(txt)) {
+        const host = el.closest('[style*="fixed"], .v65-bg-job, .bg-job-pill, .floating-job-pill') || el;
+        if (host && host !== document.body && !host.classList.contains("v93-legacy-pill-luminous")) {
+          host.classList.add("v93-legacy-pill-luminous");
+          host.setAttribute("data-notif-theme", currentNotifTheme);
+        }
+      }
+    });
+  }
+
+  // Inject Notification Color Theme Card cleanly inside Settings -> Appearance
+  function ensureNotifColorCardInSettingsV93() {
+    if (typeof document === "undefined") return;
+    const sm = document.getElementById("settingsModal");
+    if (!sm || sm.querySelector('[data-v93-notif-card="1"]')) return;
+
+    const vbCard = sm.querySelector('[data-vb77-ctrl-bar="settings"]');
+    const targetParent =
+      (vbCard && vbCard.parentElement && vbCard.parentElement !== sm)
+        ? vbCard.parentElement
+        : (typeof window.findVoltBotSettingsTargetV77 === "function" ? window.findVoltBotSettingsTargetV77(sm) : null);
+    if (!targetParent || targetParent === sm) return;
+
+    const card = document.createElement("div");
+    card.className = "v93-notif-card";
+    card.setAttribute("data-v93-notif-card", "1");
+    const swatches = NOTIF_THEMES.map(
+      (t) =>
+        `<button type="button" class="v93-notif-swatch ${t.key === currentNotifTheme ? "is-active" : ""}" style="--sw-col:${t.color}" data-v93-notif-theme="${t.key}">` +
+        `<span class="v93-sw-dot ${t.multi ? "is-auto-multi" : ""}"></span><span>${t.label}</span></button>`
+    ).join("");
+
+    card.innerHTML =
+      `<div class="v93-notif-head">` +
+      `<div><div class="v93-notif-kicker">NOTIFICATION COLORS</div>` +
+      `<div class="v93-notif-sub">Applies to studio toasts & minimized background loaders across the app.</div></div>` +
+      `<button type="button" class="vb77-pill" data-v93-test-notif="1">🔔 Preview</button>` +
+      `</div>` +
+      `<div class="v93-notif-grid">${swatches}</div>`;
+
+    if (vbCard && vbCard.parentElement === targetParent) {
+      vbCard.insertAdjacentElement("afterend", card);
+    } else {
+      targetParent.appendChild(card);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // FIX 1: HEAL CONCEPT MODAL HEADER (NO PHONE DUPLICATE BAR + NO DUPLICATE DELETE!)
+  // --------------------------------------------------------------------------
+  function healConceptModalHeaderV93() {
+    if (typeof document === "undefined") return;
+    const modal = document.getElementById("conceptModal");
+    if (!modal) return;
+
+    const desk = modal.querySelector("#v73ConceptDeskActs");
+    if (desk) {
+      desk.classList.remove("v92-concept-act-row");
+    }
+
+    // Deduplicate version delete button ([🗑 V1]) when our clean [🗑 Delete] is present in the same header!
+    const hasCleanDel = Boolean(modal.querySelector("[data-v92-concept-delete]"));
+    if (hasCleanDel) {
+      modal.querySelectorAll("button").forEach((b) => {
+        if (b.hasAttribute("data-v92-concept-delete")) return;
+        const t = String(b.textContent || "").trim();
+        if (/^(?:🗑\s*)?V\d+$/i.test(t) && (b.closest(".modal-header") || b.closest("#v73ConceptDeskActs"))) {
+          b.classList.add("v93-hidden-dup-del");
+        }
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // FIX 1B: RESTORE COMPACT INLINE QUESTION TEXT SIZE (A- / A / A+) IN SETTINGS
+  // --------------------------------------------------------------------------
+  function healSettingsCompactControlsV93() {
+    if (typeof document === "undefined") return;
+    const sm = document.getElementById("settingsModal");
+    if (!sm) return;
+
+    sm.querySelectorAll("div").forEach((div) => {
+      const kids = Array.from(div.children);
+      if (kids.length < 2 || kids.length > 4 || !kids.every((k) => k.tagName === "BUTTON")) return;
+      const labels = kids.map((k) => String(k.textContent || "").trim());
+      const isCompactFontScale = labels.some((t) => /^A[-+]$/.test(t));
+      const allTinySeg = labels.every((t) => t.length > 0 && t.length <= 4) && div.classList.contains("seg-group");
+      if (isCompactFontScale || allTinySeg) {
+        div.classList.remove("v92-sym-btn-grid");
+        div.classList.add("v93-compact-seg");
+        div.setAttribute("data-v93-compact-seg", "1");
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // FIX 1C: HEAL REVIEW FULL ANALYSIS & VOLTBOT INTERACTIVE REVIEW MODALS
+  // --------------------------------------------------------------------------
+  function healReviewAndVoltBotModalsV93() {
+    if (typeof document === "undefined") return;
+
+    document.querySelectorAll("button").forEach((btn) => {
+      const txt = String(btn.textContent || "").trim();
+      if (!/^retake\s+solo$/i.test(txt)) return;
+      const modalCard = btn.closest(".modal-card, .modal-content, .modal-dialog, [role='dialog']");
+      if (!modalCard) return;
+
+      if (modalCard.dataset.v93ReviewHdrHealed !== "1") {
+        const hdr = btn.closest(".modal-header, header, .v5-modal-hdr") || btn.parentElement?.parentElement;
+        if (hdr) {
+          const titleEl = hdr.querySelector("h1, h2, h3, .modal-title");
+          const closeBtn = Array.from(hdr.querySelectorAll("button")).find((b) => {
+            const t = String(b.textContent || "").trim();
+            return t === "×" || t === "✕" || t.toLowerCase() === "x" || /close/i.test(`${b.id} ${b.className} ${b.getAttribute("aria-label") || ""}`);
+          });
+          const actionBtns = Array.from(hdr.querySelectorAll("button")).filter((b) => b !== closeBtn);
+
+          if (titleEl && closeBtn && actionBtns.length >= 2) {
+            modalCard.dataset.v93ReviewHdrHealed = "1";
+            const topRow = document.createElement("div");
+            topRow.className = "v93-review-hdr-top";
+            const actsGrid = document.createElement("div");
+            actsGrid.className = "v93-review-acts-grid";
+
+            hdr.classList.add("v93-review-hdr-wrap");
+            topRow.appendChild(titleEl);
+            topRow.appendChild(closeBtn);
+            actionBtns.forEach((ab) => actsGrid.appendChild(ab));
+
+            Array.from(hdr.children).forEach((ch) => {
+              if (ch !== topRow && ch !== actsGrid && !ch.textContent.trim() && !ch.querySelector("button, svg")) {
+                ch.remove();
+              }
+            });
+            hdr.prepend(actsGrid);
+            hdr.prepend(topRow);
+          }
+        }
+      }
+
+      modalCard.querySelectorAll("table").forEach((tbl) => {
+        if (tbl.parentElement && tbl.parentElement.classList.contains("v93-table-scroll")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "v93-table-scroll";
+        tbl.parentNode?.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+    });
+
+    document.querySelectorAll("button").forEach((btn) => {
+      const txt = String(btn.textContent || "").replace(/\s+/g, " ").trim();
+
+      if (/^concept\s+clarity$/i.test(txt) || /^concise\s+cues$/i.test(txt)) {
+        const box = btn.parentElement;
+        if (box && box.tagName === "DIV") {
+          const kids = Array.from(box.children);
+          if (kids.length >= 2 && kids.length <= 6 && kids.every((k) => k.tagName === "BUTTON")) {
+            box.classList.add("v93-vb-review-pills");
+          }
+        }
+      }
+
+      const mCta = txt.match(/^start\s+(?:1-by-1\s+)?interactive(?:\s+dialogue)?\s+review\s*\((\d+\s*Qs?)\)\s*→?$/i);
+      if (mCta && btn.dataset.v93CtaFixed !== "1") {
+        btn.dataset.v93CtaFixed = "1";
+        btn.classList.add("v93-cta-no-orphan-arrow");
+        const countLabel = mCta[1];
+        btn.innerHTML = `<span>Start Interactive Review (${countLabel})</span><span aria-hidden="true">→</span>`;
+
+        const reviewModal = btn.closest(".modal-card, .modal-content, .modal-dialog, [role='dialog']");
+        if (reviewModal) {
+          const body = reviewModal.querySelector(".modal-body") || reviewModal;
+          const headerHasAvatar = Boolean(reviewModal.querySelector(".modal-header svg, .modal-header img, .modal-header .vb77-avatar"));
+          if (headerHasAvatar && body) {
+            const firstAvatar = body.querySelector(":scope > .v68-bot-avatar, :scope > .vb77-avatar, :scope > div > .v68-bot-avatar");
+            if (firstAvatar && !firstAvatar.closest(".v68-speech-bubble, button")) {
+              firstAvatar.classList.add("v93-dup-avatar-hidden");
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function renderRichV93(s) {
+    if (typeof window.renderRichText === "function") return window.renderRichText(String(s || ""));
+    return escV93(s);
+  }
+
+  function renderEqV93(eq) {
+    if (!eq) return "";
+    if (typeof window.renderFormulaDisplayV58 === "function") return window.renderFormulaDisplayV58(eq);
+    if (typeof window.renderFormulaDisplay === "function") return window.renderFormulaDisplay(eq);
+    return renderRichV93(`$$${eq}$$`);
+  }
+
+  function renderFreshVisualIntoModalV93(data, entryId) {
+    if (typeof document === "undefined") return false;
+    const modal = document.getElementById("conceptModal");
+    if (!modal) return false;
+
+    const entries = Array.isArray(data && data.entries) ? data.entries : [];
+    const activeEntry = entries.find((e) => String(e && e.id) === String(entryId)) || entries[0] || null;
+    const cJson = (activeEntry && activeEntry.concept_json && typeof activeEntry.concept_json === "object")
+      ? activeEntry.concept_json
+      : (data && data.generated_visual) || {};
+    const prefTab = String((data && data.preferred_tab) || cJson.preferred_visual_tab || "circuitikz");
+
+    if (window.__eeConceptBridgeV93 && typeof window.__eeConceptBridgeV93.applyEntries === "function" && entries.length) {
+      try {
+        window.__eeConceptBridgeV93.applyEntries(entries, activeEntry ? activeEntry.id : entryId, prefTab);
+      } catch { /* fallback below guarantees visibility */ }
+    }
+
+    let visualHtml = "";
+    let diagramTitle = "";
+    let diagramFormula = "";
+    let diagramCaption = "";
+    let svgUrl = "";
+    let engineLabel = "Python · Diagram";
+    let criticPassed = true;
+
+    const ckt = cJson.circuitikz_board;
+    const kroki = cJson.kroki_diagram;
+    const ai = cJson.ai_illustration;
+    const webImgs = Array.isArray(cJson.visual_images) ? cJson.visual_images : [];
+
+    if ((prefTab === "circuitikz" || !prefTab) && ckt && Array.isArray(ckt.panels) && ckt.panels.length) {
+      const p0 = ckt.panels[0];
+      diagramTitle = p0.title || ckt.board_title || "Precision Engineering Diagram";
+      diagramFormula = p0.formula || "";
+      diagramCaption = p0.caption || ckt.board_subtitle || "";
+      svgUrl = String(p0.svg_url || "").trim();
+      criticPassed = Boolean(p0.critic_passed);
+      const comp = String(p0.compiler || "").toLowerCase();
+      engineLabel = comp.includes("hybrid")
+        ? "Python · Hybrid"
+        : comp.includes("matplotlib")
+          ? "Python · Matplotlib"
+          : comp.includes("schemdraw")
+            ? "Python · Schemdraw"
+            : "LaTeX · CircuiTikZ";
+      visualHtml = svgUrl
+        ? `<img src="${escV93(svgUrl)}" alt="${escV93(diagramTitle)}" style="max-width:100%;height:auto;display:block;margin:0 auto;" />`
+        : String(p0.svg_markup || "");
+    } else if (prefTab === "kroki" && kroki && (kroki.svg_url || kroki.svg_markup)) {
+      diagramTitle = kroki.title || "Engineering Block Diagram";
+      diagramCaption = kroki.caption || "";
+      svgUrl = String(kroki.svg_url || "").trim();
+      engineLabel = `Kroki · ${String(kroki.engine || "D2").toUpperCase()}`;
+      visualHtml = svgUrl
+        ? `<img src="${escV93(svgUrl)}" alt="${escV93(diagramTitle)}" style="max-width:100%;height:auto;display:block;margin:0 auto;" />`
+        : String(kroki.svg_markup || "");
+    } else if ((prefTab === "ai_img" || prefTab === "ai_image") && ai && ai.url) {
+      diagramTitle = "3D Conceptual Illustration";
+      diagramCaption = ai.caption || "";
+      svgUrl = String(ai.url || "").trim();
+      engineLabel = `AI Visual · ${ai.provider || "Verified"}`;
+      const callouts = typeof window.buildAiCalloutsHtmlV80 === "function" ? window.buildAiCalloutsHtmlV80(ai) : "";
+      visualHtml = `<img src="${escV93(svgUrl)}" alt="${escV93(diagramTitle)}" style="max-width:100%;height:auto;display:block;margin:0 auto;border-radius:10px;" />${callouts}`;
+    } else if (prefTab === "web" && webImgs.length && webImgs[0].url) {
+      diagramTitle = webImgs[0].title || "Textbook Reference Diagram";
+      diagramCaption = webImgs[0].caption || "";
+      svgUrl = String(webImgs[0].url || "").trim();
+      engineLabel = `Web · ${webImgs[0].source_name || "Reference"}`;
+      visualHtml = `<img src="${escV93(svgUrl)}" alt="${escV93(diagramTitle)}" style="max-width:100%;height:auto;display:block;margin:0 auto;" />`;
+    }
+
+    if (!visualHtml) return false;
+
+    const toolbar = typeof window.buildProVectorToolbarHtmlV80 === "function"
+      ? window.buildProVectorToolbarHtmlV80({ isPython: true, label: engineLabel, criticPassed }, diagramTitle, svgUrl)
+      : "";
+    const freshBoxHtml =
+      `<div class="v93-live-diagram-box v80-diagram-unit" data-v93-live-diagram="1">` +
+      `<div class="v93-live-diagram-title">${renderRichV93(diagramTitle)}</div>` +
+      `${toolbar}` +
+      `<div class="v80-canvas-stage">${visualHtml}</div>` +
+      `${diagramFormula ? `<div class="v80-callout-eq" style="margin-top:8px;">${renderEqV93(diagramFormula)}</div>` : ""}` +
+      `${diagramCaption ? `<div class="v93-live-diagram-caption">${renderRichV93(diagramCaption)}</div>` : ""}` +
+      `</div>`;
+
+    const existingLive = modal.querySelector('[data-v93-live-diagram="1"]');
+    if (existingLive) {
+      existingLive.outerHTML = freshBoxHtml;
+    } else {
+      const visHost =
+        modal.querySelector(".v65-visual-card") ||
+        modal.querySelector(".v73-board-wrap") ||
+        modal.querySelector(".modal-body");
+      if (visHost) {
+        visHost.insertAdjacentHTML("afterbegin", freshBoxHtml);
+      }
+    }
+
+    if (Array.isArray(cJson.visual_suggestions) && cJson.visual_suggestions.length && typeof window.buildSuggestionsStripHtmlV80 === "function") {
+      const oldStrip = modal.querySelector('[data-v80-suggest-strip="1"]');
+      if (oldStrip) oldStrip.outerHTML = window.buildSuggestionsStripHtmlV80(cJson.visual_suggestions);
+    }
+
+    const renderedEl = modal.querySelector('[data-v93-live-diagram="1"]');
+    if (renderedEl && typeof renderedEl.scrollIntoView === "function") {
+      renderedEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    return true;
+  }
+  window.renderFreshVisualIntoModalV93 = renderFreshVisualIntoModalV93;
+
+  window.onConceptEntriesUpdatedV92 = function (entries, entryId, preferredTab) {
+    renderFreshVisualIntoModalV93({ entries, preferred_tab: preferredTab }, entryId);
+  };
+
+  function getExactConceptContextV93(triggerEl) {
+    if (window.__eeConceptBridgeV93 && typeof window.__eeConceptBridgeV93.getContext === "function") {
+      try {
+        const ctx = window.__eeConceptBridgeV93.getContext();
+        if (ctx && (ctx.entryId || ctx.questionId)) return ctx;
+      } catch { /* fallback */ }
+    }
+    const modal = document.getElementById("conceptModal");
+    const vis = (triggerEl && triggerEl.closest && triggerEl.closest("[data-vis-eid]")) || (modal && modal.querySelector("[data-vis-eid]"));
+    const entryId = String(
+      (vis && (vis.getAttribute("data-vis-eid") || vis.getAttribute("data-entry-id"))) ||
+      (modal && (modal.getAttribute("data-active-entry-id") || modal.getAttribute("data-entry-id"))) ||
+      ""
+    ).trim();
+    let questionId = String(
+      (vis && (vis.getAttribute("data-vis-qid") || vis.getAttribute("data-question-id"))) ||
+      (modal && (modal.getAttribute("data-question-id") || modal.getAttribute("data-qid"))) ||
+      ""
+    ).trim();
+    if (!questionId) {
+      const pyqCard = document.querySelector("#view-pyq .pyq-card[data-morph-key], #view-extra-pyq .pyq-card[data-morph-key]");
+      if (pyqCard) questionId = String(pyqCard.getAttribute("data-morph-key") || "").replace(/^(?:solve-|extra-|step-)/, "");
+    }
+    return { entryId, questionId };
+  }
+  window.getExactConceptContextV93 = getExactConceptContextV93;
+
+  function forceCloseConceptModalV93() {
+    if (window.__eeConceptBridgeV93 && typeof window.__eeConceptBridgeV93.closeModal === "function") {
+      try { window.__eeConceptBridgeV93.closeModal(); return; } catch { /* fallback */ }
+    }
+    const modal = document.getElementById("conceptModal");
+    if (!modal) return;
+    const xBtn = modal.querySelector("#conceptCloseBtn, #closeConceptModal, .modal-close, .close-btn, [aria-label*='close' i]");
+    if (xBtn) xBtn.click();
+    modal.classList.add("hidden");
+    modal.style.display = "none";
+  }
+
+  function reopenConceptModalV93(questionId) {
+    const modal = document.getElementById("conceptModal");
+    if (modal && modal.classList.contains("hidden")) {
+      modal.classList.remove("hidden");
+      modal.style.display = "";
+      return;
+    }
+    const fns = [window.openConceptModal, window.openLearnConceptModal, window.showConceptGuideModal];
+    for (const fn of fns) {
+      if (typeof fn === "function" && questionId) {
+        try { fn(questionId); return; } catch { /* next */ }
+      }
+    }
+  }
+
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener(
+      "click",
+      async (ev) => {
+        // A. Notification theme swatch click
+        const swBtn = ev.target && ev.target.closest ? ev.target.closest("[data-v93-notif-theme]") : null;
+        if (swBtn) {
+          ev.preventDefault();
+          setNotificationThemeV93(swBtn.getAttribute("data-v93-notif-theme"));
+          return;
+        }
+        const testNBtn = ev.target && ev.target.closest ? ev.target.closest("[data-v93-test-notif]") : null;
+        if (testNBtn) {
+          ev.preventDefault();
+          if (typeof window.showModernToastV92 === "function") {
+            window.showModernToastV92("Sample Studio Alert: Precision diagram compiled & synced cleanly!", "success", 3800);
+          }
+          return;
+        }
+
+        // B. Direct Delete Concept Handler
+        const delBtn = ev.target && ev.target.closest ? ev.target.closest("[data-v92-concept-delete]") : null;
+        if (delBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          ev.stopImmediatePropagation();
+
+          if (delBtn.dataset.v93Confirm !== "1") {
+            delBtn.dataset.v93Confirm = "1";
+            delBtn.classList.add("is-confirming");
+            delBtn.innerHTML = "Confirm Delete?";
+            setTimeout(() => {
+              if (delBtn && delBtn.dataset.v93Confirm === "1") {
+                delBtn.dataset.v93Confirm = "0";
+                delBtn.classList.remove("is-confirming");
+                delBtn.innerHTML = "🗑 Delete";
+              }
+            }, 4500);
+            return;
+          }
+
+          const { entryId, questionId } = getExactConceptContextV93(delBtn);
+          if (!entryId && !questionId) {
+            window.showModernToastV92?.("Could not identify active concept entry to delete.", "warning");
+            return;
+          }
+          delBtn.disabled = true;
+          delBtn.innerHTML = `<span class="v92-spin-dot"></span> Deleting…`;
+          try {
+            const data = await window.callLearnConceptApiV92({
+              mode: "delete_concept",
+              entry_id: entryId,
+              question_id: questionId,
+              delete_all_for_question: !entryId && Boolean(questionId)
+            });
+            if (window.__eeConceptBridgeV93 && typeof window.__eeConceptBridgeV93.clearCacheForQuestion === "function" && questionId) {
+              window.__eeConceptBridgeV93.clearCacheForQuestion(questionId);
+            }
+            window.showModernToastV92?.("Concept entry deleted cleanly!", "success", 3200);
+            if (Array.isArray(data.entries) && data.entries.length > 0 && window.__eeConceptBridgeV93 && typeof window.__eeConceptBridgeV93.applyEntries === "function") {
+              window.__eeConceptBridgeV93.applyEntries(data.entries, data.active_entry_id, "");
+            } else {
+              forceCloseConceptModalV93();
+            }
+          } catch (err) {
+            window.showModernToastV92?.(String(err && err.message ? err.message : err), "error", 5200);
+            delBtn.disabled = false;
+            delBtn.dataset.v93Confirm = "0";
+            delBtn.classList.remove("is-confirming");
+            delBtn.innerHTML = "🗑 Delete";
+          }
+          return;
+        }
+
+        // C. Direct Regenerate Concept Handler (works even if minimized!)
+        const regBtn = ev.target && ev.target.closest ? ev.target.closest("[data-v92-concept-regen]") : null;
+        if (regBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          ev.stopImmediatePropagation();
+
+          const { questionId } = getExactConceptContextV93(regBtn);
+          if (!questionId) {
+            window.showModernToastV92?.("Could not detect active question ID to regenerate.", "warning");
+            return;
+          }
+          regBtn.disabled = true;
+          regBtn.innerHTML = `<span class="v92-spin-dot"></span> Building…`;
+          const bgPill = createBgTaskPillV93(`regen_${questionId}`, "Regenerating Concept Guide", "Reading question & formulas…", () => reopenConceptModalV93(questionId));
+          try {
+            const data = await window.callLearnConceptApiV92({
+              mode: "concept",
+              question_id: questionId,
+              force: true
+            });
+            if (window.__eeConceptBridgeV93 && typeof window.__eeConceptBridgeV93.clearCacheForQuestion === "function") {
+              window.__eeConceptBridgeV93.clearCacheForQuestion(questionId);
+            }
+            if (Array.isArray(data.entries) && data.entries.length > 0 && window.__eeConceptBridgeV93 && typeof window.__eeConceptBridgeV93.applyEntries === "function") {
+              window.__eeConceptBridgeV93.applyEntries(data.entries, data.active_entry_id, "");
+            }
+            if (bgPill) bgPill.finish(true, "Concept Guide Ready", "Tap View to open fresh guide");
+            window.showModernToastV92?.("Fresh concept guide loaded!", "success", 3600);
+          } catch (err) {
+            const msg = String(err && err.message ? err.message : err);
+            if (bgPill) bgPill.finish(false, "Concept Build Failed", msg.slice(0, 60));
+            window.showModernToastV92?.(msg, "error", 5200);
+          } finally {
+            regBtn.disabled = false;
+            regBtn.innerHTML = "↻ Regenerate";
+          }
+          return;
+        }
+
+        // D. Direct 1-Tap Visual Suggestion Handler (with Blueprint Loader + Background Minimize!)
+        const chip = ev.target && ev.target.closest ? ev.target.closest("[data-v80-suggest-prompt]") : null;
+        if (chip) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          ev.stopImmediatePropagation();
+
+          const promptTxt = String(chip.getAttribute("data-v80-suggest-prompt") || "").trim();
+          const modeKey = String(chip.getAttribute("data-v80-suggest-mode") || "auto").trim().toLowerCase();
+          if (!promptTxt) return;
+
+          const { entryId, questionId } = getExactConceptContextV93(chip);
+          if (!entryId) {
+            window.showModernToastV92?.("Open a saved concept first to generate diagrams.", "warning");
+            return;
+          }
+          const origHtml = chip.innerHTML;
+          chip.classList.add("is-loading");
+          chip.innerHTML = `<span class="v92-spin-dot"></span><span>Compiling diagram…</span>`;
+
+          let bgPill = null;
+          let latestData = null;
+          const reopenWithResult = () => {
+            reopenConceptModalV93(questionId);
+            if (latestData) setTimeout(() => renderFreshVisualIntoModalV93(latestData, entryId), 80);
+          };
+          const loader = showInModalDiagramLoaderV93(promptTxt.slice(0, 92), () => {
+            if (!bgPill) {
+              bgPill = createBgTaskPillV93(`vis_${entryId}`, "Compiling Precision Diagram", "Running Python SVG + Vision QA…", reopenWithResult);
+            }
+          });
+          bgPill = createBgTaskPillV93(`vis_${entryId}`, "Compiling Precision Diagram", "Running Python SVG + Vision QA…", reopenWithResult);
+
+          try {
+            const data = await window.callLearnConceptApiV92({
+              mode: "custom_visual_regen",
+              entry_id: entryId,
+              question_id: questionId,
+              visual_mode: modeKey || "auto",
+              custom_description: promptTxt,
+              allow_fallback: true
+            });
+            latestData = data;
+            if (loader) loader.remove();
+            renderFreshVisualIntoModalV93(data, entryId);
+            if (bgPill) bgPill.finish(true, "Precision Diagram Ready", data.visual_summary || "Tap View to inspect SVG");
+            window.showModernToastV92?.(data.visual_summary || "Diagram compiled & displayed!", "success", 3800);
+          } catch (err) {
+            if (loader) loader.remove();
+            const msg = String(err && err.message ? err.message : err);
+            if (bgPill) bgPill.finish(false, "Diagram Compilation Failed", msg.slice(0, 64));
+            window.showModernToastV92?.(msg, "error", 5200);
+          } finally {
+            chip.classList.remove("is-loading");
+            chip.innerHTML = origHtml;
+          }
+        }
+      },
+      true
+    );
+  }
+
+  // Live DOM observer to heal header, compact controls, review modals, minimized pills & inject Notification Color card
+  function syncV93Passes() {
+    try {
+      healConceptModalHeaderV93();
+      healSettingsCompactControlsV93();
+      healReviewAndVoltBotModalsV93();
+      upgradeLegacyMinimizedPillsV93();
+      ensureNotifColorCardInSettingsV93();
+      applyNotifThemeToStackV93();
+    } catch { /* non-fatal */ }
+  }
+  if (typeof document !== "undefined" && document.body) {
+    let f = 0;
+    const sched = () => {
+      if (f) return;
+      f = requestAnimationFrame(() => { f = 0; syncV93Passes(); });
+    };
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
+    }
+    setTimeout(syncV93Passes, 160);
   }
 })();
 
@@ -39420,6 +40842,32 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+
+  // v9.3 Direct Internal Concept Modal Bridge (Delete / Regenerate / Live 1-Tap Visual Sync)
+  window.__eeConceptBridgeV93 = {
+    getContext() {
+      const modal = document.getElementById('conceptModal');
+      const vis = modal ? modal.querySelector('[data-vis-eid]') : null;
+      return {
+        entryId: String((vis && vis.getAttribute('data-vis-eid')) || (modal && modal.getAttribute('data-entry-id')) || '').trim(),
+        questionId: String((vis && vis.getAttribute('data-vis-qid')) || (modal && modal.getAttribute('data-question-id')) || '').trim(),
+        entries: []
+      };
+    },
+    clearCacheForQuestion(qid) {
+      try { if (typeof state !== 'undefined' && state.conceptCache && qid) delete state.conceptCache[qid]; } catch {}
+      try { if (typeof state !== 'undefined' && state.conceptsByQuestion && qid) delete state.conceptsByQuestion[qid]; } catch {}
+    },
+    applyEntries(entries, activeEntryId, preferredTab) {
+      if (!Array.isArray(entries)) return;
+      try { renderConceptModalBody(); } catch {}
+    },
+    closeModal() {
+      try { closeConceptModal(); return; } catch {}
+      const modal = document.getElementById('conceptModal');
+      if (modal) modal.classList.add('hidden');
+    }
+  };
 })();
 
 
@@ -44848,8 +46296,10 @@ window.addEventListener("DOMContentLoaded", () => {
 
     // 1. Keep backend AI question-aware suggestions first when present
     if (Array.isArray(c.visual_suggestions)) {
+      const isActuallyHvdcV93 = /\bhvdc\b/i.test(`${title} ${intuition}`);
       c.visual_suggestions.forEach((s) => {
         if (s && typeof s === "object" && s.prompt) {
+          if (!isActuallyHvdcV93 && /\bhvdc\b/i.test(`${s.label || ""} ${s.prompt || ""}`)) return;
           add(s.label || s.prompt, s.prompt, String(s.mode || "auto").toLowerCase(), s.reason || "");
         }
       });
@@ -44857,7 +46307,14 @@ window.addEventListener("DOMContentLoaded", () => {
 
     // 2. Build tailored engineering suggestions from question + current visual state
     const cands = [];
-    if (/\bhvdc\b/.test(hay)) {
+    // v9.3.2 Strict topic relevance: Transmission Line Reflection BEFORE generic HVDC!
+    if (/\b(reflection|traveling\s+wave|incident\s+step|inductive\s+termination|surge\s+impedance|transmission\s+line|bewley)\b/.test(hay)) {
+      cands.push(
+        { label: "Transmission Line & Wave Reflection", prompt: `Draw a 2-panel textbook diagram showing lossless transmission line Z_0, incident step V^+, reflected wave V^-, and load termination for ${title}`, mode: "plot" },
+        { label: "Load Voltage Transient $v_L(t)$", prompt: `Plot exact load voltage transient v_L(t) showing initial reflection doubling and exponential decay for ${title}`, mode: "plot" },
+        { label: "Bewley Lattice Wave Diagram", prompt: `Plot space-time Bewley lattice diagram of incident and reflected voltage waves along the line for ${title}`, mode: "plot" }
+      );
+    } else if (/\bhvdc\b/.test(`${title} ${intuition}`.toLowerCase())) {
       cands.push(
         { label: "HVDC Link Circuit + Polarities", prompt: `Draw full HVDC LCC schematic showing rectifier, DC line resistance, inverter, voltage polarities V_AB, V_CD and current I > 0 for ${title}`, mode: "circuitikz" },
         { label: "DC Voltage & Power Flow Plot", prompt: `Plot HVDC rectifier vs inverter DC voltages and real power flow P = V_AB * I as firing angle alpha varies`, mode: "plot" },
@@ -44932,9 +46389,20 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!Array.isArray(suggestions) || !suggestions.length) return "";
     const chipsHtml = suggestions.map((s) => {
       const tag = MODE_TAG_LABELS_V80[s.mode] || "Auto";
-      return `<button type="button" class="v80-suggest-chip" data-v80-suggest-prompt="${escHtmlV80(s.prompt)}" data-v80-suggest-mode="${escHtmlV80(s.mode)}" title="${escHtmlV80(s.reason || s.prompt)}">` +
-        `<span>✦ ${renderInlineMathV80(s.label)}</span>` +
-        `<span class="v80-suggest-tag">${escHtmlV80(tag)}</span>` +
+      // v9.3 Auto-correct misclassified modes (e.g. Pole-Zero -> plot, never Block/Flow!)
+      const lpLow = `${s.label || ""} ${s.prompt || ""}`.toLowerCase();
+      // v9.3.2 Auto-correct misclassified modes
+      const fixedMode = /\b(pole[- ]?zero|bode|nyquist|root\s*locus|\broc\b|step\s+response|waveform|wave\s+diagram|traveling\s+wave|reflection|phasor|torque[- ]?slip|mho|smith|field|curve|plot|graph|lattice)\b/.test(lpLow)
+        ? "plot"
+        : /\b(circuit|schematic|hvdc|transformer|winding|op[- ]?amp|mosfet|cmos|rectifier|converter|inverter|bridge)\b/.test(lpLow)
+          ? "circuitikz"
+          : /\b(block|flowchart|jacobian|load\s*flow|fsm|timing)\b/.test(lpLow)
+            ? "kroki"
+            : (s.mode || "auto");
+      const fixedTag = MODE_TAG_LABELS_V80[fixedMode] || tag;
+      return `<button type="button" class="v80-suggest-chip" data-v80-suggest-prompt="${escHtmlV80(s.prompt)}" data-v80-suggest-mode="${escHtmlV80(fixedMode)}" title="${escHtmlV80(s.reason || s.prompt)}">` +
+        `<span class="v80-suggest-label">✦ ${renderInlineMathV80(s.label)}</span>` +
+        `<span class="v80-suggest-right"><span class="v80-suggest-tag">${escHtmlV80(fixedTag)}</span></span>` +
         `</button>`;
     }).join("");
 
@@ -45152,20 +46620,24 @@ window.addEventListener("DOMContentLoaded", () => {
       if (ai && !html.includes('data-v80-ai-callouts="1"')) {
         const calloutHtml = buildAiCalloutsHtmlV80(ai);
         if (calloutHtml) {
+          // v9.3.2 Match the ACTUAL <img> tag so Component Key always sits BELOW the AI visual
           const aiUrlEsc = escHtmlV80(ai.url || "");
-          const aiIdx = aiUrlEsc ? html.indexOf(aiUrlEsc) : -1;
-          if (aiIdx >= 0) {
-            const imgEnd = html.indexOf(">", aiIdx);
-            if (imgEnd >= 0) {
-              html = html.slice(0, imgEnd + 1) + calloutHtml + html.slice(imgEnd + 1);
-            } else {
-              html += calloutHtml;
+          let placedAiCallout = false;
+          if (aiUrlEsc) {
+            const imgReAi = /<img\b[^>]*>/gi;
+            let mAi;
+            while ((mAi = imgReAi.exec(html)) !== null) {
+              if (mAi[0].includes(aiUrlEsc) || mAi[0].includes(String(ai.url || ""))) {
+                const endPos = mAi.index + mAi[0].length;
+                html = html.slice(0, endPos) + calloutHtml + html.slice(endPos);
+                placedAiCallout = true;
+                break;
+              }
             }
-          } else {
-            const closeFig = html.lastIndexOf("</figure>");
-            html = closeFig >= 0
-              ? html.slice(0, closeFig) + calloutHtml + html.slice(closeFig)
-              : html + calloutHtml;
+          }
+          if (!placedAiCallout) {
+            const closeFigAi = html.lastIndexOf("</figure>");
+            html = closeFigAi >= 0 ? html.slice(0, closeFigAi) + calloutHtml + html.slice(closeFigAi) : html + calloutHtml;
           }
         }
       }
@@ -49389,6 +50861,50 @@ window.addEventListener("DOMContentLoaded", () => {
   }
   window.findVoltBotSettingsTargetV77 = findVoltBotSettingsTargetV77;
 
+  // v9.3 Clean Human-Readable Voice Label Formatter (Zero raw "(en_AU)" / "(en_US)" locale brackets!)
+  function formatCleanVoiceLabelV93(voice) {
+    if (!voice) return "System Natural";
+    const LANG_NAMES = {
+      "en-us": "English US", "en_us": "English US",
+      "en-gb": "English UK", "en_gb": "English UK",
+      "en-in": "English India", "en_in": "English India",
+      "en-au": "English Australia", "en_au": "English Australia",
+      "en-ca": "English Canada", "en_ca": "English Canada",
+      "en-ie": "English Ireland", "en_ie": "English Ireland",
+      "en-nz": "English New Zealand", "en_nz": "English New Zealand",
+      "en-za": "English South Africa", "en_za": "English South Africa",
+      "en-sg": "English Singapore", "en_sg": "English Singapore"
+    };
+    const langKey = String(voice.lang || "").trim().toLowerCase().replace(/_/g, "-");
+    const regionLabel = LANG_NAMES[langKey] || "English";
+    let name = String(voice.name || "").trim();
+
+    // Strip ALL parenthetical locale/network tags: (en_AU), (en-US), (United States), (Natural), (Local), etc.
+    name = name
+      .replace(/\s*\([^)]*\)/g, "")
+      .replace(/\b(?:microsoft|google|apple)\s+/gi, "")
+      .replace(/\s*[-–—]\s*english\b.*$/i, "")
+      .replace(/\bonline\b/gi, "")
+      .replace(/\bnatural\b/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    // Convert raw Android/Chromium voice IDs like "en-us-x-sfg-local" or "en_au" to clean region names
+    if (!name || /^[a-z]{2}[-_][a-z]{2}(?:[-_][a-z0-9]+)*$/i.test(name)) {
+      name = regionLabel;
+    } else if (/^english\s+[a-z]+$/i.test(name)) {
+      // Already clean like "English Australia" or "English US"
+      name = name.replace(/\b(us|uk)\b/gi, (m) => m.toUpperCase());
+    } else if (!name.toLowerCase().includes("english")) {
+      // Named persona voice like "Aria", "Neerja", "Sonia", "Samantha" -> "English US · Aria"
+      name = `${regionLabel} · ${name}`;
+    }
+
+    const star = isHumanNeuralVoiceV78(voice) ? "★ " : "";
+    return `${star}${name}`.slice(0, 38);
+  }
+  window.formatCleanVoiceLabelV93 = formatCleanVoiceLabelV93;
+
   function populateVoiceSelectV77(sel) {
     if (!sel || typeof window === "undefined" || !window.speechSynthesis) return;
     const voices = (window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [])
@@ -49396,12 +50912,12 @@ window.addEventListener("DOMContentLoaded", () => {
       .sort((a, b) => scoreVoiceQualityV78(b) - scoreVoiceQualityV78(a));
     const best = pickBestNaturalVoiceV77(voices);
     const prev = currentVoiceName;
-    const bestTag = best ? `${isHumanNeuralVoiceV78(best) ? "★ " : ""}${best.name.slice(0, 26)}` : "System Natural";
-    sel.innerHTML = `<option value="">Auto Best (${bestTag})</option>` +
+    const bestClean = best ? formatCleanVoiceLabelV93(best) : "System Natural";
+    sel.innerHTML = `<option value="">Auto Best · ${bestClean}</option>` +
       voices.slice(0, 16).map((v) => {
         const selected = prev && v.name === prev ? " selected" : "";
-        const prefix = isHumanNeuralVoiceV78(v) ? "★ Natural · " : "";
-        return `<option value="${v.name.replace(/"/g, "&quot;")}"${selected}>${prefix}${v.name} (${v.lang})</option>`;
+        const label = formatCleanVoiceLabelV93(v);
+        return `<option value="${v.name.replace(/"/g, "&quot;")}"${selected}>${label}</option>`;
       }).join("");
   }
 
