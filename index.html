@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270102-155233b9" />
+  <meta name="ee-build" content="v5.8.1-20270102-e391668f" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270102-155233b9";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270102-e391668f";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -10234,6 +10234,490 @@ html[data-theme="daylight"] .vb77-skin-mecha {
   margin-top: 2px;
 }
 
+
+/* ==========================================================================
+   v8.0.3 UNIVERSAL PYTHON DIAGRAM VIEWER, QUESTION-AWARE SUGGESTIONS,
+   DARK-INK TOGGLE, ZERO-TEXT AI KATEX CALLOUTS, LIGHTBOX & PHONE NO-OVERLAP
+   ========================================================================== */
+.v80-diagram-unit {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+}
+
+.v80-pro-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 8px 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.04));
+}
+
+.v80-tb-left,
+.v80-tb-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.v80-engine-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--text-primary, #f5f5f4);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.v80-qa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html[data-theme="parchment"] .v80-qa-badge,
+html[data-theme="sage"] .v80-qa-badge,
+html[data-theme="daylight"] .v80-qa-badge {
+  color: #047857;
+}
+
+.v80-tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
+  background: var(--bg-card, rgba(255, 255, 255, 0.04));
+  color: var(--text-primary, #f5f5f4);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.v80-tb-btn:hover,
+.v80-tb-btn.is-active {
+  border-color: var(--accent, #f59e0b);
+  background: var(--accent-soft, rgba(245, 158, 11, 0.16));
+  color: var(--accent-text, var(--text-primary));
+}
+
+.v80-canvas-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: #ffffff;
+  overflow-x: auto;
+  transition: background 0.2s ease, filter 0.2s ease;
+}
+
+.v80-canvas-stage img,
+.v80-canvas-stage svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.v80-dark-ink-active,
+.v80-canvas-stage.is-dark-ink {
+  background: #121210 !important;
+}
+
+.v80-dark-ink-active img,
+.v80-dark-ink-active svg,
+.v80-canvas-stage.is-dark-ink img,
+.v80-canvas-stage.is-dark-ink svg {
+  filter: invert(0.91) hue-rotate(180deg) contrast(1.04);
+}
+
+/* --- Question- & Diagram-Aware 1-Tap Suggestion Strip --- */
+.v80-suggest-strip {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 10px 11px;
+  border-radius: 11px;
+  border: 1px dashed var(--border-strong, rgba(245, 158, 11, 0.32));
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.03));
+}
+
+.v80-suggest-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent, #f59e0b);
+}
+
+.v80-suggest-sub {
+  font-size: 0.71rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted, #a8a29e);
+}
+
+.v80-suggest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+
+.v80-suggest-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
+  background: var(--bg-card, rgba(255, 255, 255, 0.04));
+  color: var(--text-primary, #f5f5f4);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.v80-suggest-chip:hover,
+.v80-suggest-chip.is-picked {
+  border-color: var(--accent, #f59e0b);
+  background: var(--accent-soft, rgba(245, 158, 11, 0.16));
+  color: var(--accent-text, var(--text-primary));
+}
+
+.v80-suggest-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--text-secondary, #cbd5e1);
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- Zero-Text AI Visual KaTeX Callout Strip --- */
+.v80-ai-callouts-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.03));
+}
+
+.v80-callout-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent, #f59e0b);
+  margin-bottom: 7px;
+}
+
+.v80-callout-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.v80-callout-badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 10px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
+  background: var(--bg-card, rgba(255, 255, 255, 0.04));
+  color: var(--text-primary, #f5f5f4);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.v80-callout-eq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.v80-callout-eq {
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  background: var(--bg-card, rgba(0, 0, 0, 0.18));
+  overflow-x: auto;
+  text-align: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Full-Screen Interactive SVG Zoom Lightbox --- */
+#v80SvgLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  display: none;
+  flex-direction: column;
+  background: rgba(10, 10, 12, 0.9);
+  backdrop-filter: blur(6px);
+  padding: max(12px, env(safe-area-inset-top, 12px)) 12px max(12px, env(safe-area-inset-bottom, 12px)) 12px;
+  box-sizing: border-box;
+}
+
+#v80SvgLightbox.is-open {
+  display: flex;
+}
+
+.v80-lb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #181614;
+  color: #f5f5f4;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.v80-lb-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(440px, 60vw);
+}
+
+.v80-lb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.v80-lb-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #ffffff;
+  padding: 16px;
+}
+
+.v80-lb-viewport.is-dark-ink {
+  background: #121210;
+}
+
+.v80-lb-stage {
+  transform-origin: center center;
+  transition: transform 0.14s ease;
+  max-width: 100%;
+}
+
+.v80-lb-stage img,
+.v80-lb-stage svg {
+  display: block;
+  max-width: 92vw;
+  max-height: 76vh;
+  height: auto;
+}
+
+.v80-lb-viewport.is-dark-ink .v80-lb-stage img,
+.v80-lb-viewport.is-dark-ink .v80-lb-stage svg {
+  filter: invert(0.91) hue-rotate(180deg) contrast(1.04);
+}
+
+/* --- Strict Phone Anti-Overlap & Responsive Polish (320px - 767px) --- */
+@media (max-width: 767px) {
+  .v65-visual-card,
+  .v73-board-wrap,
+  .v80-diagram-unit {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden;
+  }
+
+  /* Collapse multi-panel schematic boards to 1 full-width column on phone */
+  .v73-board-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  /* Stack toolbar badges above a symmetrical 3-column Ink / Zoom / SVG row */
+  .v80-pro-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    gap: 7px;
+  }
+  .v80-tb-left {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .v80-tb-right {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .v80-tb-right .v80-tb-btn {
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 6px;
+    font-size: 0.73rem;
+  }
+
+  /* Customize Visual Panel: wrap mode chips cleanly & stack prompt + Generate button */
+  .v80-custom-modes-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .v80-custom-modes-row > button {
+    flex: 1 1 auto !important;
+    min-height: 34px !important;
+    max-width: 100% !important;
+    padding: 5px 9px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+  }
+  .v80-custom-input-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .v80-custom-input-row > input,
+  .v80-custom-input-row > textarea,
+  .v80-custom-input-row > button {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Full-width tap-friendly suggestion chips with zero horizontal overflow */
+  .v80-suggest-strip {
+    padding: 9px;
+  }
+  .v80-suggest-grid {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .v80-suggest-chip {
+    width: 100%;
+    justify-content: space-between;
+    padding: 7px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Lightbox mobile controls: clean grid, zero overflow */
+  .v80-lb-bar {
+    padding: 8px;
+    gap: 7px;
+  }
+  .v80-lb-title {
+    max-width: 100%;
+    width: 100%;
+    font-size: 0.82rem;
+  }
+  .v80-lb-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 5px;
+  }
+  .v80-lb-controls .v80-tb-btn {
+    width: 100%;
+    min-height: 34px;
+    padding: 4px 4px;
+    font-size: 0.72rem;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -11328,7 +11812,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-155233b9</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-e391668f</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -11597,7 +12081,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-02 09:10:05 */
+/* EE Studio Compiled Bundle — Built 2027-01-02 10:34:35 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -43009,6 +43493,702 @@ window.addEventListener("DOMContentLoaded", () => {
   window.renderVisualSpecToSvg = renderVisualSpecToSvg;
   window.buildInteractiveVisualCardHtml = buildInteractiveVisualCardHtml;
   window.bindInteractiveVisualCardEvents = bindInteractiveVisualCardEvents;
+})();
+
+/* ============================================================================
+   EE STUDIO v8.0.3 — UNIVERSAL PYTHON DIAGRAM VIEWER, QUESTION- & DIAGRAM-AWARE
+   1-TAP SUGGESTIONS, ZERO-TEXT AI KATEX CALLOUTS, SVG EXPORT & PHONE ANTI-OVERLAP
+   ============================================================================ */
+(function initDiagramEngineV80() {
+  // v8.0.3 universal-diagram-viewer + smart-suggestions + mobile-no-overlap
+  if (window.__eeDiagramEngineV80Init) return;
+  window.__eeDiagramEngineV80Init = true;
+
+  function escHtmlV80(str) {
+    if (typeof escapeHtml === "function") return escapeHtml(str);
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderInlineMathV80(txt) {
+    const s = String(txt || "").trim();
+    if (!s) return "";
+    if (typeof window.renderRichText === "function") return window.renderRichText(s);
+    if (typeof renderRichText === "function") return renderRichText(s);
+    return escHtmlV80(s);
+  }
+
+  function renderDisplayEqV80(eq) {
+    const s = String(eq || "").trim();
+    if (!s) return "";
+    if (typeof window.renderFormulaDisplayV58 === "function") return window.renderFormulaDisplayV58(s);
+    if (typeof window.renderFormulaDisplay === "function") return window.renderFormulaDisplay(s);
+    if (typeof renderFormulaDisplay === "function") return renderFormulaDisplay(s);
+    return renderInlineMathV80(`$$${s}$$`);
+  }
+
+  /**
+   * Detects Python-compiled backend metadata (`vercel-schemdraw` / `vercel-matplotlib`).
+   */
+  function extractPythonCompilerMetaV80(compilerStr, criticPassed) {
+    const raw = String(compilerStr || "").trim().toLowerCase();
+    if (raw.includes("schemdraw")) {
+      return {
+        isPython: true,
+        engineKey: "schemdraw",
+        label: "Python · Schemdraw",
+        criticPassed: Boolean(criticPassed)
+      };
+    }
+    if (raw.includes("matplotlib")) {
+      return {
+        isPython: true,
+        engineKey: "matplotlib",
+        label: "Python · Matplotlib",
+        criticPassed: Boolean(criticPassed)
+      };
+    }
+    return {
+      isPython: false,
+      engineKey: "",
+      label: String(compilerStr || ""),
+      criticPassed: Boolean(criticPassed)
+    };
+  }
+  window.extractPythonCompilerMetaV80 = extractPythonCompilerMetaV80;
+
+  function buildProVectorToolbarHtmlV80(meta, title, svgUrl) {
+    const safeTitle = escHtmlV80(title || "Engineering Diagram");
+    const safeUrl = escHtmlV80(svgUrl || "");
+    const qaHtml = meta && meta.criticPassed
+      ? `<span class="v80-qa-badge" title="Verified by Vision QA Critic">✓ Vision QA</span>`
+      : "";
+    const engineHtml = meta && meta.label
+      ? `<span class="v80-engine-badge">${escHtmlV80(meta.label)}</span>`
+      : "";
+
+    return `<div class="v80-pro-toolbar" data-v80-toolbar="1">` +
+      `<div class="v80-tb-left">${engineHtml}${qaHtml}</div>` +
+      `<div class="v80-tb-right">` +
+      `<button type="button" class="v80-tb-btn" data-v80-ink="1" title="Toggle Paper / Dark Ink">🌓 Ink</button>` +
+      `<button type="button" class="v80-tb-btn" data-v80-zoom="1" data-v80-src="${safeUrl}" data-v80-title="${safeTitle}" title="Full-Screen Interactive Zoom">🔍 Zoom</button>` +
+      `<button type="button" class="v80-tb-btn" data-v80-dl="1" data-v80-src="${safeUrl}" data-v80-title="${safeTitle}" title="Download Crisp Infinite-Zoom SVG">⬇ SVG</button>` +
+      `</div></div>`;
+  }
+  window.buildProVectorToolbarHtmlV80 = buildProVectorToolbarHtmlV80;
+
+  /**
+   * Renders Zero-Text AI Visual KaTeX Callout Badges & Key Equations cleanly
+   * below a 3D cutaway / physical AI illustration.
+   */
+  function buildAiCalloutsHtmlV80(aiIllustration) {
+    if (!aiIllustration || typeof aiIllustration !== "object") return "";
+    const badges = Array.isArray(aiIllustration.callout_badges)
+      ? aiIllustration.callout_badges.map((b) => String(b || "").trim()).filter(Boolean).slice(0, 8)
+      : [];
+    const eqs = Array.isArray(aiIllustration.key_equations)
+      ? aiIllustration.key_equations.map((e) => String(e || "").trim()).filter(Boolean).slice(0, 4)
+      : [];
+    if (!badges.length && !eqs.length) return "";
+
+    const badgesHtml = badges.length
+      ? `<div class="v80-callout-badges">${badges.map((b) => `<span class="v80-callout-badge">${renderInlineMathV80(b)}</span>`).join("")}</div>`
+      : "";
+    const eqsHtml = eqs.length
+      ? `<div class="v80-callout-eq-list">${eqs.map((eq) => `<div class="v80-callout-eq">${renderDisplayEqV80(eq)}</div>`).join("")}</div>`
+      : "";
+
+    return `<div class="v80-ai-callouts-wrap" data-v80-ai-callouts="1">` +
+      `<div class="v80-callout-kicker">Verified Component Key & Governing Equations</div>` +
+      `${badgesHtml}${eqsHtml}</div>`;
+  }
+  window.buildAiCalloutsHtmlV80 = buildAiCalloutsHtmlV80;
+
+  /**
+   * Question- & Diagram-Aware Suggestion Engine (v8.0.3):
+   * Inspects the question's concept metadata, formulas, image_summary AND what
+   * visual is currently displayed so students always see 3 smart 1-tap diagram
+   * ideas (prioritizing complementary angles like Waveform/Plot after Schematic).
+   */
+  const MODE_TAG_LABELS_V80 = {
+    circuitikz: "Schematic",
+    plot: "Plot / Curve",
+    kroki: "Block / Flow",
+    ai_img: "3D Visual",
+    web: "Textbook",
+    auto: "Auto"
+  };
+
+  function buildSmartDiagramSuggestionsV80(conceptObj) {
+    const c = conceptObj && typeof conceptObj === "object" ? conceptObj : {};
+    const title = String(c.concept_title || c.title || "this concept").trim();
+    const topic = String(c.syllabus_topic || c.topic || "").trim();
+    const subj = String(c.subject || "").toLowerCase();
+    const imgSum = String(c.image_summary || "").trim();
+    const intuition = String(c.core_intuition || "").slice(0, 320);
+    const hay = `${title} ${topic} ${imgSum} ${intuition}`.toLowerCase();
+
+    const hasSchematic = Boolean(c.circuitikz_board && Array.isArray(c.circuitikz_board.panels) && c.circuitikz_board.panels.length);
+    const hasKroki = Boolean(c.kroki_diagram && (c.kroki_diagram.svg_url || c.kroki_diagram.svg_markup));
+    const hasPlot = Boolean(c.visual_spec) || (hasSchematic && c.circuitikz_board.panels.some((p) => /matplotlib/i.test(String(p.compiler || ""))));
+    const hasAi = Boolean(c.ai_illustration && c.ai_illustration.url);
+
+    const out = [];
+    const seen = new Set();
+    const add = (label, prompt, mode, reason) => {
+      const k = String(label || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      if (!k || seen.has(k) || !prompt) return;
+      seen.add(k);
+      out.push({
+        label: String(label).slice(0, 56),
+        prompt: String(prompt).slice(0, 220),
+        mode: MODE_TAG_LABELS_V80[mode] ? mode : "auto",
+        reason: String(reason || "").slice(0, 120)
+      });
+    };
+
+    // 1. Keep backend AI question-aware suggestions first when present
+    if (Array.isArray(c.visual_suggestions)) {
+      c.visual_suggestions.forEach((s) => {
+        if (s && typeof s === "object" && s.prompt) {
+          add(s.label || s.prompt, s.prompt, String(s.mode || "auto").toLowerCase(), s.reason || "");
+        }
+      });
+    }
+
+    // 2. Build tailored engineering suggestions from question + current visual state
+    const cands = [];
+    if (/\bhvdc\b/.test(hay)) {
+      cands.push(
+        { label: "HVDC Link Circuit + Polarities", prompt: `Draw full HVDC LCC schematic showing rectifier, DC line resistance, inverter, voltage polarities V_AB, V_CD and current I > 0 for ${title}`, mode: "circuitikz" },
+        { label: "DC Voltage & Power Flow Plot", prompt: `Plot HVDC rectifier vs inverter DC voltages and real power flow P = V_AB * I as firing angle alpha varies`, mode: "plot" },
+        { label: "Power Reversal Control Block", prompt: `Show block diagram of HVDC power reversal control transitioning rectifier and inverter modes`, mode: "kroki" }
+      );
+    } else if (/\b(load\s*flow|jacobian|newton[- ]?raphson|gauss[- ]?seidel)\b/.test(hay)) {
+      cands.push(
+        { label: "Jacobian Iteration Flowchart", prompt: `Show block diagram of Newton-Raphson load flow iteration with mismatch vector and Jacobian submatrices J1 J2 J3 J4`, mode: "kroki" },
+        { label: "Slack / PV / PQ Bus SLD", prompt: `Draw multi-bus power system single-line diagram showing Slack, PV generator, and PQ load buses for ${title}`, mode: "circuitikz" }
+      );
+    } else if (/\b(autotransformer|transformer|star[- ]?delta|winding|open[- ]?delta)\b/.test(hay)) {
+      cands.push(
+        { label: "Winding & Tap Schematic", prompt: `Draw clear transformer winding schematic with series/common windings, tap points, voltages and currents for ${title}`, mode: "circuitikz" },
+        { label: "Phasor & Voltage Ratio Plot", prompt: `Plot phasor diagram of primary/secondary voltages, core flux and load current for ${title}`, mode: "plot" },
+        { label: "3D Core & Winding Cutaway", prompt: `3D cutaway physical construction of laminated steel core and concentric copper windings for ${title}`, mode: "ai_img" }
+      );
+    } else if (/\b(rectifier|freewheel|thyristor|chopper|buck|boost|inverter|pwm)\b/.test(hay)) {
+      cands.push(
+        { label: "Converter Circuit Schematic", prompt: `Draw power electronics circuit schematic with switches, freewheeling diode, RL load and polarities for ${title}`, mode: "circuitikz" },
+        { label: "Synced Voltage & Current Waveforms", prompt: `Plot synchronized supply voltage, output voltage v_o(wt), and load current i_o(wt) waveforms with firing angle alpha for ${title}`, mode: "plot" }
+      );
+    } else if (/\b(bode|nyquist|root\s*locus|compensator|feedback|control)\b/.test(hay) || subj === "s07") {
+      cands.push(
+        { label: "Bode / Root-Locus Plot", prompt: `Plot exact frequency response / s-plane pole-zero locus marking corner frequencies and stability margins for ${title}`, mode: "plot" },
+        { label: "Closed-Loop Control Block", prompt: `Show closed-loop feedback control block diagram with summing junction, plant G(s) and feedback H(s) for ${title}`, mode: "kroki" }
+      );
+    } else if (/\b(z-transform|laplace|roc|region\s+of\s+convergence|fourier|sampling)\b/.test(hay) || subj === "s04") {
+      cands.push(
+        { label: "Pole-Zero & Shaded ROC", prompt: `Plot pole-zero diagram with unit circle or jw-axis and shaded Region of Convergence (ROC) for ${title}`, mode: "plot" },
+        { label: "Time & Spectrum Waveforms", prompt: `Plot time-domain waveform and magnitude frequency spectrum explaining ${title}`, mode: "plot" }
+      );
+    } else if (/\b(op[- ]?amp|mosfet|cmos|bjt|amplifier|schmitt|diode|clipper|clamper)\b/.test(hay) || subj === "s09") {
+      cands.push(
+        { label: "Analog / Transistor Schematic", prompt: `Draw clean circuit schematic with node voltages, bias rails and input/output ports for ${title}`, mode: "circuitikz" },
+        { label: "Transfer Characteristic Curve", prompt: `Plot input-output transfer curve V_out vs V_in marking operating regions and thresholds for ${title}`, mode: "plot" }
+      );
+    } else if (/\b(k-?map|flip[- ]?flop|counter|fsm|mealy|moore|timing|gate|nand|nor)\b/.test(hay) || subj === "s10") {
+      cands.push(
+        { label: "Digital Timing / FSM Diagram", prompt: `Show crisp clock timing or state transition diagram explaining ${title}`, mode: "kroki" },
+        { label: "Logic Gate / CMOS Schematic", prompt: `Draw clean logic gate or CMOS transistor-level schematic for ${title}`, mode: "circuitikz" }
+      );
+    } else if (subj === "s03") {
+      cands.push(
+        { label: "Field Lines & Equipotentials", prompt: `Plot 2D electric or magnetic field streamlines and equipotential contours for ${title}`, mode: "plot" },
+        { label: "3D Physical Field Cutaway", prompt: `3D cutaway physical illustration of field distribution and conductors for ${title}`, mode: "ai_img" }
+      );
+    } else {
+      cands.push(
+        { label: "Precision Circuit Schematic", prompt: `Draw clear IEEE electrical schematic with labeled components and polarities for ${title}`, mode: "circuitikz" },
+        { label: "Characteristic Graph / Waveform", prompt: `Plot exact mathematical curve or waveform marking key operating points for ${title}`, mode: "plot" },
+        { label: "Working Block Diagram", prompt: `Show structured block diagram explaining the step-by-step working of ${title}`, mode: "kroki" }
+      );
+    }
+
+    // Prioritize complementary angles based on what diagram is ALREADY displayed!
+    cands.sort((a, b) => {
+      const aAlready = (a.mode === "circuitikz" && hasSchematic && !hasPlot) || (a.mode === "plot" && hasPlot) || (a.mode === "kroki" && hasKroki) || (a.mode === "ai_img" && hasAi);
+      const bAlready = (b.mode === "circuitikz" && hasSchematic && !hasPlot) || (b.mode === "plot" && hasPlot) || (b.mode === "kroki" && hasKroki) || (b.mode === "ai_img" && hasAi);
+      if (aAlready === bAlready) return 0;
+      return aAlready ? 1 : -1;
+    });
+
+    for (const item of cands) {
+      if (out.length >= 3) break;
+      add(item.label, item.prompt, item.mode, "");
+    }
+    return out.slice(0, 3);
+  }
+  window.buildSmartDiagramSuggestionsV80 = buildSmartDiagramSuggestionsV80;
+
+  function buildSuggestionsStripHtmlV80(suggestions) {
+    if (!Array.isArray(suggestions) || !suggestions.length) return "";
+    const chipsHtml = suggestions.map((s) => {
+      const tag = MODE_TAG_LABELS_V80[s.mode] || "Auto";
+      return `<button type="button" class="v80-suggest-chip" data-v80-suggest-prompt="${escHtmlV80(s.prompt)}" data-v80-suggest-mode="${escHtmlV80(s.mode)}" title="${escHtmlV80(s.reason || s.prompt)}">` +
+        `<span>✦ ${escHtmlV80(s.label)}</span>` +
+        `<span class="v80-suggest-tag">${escHtmlV80(tag)}</span>` +
+        `</button>`;
+    }).join("");
+
+    return `<div class="v80-suggest-strip" data-v80-suggest-strip="1">` +
+      `<div class="v80-suggest-head"><span>✦ Suggested Diagrams for This Question</span><span class="v80-suggest-sub">1-tap generate</span></div>` +
+      `<div class="v80-suggest-grid">${chipsHtml}</div>` +
+      `</div>`;
+  }
+  window.buildSuggestionsStripHtmlV80 = buildSuggestionsStripHtmlV80;
+
+  /**
+   * Signature-agnostic argument inspectors: find `circuitikz_board`,
+   * `ai_illustration`, or concept metadata regardless of positional/object args.
+   */
+  function findConceptObjInArgsV80(args) {
+    for (let i = 0; i < args.length; i++) {
+      const a = args[i];
+      if (!a || typeof a !== "object") continue;
+      if (a.concept_json && typeof a.concept_json === "object") return { ...a, ...a.concept_json };
+      if (a.concept && typeof a.concept === "object") return { ...a, ...a.concept };
+      if (a.concept_title || a.core_intuition || a.syllabus_topic || a.visual_suggestions || a.circuitikz_board) return a;
+    }
+    return {};
+  }
+
+  function findPropInArgsV80(args, propNames, directPredicate) {
+    for (let i = 0; i < args.length; i++) {
+      const a = args[i];
+      if (!a || typeof a !== "object") continue;
+      if (directPredicate && directPredicate(a)) return a;
+      for (const k of propNames) {
+        if (a[k] && typeof a[k] === "object") return a[k];
+      }
+      const nestedContainers = [a.concept, a.concept_json, a.conceptJson, a.entry && a.entry.concept_json];
+      for (const nc of nestedContainers) {
+        if (!nc || typeof nc !== "object") continue;
+        for (const k of propNames) {
+          if (nc[k] && typeof nc[k] === "object") return nc[k];
+        }
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Triggers a crisp 1-tap `.svg` file download from either a Supabase Storage
+   * SVG URL or an inline `<svg>` node inside the diagram container.
+   */
+  async function downloadCrispSvgV80(svgUrl, title, triggerEl) {
+    const slug = String(title || "ee_studio_diagram")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 48) || "ee_studio_diagram";
+    const filename = `${slug}.svg`;
+
+    const triggerBlobDownload = (svgText) => {
+      const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }, 300);
+    };
+
+    try {
+      const unit = triggerEl && triggerEl.closest
+        ? triggerEl.closest(".v80-diagram-unit, .v73-board-wrap, .v65-visual-card, #v80SvgLightbox")
+        : null;
+      const inlineSvg = unit && unit.querySelector ? unit.querySelector(".v80-canvas-stage svg, .v80-lb-stage svg, svg.v80-inline-svg") : null;
+
+      if (svgUrl && typeof fetch === "function") {
+        const res = await fetch(svgUrl);
+        if (res.ok) {
+          const txt = await res.text();
+          if (txt && /<svg\b/i.test(txt)) {
+            triggerBlobDownload(txt);
+            return;
+          }
+        }
+      }
+      if (inlineSvg && typeof XMLSerializer === "function") {
+        triggerBlobDownload(new XMLSerializer().serializeToString(inlineSvg));
+        return;
+      }
+      if (svgUrl) {
+        const a = document.createElement("a");
+        a.href = svgUrl;
+        a.download = filename;
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 200);
+      }
+    } catch {
+      if (svgUrl && typeof window.open === "function") {
+        window.open(svgUrl, "_blank", "noopener");
+      }
+    }
+  }
+  window.downloadCrispSvgV80 = downloadCrispSvgV80;
+
+  // --- Full-Screen Interactive SVG Zoom Lightbox ---
+  let lbScale = 1.0;
+  let lbCurrentSrc = "";
+  let lbCurrentTitle = "Engineering Diagram";
+
+  function ensureLightboxElV80() {
+    if (typeof document === "undefined" || !document.body) return null;
+    let lb = document.getElementById("v80SvgLightbox");
+    if (lb) return lb;
+
+    lb = document.createElement("div");
+    lb.id = "v80SvgLightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.innerHTML =
+      `<div class="v80-lb-bar">` +
+      `<div class="v80-lb-title" id="v80LbTitle">Engineering Diagram</div>` +
+      `<div class="v80-lb-controls">` +
+      `<button type="button" class="v80-tb-btn" data-v80-lb-act="out">− Zoom</button>` +
+      `<button type="button" class="v80-tb-btn" data-v80-lb-act="reset">100%</button>` +
+      `<button type="button" class="v80-tb-btn" data-v80-lb-act="in">+ Zoom</button>` +
+      `<button type="button" class="v80-tb-btn" data-v80-lb-act="ink">🌓 Ink</button>` +
+      `<button type="button" class="v80-tb-btn" data-v80-lb-act="dl">⬇ SVG</button>` +
+      `<button type="button" class="v80-tb-btn" data-v80-lb-act="close">✕ Close</button>` +
+      `</div></div>` +
+      `<div class="v80-lb-viewport" id="v80LbViewport"><div class="v80-lb-stage" id="v80LbStage"></div></div>`;
+
+    document.body.appendChild(lb);
+
+    lb.addEventListener("click", (ev) => {
+      if (ev.target === lb) {
+        lb.classList.remove("is-open");
+        return;
+      }
+      const actBtn = ev.target && ev.target.closest ? ev.target.closest("[data-v80-lb-act]") : null;
+      if (!actBtn) return;
+      const act = actBtn.getAttribute("data-v80-lb-act");
+      const stage = document.getElementById("v80LbStage");
+      const vp = document.getElementById("v80LbViewport");
+      if (act === "close") {
+        lb.classList.remove("is-open");
+      } else if (act === "in") {
+        lbScale = Math.min(3.5, Number((lbScale + 0.25).toFixed(2)));
+        if (stage) stage.style.transform = `scale(${lbScale})`;
+      } else if (act === "out") {
+        lbScale = Math.max(0.6, Number((lbScale - 0.25).toFixed(2)));
+        if (stage) stage.style.transform = `scale(${lbScale})`;
+      } else if (act === "reset") {
+        lbScale = 1.0;
+        if (stage) stage.style.transform = "scale(1)";
+      } else if (act === "ink") {
+        if (vp) vp.classList.toggle("is-dark-ink");
+      } else if (act === "dl") {
+        downloadCrispSvgV80(lbCurrentSrc, lbCurrentTitle, lb);
+      }
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && lb.classList.contains("is-open")) {
+        lb.classList.remove("is-open");
+      }
+    });
+
+    return lb;
+  }
+
+  function openDiagramLightboxV80(srcOrMarkup, title, isInlineMarkup) {
+    const lb = ensureLightboxElV80();
+    if (!lb) return;
+    lbScale = 1.0;
+    lbCurrentTitle = String(title || "Engineering Diagram");
+    lbCurrentSrc = isInlineMarkup ? "" : String(srcOrMarkup || "");
+
+    const titleEl = document.getElementById("v80LbTitle");
+    const stage = document.getElementById("v80LbStage");
+    if (titleEl) titleEl.textContent = lbCurrentTitle;
+    if (stage) {
+      stage.style.transform = "scale(1)";
+      stage.innerHTML = isInlineMarkup
+        ? String(srcOrMarkup || "")
+        : `<img src="${escHtmlV80(lbCurrentSrc)}" alt="${escHtmlV80(lbCurrentTitle)}" />`;
+    }
+    lb.classList.add("is-open");
+  }
+  window.openDiagramLightboxV80 = openDiagramLightboxV80;
+
+  // --------------------------------------------------------------------------
+  // WRAP `window.buildInteractiveVisualCardHtml` TO INJECT:
+  //   1) Zero-Text AI KaTeX Callout Strip
+  //   2) Python Schemdraw / Matplotlib Toolbar (Ink / Zoom / Download SVG)
+  //   3) Question- & Diagram-Aware 1-Tap Visual Suggestions Strip
+  // --------------------------------------------------------------------------
+  if (typeof window.buildInteractiveVisualCardHtml === "function" && !window.__eeBuildVisCardV80Wrapped) {
+    window.__eeBuildVisCardV80Wrapped = true;
+    const origBuildCard = window.buildInteractiveVisualCardHtml;
+
+    window.buildInteractiveVisualCardHtml = function (...args) {
+      let html = String(origBuildCard.apply(this, args) || "");
+      if (!html) return html;
+
+      // 1. Inject Zero-Text AI KaTeX Callout Strip right after AI illustration <img> if present
+      const ai = findPropInArgsV80(
+        args,
+        ["ai_illustration", "aiIllustration", "ai_visual"],
+        (o) => Boolean(o.url) && (Array.isArray(o.callout_badges) || Array.isArray(o.key_equations))
+      );
+      if (ai && !html.includes('data-v80-ai-callouts="1"')) {
+        const calloutHtml = buildAiCalloutsHtmlV80(ai);
+        if (calloutHtml) {
+          const aiUrlEsc = escHtmlV80(ai.url || "");
+          const aiIdx = aiUrlEsc ? html.indexOf(aiUrlEsc) : -1;
+          if (aiIdx >= 0) {
+            const imgEnd = html.indexOf(">", aiIdx);
+            if (imgEnd >= 0) {
+              html = html.slice(0, imgEnd + 1) + calloutHtml + html.slice(imgEnd + 1);
+            } else {
+              html += calloutHtml;
+            }
+          } else {
+            const closeFig = html.lastIndexOf("</figure>");
+            html = closeFig >= 0
+              ? html.slice(0, closeFig) + calloutHtml + html.slice(closeFig)
+              : html + calloutHtml;
+          }
+        }
+      }
+
+      // 2. Inject Python Schemdraw / Matplotlib Badge & Ink / Zoom / Download SVG Toolbar
+      const board = findPropInArgsV80(
+        args,
+        ["circuitikz_board", "circuitikzBoard"],
+        (o) => Array.isArray(o.panels)
+      );
+      if (board && Array.isArray(board.panels) && !html.includes('data-v80-toolbar="1"')) {
+        const pyPanels = board.panels.filter((p) => {
+          const m = extractPythonCompilerMetaV80(p && p.compiler, p && p.critic_passed);
+          return m.isPython && (String(p.svg_url || "").trim() || String(p.svg_markup || "").trim());
+        });
+        if (pyPanels.length) {
+          const p0 = pyPanels[0];
+          const meta = extractPythonCompilerMetaV80(p0.compiler, p0.critic_passed);
+          const toolbarHtml = buildProVectorToolbarHtmlV80(meta, p0.title || board.board_title, p0.svg_url || "");
+          const urlEsc = escHtmlV80(p0.svg_url || "");
+
+          let injected = false;
+          if (urlEsc) {
+            const imgRe = /<img\b[^>]*>/gi;
+            let m;
+            while ((m = imgRe.exec(html)) !== null) {
+              if (m[0].includes(urlEsc) || m[0].includes(String(p0.svg_url || ""))) {
+                const unitHtml = `<div class="v80-diagram-unit">${toolbarHtml}<div class="v80-canvas-stage">${m[0]}</div></div>`;
+                html = html.slice(0, m.index) + unitHtml + html.slice(m.index + m[0].length);
+                injected = true;
+                break;
+              }
+            }
+          }
+          if (!injected && p0.svg_markup && html.includes("<svg")) {
+            const svgIdx = html.indexOf("<svg");
+            const svgEnd = html.indexOf("</svg>", svgIdx);
+            if (svgIdx >= 0 && svgEnd > svgIdx) {
+              const svgTag = html.slice(svgIdx, svgEnd + 6);
+              const unitHtml = `<div class="v80-diagram-unit">${toolbarHtml}<div class="v80-canvas-stage">${svgTag}</div></div>`;
+              html = html.slice(0, svgIdx) + unitHtml + html.slice(svgEnd + 6);
+              injected = true;
+            }
+          }
+          if (!injected) {
+            const mediaHtml = p0.svg_url
+              ? `<img src="${urlEsc}" alt="${escHtmlV80(p0.title || board.board_title || "Engineering Diagram")}" loading="lazy" />`
+              : String(p0.svg_markup || "");
+            const eqHtml = p0.formula ? `<div class="v80-callout-eq" style="margin-top:8px;">${renderDisplayEqV80(p0.formula)}</div>` : "";
+            const unitHtml = `<div class="v80-diagram-unit">${toolbarHtml}<div class="v80-canvas-stage">${mediaHtml}</div>${eqHtml}</div>`;
+            const boardWrapIdx = html.indexOf('<div class="v73-board-wrap">');
+            if (boardWrapIdx >= 0) {
+              const insertAt = boardWrapIdx + '<div class="v73-board-wrap">'.length;
+              html = html.slice(0, insertAt) + unitHtml + html.slice(insertAt);
+            } else {
+              const closeFig = html.lastIndexOf("</figure>");
+              html = closeFig >= 0 ? html.slice(0, closeFig) + unitHtml + html.slice(closeFig) : unitHtml + html;
+            }
+          }
+        }
+      }
+
+      // 3. Inject Question- & Diagram-Aware 1-Tap Visual Suggestions Strip
+      if (!html.includes('data-v80-suggest-strip="1"')) {
+        const conceptObj = findConceptObjInArgsV80(args);
+        const suggestions = buildSmartDiagramSuggestionsV80(conceptObj);
+        const stripHtml = buildSuggestionsStripHtmlV80(suggestions);
+        if (stripHtml) {
+          const closeFig = html.lastIndexOf("</figure>");
+          html = closeFig >= 0
+            ? html.slice(0, closeFig) + stripHtml + html.slice(closeFig)
+            : html + stripHtml;
+        }
+      }
+
+      return html;
+    };
+  }
+
+  // --------------------------------------------------------------------------
+  // GLOBAL CLICK DELEGATION, 1-TAP SUGGESTION LAUNCHER & PHONE ANTI-OVERLAP
+  // --------------------------------------------------------------------------
+  function polishCustomizeVisualChipsV80() {
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+    document.querySelectorAll("button").forEach((btn) => {
+      const txt = String(btn.textContent || "").trim();
+      if (btn.dataset && btn.dataset.v80ChipTuned !== "1") {
+        if (/^circuitikz\s+schematic$/i.test(txt)) {
+          btn.textContent = "Precision Diagram (Python)";
+          btn.dataset.v80ChipTuned = "1";
+        } else if (/^ai\s+visual\s*\(free\s+cascade\)$/i.test(txt)) {
+          btn.textContent = "3D AI Visual (Zero-Text)";
+          btn.dataset.v80ChipTuned = "1";
+        }
+      }
+
+      // Mark Customize Visual mode-chip row & input+Generate row for clean phone stacking
+      if (/^auto\s+best$/i.test(txt) && btn.parentElement && btn.parentElement.tagName === "DIV") {
+        btn.parentElement.classList.add("v80-custom-modes-row");
+      }
+      if (/^generate\s+visual$/i.test(txt) && btn.parentElement && btn.parentElement.tagName === "DIV") {
+        if (btn.parentElement.querySelector("input, textarea")) {
+          btn.parentElement.classList.add("v80-custom-input-row");
+        }
+      }
+    });
+  }
+
+  function applyDiagramSuggestionChipV80(chipBtn) {
+    const promptTxt = chipBtn.getAttribute("data-v80-suggest-prompt") || "";
+    const modeKey = (chipBtn.getAttribute("data-v80-suggest-mode") || "auto").toLowerCase();
+    if (!promptTxt) return;
+
+    const scope = chipBtn.closest(".v65-visual-card, #conceptModal, .modal-card, section, article") || document;
+
+    const toggleBtn = Array.from(scope.querySelectorAll("button")).find((b) =>
+      /^(?:customize\s+visual|show\s+options)/i.test(String(b.textContent || "").trim())
+    );
+    if (toggleBtn) toggleBtn.click();
+
+    const applyNow = () => {
+      const modeMatchers = {
+        circuitikz: /precision\s+diagram|circuitikz/i,
+        plot: /math\s+plot/i,
+        kroki: /kroki/i,
+        ai_img: /3d\s+ai\s+visual|ai\s+visual/i,
+        web: /web\s+diagram/i,
+        auto: /auto\s+best/i
+      };
+      const re = modeMatchers[modeKey] || modeMatchers.auto;
+      const modeBtn = Array.from(scope.querySelectorAll("button")).find((b) =>
+        !b.hasAttribute("data-v80-suggest-prompt") && re.test(String(b.textContent || "").trim())
+      );
+      if (modeBtn) modeBtn.click();
+
+      const inp =
+        scope.querySelector('input[type="text"], textarea') ||
+        document.querySelector('#conceptModal input[type="text"], #conceptModal textarea');
+      if (inp) {
+        inp.value = promptTxt;
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+        inp.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      scope.querySelectorAll(".v80-suggest-chip.is-picked").forEach((el) => el.classList.remove("is-picked"));
+      chipBtn.classList.add("is-picked");
+
+      const genBtn = Array.from(scope.querySelectorAll("button")).find((b) =>
+        /^generate\s+visual$/i.test(String(b.textContent || "").trim())
+      );
+      if (genBtn && !genBtn.disabled) {
+        genBtn.click();
+      } else if (inp && typeof inp.focus === "function") {
+        inp.focus();
+      }
+    };
+
+    if (toggleBtn) setTimeout(applyNow, 60);
+    else applyNow();
+  }
+
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener("click", (e) => {
+      const suggestBtn = e.target && e.target.closest ? e.target.closest("[data-v80-suggest-prompt]") : null;
+      if (suggestBtn) {
+        e.preventDefault();
+        applyDiagramSuggestionChipV80(suggestBtn);
+        return;
+      }
+
+      const inkBtn = e.target && e.target.closest ? e.target.closest("[data-v80-ink]") : null;
+      if (inkBtn) {
+        e.preventDefault();
+        const host = inkBtn.closest(".v80-diagram-unit, .v73-board-wrap, .v65-visual-card");
+        if (host) {
+          const stage = host.querySelector(".v80-canvas-stage") || host;
+          const isDark = stage.classList.toggle(stage.classList.contains("v80-canvas-stage") ? "is-dark-ink" : "v80-dark-ink-active");
+          inkBtn.classList.toggle("is-active", isDark);
+        }
+        return;
+      }
+
+      const zoomBtn = e.target && e.target.closest ? e.target.closest("[data-v80-zoom]") : null;
+      if (zoomBtn) {
+        e.preventDefault();
+        const src = zoomBtn.getAttribute("data-v80-src") || "";
+        const title = zoomBtn.getAttribute("data-v80-title") || "Engineering Diagram";
+        if (src) {
+          openDiagramLightboxV80(src, title, false);
+        } else {
+          const host = zoomBtn.closest(".v80-diagram-unit, .v73-board-wrap, .v65-visual-card");
+          const svg = host ? host.querySelector("svg") : null;
+          if (svg) openDiagramLightboxV80(svg.outerHTML, title, true);
+        }
+        return;
+      }
+
+      const dlBtn = e.target && e.target.closest ? e.target.closest("[data-v80-dl]") : null;
+      if (dlBtn) {
+        e.preventDefault();
+        const src = dlBtn.getAttribute("data-v80-src") || "";
+        const title = dlBtn.getAttribute("data-v80-title") || "Engineering Diagram";
+        downloadCrispSvgV80(src, title, dlBtn);
+      }
+    });
+
+    if (typeof MutationObserver === "function" && document.body) {
+      let chipFrame = 0;
+      new MutationObserver(() => {
+        if (chipFrame) return;
+        chipFrame = requestAnimationFrame(() => {
+          chipFrame = 0;
+          polishCustomizeVisualChipsV80();
+        });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    setTimeout(polishCustomizeVisualChipsV80, 180);
+  }
 })();
 
 
