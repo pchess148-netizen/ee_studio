@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270102-e391668f" />
+  <meta name="ee-build" content="v5.8.1-20270102-2824c249" />
   <title>EE Studio — GATE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270102-e391668f";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270102-2824c249";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -10718,6 +10718,297 @@ html[data-theme="daylight"] .v80-qa-badge {
   }
 }
 
+
+/* ==========================================================================
+   v9.2 MASTER STABILIZATION: SUBSCRIPT/SUPERSCRIPT TYPOGRAPHY, SYMMETRICAL
+   PHONE + LAPTOP BUTTON GRIDS, CONCEPT DELETE/REGEN, MODERN TOAST STACK &
+   PRO STYLUS-SMOOTH SCRIBBLE PAD
+   ========================================================================== */
+
+/* --- Textbook Subscript & Superscript Inline Typography --- */
+.ee-sub,
+.ee-sup {
+  font-size: 0.74em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  font-weight: inherit;
+}
+.ee-sub { bottom: -0.24em; }
+.ee-sup { top: -0.44em; }
+
+/* --- Concept Modal Header: Symmetrical Desktop & Phone Action Bar (PDF / Regen / Explain / Delete) --- */
+.v92-concept-act-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-height: 34px !important;
+  padding: 5px 11px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16)) !important;
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.05)) !important;
+  color: var(--text-primary, #f5f5f4) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.v92-concept-act-btn:hover {
+  border-color: var(--accent, #f59e0b) !important;
+  background: var(--accent-soft, rgba(245, 158, 11, 0.15)) !important;
+  color: var(--accent-text, var(--text-primary)) !important;
+}
+.v92-concept-act-btn.is-danger {
+  border-color: rgba(239, 68, 68, 0.45) !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #f87171 !important;
+}
+.v92-concept-act-btn.is-danger:hover,
+.v92-concept-act-btn.is-danger.is-confirming {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.28) !important;
+  color: #fecaca !important;
+}
+html[data-theme="parchment"] .v92-concept-act-btn.is-danger,
+html[data-theme="sage"] .v92-concept-act-btn.is-danger,
+html[data-theme="daylight"] .v92-concept-act-btn.is-danger {
+  color: #b91c1c !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+.v92-concept-act-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+.v92-concept-act-row > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+}
+
+/* --- Symmetrical Button Grids in Settings (Laptop + Phone: Zero Left-Bunching!) --- */
+#settingsModal .vb77-ctrl-group {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)) !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+#settingsModal .vb77-ctrl-group .vb77-pill {
+  width: 100% !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+  box-sizing: border-box !important;
+}
+#settingsModal .vb77-voice-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+  width: 100% !important;
+  align-items: stretch !important;
+}
+#settingsModal .vb77-voice-row > button {
+  min-height: 36px !important;
+  padding: 6px 13px !important;
+}
+#settingsModal .v92-sym-btn-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+#settingsModal .v92-sym-btn-grid > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 36px !important;
+}
+
+/* --- VoltBot PYQ Drawer Action Row ([Hint 1] [Hint 2] [Step-by-Step]) Symmetrical Grid --- */
+.v92-vb-hint-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.v92-vb-hint-row > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  padding: 6px 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  font-size: 0.8rem !important;
+  margin: 0 !important;
+}
+
+/* --- Working 1-Tap Suggestion Chip Loading State --- */
+.v80-suggest-chip.is-loading {
+  opacity: 0.85;
+  pointer-events: none;
+  border-color: var(--accent, #f59e0b) !important;
+  background: var(--accent-soft, rgba(245, 158, 11, 0.2)) !important;
+}
+.v92-spin-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: v92Spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes v92Spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Redesigned Modern Studio Notification Toast Stack --- */
+#eeToastStackV92 {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top, 14px));
+  right: 14px;
+  z-index: 3200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(370px, calc(100vw - 24px));
+  pointer-events: none;
+}
+.v92-toast {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px 13px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
+  border-left: 4px solid var(--v92-t-accent, #f59e0b);
+  background: var(--bg-card, rgba(24, 21, 18, 0.94));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary, #f5f5f4);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  transform: translateY(-10px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.v92-toast.is-visible {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.v92-toast--success { --v92-t-accent: #10b981; }
+.v92-toast--info    { --v92-t-accent: #38bdf8; }
+.v92-toast--warning { --v92-t-accent: #f59e0b; }
+.v92-toast--error   { --v92-t-accent: #ef4444; }
+.v92-toast-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--v92-t-accent);
+  background: color-mix(in srgb, var(--v92-t-accent) 16%, transparent);
+  margin-top: 1px;
+}
+.v92-toast-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+.v92-toast-x {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted, #a8a29e);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v92-toast-x:hover {
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.08));
+  color: var(--text-primary);
+}
+.v92-toast-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--v92-t-accent);
+  opacity: 0.72;
+  transform-origin: left center;
+  animation: v92ToastBar var(--v92-t-ms, 3800ms) linear forwards;
+}
+@keyframes v92ToastBar {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* --- Pro Stylus-Smooth Scribble Pad Canvas Hardening --- */
+#scribbleCanvas,
+.scribble-canvas,
+canvas[id*="scribble" i],
+canvas[class*="scribble" i] {
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  cursor: crosshair;
+}
+
+/* --- Mobile Phone Responsive Symmetry (320px - 767px) --- */
+@media (max-width: 767px) {
+  #eeToastStackV92 {
+    left: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    top: max(10px, env(safe-area-inset-top, 10px));
+  }
+  .v92-concept-act-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  #settingsModal .vb77-ctrl-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #settingsModal .vb77-voice-row {
+    grid-template-columns: 1fr !important;
+  }
+  #settingsModal .vb77-voice-row > button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .v92-vb-hint-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .v92-vb-hint-row > button:nth-child(3):last-child {
+    grid-column: 1 / -1 !important;
+  }
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -11812,7 +12103,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-e391668f</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-2824c249</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -12081,7 +12372,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-02 10:34:35 */
+/* EE Studio Compiled Bundle — Built 2027-01-02 15:03:36 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -14139,6 +14430,134 @@ function glueTokenizedAtomicMath(seg, mathTokens) {
 }
 window.glueTokenizedAtomicMath = glueTokenizedAtomicMath;
 
+/**
+ * v9.2 Universal EE Subscript, Superscript & Glued-LaTeX Normalizer:
+ *   1) Inside math mode: fixes glued commands (V = IcdotR -> V = I \cdot R,
+ *      sumI = 0 -> \sum I = 0, sumV = 0 -> \sum V = 0) AND formats EE indexed
+ *      variables (V1->V_{1}, V2->V_{2}, I2->I_{2}, VAB->V_{AB}, Vgs->V_{GS},
+ *      Vth->V_{\text{th}}, Va0->V_{a0}, f0->f_{0}, A^T->A^{T}).
+ *   2) Outside math mode (prose, headings, subheadings, options, badges, chips):
+ *      converts plain EE subscript/superscript tokens (V1, V2, I2, R1, VAB, VGS,
+ *      Vth, Vrms, Va0, 10^-3, z^-1, s^2, m/s^2, V₁, x²) into proper math spans
+ *      while STRICTLY protecting S01..S11, Shift S1..S3, Version V1..V5, 1M/2M,
+ *      3D, 1v1, Q1..Q99, Step/Case/Part/Bus/Option numbers, URLs & HTML tags.
+ */
+function repairGluedLatexAndEeSubSupMathV92(tex) {
+  let s = String(tex || "");
+  if (!s) return "";
+  // 1. Repair glued operators (IcdotR, sumI, sumV)
+  s = s
+    .replace(/([A-Za-z0-9}\)])cdot(?=[A-Za-z0-9{\\(\\])/g, "$1 \\cdot ")
+    .replace(/(^|[^\\a-zA-Z_{])sum(?=[A-Z]|\\|\s+[A-Za-z0-9\\(])/g, "$1\\sum ");
+
+  // 2. Safe EE single-letter numeric subscripts (V1->V_{1}, I2->I_{2}, R1->R_{1}, J1->J_{1})
+  s = s
+    .replace(/(^|[^\\a-zA-Z0-9_])([IVRLCZPQENBXGJYDKMTfswzp])([0-9]{1,2})(?![A-Za-z0-9_])/g, "$1$2_{$3}")
+    .replace(/(^|[^\\a-zA-Z0-9_])([VI])([abcABC][012])(?![A-Za-z0-9_])/g, "$1$2_{$3}")
+    .replace(
+      /(^|[^\\a-zA-Z0-9_])V(AB|BC|CA|CD|DS|GS|BE|CE|DD|SS|CC|EE|HV|LV|OC|SC|NL|FL|ab|bc|ca|cd|ds|gs|be|ce|dd|ss|cc|ee|hv|lv|ph|th|rms|avg|max|min|out|in|sat|ref|eq)(?![A-Za-z0-9_])/g,
+      (_m, pre, sub) => {
+        const low = String(sub).toLowerCase();
+        return /^(?:rms|avg|max|min|out|in|sat|ref|eq|th|ph)$/.test(low)
+          ? `${pre}V_{\\text{${low}}}`
+          : `${pre}V_{${String(sub).toUpperCase()}}`;
+      }
+    )
+    .replace(
+      /(^|[^\\a-zA-Z0-9_])([IZR])(th|eq|rms|avg|max|min|out|in|load|sat|ref|sc|oc|ph)(?![A-Za-z0-9_])/gi,
+      (_m, pre, sym, sub) => `${pre}${String(sym).toUpperCase()}_{\\text{${String(sub).toLowerCase()}}}`
+    )
+    .replace(/(^|[^\\a-zA-Z0-9_])([A-Za-z])\^T(?![A-Za-z0-9])/g, "$1$2^{T}")
+    .replace(/(^|[^\\a-zA-Z0-9_])(-?\d+(?:\.\d+)?)\^o(?![A-Za-z0-9])/g, "$1$2^{\\circ}");
+  return s;
+}
+window.repairGluedLatexAndEeSubSupMathV92 = repairGluedLatexAndEeSubSupMathV92;
+
+function normalizeEeSubSupInProseV92(rawStr) {
+  // v9.2.1 callback-safe-subsup-normalizer
+  const s = String(rawStr ?? "");
+  if (!s) return "";
+
+  const UNI_SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  const UNI_SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+", "ᵀ": "T" };
+
+  // Split out existing $...$ / $$...$$ math blocks so we ONLY touch plain prose segments
+  const parts = s.split(/(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$)/g);
+  return parts
+    .map((seg) => {
+      if (!seg) return "";
+      if ((seg.startsWith("$$") && seg.endsWith("$$")) || (seg.startsWith("$") && seg.endsWith("$"))) {
+        return seg;
+      }
+
+      const masked = [];
+      const hold = (m) => {
+        const idx = masked.length;
+        masked.push(m);
+        return `\u0006P92_${idx}\u0006`;
+      };
+
+      let p = seg
+        // Protect URLs, inline code backticks, HTML tags, version numbers, subject codes, shifts, marks, 3D & headings like "Case 1", "Step 2"
+        .replace(/`[^`]*`/g, hold)
+        .replace(/https?:\/\/[^\s<>"']+/gi, hold)
+        .replace(/<[^>]+>/g, hold)
+        .replace(/\bv\d+(?:\.\d+)+\b/gi, hold)
+        .replace(/\b(?:s0\d|s1[01]|S0\d|S1[01])\b/g, hold)
+        .replace(/\b(?:Shift|Session|Set|Slot|Version|Ver|Step|Case|Part|Stage|Option|Question|Problem|Bus|Layer|Panel|Fig|Figure|Table|Unit|Chapter|Module|Level|Tier|Round|Attempt)\s+[A-Za-z]?[0-9]{1,2}\b/gi, hold)
+        .replace(/\b[123]D\b|\b1v1\b|\b[12]M\b|\b[45]G\b|\b[248]K\b|\bQ\d{1,3}\b|\bV[1-5]\b(?=\s*(?:·|\||Standard|Analogy|Worked|Visual|Deep|Explanation))/g, hold);
+
+      // 1. Unicode subscripts/superscripts in prose (V₁, I₂, x², 10⁻³, Aᵀ)
+      p = p
+        .replace(/([A-Za-z])([₀-₉]+)/g, (_m, base, subs) => `$${base}_{${[...String(subs)].map((c) => UNI_SUB[c] || c).join("")}}$`)
+        .replace(/(\b10|\b[A-Za-z])([⁰¹²³⁴-⁹⁻⁺ᵀ]+)/g, (_m, base, sups) => `$${base}^{${[...String(sups)].map((c) => UNI_SUP[c] || c).join("")}}$`);
+
+      // 2. Glued bare operators accidentally left in prose ("V = IcdotR", "sumI = 0")
+      p = p
+        .replace(/\b([A-Za-z])\s*=\s*([A-Za-z0-9]+)cdot([A-Za-z0-9]+)\b/g, (_m, lhs, a, b) => `$${lhs} = ${a} \\cdot ${b}$`)
+        .replace(/\bsum([IVPQE])\s*=\s*0\b/g, (_m, sym) => `$\\sum ${sym} = 0$`);
+
+      // 3. Explicit EE subscript tokens (callback-based so $ is never misparsed; allows end-of-sentence periods like "I2.")
+      p = p
+        .replace(
+          /(^|[^$\\A-Za-z0-9_/.-])([IVRLCZPQENBXGJY])_?([0-9]{1,2})\b(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/g,
+          (_m, pre, sym, num) => `${pre}$${sym}_{${num}}$`
+        )
+        .replace(
+          /(^|[^$\\A-Za-z0-9_/.-])([VI])([abcABC][012])\b(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/g,
+          (_m, pre, sym, sub) => `${pre}$${sym}_{${sub}}$`
+        )
+        .replace(
+          /(^|[^$\\A-Za-z0-9_/.-])V_?(AB|BC|CA|CD|DS|GS|BE|CE|DD|SS|CC|EE|HV|LV|OC|SC|NL|FL|th|rms|avg|max|min|out|in|ph)\b(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/g,
+          (_m, pre, sub) => {
+            const low = String(sub).toLowerCase();
+            return /^(?:rms|avg|max|min|out|in|th|ph)$/.test(low)
+              ? `${pre}$V_{\\text{${low}}}$`
+              : `${pre}$V_{${String(sub).toUpperCase()}}$`;
+          }
+        )
+        .replace(
+          /(^|[^$\\A-Za-z0-9_/.-])([IZR])_?(th|eq|rms|avg|max|min|out|in|load|sc|oc)\b(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/g,
+          (_m, pre, sym, sub) => `${pre}$${sym}_{\\text{${String(sub).toLowerCase()}}}$`
+        )
+        .replace(
+          /(^|[^$\\A-Za-z0-9_/.-])([a-zA-Z])_([a-zA-Z0-9]{1,4})\b(?![A-Za-z0-9_-]|\.[A-Za-z0-9])/g,
+          (_m, pre, sym, sub) => `${pre}$${sym}_{${sub}}$`
+        );
+
+      // 4. Superscripts in prose: 10^-3, 10^6, z^-1, s^2, x^2, A^-1, A^T, e^-st, m/s^2
+      p = p
+        .replace(/(^|[^$\\A-Za-z0-9_/.-])10\^\{?([-+]?\d+)\}?\b/g, (_m, pre, exp) => `${pre}$10^{${exp}}$`)
+        .replace(/(^|[^$\\A-Za-z0-9_/.-])([szxyteA])\^\{?([-+]?\d+|T|-?[a-zA-Z]{1,3})\}?\b/g, (_m, pre, base, exp) => `${pre}$${base}^{${exp}}$`)
+        .replace(/(^|[^$\\A-Za-z0-9_/.-])(m|cm|mm|rad)\/(s)\^2\b/g, (_m, pre, u1, u2) => `${pre}$\\text{${u1}}/${u2}^{2}$`);
+
+      return p.replace(/\u0006P92_(\d+)\u0006/g, (_m, i) => masked[Number(i)] || "");
+    })
+    .join("");
+}
+window.normalizeEeSubSupInProseV92 = normalizeEeSubSupInProseV92;
+
+
 function repairBareLatexOperatorsClient(tex) {
   let s = collapseOverEscapedLatexCommandsClient(String(tex || ""));
   if (!s) return "";
@@ -14178,8 +14597,8 @@ function repairBareLatexOperatorsClient(tex) {
 
   s = s.replace(/\\(?:text|mathrm|mathbf|operatorname|begin|end)\{[^{}]*\}/g, mask);
 
-  // 0a. v7.3.5 Recover JSON-eaten nabla/times & Unicode math
-  s = normalizeMathUnicodeAndDotsClient(s);
+  // 0a. v7.3.5 + v9.2 Recover JSON-eaten nabla/times, glued IcdotR/sumI & EE subscripts/superscripts
+  s = repairGluedLatexAndEeSubSupMathV92(normalizeMathUnicodeAndDotsClient(s));
 
   // 0b. v7.0.5 Glued EE phasor angles & units (10angle 30^{circ}Omega, 40angle- 45^{circ}Omega, 1Omega, 10kOmega, 10muF)
   s = s
@@ -14792,6 +15211,8 @@ function renderBareMathOnly(segment) {
 }
 
 function renderRichText(str) {
+  // v9.2 Normalize EE subscripts (V1, V2, I2, VAB) & superscripts (10^-3, z^-1) in prose before KaTeX
+  if (typeof normalizeEeSubSupInProseV92 === "function") str = normalizeEeSubSupInProseV92(str);
   const s = stripBacktickLatex(String(str ?? ""));
   if (!s) return "";
 
@@ -16000,6 +16421,577 @@ function initCoreEvents() {
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) checkForAppUpdate(false);
   });
+})();
+
+/* ============================================================================
+   EE STUDIO v9.2 MASTER RUNTIME:
+     1) Modern Studio Notification Toast Stack (#eeToastStackV92)
+     2) Universal Heading/Subheading KaTeX & EE Subscript/Superscript Sweeper
+     3) Concept Modal Regenerate + Two-Tap Inline Delete (zero native dialogs)
+     4) Direct Working 1-Tap Suggested Diagram Launcher (custom_visual_regen)
+     5) VoltBot Welcome-Card Guard, Symmetrical Phone+Laptop Grids & Settings Copy
+     6) Distinct Solve PYQ (Target-Check) vs PYQ Blitz (Lightning) Icons
+     7) Brand-Neutral UI Sweeper (zero visible "GATE" or hardware brand text)
+   ============================================================================ */
+(function initEEStudioV92MasterFix() {
+  // v9.2 master-stabilization-runtime
+  if (window.__eeStudioV92MasterInit) return;
+  window.__eeStudioV92MasterInit = true;
+
+  // --------------------------------------------------------------------------
+  // 1. REDESIGNED MODERN STUDIO NOTIFICATION TOAST STACK
+  // --------------------------------------------------------------------------
+  const TOAST_ICONS_V92 = {
+    success: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    warning: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    error: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+  };
+
+  function inferToastKindV92(msg, rawKind) {
+    const k = String(rawKind || "").toLowerCase();
+    if (k === "success" || k === "ok") return "success";
+    if (k === "error" || k === "err" || k === "danger") return "error";
+    if (k === "warning" || k === "warn") return "warning";
+    if (k === "info") return "info";
+    const m = String(msg || "").toLowerCase();
+    if (/\b(?:error|failed|could not|invalid|missing|unable)\b/.test(m)) return "error";
+    if (/\b(?:warning|limit|disabled|confirm|wait)\b/.test(m)) return "warning";
+    if (/\b(?:saved|deleted|copied|updated|compiled|generated|regenerated|done|ready|synced|passed|added)\b/.test(m)) return "success";
+    return "info";
+  }
+
+  function sanitizeBrandTextV92(str) {
+    let s = String(str || "");
+    if (!s) return "";
+    return s
+      .replace(/\bGATE\s+EE\b/g, "EE Studio")
+      .replace(/\bGATE\s+Calculator\b/gi, "Scientific Calculator")
+      .replace(/\bGATE\s+Mock\b/gi, "Timed Mock")
+      .replace(/\bGATE\s+Exam\b/gi, "Timed Exam")
+      .replace(/\bGATE\s+(20\d\d)\b/g, "EE $1")
+      .replace(/\bGATE\s+NAT\b/gi, "Numerical")
+      .replace(/\bGATE\s+PYQs?\b/gi, "PYQ")
+      .replace(/\bGATE\b/g, "EE")
+      .replace(/\bXP[-\s]?Pen\b/gi, "Stylus");
+  }
+  window.sanitizeBrandTextV92 = sanitizeBrandTextV92;
+
+  function showModernToastV92(message, kind, durationMs) {
+    const cleanMsg = sanitizeBrandTextV92(String(message || "").trim());
+    if (!cleanMsg) return;
+    if (typeof document === "undefined" || !document.body) return;
+
+    let stack = document.getElementById("eeToastStackV92");
+    if (!stack) {
+      stack = document.createElement("div");
+      stack.id = "eeToastStackV92";
+      stack.setAttribute("aria-live", "polite");
+      document.body.appendChild(stack);
+    }
+
+    // Limit to 3 stacked toasts cleanly
+    while (stack.children.length >= 3) {
+      stack.firstElementChild.remove();
+    }
+
+    const type = inferToastKindV92(cleanMsg, kind);
+    const ms = Math.max(2000, Math.min(8000, Number(durationMs) || (type === "error" ? 5000 : 3600)));
+    const el = document.createElement("div");
+    el.className = `v92-toast v92-toast--${type}`;
+    el.style.setProperty("--v92-t-ms", `${ms}ms`);
+    el.innerHTML =
+      `<span class="v92-toast-ico" aria-hidden="true">${TOAST_ICONS_V92[type] || TOAST_ICONS_V92.info}</span>` +
+      `<div class="v92-toast-body"></div>` +
+      `<button type="button" class="v92-toast-x" aria-label="Dismiss notification">&times;</button>` +
+      `<span class="v92-toast-bar"></span>`;
+
+    const bodyNode = el.querySelector(".v92-toast-body");
+    if (bodyNode) {
+      bodyNode.innerHTML = typeof window.renderRichText === "function"
+        ? window.renderRichText(cleanMsg)
+        : cleanMsg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    const dismiss = () => {
+      el.classList.remove("is-visible");
+      setTimeout(() => { try { el.remove(); } catch { /* ignore */ } }, 220);
+    };
+    const closeBtn = el.querySelector(".v92-toast-x");
+    if (closeBtn) closeBtn.onclick = dismiss;
+    el.onclick = (ev) => { if (ev.target !== closeBtn) dismiss(); };
+
+    stack.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("is-visible"));
+    setTimeout(dismiss, ms);
+  }
+  window.showModernToastV92 = showModernToastV92;
+
+  // Upgrade global toast entrypoints cleanly to the redesigned studio toast stack
+  if (typeof window !== "undefined") {
+    window.showToast = (msg, kind, ms) => showModernToastV92(msg, kind, ms);
+    window.showVoltBotTipToast = (msg) => showModernToastV92(msg, "info", 3800);
+  }
+
+  // --------------------------------------------------------------------------
+  // 2. UNIVERSAL HEADINGS / SUBHEADINGS / CHIPS KATEX & SUB/SUP SWEEPER
+  // --------------------------------------------------------------------------
+  const NEEDS_MATH_OR_SUB_RE =
+    /(?:\$[^$\n]+\$|\\\(|\\\[|\b[IVRLCZPQENBXGJY][0-9]{1,2}\b|\bV(?:AB|BC|CA|CD|DS|GS|BE|CE|DD|CC|HV|LV|th|rms|out|in|ph)\b|\b[IZR](?:th|eq|rms)\b|\b[VI][abcABC][012]\b|\b10\^[-+]?\d+|\b[szxyA]\^(?:[-+]?\d+|T)\b|[₀-₉⁰¹²³⁴-⁹⁻ᵀ])/;
+
+  function upgradeHeadingsAndLabelsV92() {
+    if (typeof document === "undefined" || typeof window.renderRichText !== "function") return;
+    const selectors = [
+      "#conceptModal h1, #conceptModal h2, #conceptModal h3, #conceptModal h4, #conceptModal .v69-vis-katex-title, #conceptModal .v80-suggest-chip > span:first-child, #conceptModal .v80-callout-badge",
+      ".v65-visual-card .v69-vis-katex-title, .v65-visual-card .v80-suggest-chip > span:first-child",
+      "#view-formulas h2, #view-formulas h3, #view-formulas h4, #view-formulas .formula-title",
+      "#view-pyq .pyq-topic-chip, #view-pyq .pyq-meta-topic, #view-extra-pyq .pyq-topic-chip",
+      "#v80LbTitle"
+    ].join(", ");
+
+    document.querySelectorAll(selectors).forEach((el) => {
+      if (!el || el.dataset.v92MathDone === "1") return;
+      if (el.querySelector(".katex, button, input, select, svg")) {
+        el.dataset.v92MathDone = "1";
+        return;
+      }
+      const raw = String(el.textContent || "").trim();
+      if (!raw || raw.length > 260) {
+        el.dataset.v92MathDone = "1";
+        return;
+      }
+      if (NEEDS_MATH_OR_SUB_RE.test(raw)) {
+        const rendered = window.renderRichText(raw);
+        if (rendered && rendered !== raw) {
+          el.innerHTML = rendered;
+        }
+      }
+      el.dataset.v92MathDone = "1";
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. SUPABASE CONFIG & ACTIVE SESSION/CONCEPT CONTEXT HELPERS
+  // --------------------------------------------------------------------------
+  function getSupabaseConfigV92() {
+    const sbUrl = String(
+      window.SUPABASE_URL ||
+      (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "") ||
+      (window.sb && window.sb.supabaseUrl) ||
+      ""
+    ).replace(/\/+$/, "");
+    const sbKey = String(
+      window.SUPABASE_ANON_KEY ||
+      (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "") ||
+      (window.sb && window.sb.supabaseKey) ||
+      ""
+    );
+    const st = typeof state !== "undefined" ? state : window.state;
+    const token = String(
+      (st && (st.sessionToken || st.token || (st.session && st.session.token))) ||
+      localStorage.getItem("ee_session_token") ||
+      localStorage.getItem("gate_ee_session_token") ||
+      localStorage.getItem("session_token") ||
+      ""
+    ).trim();
+    return { sbUrl, sbKey, token };
+  }
+
+  function getActiveConceptContextV92(triggerEl) {
+    const modal = document.getElementById("conceptModal");
+    const visCard =
+      (triggerEl && triggerEl.closest && triggerEl.closest("[data-vis-eid]")) ||
+      (modal && modal.querySelector("[data-vis-eid]")) ||
+      document.querySelector("#conceptModal [data-entry-id]");
+
+    let entryId = String(
+      (visCard && (visCard.getAttribute("data-vis-eid") || visCard.getAttribute("data-entry-id"))) ||
+      (modal && (modal.getAttribute("data-active-entry-id") || modal.getAttribute("data-entry-id"))) ||
+      ""
+    ).trim();
+
+    let questionId = String(
+      (visCard && (visCard.getAttribute("data-vis-qid") || visCard.getAttribute("data-question-id"))) ||
+      (modal && (modal.getAttribute("data-question-id") || modal.getAttribute("data-qid"))) ||
+      ""
+    ).trim();
+
+    // Check global concept modal state if present
+    const st = typeof state !== "undefined" ? state : window.state;
+    const cm = (st && (st.conceptModal || st.activeConcept)) || window.__eeConceptModalState || null;
+    if (cm && typeof cm === "object") {
+      if (!entryId) entryId = String(cm.activeEntryId || cm.entryId || cm.entry_id || (cm.activeEntry && cm.activeEntry.id) || "").trim();
+      if (!questionId) questionId = String(cm.questionId || cm.question_id || cm.qid || (cm.activeEntry && cm.activeEntry.question_id) || "").trim();
+    }
+
+    // Fallback to active visible PYQ card if questionId is still empty
+    if (!questionId) {
+      const pyqCard = document.querySelector("#view-pyq .pyq-card[data-morph-key], #view-extra-pyq .pyq-card[data-morph-key]");
+      if (pyqCard) {
+        const mk = String(pyqCard.getAttribute("data-morph-key") || "");
+        questionId = mk.replace(/^(?:solve-|extra-|step-)/, "");
+      }
+    }
+
+    return { entryId, questionId };
+  }
+
+  async function callLearnConceptApiV92(payloadObj) {
+    const { sbUrl, sbKey, token } = getSupabaseConfigV92();
+    if (!sbUrl) throw new Error("Supabase URL is not initialized.");
+    if (!token) throw new Error("Please sign in again to continue.");
+
+    const headers = {
+      "Content-Type": "application/json",
+      "x-session-token": token
+    };
+    if (sbKey) {
+      headers.apikey = sbKey;
+      headers.Authorization = `Bearer ${sbKey}`;
+    }
+
+    const res = await fetch(`${sbUrl}/functions/v1/learn-concept`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ ...payloadObj, token, session_token: token })
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    if (!res.ok || !data.ok) {
+      throw new Error(String(data.error || `Request failed (${res.status})`));
+    }
+    return data;
+  }
+  window.callLearnConceptApiV92 = callLearnConceptApiV92;
+
+  function refreshConceptModalAfterUpdateV92(questionId, preferredEntryId) {
+    // Re-open or re-render Concept Modal cleanly using whichever global opener exists
+    const reopenFns = [
+      window.openConceptModal,
+      window.openLearnConceptModal,
+      window.showConceptGuideModal,
+      window.loadConceptForQuestion
+    ];
+    for (const fn of reopenFns) {
+      if (typeof fn === "function" && questionId) {
+        try {
+          fn(questionId, { force: false, activeEntryId: preferredEntryId || undefined });
+          return true;
+        } catch { /* try next */ }
+      }
+    }
+    // Fallback: click the live Learn Concept button on the active question card
+    const learnBtn = Array.from(document.querySelectorAll("#view-pyq button, #view-extra-pyq button")).find((b) =>
+      /learn\s+concept/i.test(String(b.textContent || ""))
+    );
+    if (learnBtn) {
+      learnBtn.click();
+      return true;
+    }
+    return false;
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. WORKING 1-TAP SUGGESTED DIAGRAM HANDLER (DIRECT API CALL)
+  // --------------------------------------------------------------------------
+  async function runDirectVisualSuggestionV92(chipBtn) {
+    const promptTxt = String(chipBtn.getAttribute("data-v80-suggest-prompt") || "").trim();
+    const modeKey = String(chipBtn.getAttribute("data-v80-suggest-mode") || "auto").trim().toLowerCase();
+    if (!promptTxt) return;
+
+    const { entryId, questionId } = getActiveConceptContextV92(chipBtn);
+    if (!entryId) {
+      showModernToastV92("Could not find the active concept ID. Re-open Learn Concept and try again.", "warning");
+      return;
+    }
+
+    const origHtml = chipBtn.innerHTML;
+    chipBtn.classList.add("is-loading");
+    chipBtn.innerHTML = `<span class="v92-spin-dot"></span><span>Generating diagram…</span>`;
+    showModernToastV92("Compiling precision diagram for this question…", "info", 3200);
+
+    try {
+      const data = await callLearnConceptApiV92({
+        mode: "custom_visual_regen",
+        entry_id: entryId,
+        question_id: questionId,
+        visual_mode: modeKey || "auto",
+        custom_description: promptTxt
+      });
+      showModernToastV92(data.visual_summary || "Diagram updated!", "success", 3600);
+      if (typeof window.onConceptEntriesUpdatedV92 === "function") {
+        window.onConceptEntriesUpdatedV92(data.entries, entryId, data.preferred_tab);
+      } else {
+        refreshConceptModalAfterUpdateV92(questionId, entryId);
+      }
+    } catch (err) {
+      showModernToastV92(String(err && err.message ? err.message : err), "error", 5200);
+      chipBtn.classList.remove("is-loading");
+      chipBtn.innerHTML = origHtml;
+    }
+  }
+  window.runDirectVisualSuggestionV92 = runDirectVisualSuggestionV92;
+
+  // Capture-phase click interceptor so v9.2 direct launcher runs cleanly ahead of old v8.0 DOM scraper
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener(
+      "click",
+      (ev) => {
+        const chip = ev.target && ev.target.closest ? ev.target.closest("[data-v80-suggest-prompt]") : null;
+        if (!chip) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        ev.stopImmediatePropagation();
+        runDirectVisualSuggestionV92(chip);
+      },
+      true
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. CONCEPT MODAL HEADER: ADD SYMMETRICAL REGENERATE & TWO-TAP DELETE
+  // --------------------------------------------------------------------------
+  function ensureConceptDeleteAndRegenButtonsV92() {
+    const modal = document.getElementById("conceptModal");
+    if (!modal || modal.classList.contains("hidden")) return;
+
+    // Locate the button container that holds "Explain Again" (works on both desktop & phone!)
+    const explainBtns = Array.from(modal.querySelectorAll("button")).filter((b) =>
+      /^explain\s+again$/i.test(String(b.textContent || "").trim())
+    );
+    if (!explainBtns.length) return;
+
+    explainBtns.forEach((expBtn) => {
+      const bar = expBtn.parentElement;
+      if (!bar || bar.querySelector("[data-v92-concept-delete]")) return;
+
+      const isMobileBar = Boolean(bar.closest(".v73-mob-concept-acts, .concept-mobile-acts") || (window.innerWidth || 1024) <= 767);
+      if (isMobileBar) bar.classList.add("v92-concept-act-row");
+
+      // 1. Regenerate button (calls mode: "concept", force: true)
+      const regenBtn = document.createElement("button");
+      regenBtn.type = "button";
+      regenBtn.className = "v92-concept-act-btn";
+      regenBtn.setAttribute("data-v92-concept-regen", "1");
+      regenBtn.title = "Regenerate this concept guide freshly from the real question";
+      regenBtn.innerHTML = "↻ Regenerate";
+      regenBtn.onclick = async () => {
+        const { questionId } = getActiveConceptContextV92(regenBtn);
+        if (!questionId) {
+          showModernToastV92("Unable to detect active question ID.", "warning");
+          return;
+        }
+        regenBtn.disabled = true;
+        regenBtn.innerHTML = `<span class="v92-spin-dot"></span> Building…`;
+        showModernToastV92("Regenerating concept guide for this exact question…", "info", 3800);
+        try {
+          const data = await callLearnConceptApiV92({ mode: "concept", question_id: questionId, force: true });
+          showModernToastV92("Concept guide regenerated cleanly!", "success", 3600);
+          refreshConceptModalAfterUpdateV92(questionId, data.active_entry_id);
+        } catch (err) {
+          showModernToastV92(String(err && err.message ? err.message : err), "error", 5200);
+          regenBtn.disabled = false;
+          regenBtn.innerHTML = "↻ Regenerate";
+        }
+      };
+
+      // 2. Two-Tap Inline Delete button (zero native browser dialogs)
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "v92-concept-act-btn is-danger";
+      delBtn.setAttribute("data-v92-concept-delete", "1");
+      delBtn.title = "Delete this saved concept entry";
+      delBtn.innerHTML = "🗑 Delete";
+      let confirmResetTimer = 0;
+
+      delBtn.onclick = async () => {
+        if (delBtn.dataset.v92Confirming !== "1") {
+          delBtn.dataset.v92Confirming = "1";
+          delBtn.classList.add("is-confirming");
+          delBtn.innerHTML = "Confirm Delete?";
+          confirmResetTimer = setTimeout(() => {
+            delBtn.dataset.v92Confirming = "0";
+            delBtn.classList.remove("is-confirming");
+            delBtn.innerHTML = "🗑 Delete";
+          }, 4200);
+          return;
+        }
+
+        if (confirmResetTimer) clearTimeout(confirmResetTimer);
+        const { entryId, questionId } = getActiveConceptContextV92(delBtn);
+        if (!entryId) {
+          showModernToastV92("No saved concept ID found to delete.", "warning");
+          return;
+        }
+        delBtn.disabled = true;
+        delBtn.innerHTML = `<span class="v92-spin-dot"></span> Deleting…`;
+        try {
+          const data = await callLearnConceptApiV92({
+            mode: "delete_concept",
+            entry_id: entryId,
+            question_id: questionId
+          });
+          showModernToastV92("Concept entry deleted.", "success", 3200);
+          if (Array.isArray(data.entries) && data.entries.length > 0) {
+            refreshConceptModalAfterUpdateV92(questionId, data.active_entry_id);
+          } else {
+            const closeBtn = modal.querySelector(".modal-close, .close-btn, [aria-label*='close' i], button[id*='close' i]");
+            if (closeBtn) closeBtn.click();
+            else modal.classList.add("hidden");
+          }
+        } catch (err) {
+          showModernToastV92(String(err && err.message ? err.message : err), "error", 5200);
+          delBtn.disabled = false;
+          delBtn.dataset.v92Confirming = "0";
+          delBtn.classList.remove("is-confirming");
+          delBtn.innerHTML = "🗑 Delete";
+        }
+      };
+
+      bar.appendChild(regenBtn);
+      bar.appendChild(delBtn);
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. VOLTBOT WELCOME GUARD, SYMMETRICAL GRIDS & CLEAN SETTINGS COPY
+  // --------------------------------------------------------------------------
+  function polishVoltBotAndSettingsLayoutV92() {
+    if (typeof document === "undefined") return;
+
+    // A. Remove reply action bars mistakenly attached to VoltBot's welcome greeting card
+    document.querySelectorAll(".v68-speech-bubble, .v68-chat-msg, .v68-ai-msg-bot").forEach((bubble) => {
+      const txt = String(bubble.textContent || "");
+      const isWelcome = /hi!\s*i'm\s+voltbot|your\s+practice\s+tutor\s+for\s+this\s+question|tap\s+a\s+spoiler-free\s+hint\s+below/i.test(txt);
+      if (isWelcome) {
+        bubble.dataset.vb77ActionsBound = "1";
+        bubble.querySelectorAll(".vb77-reply-actions").forEach((bar) => bar.remove());
+      }
+    });
+
+    // B. Symmetrical Hint 1 / Hint 2 / Step-by-Step grid on both phone and laptop
+    document.querySelectorAll("button").forEach((btn) => {
+      const t = String(btn.textContent || "").trim();
+      if (/^step-by-step$/i.test(t) && btn.parentElement && btn.parentElement.tagName === "DIV") {
+        const sibs = Array.from(btn.parentElement.children).filter((c) => c.tagName === "BUTTON");
+        if (sibs.length === 3 && sibs.some((b) => /hint\s*1/i.test(String(b.textContent || "")))) {
+          btn.parentElement.classList.add("v92-vb-hint-row");
+        }
+      }
+    });
+
+    // C. Upgrade VoltBot Settings copy & enforce symmetrical pill grids across ALL Settings sections
+    const sm = document.getElementById("settingsModal");
+    if (sm) {
+      const kicker = sm.querySelector(".vb77-settings-kicker");
+      if (kicker && kicker.dataset.v92Copy !== "1") {
+        kicker.textContent = "VOLTBOT TUTOR PERSONALIZATION";
+        kicker.dataset.v92Copy = "1";
+      }
+      const sub = sm.querySelector(".vb77-settings-sub");
+      if (sub && sub.dataset.v92Copy !== "1") {
+        sub.textContent = "Customize your AI study partner's look, explanation style, and natural voice across every screen.";
+        sub.dataset.v92Copy = "1";
+      }
+      sm.querySelectorAll(".vb77-ctrl-lbl").forEach((lbl) => {
+        const t = String(lbl.textContent || "").trim().toLowerCase();
+        if (t === "avatar style") lbl.textContent = "Avatar Look";
+        else if (t === "teaching mode") lbl.textContent = "Tutoring Style";
+        else if (t === "voice tone") lbl.textContent = "Speaking Tone";
+        else if (t === "neural voice & speed") lbl.textContent = "Voice & Pace";
+      });
+      const hint = sm.querySelector(".vb78-voice-hint");
+      if (hint && hint.dataset.v92Copy !== "1") {
+        hint.textContent = "Tip: Voices marked ★ sound most natural and fluent during equation read-aloud.";
+        hint.dataset.v92Copy = "1";
+      }
+
+      // Symmetrical grids for theme swatches & display toggle button rows inside Settings
+      sm.querySelectorAll("div").forEach((div) => {
+        if (div.classList.contains("vb77-ctrl-group") || div.classList.contains("vb77-voice-row")) return;
+        const kids = Array.from(div.children);
+        if (kids.length >= 2 && kids.length <= 5 && kids.every((k) => k.tagName === "BUTTON")) {
+          if (!div.closest(".modal-header, .settings-tabs, [role='tablist']")) {
+            div.classList.add("v92-sym-btn-grid");
+          }
+        }
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. DISTINCT SOLVE PYQ ICON (TARGET-CHECK) VS PYQ BLITZ ICON (LIGHTNING)
+  // --------------------------------------------------------------------------
+  const SOLVE_PYQ_TARGET_SVG =
+    '<svg class="v92-solve-pyq-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><polyline points="9.5 12.2 11.3 14 15 10.2"/></svg>';
+
+  function enforceDistinctSolvePyqIconV92() {
+    if (typeof document === "undefined") return;
+    document.querySelectorAll("button, a").forEach((el) => {
+      if (el.dataset.v92IcoDone === "1") return;
+      const txt = String(el.textContent || "").replace(/\s+/g, " ").trim();
+      // Match "Solve PYQ" or "PYQ" nav button — NEVER touch "PYQ Blitz" (keeps lightning bolt!)
+      if (/^(?:⚡\s*)?(?:solve\s+pyqs?|pyq)$/i.test(txt) && !/blitz/i.test(txt)) {
+        const existingSvg = el.querySelector("svg");
+        if (existingSvg && !existingSvg.classList.contains("v92-solve-pyq-ico")) {
+          const wrap = document.createElement("span");
+          wrap.innerHTML = SOLVE_PYQ_TARGET_SVG;
+          if (wrap.firstElementChild) {
+            existingSvg.replaceWith(wrap.firstElementChild);
+            el.dataset.v92IcoDone = "1";
+          }
+        }
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 8. BRAND-NEUTRAL UI TEXT SWEEPER (NO VISIBLE "GATE" OR HARDWARE BRANDS)
+  // --------------------------------------------------------------------------
+  function neutralizeVisibleBrandTextV92() {
+    if (typeof document === "undefined" || !document.body || typeof document.createTreeWalker !== "function") return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const val = node.nodeValue;
+      if (!val || (!/\bGATE\b/i.test(val) && !/\bXP[-\s]?Pen\b/i.test(val))) continue;
+      const parent = node.parentElement;
+      if (!parent) continue;
+      const tag = parent.tagName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "CODE" || tag === "PRE") continue;
+      const next = sanitizeBrandTextV92(val);
+      if (next !== val) node.nodeValue = next;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 9. UNIFIED LIVE DOM SYNC OBSERVER
+  // --------------------------------------------------------------------------
+  function runAllV92UiPasses() {
+    try {
+      upgradeHeadingsAndLabelsV92();
+      ensureConceptDeleteAndRegenButtonsV92();
+      polishVoltBotAndSettingsLayoutV92();
+      enforceDistinctSolvePyqIconV92();
+      neutralizeVisibleBrandTextV92();
+    } catch { /* non-fatal UI polish pass */ }
+  }
+  window.runAllV92UiPasses = runAllV92UiPasses;
+
+  if (typeof document !== "undefined" && document.body) {
+    let v92Frame = 0;
+    const schedule = () => {
+      if (v92Frame) return;
+      v92Frame = requestAnimationFrame(() => {
+        v92Frame = 0;
+        runAllV92UiPasses();
+      });
+    };
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    }
+    setTimeout(runAllV92UiPasses, 140);
+  }
 })();
 
 
@@ -41534,6 +42526,209 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 })();
 
+/* ============================================================================
+   EE STUDIO v9.2 — PRO STYLUS-SMOOTH SCRIBBLE PAD INK ENGINE
+   Upgrades Scribble Pad canvases with getCoalescedEvents() high-frequency
+   sampling, quadratic Bezier midpoint spline smoothing, single-pointer palm
+   rejection (setPointerCapture), touch-action: none, and micro-drop bridging
+   so pen-tablet, stylus, touch, and mouse curves stay silky & unbroken.
+   ============================================================================ */
+(function initSmoothScribbleInkV92() {
+  // v9.2 smooth-coalesced-bezier-scribble
+  if (window.__eeSmoothScribbleV92Init) return;
+  window.__eeSmoothScribbleV92Init = true;
+
+  /**
+   * Computes smooth quadratic Bezier midpoint segments from raw pointer samples.
+   * Exported for deterministic Node.js verification and canvas rendering.
+   */
+  function buildQuadraticMidpointSegmentsV92(points) {
+    if (!Array.isArray(points) || points.length < 2) return [];
+    const segs = [];
+    let prev = points[0];
+    let lastMid = prev;
+    for (let i = 1; i < points.length; i++) {
+      const cur = points[i];
+      const mid = { x: (prev.x + cur.x) * 0.5, y: (prev.y + cur.y) * 0.5 };
+      segs.push({ from: lastMid, cp: prev, to: mid });
+      lastMid = mid;
+      prev = cur;
+    }
+    segs.push({ from: lastMid, cp: prev, to: points[points.length - 1] });
+    return segs;
+  }
+  window.buildQuadraticMidpointSegmentsV92 = buildQuadraticMidpointSegmentsV92;
+
+  function getActiveScribbleToolStateV92(canvas) {
+    const scope = canvas.closest(".scribble-modal, .scribble-wrap, #scribbleModal, #scribbleSheet, .surface-card, section") || document;
+    const isEraser = Boolean(
+      scope.querySelector('[data-tool="eraser"].is-active, [data-tool="eraser"].active, button.is-active[title*="eraser" i], button.active[title*="eraser" i]') ||
+      (window.scribbleState && window.scribbleState.tool === "eraser")
+    );
+    const activeColorBtn = scope.querySelector("[data-color].is-active, [data-color].active, [data-ink].is-active");
+    const color =
+      (activeColorBtn && (activeColorBtn.getAttribute("data-color") || activeColorBtn.getAttribute("data-ink"))) ||
+      (window.scribbleState && window.scribbleState.color) ||
+      "#f59e0b";
+    const sizeInp = scope.querySelector('input[type="range"][id*="size" i], input[type="range"][id*="width" i], input[type="range"]');
+    const baseWidth = Number(
+      (sizeInp && sizeInp.value) ||
+      (window.scribbleState && window.scribbleState.size) ||
+      2.6
+    );
+    return {
+      isEraser,
+      color: String(color || "#f59e0b"),
+      width: Math.max(1.2, Math.min(28, Number.isFinite(baseWidth) ? baseWidth : 2.6))
+    };
+  }
+
+  function enhanceScribbleCanvasV92(canvas) {
+    if (!canvas || canvas.dataset.v92SmoothInk === "1") return;
+    canvas.dataset.v92SmoothInk = "1";
+    canvas.style.touchAction = "none";
+
+    let activePointerId = null;
+    let isDrawing = false;
+    let lastPt = null;
+    let lastMid = null;
+    let lastPressure = 0.5;
+
+    const toCanvasPt = (ev) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = rect.width > 0 ? canvas.width / rect.width : 1;
+      const scaleY = rect.height > 0 ? canvas.height / rect.height : 1;
+      return {
+        x: (ev.clientX - rect.left) * scaleX,
+        y: (ev.clientY - rect.top) * scaleY,
+        pressure: typeof ev.pressure === "number" ? ev.pressure : 0.5
+      };
+    };
+
+    const drawQuadraticStep = (ctx, fromPt, cpPt, toPt, tool, pressureVal) => {
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (tool.isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = Math.max(14, tool.width * 4.5);
+        ctx.strokeStyle = "rgba(0,0,0,1)";
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        // Gentle pressure modulation (0.72x .. 1.32x) — never drops to 0px mid-curve!
+        const pNorm = pressureVal > 0.04 ? Math.min(1, pressureVal) : lastPressure;
+        lastPressure = lastPressure * 0.65 + pNorm * 0.35;
+        ctx.lineWidth = tool.width * (0.72 + lastPressure * 0.6);
+        ctx.strokeStyle = tool.color;
+      }
+      ctx.beginPath();
+      ctx.moveTo(fromPt.x, fromPt.y);
+      ctx.quadraticCurveTo(cpPt.x, cpPt.y, toPt.x, toPt.y);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    // Capture-phase listeners run cleanly with palm rejection & coalesced stylus events
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button === 2) return;
+      // Reject accidental palm touch while a pen stroke is active
+      if (isDrawing && activePointerId !== null && e.pointerId !== activePointerId) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      activePointerId = e.pointerId;
+      isDrawing = true;
+      lastPressure = e.pressure > 0.05 ? e.pressure : 0.5;
+      try { canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+
+      const pt = toCanvasPt(e);
+      lastPt = pt;
+      lastMid = pt;
+
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        const tool = getActiveScribbleToolStateV92(canvas);
+        ctx.save();
+        ctx.fillStyle = tool.isEraser ? "rgba(0,0,0,1)" : tool.color;
+        if (tool.isEraser) ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, (tool.isEraser ? Math.max(7, tool.width * 2.2) : tool.width * 0.52), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }, true);
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || e.pointerId !== activePointerId) return;
+      // Only stop if physical contact truly ended (mouse/pen lifted AND buttons == 0)
+      if (e.pointerType !== "touch" && e.buttons === 0) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx || !lastPt || !lastMid) return;
+
+      const tool = getActiveScribbleToolStateV92(canvas);
+      const samples = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : [e];
+      const list = samples && samples.length ? samples : [e];
+
+      for (let i = 0; i < list.length; i++) {
+        const cur = toCanvasPt(list[i]);
+        const dx = cur.x - lastPt.x;
+        const dy = cur.y - lastPt.y;
+        // Skip microscopic jitter (< 0.45px) for cleaner curves
+        if (dx * dx + dy * dy < 0.2) continue;
+
+        const nextMid = { x: (lastPt.x + cur.x) * 0.5, y: (lastPt.y + cur.y) * 0.5 };
+        drawQuadraticStep(ctx, lastMid, lastPt, nextMid, tool, cur.pressure);
+        lastMid = nextMid;
+        lastPt = cur;
+      }
+    }, true);
+
+    const finishStroke = (e) => {
+      if (!isDrawing || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const ctx = canvas.getContext("2d");
+      if (ctx && lastPt && lastMid) {
+        const endPt = toCanvasPt(e);
+        const tool = getActiveScribbleToolStateV92(canvas);
+        drawQuadraticStep(ctx, lastMid, lastPt, endPt, tool, endPt.pressure);
+      }
+      isDrawing = false;
+      activePointerId = null;
+      lastPt = null;
+      lastMid = null;
+      try { canvas.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    };
+
+    canvas.addEventListener("pointerup", finishStroke, true);
+    canvas.addEventListener("pointercancel", finishStroke, true);
+  }
+  window.enhanceScribbleCanvasV92 = enhanceScribbleCanvasV92;
+
+  function scanScribbleCanvasesV92() {
+    if (typeof document === "undefined") return;
+    document.querySelectorAll('#scribbleCanvas, .scribble-canvas, canvas[id*="scribble" i], canvas[class*="scribble" i]').forEach((c) => {
+      enhanceScribbleCanvasV92(c);
+    });
+  }
+
+  if (typeof document !== "undefined" && document.body) {
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(scanScribbleCanvasesV92).observe(document.body, { childList: true, subtree: true });
+    }
+    setTimeout(scanScribbleCanvasesV92, 160);
+  }
+})();
+
 
 /* ========================================================================
    MODULE: 14_ee_diagram_engine.js
@@ -43738,7 +44933,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const chipsHtml = suggestions.map((s) => {
       const tag = MODE_TAG_LABELS_V80[s.mode] || "Auto";
       return `<button type="button" class="v80-suggest-chip" data-v80-suggest-prompt="${escHtmlV80(s.prompt)}" data-v80-suggest-mode="${escHtmlV80(s.mode)}" title="${escHtmlV80(s.reason || s.prompt)}">` +
-        `<span>✦ ${escHtmlV80(s.label)}</span>` +
+        `<span>✦ ${renderInlineMathV80(s.label)}</span>` +
         `<span class="v80-suggest-tag">${escHtmlV80(tag)}</span>` +
         `</button>`;
     }).join("");
