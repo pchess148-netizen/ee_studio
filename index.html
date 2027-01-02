@@ -7,14 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="ee-build" content="v5.8.1-20270102-f2a29324" />
-  <title>EE Studio — GATE Electrical Engineering</title>
+  <meta name="ee-build" content="v5.8.1-20270102-0bf6ad5c" />
+  <title>EE Studio — EE Electrical Engineering</title>
 
   <!-- Zero-Flash Pre-Paint Theme, Settings & Device Profile Restoration -->
   <script>
     (function () {
       try {
-        window.EE_STUDIO_BUILD = "v5.8.1-20270102-f2a29324";
+        window.EE_STUDIO_BUILD = "v5.8.1-20270102-0bf6ad5c";
         if (window.location && window.location.search && /[?&]_v=/.test(window.location.search)) {
           try {
             var _cleanU = new URL(window.location.href);
@@ -11662,6 +11662,569 @@ html[data-theme="daylight"] .v93-diag-loader-step {
   line-height: 1.45;
 }
 
+
+/* ==========================================================================
+   v9.7 MASTER THEME-CONTRAST SYSTEM, UNIFIED 4-VARIANT STUDIO BUTTONS,
+   STICKY #reviewModal HEADER, SLEEK DAILY STUDY PLAN, ADDITIONAL PYQ FINDER
+   REDESIGN, CONCEPT MODAL CLASS FIX & LIVE IN-PLACE DIAGRAM REPLACEMENT
+   ========================================================================== */
+
+/* --- 1. Root-Cause Theme Token Aliases (Fixes Undefined --bg-card / --border-subtle Across ALL 6 Themes!) --- */
+:root {
+  --bg-card: var(--bg-surface);
+  --border-subtle: var(--border);
+  --v97-rose: #ef4444;
+  --v97-rose-soft: rgba(239, 68, 68, 0.14);
+  --v97-rose-ink: #fca5a5;
+  --v97-emerald: #10b981;
+  --v97-emerald-soft: rgba(16, 185, 129, 0.15);
+  --v97-emerald-ink: #34d399;
+  --v97-cyan: #38bdf8;
+  --v97-cyan-soft: rgba(56, 189, 248, 0.14);
+  --v97-cyan-ink: #7dd3fc;
+}
+
+html[data-theme="parchment"],
+html[data-theme="sage"],
+html[data-theme="daylight"] {
+  --bg-card: var(--bg-surface);
+  --border-subtle: var(--border);
+  --v97-rose: #dc2626;
+  --v97-rose-soft: rgba(220, 38, 38, 0.1);
+  --v97-rose-ink: #b91c1c;
+  --v97-emerald: #059669;
+  --v97-emerald-soft: rgba(5, 150, 105, 0.11);
+  --v97-emerald-ink: #047857;
+  --v97-cyan: #0284c7;
+  --v97-cyan-soft: rgba(2, 132, 199, 0.1);
+  --v97-cyan-ink: #0369a1;
+}
+
+/* --- 2. Purge Hardcoded Dark Hexes -> Clean 6-Theme Adaptive Surfaces & Unified 4-Variant Buttons --- */
+.vb77-settings-card,
+.v93-notif-card,
+.v80-pro-toolbar,
+.v80-suggest-strip,
+.v80-ai-callouts-wrap {
+  background: var(--bg-subtle, var(--bg-elevated)) !important;
+  border-color: var(--border-strong, var(--border)) !important;
+  color: var(--text-primary) !important;
+}
+
+.vb77-pill,
+.v80-tb-btn,
+.v80-suggest-chip,
+.v80-callout-badge,
+.v93-notif-swatch,
+.vb77-act-btn,
+.v92-concept-act-btn {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.vb77-pill:hover,
+.vb77-pill.is-active,
+.v80-tb-btn:hover,
+.v80-tb-btn.is-active,
+.v80-suggest-chip:hover,
+.v80-suggest-chip.is-picked,
+.vb77-act-btn:hover,
+.vb77-act-btn.is-speaking,
+.v92-concept-act-btn:hover {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-text, var(--text-primary)) !important;
+}
+
+.v92-concept-act-btn.is-danger {
+  border-color: color-mix(in srgb, var(--v97-rose) 48%, var(--border-strong)) !important;
+  background: var(--v97-rose-soft) !important;
+  color: var(--v97-rose-ink) !important;
+}
+.v92-concept-act-btn.is-danger:hover,
+.v92-concept-act-btn.is-danger.is-confirming {
+  border-color: var(--v97-rose) !important;
+  background: var(--v97-rose) !important;
+  color: #ffffff !important;
+}
+
+.v80-engine-badge,
+.v80-suggest-tag {
+  background: var(--v97-cyan-soft) !important;
+  border-color: color-mix(in srgb, var(--v97-cyan) 42%, transparent) !important;
+  color: var(--v97-cyan-ink) !important;
+}
+.v80-qa-badge {
+  background: var(--v97-emerald-soft) !important;
+  border-color: color-mix(in srgb, var(--v97-emerald) 42%, transparent) !important;
+  color: var(--v97-emerald-ink) !important;
+}
+.v80-callout-eq {
+  background: var(--bg-surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+.vb77-fab-pill,
+.v92-toast,
+#vb77ProactiveNudge,
+#vb77TipToast {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+.vb77-fab-pill,
+#vb77ProactiveNudge,
+#vb77TipToast {
+  border-color: var(--accent) !important;
+}
+.v93-live-diagram-box {
+  background: var(--bg-surface) !important;
+  border-color: var(--accent) !important;
+  color: var(--text-primary) !important;
+}
+.v93-diag-loader {
+  background: var(--bg-surface) !important;
+  border-color: var(--accent) !important;
+  color: var(--text-primary) !important;
+}
+.v93-diag-loader-step,
+.v93-diag-step-pill,
+.vb77-settings-sub,
+.v93-notif-sub {
+  color: var(--text-secondary) !important;
+}
+.v93-diag-step-pill.is-active {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-text, var(--text-primary)) !important;
+}
+.v80-lb-bar {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* Primary Studio CTA Button Utility (High Contrast in All 6 Themes) */
+.v97-btn-primary {
+  background: linear-gradient(180deg, var(--accent), var(--accent-hover, var(--accent))) !important;
+  border: 1px solid var(--accent) !important;
+  color: var(--on-accent, #ffffff) !important;
+  font-weight: 700 !important;
+}
+.v97-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* --- 3. Sticky #reviewModal Studio Header (Pins `×` Strictly Top-Right on Phone & Laptop!) --- */
+#reviewModal .modal-head,
+#reviewModal .modal-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 25 !important;
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  padding: 14px 16px 12px 16px !important;
+}
+#reviewModal .v97-review-row1 {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+#reviewModal .v97-review-title-wrap {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#reviewModal #reviewModalTitle,
+#reviewModal .v97-review-row1 h2,
+#reviewModal .v97-review-row1 h3 {
+  margin: 0 !important;
+  line-height: 1.28 !important;
+  color: var(--text-primary) !important;
+  overflow-wrap: break-word !important;
+}
+#reviewModal #closeReviewModal {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  align-self: flex-start !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-strong) !important;
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.15rem !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+#reviewModal #closeReviewModal:hover {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-text, var(--text-primary)) !important;
+}
+#reviewModal .v97-review-row2,
+#reviewModal #reviewModalActions.v97-review-row2 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+#reviewModal .v97-review-row2 > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 36px !important;
+  padding: 6px 10px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+@media (max-width: 560px) {
+  #reviewModal .modal-head,
+  #reviewModal .modal-header {
+    padding: 12px 12px 10px 12px !important;
+    gap: 9px !important;
+  }
+  #reviewModal .v97-review-row2,
+  #reviewModal #reviewModalActions.v97-review-row2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  #reviewModal .v97-review-row2 > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* --- 4. Dashboard — Today's Study Plan (VoltBot AI Card) Sleek 2-Tier Redesign --- */
+.v97-daily-plan-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 16px !important;
+  padding: 15px 16px !important;
+}
+.v97-dp-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+.v97-dp-title-cluster {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: 1 1 200px !important;
+  min-width: 0 !important;
+}
+.v97-dp-controls {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 7px !important;
+  flex-shrink: 0 !important;
+}
+.v97-dp-controls > button {
+  min-height: 32px !important;
+  padding: 5px 11px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--border-strong) !important;
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+}
+.v97-dp-controls > button:hover {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-text, var(--text-primary)) !important;
+}
+.v97-dp-task-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 11px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg-elevated) !important;
+}
+.v97-dp-task-row .v97-dp-launch-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-height: 34px !important;
+  padding: 6px 13px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-text, var(--accent)) !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+}
+.v97-dp-task-row .v97-dp-launch-btn:hover {
+  background: var(--accent) !important;
+  color: var(--on-accent, #ffffff) !important;
+}
+@media (max-width: 767px) {
+  .v97-daily-plan-card {
+    padding: 13px 12px !important;
+    gap: 10px !important;
+  }
+  .v97-dp-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .v97-dp-controls {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 7px !important;
+  }
+  .v97-dp-controls > button {
+    width: 100% !important;
+    min-height: 34px !important;
+  }
+  .v97-dp-task-row {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 10px 11px !important;
+    gap: 8px !important;
+  }
+  .v97-dp-task-row .v97-dp-launch-btn {
+    margin-left: auto !important;
+    min-height: 32px !important;
+    padding: 5px 12px !important;
+  }
+}
+
+/* --- 5. Additional PYQ — "Discover Missing PYQs" Clean Studio Redesign --- */
+.v97-finder-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+}
+.v97-finder-subj-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 6px !important;
+}
+.v97-finder-subj-lbl {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.v97-finder-subj-quick {
+  display: inline-flex;
+  gap: 6px;
+}
+.v97-mini-pill-btn {
+  min-height: 26px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v97-mini-pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text, var(--text-primary));
+  background: var(--accent-soft);
+}
+.v97-finder-card .v70-multi-subj-grid,
+.v97-finder-subj-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  width: 100% !important;
+}
+.v97-finder-card .v70-multi-subj-grid > button,
+.v97-finder-card .v70-multi-subj-grid > label,
+.v97-finder-subj-grid > button,
+.v97-finder-subj-grid > label {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  padding: 5px 7px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+.v97-finder-filters {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.v97-finder-filters > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.v97-finder-cta-bar {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+  width: 100% !important;
+}
+.v97-finder-cta-bar > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+.v97-audit-collapse {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+.v97-audit-collapse > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.v97-audit-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+.v97-audit-body {
+  padding: 10px 12px 12px 12px;
+  border-top: 1px solid var(--border);
+}
+.v97-audit-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 9px;
+}
+.v97-audit-tab {
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v97-audit-tab.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text, var(--text-primary));
+}
+.v97-audit-pill-hidden {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  .v97-finder-card {
+    padding: 13px 12px !important;
+  }
+  .v97-finder-card .v70-multi-subj-grid,
+  .v97-finder-subj-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .v97-finder-cta-bar {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+  }
+}
+
+/* --- 6. Concept Modal Mobile Class Fix (.v73-concept-mob-acts) & Live In-Place Diagram Replacement --- */
+@media (min-width: 768px) {
+  #conceptModal .v73-concept-mob-acts {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  #conceptModal .v73-concept-mob-acts {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+  #conceptModal .v73-concept-mob-acts > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+}
+.v97-replaced-stale-vis {
+  display: none !important;
+}
+
 .print-sheet-root { display: none; }
 
 @media print {
@@ -12756,7 +13319,7 @@ overflow: hidden !important;
           <div class="setting-row" style="border-top:none; padding-top:4px;">
             <div>
               <div class="setting-title">Current Build</div>
-              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-f2a29324</code> · Auto-syncs new GitHub deploys</div>
+              <div class="setting-desc"><code id="settingsBuildIdLabel">v5.8.1-20270102-0bf6ad5c</code> · Auto-syncs new GitHub deploys</div>
             </div>
             <button type="button" id="settingsCheckUpdateBtn" class="btn btn-outline-accent" style="min-height:34px; font-size:12.5px;">Check Update</button>
           </div>
@@ -13025,7 +13588,7 @@ overflow: hidden !important;
   <iframe id="printFrame" title="EE Studio Print Frame" style="position:fixed; width:0; height:0; border:0; visibility:hidden;"></iframe>
 
   <script>
-/* EE Studio Compiled Bundle — Built 2027-01-02 15:40:57 */
+/* EE Studio Compiled Bundle — Built 2027-01-02 21:01:43 */
 
 /* ========================================================================
    MODULE: 02_core_auth.js
@@ -17118,6 +17681,8 @@ function initCoreEvents() {
     let s = String(str || "");
     if (!s) return "";
     return s
+      .replace(/\bGATE\s+EE\s+PYQs?\b/gi, (m) => (/s$/i.test(m) ? "EE PYQs" : "EE PYQ"))
+      .replace(/\bMissing\s+EE\s+Studio\s+PYQs?\b/gi, (m) => (/s$/i.test(m) ? "Missing EE PYQs" : "Missing EE PYQ"))
       .replace(/\bGATE\s+EE\b/g, "EE Studio")
       .replace(/\bGATE\s+Calculator\b/gi, "Scientific Calculator")
       .replace(/\bGATE\s+Mock\b/gi, "Timed Mock")
@@ -17417,7 +17982,7 @@ function initCoreEvents() {
       const bar = expBtn.parentElement;
       if (!bar || bar.querySelector("[data-v92-concept-delete]")) return;
 
-      const isMobileBar = Boolean(bar.id !== "v73ConceptDeskActs" && bar.closest(".v73-mob-concept-acts, .concept-mobile-acts"));
+      const isMobileBar = Boolean(bar.id !== "v73ConceptDeskActs" && bar.closest(".v73-concept-mob-acts, .v73-mob-concept-acts, .concept-mobile-acts"));
       if (isMobileBar) bar.classList.add("v92-concept-act-row");
 
       // 1. Regenerate button (calls mode: "concept", force: true)
@@ -18413,6 +18978,332 @@ function initCoreEvents() {
       new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
     }
     setTimeout(syncV93Passes, 160);
+  }
+})();
+
+/* ============================================================================
+   EE STUDIO v9.7 FRONTEND POLISH RUNTIME:
+     1) Sticky #reviewModal 2-Row Studio Header (`×` pinned top-right)
+     2) Dashboard Today's Study Plan 2-Tier Header & Compact Task Cards
+     3) Additional PYQ "Discover Missing PYQs" Redesign + Collapsible Shift Audit
+     4) Live In-Place Diagram Replacement (zero stacked duplicate diagrams)
+     5) Concept Modal `.v73-concept-mob-acts` Class Sync
+   ============================================================================ */
+(function initEEStudioV97UiPolish() {
+  // v9.7 ui-polish + review-modal-sticky + daily-plan + finder-redesign + inplace-diagram
+  if (window.__eeStudioV97UiPolishInit) return;
+  window.__eeStudioV97UiPolishInit = true;
+
+  // 1. Sticky #reviewModal 2-Row Studio Header (Targets real .modal-head AND .modal-header!)
+  function polishReviewModalHeaderV97(rootDoc) {
+    const doc = rootDoc || (typeof document !== "undefined" ? document : null);
+    if (!doc) return false;
+    const modal = doc.getElementById("reviewModal");
+    if (!modal) return false;
+
+    const head = modal.querySelector(".modal-head, .modal-header");
+    if (!head) return false;
+
+    const titleEl = modal.querySelector("#reviewModalTitle") || head.querySelector("h1, h2, h3, .modal-title");
+    const closeBtn = modal.querySelector("#closeReviewModal") || Array.from(head.querySelectorAll("button")).find((b) => {
+      const t = String(b.textContent || "").trim();
+      return t === "×" || t === "✕" || t.toLowerCase() === "x" || /close/i.test(`${b.id || ""} ${b.className || ""}`);
+    });
+    if (!titleEl || !closeBtn) return false;
+
+    if (head.dataset.v97ReviewSticky !== "1") {
+      head.dataset.v97ReviewSticky = "1";
+      const actsBox = modal.querySelector("#reviewModalActions");
+      const actionBtns = actsBox
+        ? Array.from(actsBox.querySelectorAll("button")).filter((b) => b !== closeBtn)
+        : Array.from(head.querySelectorAll("button")).filter((b) => b !== closeBtn);
+
+      const row1 = doc.createElement("div");
+      row1.className = "v97-review-row1";
+      const titleWrap = doc.createElement("div");
+      titleWrap.className = "v97-review-title-wrap";
+      titleWrap.appendChild(titleEl);
+
+      // Preserve subtitle right under title if one existed next to titleEl
+      const subEl = head.querySelector(".modal-sub, .review-sub, .muted-sub");
+      if (subEl && subEl !== titleEl && !subEl.contains(closeBtn)) {
+        titleWrap.appendChild(subEl);
+      }
+      row1.appendChild(titleWrap);
+      row1.appendChild(closeBtn);
+
+      let row2 = actsBox;
+      if (!row2) {
+        row2 = doc.createElement("div");
+        row2.id = "reviewModalActions";
+      }
+      row2.classList.add("v97-review-row2");
+      actionBtns.forEach((b) => {
+        if (b.parentElement !== row2) row2.appendChild(b);
+      });
+
+      // Clear leftover empty wrapper divs cleanly
+      while (head.firstChild) head.removeChild(head.firstChild);
+      head.appendChild(row1);
+      if (row2.children.length > 0) head.appendChild(row2);
+    }
+
+    // Ensure every performance table inside #reviewModal scrolls horizontally on narrow phones
+    modal.querySelectorAll("table").forEach((tbl) => {
+      if (tbl.parentElement && tbl.parentElement.classList.contains("v93-table-scroll")) return;
+      const wrap = doc.createElement("div");
+      wrap.className = "v93-table-scroll";
+      if (tbl.parentNode) {
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      }
+    });
+    return true;
+  }
+  window.polishReviewModalHeaderV97 = polishReviewModalHeaderV97;
+
+  // 2. Dashboard — Today's Study Plan (VoltBot AI Card) 2-Tier Header & Compact Task Rows
+  function polishDashboardDailyPlanV97(rootDoc) {
+    const doc = rootDoc || (typeof document !== "undefined" ? document : null);
+    if (!doc) return false;
+    const dash = doc.getElementById("view-dashboard") || doc;
+
+    const candidates = Array.from(
+      dash.querySelectorAll(".v68-daily-plan-card, [data-v68-daily-plan], .surface-card")
+    ).filter((el) => /today'?s\s+study\s+plan/i.test(String(el.textContent || "")));
+
+    let touched = false;
+    candidates.forEach((card) => {
+      card.classList.add("v97-daily-plan-card");
+      touched = true;
+
+      // Group Refresh + Hide buttons cleanly in a horizontal pill pair (.v97-dp-controls)
+      const btns = Array.from(card.querySelectorAll("button"));
+      const hideBtn = btns.find((b) => /^(?:hide|show)$/i.test(String(b.textContent || "").trim()));
+      const refBtn = btns.find((b) => /^(?:↻\s*)?refresh$/i.test(String(b.textContent || "").trim()));
+      if (hideBtn && refBtn && hideBtn.parentElement === refBtn.parentElement) {
+        const ctrlBox = hideBtn.parentElement;
+        if (ctrlBox && ctrlBox !== card) {
+          ctrlBox.classList.add("v97-dp-controls");
+          if (ctrlBox.parentElement && ctrlBox.parentElement !== card) {
+            ctrlBox.parentElement.classList.add("v97-dp-header");
+          }
+        }
+      }
+
+      // Style every Launch -> task button & its task row cleanly
+      btns.forEach((b) => {
+        if (/^launch\b/i.test(String(b.textContent || "").trim())) {
+          b.classList.add("v97-dp-launch-btn");
+          const row = b.closest(".v68-plan-task, .dp-task-row, li") || b.parentElement;
+          if (row && row !== card && !row.classList.contains("v97-dp-controls")) {
+            row.classList.add("v97-dp-task-row");
+          }
+        }
+      });
+    });
+    return touched;
+  }
+  window.polishDashboardDailyPlanV97 = polishDashboardDailyPlanV97;
+
+  // 3. Additional PYQ — "Discover Missing PYQs" Redesign & Collapsible Tabbed 2001-2027 Audit
+  function polishAdditionalPyqFinderV97(rootDoc) {
+    const doc = rootDoc || (typeof document !== "undefined" ? document : null);
+    if (!doc) return false;
+    const view = doc.getElementById("view-extra-pyq") || doc;
+
+    const finderCard =
+      view.querySelector(".v70-finder-card") ||
+      Array.from(view.querySelectorAll(".surface-card, section, div")).find((el) =>
+        /discover\s+missing\s+pyqs/i.test(String(el.textContent || "")) &&
+        Boolean(el.querySelector(".v70-multi-subj-grid, select"))
+      );
+    if (!finderCard) return false;
+
+    finderCard.classList.add("v97-finder-card");
+
+    // A. Fix awkward "Missing EE Studio PYQs" heading copy immediately
+    finderCard.querySelectorAll("h1, h2, h3, h4, p, span, strong").forEach((el) => {
+      if (el.children.length > 0) return;
+      const t = String(el.textContent || "");
+      if (/missing\s+ee\s+studio\s+pyqs?/i.test(t)) {
+        el.textContent = t.replace(/Missing\s+EE\s+Studio\s+PYQs?/gi, (m) => (/s$/i.test(m) ? "Missing EE PYQs" : "Missing EE PYQ"));
+      }
+    });
+
+    // B. Subject Grid + 1-Tap All / Clear bar
+    const subjGrid = finderCard.querySelector(".v70-multi-subj-grid");
+    if (subjGrid) {
+      subjGrid.classList.add("v97-finder-subj-grid");
+      if (!finderCard.querySelector('[data-v97-subj-bar="1"]')) {
+        const bar = doc.createElement("div");
+        bar.className = "v97-finder-subj-bar";
+        bar.setAttribute("data-v97-subj-bar", "1");
+        bar.innerHTML =
+          `<span class="v97-finder-subj-lbl">Target Subjects</span>` +
+          `<div class="v97-finder-subj-quick">` +
+          `<button type="button" class="v97-mini-pill-btn" data-v97-subj-act="all">Select All</button>` +
+          `<button type="button" class="v97-mini-pill-btn" data-v97-subj-act="clear">Clear</button>` +
+          `</div>`;
+        subjGrid.parentNode?.insertBefore(bar, subjGrid);
+
+        bar.addEventListener("click", (ev) => {
+          const actBtn = ev.target && ev.target.closest ? ev.target.closest("[data-v97-subj-act]") : null;
+          if (!actBtn) return;
+          const wantAll = actBtn.getAttribute("data-v97-subj-act") === "all";
+          subjGrid.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+            if (cb.checked !== wantAll) {
+              cb.checked = wantAll;
+              cb.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          });
+          subjGrid.querySelectorAll("button").forEach((b) => {
+            const isActive = b.classList.contains("is-active") || b.classList.contains("active") || b.getAttribute("aria-pressed") === "true";
+            if (wantAll && !isActive) b.click();
+            if (!wantAll && isActive) b.click();
+          });
+        });
+      }
+    }
+
+    // C. Pair Dropdown Filters into compact 2-column grid
+    const selects = Array.from(finderCard.querySelectorAll("select"));
+    if (selects.length >= 2) {
+      const parentBox = selects[0].parentElement;
+      if (parentBox && parentBox !== finderCard && parentBox.querySelectorAll("select").length >= 2) {
+        parentBox.classList.add("v97-finder-filters");
+      }
+    }
+
+    // D. Balanced 2-Button CTA bar (Check Database + Find Missing PYQs)
+    const finderBtns = Array.from(finderCard.querySelectorAll("button"));
+    const checkBtn = finderBtns.find((b) => /check\s+database/i.test(String(b.textContent || "")));
+    const findBtn = finderBtns.find((b) => /find\s+missing\s+pyqs?/i.test(String(b.textContent || "")));
+    if (checkBtn && findBtn) {
+      findBtn.classList.add("v97-btn-primary");
+      if (checkBtn.parentElement === findBtn.parentElement && checkBtn.parentElement !== finderCard) {
+        checkBtn.parentElement.classList.add("v97-finder-cta-bar");
+      }
+    }
+
+    // E. Fold large 2001-2027 Shift Audit badge wall into a clean collapsible tabbed tray
+    const auditBox =
+      finderCard.querySelector(".v70-audit-pills, .v70-coverage-grid, [data-v70-audit-list]") ||
+      Array.from(finderCard.querySelectorAll("div")).find((d) => {
+        if (d.closest(".v97-audit-collapse")) return false;
+        const pills = d.querySelectorAll("span, button");
+        if (pills.length < 8) return false;
+        const yrHits = Array.from(pills).filter((p) => /\b20(?:0[1-9]|1\d|2\d)\b/.test(String(p.textContent || ""))).length;
+        return yrHits >= 6;
+      });
+
+    if (auditBox && !auditBox.closest(".v97-audit-collapse")) {
+      const pillEls = Array.from(auditBox.children);
+      let missCnt = 0;
+      let incCnt = 0;
+      pillEls.forEach((p) => {
+        const cls = `${p.className || ""} ${p.textContent || ""}`.toLowerCase();
+        if (/miss|0\/|empty|red|danger/.test(cls)) {
+          p.setAttribute("data-v97-audit-st", "missing");
+          missCnt++;
+        } else if (/inc|part|amber|warn/.test(cls)) {
+          p.setAttribute("data-v97-audit-st", "incomplete");
+          incCnt++;
+        } else {
+          p.setAttribute("data-v97-audit-st", "complete");
+        }
+      });
+
+      const det = doc.createElement("details");
+      det.className = "v97-audit-collapse";
+      det.innerHTML =
+        `<summary><span>📊 2001–2027 Paper Coverage Audit (${pillEls.length} papers${missCnt ? ` · ${missCnt} missing` : ""}${incCnt ? ` · ${incCnt} partial` : ""})</span><span style="color:var(--accent);font-size:0.74rem;">Expand ▾</span></summary>` +
+        `<div class="v97-audit-body">` +
+        `<div class="v97-audit-tabs">` +
+        `<button type="button" class="v97-audit-tab is-active" data-v97-atab="all">All (${pillEls.length})</button>` +
+        `<button type="button" class="v97-audit-tab" data-v97-atab="missing">Missing (${missCnt})</button>` +
+        `<button type="button" class="v97-audit-tab" data-v97-atab="incomplete">Partial (${incCnt})</button>` +
+        `</div></div>`;
+
+      auditBox.parentNode?.insertBefore(det, auditBox);
+      const bodyEl = det.querySelector(".v97-audit-body");
+      if (bodyEl) bodyEl.appendChild(auditBox);
+
+      det.addEventListener("click", (ev) => {
+        const tab = ev.target && ev.target.closest ? ev.target.closest("[data-v97-atab]") : null;
+        if (!tab) return;
+        const mode = tab.getAttribute("data-v97-atab") || "all";
+        det.querySelectorAll("[data-v97-atab]").forEach((t) => t.classList.toggle("is-active", t === tab));
+        pillEls.forEach((p) => {
+          const st = p.getAttribute("data-v97-audit-st") || "complete";
+          p.classList.toggle("v97-audit-pill-hidden", mode !== "all" && st !== mode);
+        });
+      });
+    }
+    return true;
+  }
+  window.polishAdditionalPyqFinderV97 = polishAdditionalPyqFinderV97;
+
+  // 4. Live In-Place Diagram Replacement (Hides Stale Visual Below Fresh Box — Zero Stacked Duplicates!)
+  function replaceStaleDiagramsInConceptModalV97(rootDoc) {
+    const doc = rootDoc || (typeof document !== "undefined" ? document : null);
+    if (!doc) return;
+    const modal = doc.getElementById("conceptModal");
+    if (!modal) return;
+    const fresh = modal.querySelector('[data-v93-live-diagram="1"]');
+    if (!fresh) return;
+    const visCard = fresh.closest(".v65-visual-card") || modal;
+    visCard.querySelectorAll(".v73-board-wrap, .v80-diagram-unit, .v73-kroki-svg-wrap, .v73-kroki-frame").forEach((el) => {
+      if (el === fresh || el.contains(fresh) || fresh.contains(el)) return;
+      el.classList.add("v97-replaced-stale-vis");
+    });
+  }
+  window.replaceStaleDiagramsInConceptModalV97 = replaceStaleDiagramsInConceptModalV97;
+
+  if (typeof window.renderFreshVisualIntoModalV93 === "function" && !window.__eeRenderVisV97Wrapped) {
+    window.__eeRenderVisV97Wrapped = true;
+    const origRenderFresh = window.renderFreshVisualIntoModalV93;
+    window.renderFreshVisualIntoModalV93 = function (data, entryId) {
+      const ok = origRenderFresh(data, entryId);
+      if (ok) replaceStaleDiagramsInConceptModalV97();
+      return ok;
+    };
+  }
+
+  // 5. Concept Modal `.v73-concept-mob-acts` Class Alignment
+  function syncConceptMobClassV97(rootDoc) {
+    const doc = rootDoc || (typeof document !== "undefined" ? document : null);
+    if (!doc) return;
+    const modal = doc.getElementById("conceptModal");
+    if (!modal) return;
+    const mobBar = modal.querySelector(".v73-concept-mob-acts");
+    if (mobBar) mobBar.classList.add("v92-concept-act-row");
+  }
+
+  function runAllV97UiPasses() {
+    try {
+      polishReviewModalHeaderV97();
+      polishDashboardDailyPlanV97();
+      polishAdditionalPyqFinderV97();
+      replaceStaleDiagramsInConceptModalV97();
+      syncConceptMobClassV97();
+    } catch { /* non-fatal */ }
+  }
+  window.runAllV97UiPasses = runAllV97UiPasses;
+
+  if (typeof document !== "undefined" && document.body) {
+    let v97Frame = 0;
+    const sched = () => {
+      if (v97Frame) return;
+      v97Frame = requestAnimationFrame(() => {
+        v97Frame = 0;
+        runAllV97UiPasses();
+      });
+    };
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(sched).observe(document.body, { childList: true, subtree: true });
+    }
+    setTimeout(runAllV97UiPasses, 160);
   }
 })();
 
@@ -46184,6 +47075,14 @@ window.addEventListener("DOMContentLoaded", () => {
         isPython: true,
         engineKey: "schemdraw",
         label: "Python · Schemdraw",
+        criticPassed: Boolean(criticPassed)
+      };
+    }
+    if (raw.includes("hybrid")) {
+      return {
+        isPython: true,
+        engineKey: "hybrid",
+        label: "Python · Hybrid",
         criticPassed: Boolean(criticPassed)
       };
     }
